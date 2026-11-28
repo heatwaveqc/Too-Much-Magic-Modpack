@@ -13,30 +13,25 @@ import net.minecraft.world.entity.animal.IronGolem;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** Server-authoritative provenance and per-entity goal installation. */
+/** Server-authoritative native eligibility and per-entity goal installation. */
 public final class GolemMinigunEvents {
-    private static final String MARKER = "traders_vengeance:villager_summoned_golem";
     private static final ResourceLocation RANGE_MODIFIER = ResourceLocation.fromNamespaceAndPath("traders_vengeance", "minigun_follow_range");
     private GolemMinigunEvents() {}
     public static boolean armed(IronGolem golem) {
-        return ArmedGolemPolicy.shouldArm(golem.getPersistentData().getBoolean(MARKER), golem.isPlayerCreated());
-    }
-    public static void markVillagerSpawn(IronGolem golem) {
-        if (golem.level() instanceof ServerLevel && !golem.isPlayerCreated()) {
-            golem.getPersistentData().putBoolean(MARKER, true);
-            attach(golem);
-        }
+        return ArmedGolemPolicy.shouldArm(golem.isPlayerCreated());
     }
     public static void attach(IronGolem golem) {
         if (!(golem.level() instanceof ServerLevel)) return;
         var follow = golem.getAttribute(Attributes.FOLLOW_RANGE);
         if (!armed(golem)) {
             if (follow != null) follow.removeModifier(RANGE_MODIFIER);
+            var goal = installedGoal(golem);
+            if (goal != null) ((MobGoalsAccessor) golem).tradersVengeance$goalSelector().removeGoal(goal);
             return;
         }
-        // Only confirmed village golems: raise the native follow range to at least
+        // For non-player-created golems: raise the native follow range to at least
         // the base gun range where no additional mod modifiers interfere.
-        // Transient modifier, recreated from persisted provenance on reload.
+        // Transient modifier, recreated from the native player-created flag on reload.
         if (follow != null && !follow.hasModifier(RANGE_MODIFIER)
                 && follow.getValue() < MinigunBalance.RANGE) {
             follow.addTransientModifier(new AttributeModifier(RANGE_MODIFIER,
@@ -73,7 +68,7 @@ public final class GolemMinigunEvents {
     public static String describe(IronGolem golem) {
         var goal = installedGoal(golem);
         var target = golem.getTarget();
-        return "golem=" + golem.getUUID() + " marker=" + golem.getPersistentData().getBoolean(MARKER)
+        return "golem=" + golem.getUUID()
             + " playerCreated=" + golem.isPlayerCreated() + " armed=" + armed(golem)
             + " goalInstalled=" + (goal != null) + " target=" + (target == null ? "none" : target.getUUID())
             + " running=" + (goal != null && goal.running())
