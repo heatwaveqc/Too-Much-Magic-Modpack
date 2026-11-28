@@ -74,9 +74,41 @@ def quote(unit, max_stack, direction, policy):
     return best[1:] if best else None
 
 
+def ore_family(item, tags, policy):
+    """Conventional material tags outrank name inference; never merge unknown
+    unrelated mod ores just because they happen to have similar names."""
+    if item in policy["ore_family_overrides"]:
+        return policy["ore_family_overrides"][item]
+    families = sorted(t.removeprefix("c:ores/") for t in tags if t.startswith("c:ores/"))
+    if len(families) == 1:
+        return families[0]
+    ns, path = item.split(":", 1)
+    normal = path.removeprefix("deepslate_").removeprefix("deep_").removesuffix("_deepslate")
+    normal = normal.removesuffix("_ore")
+    if normal in families:
+        return normal
+    return ns + ":" + normal
+
+
+def ore_rank(item, dimension):
+    # Do not replace an accessible ordinary resource with a later-dimensional
+    # decorative variant. Prefer Deepslate within the earliest access tier.
+    path = item.split(":", 1)[1]
+    deep = path.startswith(("deepslate_", "deep_")) or path.endswith("_deepslate")
+    return ({"overworld": 0, "nether": 1, "end": 2, "otherside": 3}.get(dimension, 99),
+            not deep, item)
+
+
+def is_raw_metal(item, tags, policy):
+    return (item in policy["raw_metal_ids"] or "c:raw_materials" in tags
+            or any(t.startswith(("c:raw_materials/", "c:storage_blocks/raw_")) for t in tags)
+            or item.split(":",1)[1].startswith("raw_") and "c:ores" in tags)
+
+
 def generate(facts, values, policy, template):
     entries = {}
     audit = []
+    ore_choices = {}
     prefix = "tmm:shop/"
     blocked_namespaces = set(policy["component_sensitive_namespaces"])
     for item, row in sorted(facts.items()):
@@ -92,7 +124,9 @@ def generate(facts, values, policy, template):
                 matched = ["food"]
             if not matched:
                 continue
-            cat = matched[0]
+            # Fresh relic equipment is a category exception even if edible.
+            cat = next((c for c in ("artifacts", "relics") if c in matched), matched[0])
+            is_relic = direction == "BUY" and cat in ("artifacts", "relics") and row.get("relic_template", False)
             record = {"item": item, "direction": direction, "category": cat,
                       "matched_categories": matched, "unit_emc": values.get(item)}
             reason = None
@@ -107,7 +141,11 @@ def generate(facts, values, policy, template):
             elif direction == "BUY" and (prefix + "buy/progression_excluded" in tags
                    or any(token in path for token in policy["buy_protected_material_tokens"].get(ns, []))):
                 reason = "progression_excluded"
-            elif ns in blocked_namespaces:
+            elif direction == "BUY" and is_raw_metal(item, tags, policy):
+                reason = "raw_metal_excluded"
+            elif direction == "BUY" and cat == "ores" and not row.get("block_item", False):
+                reason = "not_ore_block"
+            elif ns in blocked_namespaces and not is_relic:
                 reason = "component_review"
             elif direction == "BUY":
                 eligible = [d for d in policy["dimensions"] if prefix + "eligible/" + d in tags]
@@ -125,8 +163,14 @@ def generate(facts, values, policy, template):
                         if stage:
                             stages.append(stage)
                         record["dimension"] = eligible[0]
+            if reason is None and direction == "BUY" and cat == "ores":
+                family = ore_family(item, tags, policy)
+                record["ore_family"] = family
+                rank = ore_rank(item, record["dimension"])
+                if family not in ore_choices or rank < ore_choices[family][0]:
+                    ore_choices[family] = (rank, item)
             if reason is None:
-                result = quote(values.get(item, 0), row["max_stack"], direction, policy)
+                result = quote(values.get(item, 0), 1 if is_relic else row["max_stack"], direction, policy)
                 if result is None:
                     reason = "missing_emc" if not values.get(item) else "no_valid_lot"
             if reason:
@@ -144,6 +188,17 @@ def generate(facts, values, policy, template):
                           "count": count, "price": price,
                           "efficiency_pct": round(float(eff * 100), 4),
                           "uuid": entry["uuid"]})
+    # Select before considering price availability: never silently substitute
+    # a lower-ranked ore because preferred Deepslate has missing EMC.
+    for record in audit:
+        family = record.get("ore_family")
+        if family and record["item"] != ore_choices[family][1]:
+            record["status"] = "duplicate_ore_variant"
+            record["preferred_ore"] = ore_choices[family][1]
+    kept_ore_ids = {choice[1] for choice in ore_choices.values()}
+    if ("BUY", "ores") in entries:
+        entries[("BUY", "ores")] = [e for e in entries[("BUY", "ores")]
+                                      if e["item"]["item"] in kept_ore_ids]
     tabs = []
     for direction, categories in policy["category_order"].items():
         for cat in categories:
@@ -182,6 +237,7 @@ def load_snapshot(path, expected_sha):
     for key, row in facts.items():
         if (type(row.get("max_stack")) is not int or row["max_stack"] < 1
             or type(row.get("food")) is not bool or type(row.get("spawn_egg")) is not bool
+            or type(row.get("block_item")) is not bool or type(row.get("relic_template")) is not bool
             or not isinstance(row.get("tags"), list)
             or any(not isinstance(t, str) or ":" not in t for t in row["tags"])):
             raise ValueError("Invalid shop facts: " + key)

@@ -6,9 +6,11 @@ from generate_adventurer_shop import ROOT, POLICY, quote, generate
 P = json.loads(POLICY.read_text())
 T = json.loads((ROOT / "config/qshop/shops/tmm.json").read_text())
 
-def row(*tags, stack=64, food=False, spawn=False):
-    return {"tags": ["tmm:shop/" + t for t in tags],
-            "max_stack": stack, "food": food, "spawn_egg": spawn}
+def row(*tags, stack=64, food=False, spawn=False, relic=False, block=None, extra=()):
+    return {"tags": ["tmm:shop/" + t for t in tags] + list(extra),
+            "max_stack": stack, "food": food, "spawn_egg": spawn,
+            "block_item": "buy/ores" in tags if block is None else block,
+            "relic_template": relic}
 
 class ShopTest(unittest.TestCase):
     def test_exact_bounds(self):
@@ -53,7 +55,7 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(by["example:unreviewed_ore"]["status"],"acquisition_review")
         self.assertEqual(by["replication:deepslate_replica_ore"]["status"],"progression_excluded")
         self.assertEqual(by["example:tagged_gate"]["status"],"progression_excluded")
-        self.assertEqual(by["deeperdarker:gloomslate_iron_ore"]["status"],"gated_quote")
+        self.assertEqual(by["deeperdarker:gloomslate_iron_ore"]["status"],"duplicate_ore_variant")
         self.assertEqual(by["minecraft:quartz"]["status"],"quoted")
         self.assertEqual(by["example:blocked_ore"]["status"],"excluded")
         self.assertEqual(by["example:egg"]["status"],"excluded")
@@ -69,9 +71,39 @@ class ShopTest(unittest.TestCase):
         gated = next(e for e in entries if e["item"]["item"] == "minecraft:nether_quartz_ore")
         self.assertEqual(gated["requiredStages"],["tmm_shop_nether"])
         self.assertEqual(gated["requiredStageDescriptions"],["Visit the Nether"])
-        other = next(e for e in entries if e["item"]["item"] == "deeperdarker:gloomslate_iron_ore")
-        self.assertEqual(other["requiredStages"],["tmm_shop_otherside"])
+        self.assertFalse(any(e["item"]["item"] == "deeperdarker:gloomslate_iron_ore" for e in entries))
         self.assertEqual(len([e for e in entries if e["item"]["item"] == "tmm:coin"]),2)
+
+    def test_ore_selection_and_fresh_relics(self):
+        facts = {
+            "minecraft:iron_ore": row("buy/ores","eligible/overworld"),
+            "minecraft:deepslate_iron_ore": row("buy/ores","eligible/overworld"),
+            "deeperdarker:sculk_stone_iron_ore": row("buy/ores","eligible/otherside"),
+            "minecraft:raw_iron": row("buy/raw_materials","eligible/overworld"),
+            "example:raw_tin": row("buy/raw_materials","eligible/overworld",extra=("c:raw_materials/tin",)),
+            "example:ore_dust": row("buy/ores","eligible/overworld",block=False),
+            "primalmagick:uranium_ore": row("buy/ores","eligible/overworld"),
+            "artifacts:eternal_steak": row("buy/food","buy/artifacts","eligible/overworld",food=True,relic=True,stack=1),
+            "relics:ghostly_mantle": row("buy/relics","eligible/overworld",relic=True,stack=1),
+            "relics:ring_of_the_seven_deadly_sins": row("buy/relics","eligible/overworld","buy/progression_excluded",relic=True,stack=1),
+        }
+        values = {key: 1024 for key in facts}
+        shop, audit = generate(facts, values, P,T)
+        by = {r["item"]:r for r in audit}
+        self.assertEqual(by["minecraft:iron_ore"]["preferred_ore"],"minecraft:deepslate_iron_ore")
+        self.assertEqual(by["deeperdarker:sculk_stone_iron_ore"]["status"],"duplicate_ore_variant")
+        self.assertEqual(by["minecraft:raw_iron"]["status"],"raw_metal_excluded")
+        self.assertEqual(by["example:raw_tin"]["status"],"raw_metal_excluded")
+        self.assertEqual(by["example:ore_dust"]["status"],"not_ore_block")
+        self.assertEqual(by["primalmagick:uranium_ore"]["status"],"quoted")
+        self.assertEqual(by["artifacts:eternal_steak"]["category"],"artifacts")
+        self.assertEqual(by["relics:ghostly_mantle"]["price"],20)
+        self.assertEqual(by["relics:ring_of_the_seven_deadly_sins"]["status"],"progression_excluded")
+        values.pop("minecraft:deepslate_iron_ore")
+        _, audit = generate(facts,values,P,T)
+        by = {r["item"]:r for r in audit}
+        self.assertEqual(by["minecraft:deepslate_iron_ore"]["status"],"missing_emc")
+        self.assertEqual(by["minecraft:iron_ore"]["status"],"duplicate_ore_variant")
 
 if __name__ == "__main__":
     unittest.main()
