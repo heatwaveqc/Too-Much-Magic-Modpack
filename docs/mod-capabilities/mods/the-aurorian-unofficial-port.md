@@ -1,4 +1,4 @@
-# The Aurorian (unofficial port) — first Atlas pass
+# The Aurorian (unofficial port) — second Atlas pass
 
 **Status: source-backed-partial / needs-research, 2026-11-28.** [Atlas #410](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/410). Independent dimension dossier, no shared intake/quest/config/runtime edits. Native functionality presumed working; distinguish exact port implementation from older guide descriptions.
 
@@ -100,7 +100,7 @@ Parent ancestry is not hard-coded lock; boss reward inventory alternate criterio
 |---|---|
 | gear | tiered native equipment and23 forge upgrades |
 | movement | dimension portal, boosted boots; precise mobility next |
-| ore_processing | smelting, auto-smelt pickaxe, salvage |
+| ore_processing | smelting and salvage; guide's auto-smelt pickaxe not confirmed in current port |
 | storage | bounded machine slots, no broad storage confirmed |
 | crafting | forge, scrap metallurgy |
 | logistics | no general item network established |
@@ -131,3 +131,69 @@ Parent ancestry is not hard-coded lock; boss reward inventory alternate criterio
 ## 8. Next pass
 
 Second pass: exact portal ignition/return, boss scaling/respawn and key/loot lock, complete item/Curio/enchant/effect numerical handlers, ore and structure logic, farming and machine component handling (forge preservation guide discrepancy), automation and claim restrictions. Final pass actionable map all15 criteria and separate11-domain rating. No capability rating yet, no gameplay/config/quest/balance/build changes. Current integration Packwiz index direct Aurorian-named path only pin; broad TMM rules can still apply. No implementation requested.
+
+## 9. Second pass — exact compiled port mechanics (2026-11-28)
+
+Reopened 18,751,922-byte Drive JAR; SHA512 3e545fd767812fde4f79be60200a20129f35007d48e7b7b6bf7717adf70da3baf2de2611962260605474507af9b9262b9b630f803a347afb00a5727a9302e63c matches current pin; zipfile.testzip None. Generated javap -p -c listings for120 item/block/registry/portal/event classes, plus verbose ItemRegistry bootstrap mappings, inspected targeted methods below and corresponding exact tags/enchant JSONs. This is not a claim every instruction in all120 listings was independently reviewed. §9 supersedes historical provisional descriptions. Native defaults, not effective loaded TMM settings.
+
+### 9.1 Portal, navigation, multiplayer and repeatability
+
+AurorianPortalShape.isValid: rectangular interior width2–21, height3–21; corner blocks optional as in guide minimum10 frames. AurorianPortalFrame.useItemOn accepts exact #theaurorian:portal_lighters = minecraft:flint_and_steel and silentwood_stick. Finds empty shape in X with alternate axis handled by shape helper; creates portal and sound. No durability/stack decrement in this frame handler (even a single Silentwood Stick accepted when interacting directly with frame). Separate SilentwoodStick.useOn on ordinary block requires mainhand plus second stick offhand and mayUseItemAt; places FIRE in empty adjacent block then shrinks both stacks1, even if adjacent space is occupied after permission check. Thus two sticks are a general fire-starting mechanism, not a required two-handed portal activation. AurorianPortal transition time0, destination Overworld if current Aurorian else Aurorian, destination level must exist. Teleporter findPortalAround radius64; createPortal search48 and fallback location logic. No guaranteed safe/claim-authorized arrival inferred; TMM dimension policy separate.
+
+Dungeon Locator actual max damage30; selected dungeon stored in custom data (Runestone, Darkstone, Moontemple); sneak cycles, structureKey maps to exact three native structures. searchRadius returns2/6/4 respectively, passed to structure search, not a measured radius in blocks. No guaranteed successful locate. 
+BossSpawnerBlockEntity.tick triggers near player within16, spawnBoss counts all Player entities in AABB from spawner center to offset(1,1,1) center inflated32, no explicit participant filter. Boss receives ensureBossEquipment for Keeper/Queen before scaling. If N>1, sets speed and attack base to previous attribute getValue*(1+.2N), maxHP to previous getValue*(1+.75N), sets health to max. N<=1 unchanged. Uses total count, not N−1; armor not scaled by this method. Native defaults:
+| Players counted | Health multiplier | Keeper | Spider | Queen | Attack/speed multiplier |
+|---|---:|---:|---:|---:|---:|
+|1|1|175|160|200|1|
+|2|2.5|437.5|400|500|1.4|
+|3|3.25|568.75|520|650|1.6|
+|4|4|700|640|800|1.8|
+|5|4.75|831.25|760|950|2|
+Values calculated from raw base HP, not live modded attribute cap; raw attack attribute not whole attack matrix. Successful spawn destroys spawner block with drops=false. No automatic boss respawn in this spawner; fresh dungeon exploration/other verified acquisition needed for a second Moon Queen trophy (both forge upgrades consume one). Loot personal to participants not demonstrated. This is distinct from Eternal Starlight native repeat encounters. Keyhole physical gate destruction and lockpick34% default as §2; exact key durability/locked chest reward matrix next pass.
+
+### 9.2 Five actual Curios
+
+Exact ItemRegistry bootstrap mappings #96/97/98/100/101 -> lambda static81/82/83/85/86, each BaseAurorianCurio, item stack1, necklace tag lists all five. Attribute modifiers use Curios-supplied resource location, not a universal blanket buff. 
+| Item ID | Native modifiers |
+|---|---|
+| amulet_of_chroma | +2 max health ADD_VALUE; +.05 movement speed ADD_MULTIPLIED_BASE; +.1 knockback resistance ADD_VALUE |
+| emerald_amulet | +.2 knockback resistance ADD_VALUE |
+| keepers_amulet | +1 attack knockback ADD_VALUE |
+| ruby_amulet | +4 max health ADD_VALUE |
+| sapphire_amulet | +.1 movement speed ADD_MULTIPLIED_BASE |
+
+Keeper amulet has actual gate recipe consumption; do not require player to surrender all alternatives, consider optional replacement from another boss. No slot expansion established, no assumption all five can be equipped at once or same IDs stack. Per #721 shared Curios not automatic Monk compensation. Acquisition tables and exact Chroma recipe/loot source final pass.
+
+### 9.3 Two native enchantments
+
+lightning max4, weight10, anvil1, supported enchantable/weapon, mainhand. lightning_resistance max1, weight5, anvil2, supported armor, head/chest/legs/feet. Exact EventsForge.handleLightningDamage on LivingDamageEvent.Pre, server only, source entity must LivingEntity. Reads source mainhand Lightning level L, counts target nonempty armor pieces U not in #theaurorian:lightning_immune and without Lightning Resistance. If L>0 multiplies event newDamage by 1+.5*min(U,L). Leather helmet/chest/legs/boots sole native immunity tag entries. L4 vs0/1/2/3/4 eligible armor pieces ->1/1.5/2/2.5/3x. No lightning bolt spawn, no distinct lightning damage source here, Resistance protects only that piece from counting, not blanket lightning immunity. Handler checks causing entity mainhand rather than direct melee projectile identity, so other attributed damage may qualify; no assumed guaranteed effective stacking with Apotheosis or other event order. 
+Spectral.handleOnDamage uses source Player, counts worn #theaurorian:spectral_armor, chance .06*N default, one randomChanceOf roll. At four pieces24% (not 1−.94^4); removes first active nonbeneficial effect (including neutral), not all negative effects. Can qualify for player-attributed damage beyond melee, not passive cleansing. 
+Moonstone.onItemDamage: subtract1 with configured .5 chance then add1 if level.isDay(), clamp>=0. For nominal cost1 at night expected.5, daytime1.5 (0/1 vs1/2). Not 50% reduction in all dimensions; no multiplying entire damage cost. Steel progression §4 native caps; final pass exact component/threshold comparison and eligible gear.
+
+### 9.4 Equipment behavior, costs and port defects
+
+| Item | Compiled handler evidence |
+|---|---|
+| Aurorianite Axe | mineBlock requires #minecraft:logs. Traversal neighboring offsets X/Z−1..1,Y0..1, discovery counter stop threshold256; direct destroyBlock(true) for visited positions, costs1 durability per visited block then base mineBlock. No exact256 harvested guarantee because discovery count and queued visits differ. Not unrestricted tree shape or claim protection. |
+| Aurorianite Pickaxe | #c:ores triggers Haste II100t (5s); extra1 durability if effect added, then normal mineBlock. |
+| Aurorianite Shovel | config radius1, resistance difference .15; direct multi-block break handler, exact geometry final pass. |
+| Aurorianite Sword | right-click applies Levitation I60t to player and nearby eligible LivingEntity in inflated5 AABB, costs5 durability,600t cooldown. With offhand shield and not crouching falls back to base use. Not hostile-only or target-free flight. |
+| Umbra Pickaxe | selected block in custom data, right-click costs15 durability, sneak clears, matching block destroy speed1.5x native config. |
+| Umbra Greatsword | inventoryTick while held either hand continually refreshes Absorption I, Resistance I, Weakness I, Slowness II for120t each. Not timed activation/cooldown. Distinguish ongoing effect from independent shield effect. |
+| Crystalline Sword | charged release after>19t, beam projectile velocity config2, damage config8, exact cost and hit handling final pass. |
+| Living Divining Rod | server right-click AABB inflate18, applies Glowing120t (6s) to qualifying nearby living targets; 1 durability,120t cooldown. Not unrestricted 18-block exact spherical radar or through-wall guarantee; predicate detailed final pass. |
+| Orb of Absorption | max durability250; offhand item with different damaged damageable mainhand item, both repair_all defaults false, repairs1 per inventoryTick invocation for cost1 orb durability. No explicit rate limiter, nominal20 repaired/s with one active callback per tick; not measured effective throughput. |
+| Crystalline Shield | damageItem callback when shield offhand and different damaged mainhand item, adds1 to shield damage cost and repairs1 mainhand. Not free repair every tick while blocking. |
+| Slime Boots | LivingFallEvent when worn and distance>3, pushes upward .75 and cancels event; not only reduced fall damage. Crouch jump boosts vertical motion, configured cooldown100t; exact jump/gear durability final pass. |
+| Queen's Chipper | right-click explicit list Runestone/Darkstone/Moon Temple blocks (bricks, bars, gates/keyholes, lamps, pillars, stairs); direct server destroyBlock(pos,true) and1 durability. Includes gate/keyhole blocks, not just decorative bricks; no explicit local claim hook. |
+| Keeper's Bow | full draw20t, obtains actual arrow ammo, calls shoot three times server side, then stopUsingItem; no ordinary release shot. Actual spread/ammo/durability semantics final pass; no promise3 independent effective projectiles given same drawn list. |
+
+Both repair item tags exact #c:tools, #c:armors, #c:tools/shear; no Aurorian-only restriction. Native config false means tag-limited, not limited to mod's own tools. TMM special durability/economic restrictions may matter, no exploit observed.
+**Crystalline Pickaxe discrepancy:** mineBlock branches to base immediately when not #c:ores OR level.isClientSide=false; treasure branch only when matching ores AND client side. Looks up #theaurorian:crystalline_pickaxe_treasure (no matching packaged item tag JSON found in exact archive), rolls config .2, extra durability and addFreshEntity. No server-authoritative autosmelt or bonus yield established from that handler; no packaged global loot modifier or server loot mixin identified (only client Level/Renderer mixins). Do NOT teach guide's automatic smelting as working; inspect remaining registered loot/enchantment paths in final pass or record specific port discrepancy. This is genuine source ambiguity/contradiction, not routine need to QA every mechanic.
+**Moonlight Forge:** inspected AbstractCrafterBlockEntity tick/finishCraft dispatch, concrete finishCraft and MoonlightForgeRecipe; consumes original input and catalyst before setAndMergeStack of recipe.getResultItem. No component transfer in examined route, no server mixins in archive. Teach fresh unenchanted base gear by default; source-backed expectation that enchantments/damage/custom components are not preserved. Guide promise not supported. No changes.
+CapabilityRegistry registers NeoForge block item handlers for Moonlight Forge/Scrapper, actual slot sided restrictions final pass; not FE. Silentwood chest native block entity exists, no general storage network.
+
+### 9.5 Food and final-pass boundary
+
+BaseAurorianTea uses fast DRINK animation, nutrition0, saturation0, stack16, returns container in finishUsingItem. Four actual registered teas: bright_bulb_tea Fire Resistance II600t; lavender_tea Resistance II600t; petunia_tea Strength II600t; silkberry_tea Regeneration II600t, probability1.0. This supersedes guide Lavender Seeds speed claim (no corresponding fifth tea registered). Do not award MXP solely from these effects or ignore TMM food policy. Other food/plant and animal specifics final pass. 
+Remaining narrow closure: all named major gear/armor values, Umbra Shield and Moon Shield, Slime Boots jump, spiked/strange food, crop and sap operations, arrows, key/loot acquisition and native 18 Mirror nodes, exact auto-smelt/treasure and Steel component discrepancy checks, final all15 advancement instructional map and separate11-domain evaluation. Direct world mutations Axe/Shovel/Chipper/gates and portal/loot/boss scaling are specific TMM policy integration questions, not observed bypass. No gameplay, quest, balance, config, pin or build changes.
