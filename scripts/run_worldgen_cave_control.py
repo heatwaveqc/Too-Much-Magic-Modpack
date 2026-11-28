@@ -18,6 +18,20 @@ URL = "https://cdn.modrinth.com/data/DEq97NAA/versions/6XJT5mi4/" + FILE
 SHA512 = "e96cb77cf8fb3ff1fa6af7bd08a57e5cad017be3917b91b3ecec781d5886f7c137d84a3e4f3bb90d2d7500e9ff2d678663dea3060fa803e024a439a26a4125a3"
 INNER = (-8, -8, 8, 8)
 BUFFER = 4
+TECTONIC = "tectonic-3.0.28-neoforge-21.1.jar"
+TECTONIC_URL = "https://cdn.modrinth.com/data/lWDHr9jE/versions/n4iyW7aB/" + TECTONIC
+TECTONIC_SHA512 = "e07b9cb54f078b7bf74c925c5cebd6643f0b4c210b8f94474e68659b69468ece7d61432f70eafe7abaa1dfa798e4638aad297987c121dc127588c2623b7f7a81"
+
+def surface_heights(data):
+    # WORLD_SURFACE stores first air above highest non-air, relative to min_y.
+    values=decode(list(range(449)),data,256,9)
+    return [v-129 for v in values]
+
+def worldgen_inventory(path):
+    with zipfile.ZipFile(path) as jar:
+        return {n:hashlib.sha256(jar.read(n)).hexdigest() for n in jar.namelist()
+                if n.endswith(".json") and "/data/" in "/"+n and
+                any(k in n for k in ("/worldgen/noise_settings/","/worldgen/density_function/","/dimension/","/dimension_type/","/worldgen/world_preset/"))}
 
 def decode(palette, data, size, min_bits):
     if not palette:
@@ -80,7 +94,7 @@ def census_blocks(region, reader):
                 return [int.from_bytes(raw[i:i+8],"big") for i in range(0,len(raw),8)]
             return super().value(t,depth)
     reader.NBT=PaletteNBT
-    errors=[]; seen=set(); layers=defaultdict(Counter); biomes=defaultdict(Counter); sections=Counter()
+    errors=[]; seen=set(); layers=defaultdict(Counter); biomes=defaultdict(Counter); sections=Counter(); surface={}; surface_errors=[]
     try:
         for path in sorted(region.glob("r.*.*.mca")):
             for x,z,chunk in reader.read_region(path,INNER,errors):
@@ -88,6 +102,10 @@ def census_blocks(region, reader):
                 if (x,z) in seen:
                     errors.append({"chunk":[x,z],"error":"duplicate full chunk"}); continue
                 seen.add((x,z))
+                try:
+                    surface[f"{x},{z}"]=surface_heights(chunk["Heightmaps"]["WORLD_SURFACE"])
+                except (KeyError,ValueError,TypeError) as e:
+                    surface_errors.append({"chunk":[x,z],"error":str(e)})
                 for s in chunk.get("sections",[]):
                     sy=s.get("Y")
                     if not isinstance(sy,int) or not -8<=sy<=19 or "block_states" not in s or "biomes" not in s: continue
@@ -102,7 +120,8 @@ def census_blocks(region, reader):
         reader.NBT=base
     expected=(INNER[2]-INNER[0])*(INNER[3]-INNER[1])
     missing={str(y):expected-sections[y] for y in range(-8,20) if sections[y]!=expected}
-    return {"full_chunks":len(seen),"expected_chunks":expected,"sections_by_y":dict(sections),
+    heights=[v for row in surface.values() for v in row]
+    return {"surface_world_surface":{"columns":len(heights),"min":min(heights,default=None),"max":max(heights,default=None),"mean":sum(heights)/len(heights) if heights else None,"histogram":dict(Counter(heights)),"by_chunk":surface,"errors":surface_errors,"definition":"Highest non-air block, including vegetation and structures; not bare ground."},"full_chunks":len(seen),"expected_chunks":expected,"sections_by_y":dict(sections),
             "missing_or_duplicate_sections":missing,"blocks_by_y":dict(layers),"biome_quarts_by_section":dict(biomes),
             "errors":errors,"complete":len(seen)==expected and not missing and not errors,
             "limitations":["Other includes solid and non-fluid non-air blocks; not collision solidity.",
@@ -113,6 +132,7 @@ def main():
     p.add_argument("--tools",required=True,type=Path)
     p.add_argument("--work",required=True,type=Path)
     p.add_argument("--authorized",action="store_true")
+    p.add_argument("--tectonic",action="store_true",help="C1 exact TMM Tectonic pin, no other content mods")
     a=p.parse_args()
     if not a.authorized: p.error("explicit first-control authorization required")
     tools=a.tools.resolve();sys.path.insert(0,str(tools/"scripts"))
@@ -133,7 +153,18 @@ def main():
     except urllib.error.HTTPError as e:
         if e.code not in (403,404): raise
         pilot.download(pilot.CARBON_URL.replace("edge.forgecdn.net","mediafilez.forgecdn.net"),mods/pilot.CARBON,pilot.CARBON_SHA)
-    if {f.name for f in mods.iterdir()}!={FILE,pilot.PREGEN,pilot.CARBON}: raise ValueError("unexpected roster")
+    expected={FILE,pilot.PREGEN,pilot.CARBON}
+    if a.tectonic:
+        pilot.download(TECTONIC_URL,mods/TECTONIC)
+        if hashlib.sha512((mods/TECTONIC).read_bytes()).hexdigest()!=TECTONIC_SHA512:
+            raise ValueError("Tectonic exact pin mismatch")
+        with zipfile.ZipFile(mods/TECTONIC) as z:
+            if z.testzip() is not None: raise ValueError("Tectonic CRC failed")
+            metadata=tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode())
+        (evidence/"tectonic-metadata.json").write_text(json.dumps(metadata,indent=2,default=str))
+        expected.add(TECTONIC)
+        (evidence/"worldgen-resource-inventory.json").write_text(json.dumps({n:worldgen_inventory(mods/n) for n in (FILE,TECTONIC)},indent=2))
+    if {f.name for f in mods.iterdir()}!=expected: raise ValueError("unexpected roster")
     installer=server/"installer.jar"
     installer_sha=pilot.download(f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{pilot.LOADER}/neoforge-{pilot.LOADER}-installer.jar",installer)
     pilot.run(["java","-jar","installer.jar","--installServer"],server,900)
@@ -147,7 +178,7 @@ def main():
         "max-tick-time=-1\nspawn-protection=0\ngenerate-structures=true\n")
     pilot.INNER=INNER;pilot.BUFFER=BUFFER;pilot.RADIUS=12
     pilot.START="pregen start gen radius tmm_audit SQUARE 0 0 12 minecraft:overworld NORMAL_GEN"
-    (evidence/"provenance.json").write_text(json.dumps({"mode":"original-infinity-cave-control","minecraft":"1.21.1",
+    (evidence/"provenance.json").write_text(json.dumps({"mode":"infinity-cave-tectonic" if a.tectonic else "original-infinity-cave-control","minecraft":"1.21.1",
         "loader":pilot.LOADER,"tools":TOOLS,"seed":pilot.SEED,"bounds":INNER,"buffer":BUFFER,
         "generation_command":pilot.START,"installer_sha256":installer_sha,
         "mods_sha256":{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in mods.iterdir()},
@@ -157,10 +188,16 @@ def main():
     result=pilot.generate(server,evidence,900,False)
     summary=census_blocks(server/"world/region",reader)
     (evidence/"block-census.json").write_text(json.dumps(summary,indent=2,sort_keys=True))
-    print("CAVE_CONTROL "+json.dumps({k:v for k,v in summary.items() if k not in ("blocks_by_y","biome_quarts_by_section","errors")}),flush=True)
+    print("CAVE_CONTROL "+json.dumps({k:v for k,v in summary.items() if k not in ("blocks_by_y","biome_quarts_by_section","errors","surface_world_surface")}),flush=True)
     level=reader.NBT(gzip.decompress((server/"world/level.dat").read_bytes())).root()["Data"]
     gen=level.get("WorldGenSettings",{}).get("dimensions",{}).get("minecraft:overworld",{})
     (evidence/"effective-overworld.json").write_text(json.dumps({"generator":gen,"datapacks":level.get("DataPacks")},indent=2))
-    return int(bool(result) or not summary["complete"])
+    deep=Counter()
+    for y in range(-128,-64): deep.update(summary["blocks_by_y"].get(y,{}))
+    surface=summary["surface_world_surface"]
+    print("CAVE_DEEP "+json.dumps(dict(deep)),flush=True)
+    print("CAVE_SURFACE "+json.dumps({k:v for k,v in surface.items() if k not in ("by_chunk","histogram")}),flush=True)
+    print("CAVE_GENERATOR "+json.dumps({"generator":gen,"datapacks":level.get("DataPacks")}),flush=True)
+    return int(bool(result) or not summary["complete"] or bool(surface["errors"]) or surface["columns"]!=summary["expected_chunks"]*256)
 
 if __name__=="__main__": raise SystemExit(main())

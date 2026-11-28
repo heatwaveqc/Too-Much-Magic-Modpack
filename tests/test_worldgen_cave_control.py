@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from run_worldgen_cave_control import decode,section_counts
+from run_worldgen_cave_control import decode,section_counts,surface_heights
 
 class CaveControlTests(unittest.TestCase):
     def test_single(self):
@@ -15,6 +15,10 @@ class CaveControlTests(unittest.TestCase):
     def test_invalid(self):
         for palette,data in [([],None),(["a","b"],[2]),(["a","b"],None)]:
             with self.assertRaises(ValueError): decode(palette,data,16,4)
+    def test_surface_heights(self):
+        values=[0,1,65,192,448]+[128]*251
+        data=[sum(x<<(9*j) for j,x in enumerate(values[i:i+7])) for i in range(0,256,7)]
+        self.assertEqual(surface_heights(data)[:5],[-129,-128,-64,63,319])
     def test_deep_section(self):
         layers,bio=section_counts({"Y":-8,"block_states":{"palette":[{"Name":"minecraft:lava"}]},
                                   "biomes":{"palette":["infinity_cave:test"]}})
