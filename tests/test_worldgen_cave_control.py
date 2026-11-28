@@ -39,6 +39,11 @@ class CaveControlTests(unittest.TestCase):
             self.assertEqual(metadata["outer.jar!"+nested]["mods"][0]["modId"],"apollib")
             metadata["tectonic.jar"]={"mods":[{"modId":"tectonic"}],"dependencies":{"tectonic":[{"modId":"apollib","type":"required"}]}}
             self.assertIn("apollib",dependency_closure(metadata,False)["mod_ids"])
+    def test_alex_target_parser(self):
+        from run_worldgen_alex_target import parse_locate,bounds_for
+        self.assertEqual(parse_locate("The nearest alexscaves:abyssal_chasm is at [-17, -45, 1234] (1234 blocks away)","alexscaves:abyssal_chasm"),(-17,1234))
+        self.assertIsNone(parse_locate("Could not find biome","alexscaves:abyssal_chasm"))
+        self.assertEqual(bounds_for(-17,1234),(-6,73,2,81))
     def test_single(self):
         self.assertEqual(decode(["x"],None,64,1),["x"]*64)
     def test_non_spanning(self):
