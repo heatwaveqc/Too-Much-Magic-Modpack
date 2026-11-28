@@ -104,6 +104,9 @@ def generate(facts, values, policy, template):
                    or path.endswith(("_sapling", "_spawn_egg", "_seeds", "_seed"))
                    or "seeditem" in path):
                 reason = "market_only"
+            elif direction == "BUY" and (prefix + "buy/progression_excluded" in tags
+                   or any(token in path for token in policy["buy_protected_material_tokens"].get(ns, []))):
+                reason = "progression_excluded"
             elif ns in blocked_namespaces:
                 reason = "component_review"
             elif direction == "BUY":
@@ -135,8 +138,9 @@ def generate(facts, values, policy, template):
                      "currency": "coins", "price": price}
             if stages:
                 entry["requiredStages"] = stages
+                entry["requiredStageDescriptions"] = [policy["dimension_labels"][record["dimension"]]]
             entries.setdefault((direction, cat), []).append(entry)
-            audit.append({**record, "status": "stage_bridge_pending" if stages else "quoted",
+            audit.append({**record, "status": "gated_quote" if stages else "quoted",
                           "count": count, "price": price,
                           "efficiency_pct": round(float(eff * 100), 4),
                           "uuid": entry["uuid"]})

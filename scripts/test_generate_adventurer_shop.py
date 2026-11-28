@@ -33,6 +33,10 @@ class ShopTest(unittest.TestCase):
             "minecraft:iron_ingot": row("sell/ingots","sell/gems"),
             "minecraft:nether_quartz_ore": row("buy/ores","eligible/nether"),
             "example:unreviewed_ore": row("buy/ores"),
+            "replication:deepslate_replica_ore": row("buy/ores","eligible/overworld"),
+            "example:tagged_gate": row("buy/ores","eligible/overworld","buy/progression_excluded"),
+            "deeperdarker:gloomslate_iron_ore": row("buy/ores","eligible/otherside"),
+            "minecraft:quartz": row("buy/raw_materials","eligible/nether","eligible/overworld"),
             "example:blocked_ore": row("buy/ores","eligible/overworld","excluded"),
             "example:egg": row("buy/raw_materials","eligible/overworld",spawn=True),
             "example:seed": row("buy/raw_materials","eligible/overworld"),
@@ -47,6 +51,10 @@ class ShopTest(unittest.TestCase):
         self.assertEqual((shop,audit), generate(dict(reversed(list(facts.items()))), values, P,T))
         by = {r["item"]: r for r in audit}
         self.assertEqual(by["example:unreviewed_ore"]["status"],"acquisition_review")
+        self.assertEqual(by["replication:deepslate_replica_ore"]["status"],"progression_excluded")
+        self.assertEqual(by["example:tagged_gate"]["status"],"progression_excluded")
+        self.assertEqual(by["deeperdarker:gloomslate_iron_ore"]["status"],"gated_quote")
+        self.assertEqual(by["minecraft:quartz"]["status"],"quoted")
         self.assertEqual(by["example:blocked_ore"]["status"],"excluded")
         self.assertEqual(by["example:egg"]["status"],"excluded")
         self.assertEqual(by["example:seed"]["status"],"market_only")
@@ -55,11 +63,14 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(by["artifacts:thing"]["status"],"component_review")
         self.assertEqual(by["minecraft:diamond"]["status"],"missing_emc")
         self.assertEqual(by["minecraft:iron_ingot"]["category"],"ingots")
-        self.assertEqual(by["minecraft:nether_quartz_ore"]["status"],"stage_bridge_pending")
+        self.assertEqual(by["minecraft:nether_quartz_ore"]["status"],"gated_quote")
         entries = [e for t in shop["tabs"] for e in t["entries"]]
         self.assertEqual(len({e["uuid"] for e in entries}),len(entries))
         gated = next(e for e in entries if e["item"]["item"] == "minecraft:nether_quartz_ore")
         self.assertEqual(gated["requiredStages"],["tmm_shop_nether"])
+        self.assertEqual(gated["requiredStageDescriptions"],["Visit the Nether"])
+        other = next(e for e in entries if e["item"]["item"] == "deeperdarker:gloomslate_iron_ore")
+        self.assertEqual(other["requiredStages"],["tmm_shop_otherside"])
         self.assertEqual(len([e for e in entries if e["item"]["item"] == "tmm:coin"]),2)
 
 if __name__ == "__main__":
