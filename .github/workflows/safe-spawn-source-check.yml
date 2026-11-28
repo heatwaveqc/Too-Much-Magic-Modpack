@@ -23,4 +23,4 @@ jobs:
           gradle-version: '9.2.1'
       - name: Compile native adapter and run offline Java tests (NO GAME BOOT)
         working-directory: compat/worldgen
-        run: gradle --no-daemon compileJava compileTestJava offlineChecks
+        run: gradle --no-daemon compileJava compileTestJava offlineChecks test
