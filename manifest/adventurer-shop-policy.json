@@ -17,6 +17,7 @@
     "SELL": [
       "ingots",
       "gems",
+      "apotheosis_gems",
       "animal_products",
       "plant_products"
     ]
@@ -33,7 +34,7 @@
     "artifacts",
     "reliquified_artifacts"
   ],
-  "notes": "Eligibility tags are reviewed acquisition evidence. Only one ore block per resource, earliest eligible dimension then Deepslate, no raw metal. Source-confirmed relic/artifact mimic stock uses canonical fresh-template EMC policy. Exact provider and gameplay acceptance pending. Thematic relic/artifact merchant gates override alternate natural loot access.",
+  "notes": "Eligibility tags are reviewed acquisition evidence. Only one ore block per resource, earliest eligible dimension then Deepslate, no raw metal. Source-confirmed relic/artifact mimic stock uses canonical fresh-template EMC policy. Exact provider and gameplay acceptance pending. Thematic relic/artifact merchant gates override alternate natural loot access. Canonical Apotheosis gem sale variants use same-census effective component EMC and verified compressed stack lots, not bare gem items.",
   "dimension_labels": {
     "nether": "Visit the Nether",
     "end": "Visit the End",

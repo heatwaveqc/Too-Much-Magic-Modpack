@@ -1,7 +1,9 @@
 import json
+import base64
+import gzip
 import unittest
 from fractions import Fraction
-from generate_adventurer_shop import ROOT, POLICY, quote, generate
+from generate_adventurer_shop import ROOT, POLICY, quote, generate, validate_gem_variants
 
 P = json.loads(POLICY.read_text())
 T = json.loads((ROOT / "config/qshop/shops/tmm.json").read_text())
@@ -112,6 +114,48 @@ class ShopTest(unittest.TestCase):
         by = {r["item"]:r for r in audit}
         self.assertEqual(by["minecraft:deepslate_iron_ore"]["status"],"missing_emc")
         self.assertEqual(by["minecraft:iron_ore"]["status"],"duplicate_ore_variant")
+
+    def test_gem_variants(self):
+        def variant(identity, purity, emc, status="roundtrip_ok", maximum=4):
+            counts = (1, 2, 4) if maximum == 4 else (1,)
+            # Opaque synthetic gzip payloads test plumbing, not Minecraft codec.
+            lots = {str(n): base64.b64encode(gzip.compress(
+                f"{identity}:{purity}:{n}".encode(), mtime=0)).decode() for n in counts}
+            return {"item":"apotheosis:gem", "gem_id":identity, "purity":purity,
+                    "unit_emc":emc, "status":status, "max_stack":maximum,
+                    "lots":lots if status == "roundtrip_ok" else {}}
+        rows = [
+            variant("apotheosis:one","cracked",128),
+            variant("apotheosis:one","perfect",6400),
+            variant("apotheosis:two","perfect",12800),
+            variant("apotheosis:three","flawed",0,"missing_emc"),
+            variant("apotheosis:four","normal",6400,"codec_mismatch"),
+            variant("apotheosis:five","cracked",128,maximum=1),
+        ]
+        validate_gem_variants(rows, True)
+        shop, audit = generate({}, {}, P,T,rows)
+        tab = next(t for t in shop["tabs"] if t["name"] == "Sell Apotheosis Gems")
+        self.assertEqual(len(tab["entries"]),3)
+        self.assertTrue(all(e["type"] == "SELL" and isinstance(e["item"],str) for e in tab["entries"]))
+        by = {(r["gem_id"],r["purity"]):r for r in audit}
+        cheap = by["apotheosis:one","cracked"]
+        self.assertEqual((cheap["count"],cheap["price"]),(2,3))
+        self.assertEqual(by["apotheosis:one","perfect"]["price"],80)
+        self.assertEqual(by["apotheosis:two","perfect"]["price"],160)
+        self.assertEqual(by["apotheosis:three","flawed"]["status"],"missing_emc")
+        self.assertEqual(by["apotheosis:four","normal"]["status"],"codec_mismatch")
+        self.assertEqual(by["apotheosis:five","cracked"]["status"],"no_valid_lot")
+        self.assertEqual(len({e["uuid"] for e in tab["entries"]}),3)
+        self.assertEqual((shop,audit),generate({}, {}, P,T,list(reversed(rows))))
+        with self.assertRaises(ValueError):
+            validate_gem_variants(rows + [rows[0]], True)
+        with self.assertRaises(ValueError):
+            validate_gem_variants(rows, False)
+        with self.assertRaises(ValueError):
+            validate_gem_variants([{**rows[0], "lots": {"1":"bad"}}], True)
+        with self.assertRaises(ValueError):
+            validate_gem_variants([{**rows[0], "status":"codec_mismatch"}], True)
+        self.assertEqual(validate_gem_variants([],False),[])
 
 if __name__ == "__main__":
     unittest.main()

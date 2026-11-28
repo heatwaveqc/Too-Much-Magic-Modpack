@@ -5,6 +5,9 @@ Never install or overwrite a live shop, and never manufacture EMC estimates.
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
+import re
 import hashlib
 import json
 from fractions import Fraction
@@ -28,6 +31,7 @@ LABELS = {
     "iron_gear": ("Iron Gear", "minecraft:iron_sword"),
     "ingots": ("Sell Ingots", "minecraft:iron_ingot"),
     "gems": ("Sell Gems", "minecraft:diamond"),
+    "apotheosis_gems": ("Sell Apotheosis Gems", "minecraft:amethyst_shard"),
     "animal_products": ("Sell Animal Products", "minecraft:cooked_beef"),
     "plant_products": ("Sell Plant Products", "minecraft:wheat"),
 }
@@ -105,7 +109,76 @@ def is_raw_metal(item, tags, policy):
             or item.split(":",1)[1].startswith("raw_") and "c:ores" in tags)
 
 
-def generate(facts, values, policy, template):
+GEM_PURITIES = ("cracked", "chipped", "flawed", "normal", "flawless", "perfect")
+RESOURCE_ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9_/.-]+")
+
+
+def validate_gem_variants(rows, provider):
+    """The authenticated same-invocation export is the only codec source.
+    Never construct component payloads in Python or accept arbitrary item IDs.
+    """
+    if type(provider) is not bool or not isinstance(rows, list) or (not provider and rows):
+        raise ValueError("Invalid gem provider snapshot")
+    seen = set()
+    encodings = set()
+    for row in rows:
+        if (not isinstance(row, dict) or row.get("item") != "apotheosis:gem"
+            or not isinstance(row.get("gem_id"), str) or not RESOURCE_ID.fullmatch(row["gem_id"])
+            or row.get("purity") not in GEM_PURITIES
+            or type(row.get("unit_emc")) is not int or row["unit_emc"] < 0
+            or type(row.get("max_stack")) is not int or row["max_stack"] < 1
+            or row.get("status") not in ("roundtrip_ok", "invalid_stack", "missing_emc",
+                "invalid_emc", "noncanonical_normalization", "codec_mismatch", "codec_or_provider_error")
+            or not isinstance(row.get("lots"), dict)):
+            raise ValueError("Invalid gem variant facts")
+        key = (row["gem_id"], row["purity"])
+        if key in seen:
+            raise ValueError("Duplicate gem identity/purity")
+        seen.add(key)
+        if row["status"] == "roundtrip_ok":
+            expected = {str(n) for n in (*NICE_COUNTS, row["max_stack"]) if n <= row["max_stack"]}
+            if set(row["lots"]) != expected or row["unit_emc"] <= 0:
+                raise ValueError("Incomplete verified gem lots")
+        elif row["lots"]:
+            raise ValueError("Unverified gem must not contain a trade payload")
+        for count, encoded in row["lots"].items():
+            if not isinstance(encoded, str) or not encoded.startswith("H4sI") or len(encoded) > 65536:
+                raise ValueError("Invalid Q Shop gem encoding")
+            try:
+                decoded = base64.b64decode(encoded, validate=True)
+            except (ValueError, binascii.Error) as exc:
+                raise ValueError("Invalid Q Shop gem encoding") from exc
+            if not decoded.startswith(b"\x1f\x8b\x08") or decoded in encodings:
+                raise ValueError("Invalid or duplicate gem lot encoding")
+            encodings.add(decoded)
+    return rows
+
+
+def gem_offers(rows, policy):
+    offers, audit = [], []
+    for row in sorted(rows, key=lambda r: (r["gem_id"], GEM_PURITIES.index(r["purity"]))):
+        record = {k: row[k] for k in ("item", "gem_id", "purity", "unit_emc")}
+        record.update(direction="SELL", category="apotheosis_gems")
+        if row["status"] != "roundtrip_ok":
+            audit.append({**record, "status": row["status"]})
+            continue
+        result = quote(row["unit_emc"], row["max_stack"], "SELL", policy)
+        if not result:
+            audit.append({**record, "status": "no_valid_lot"})
+            continue
+        count, price, efficiency = result
+        uid = "tmm-generated-" + str(uuid5(UUID_NS, "SELL:apotheosis:gem:" + row["gem_id"] + ":" + row["purity"]))
+        # Q Shop's primitive compressed stack representation preserves count and
+        # all data components, unlike the simple item/nbt JSON representation.
+        offers.append({"uuid": uid, "type": "SELL", "item": row["lots"][str(count)],
+                       "currency": "coins", "price": price})
+        audit.append({**record, "status": "quoted", "count": count, "price": price,
+                      "efficiency_pct": round(float(efficiency * 100), 4), "uuid": uid,
+                      "codec": "qshop_1_8_5_builtin_registry_roundtrip"})
+    return offers, audit
+
+
+def generate(facts, values, policy, template, gem_variants=()):
     entries = {}
     audit = []
     ore_choices = {}
@@ -203,6 +276,10 @@ def generate(facts, values, policy, template):
     if ("BUY", "ores") in entries:
         entries[("BUY", "ores")] = [e for e in entries[("BUY", "ores")]
                                       if e["item"]["item"] in kept_ore_ids]
+    gem_rows, gem_audit = gem_offers(gem_variants, policy)
+    if gem_rows:
+        entries[("SELL", "apotheosis_gems")] = gem_rows
+    audit.extend(gem_audit)
     tabs = []
     for direction, categories in policy["category_order"].items():
         for cat in categories:
@@ -231,7 +308,7 @@ def load_snapshot(path, expected_sha):
     if hashlib.sha256(raw).hexdigest() != meta.get("shop_items_sha256"):
         raise ValueError("Shop facts missing or digest mismatch; recapture augmented #47 export")
     payload = json.loads(raw)
-    if (payload.get("schema_version") != 1
+    if (payload.get("schema_version") != 2
         or payload.get("source_sha_label") != report["source_sha_label"]
         or payload.get("projecte_map_generation") != report["projecte_map_generation"]):
         raise ValueError("Shop facts are not from this EMC snapshot")
@@ -245,7 +322,10 @@ def load_snapshot(path, expected_sha):
             or not isinstance(row.get("tags"), list)
             or any(not isinstance(t, str) or ":" not in t for t in row["tags"])):
             raise ValueError("Invalid shop facts: " + key)
-    return facts, emc_values(path / "emc.json"), report
+    variants = validate_gem_variants(payload.get("gem_variants"), payload.get("gem_provider"))
+    if variants and "apotheosis:gem" not in facts:
+        raise ValueError("Gem variants absent from same registry snapshot")
+    return facts, emc_values(path / "emc.json"), report, variants
 
 
 def main():
@@ -254,10 +334,10 @@ def main():
     p.add_argument("--expected-source-sha", required=True)
     p.add_argument("--output-dir", required=True, type=Path, help="New directory outside active shop config")
     args = p.parse_args()
-    facts, values, report = load_snapshot(args.snapshot, args.expected_source_sha)
+    facts, values, report, variants = load_snapshot(args.snapshot, args.expected_source_sha)
     policy = json.loads(POLICY.read_text())
     template = json.loads((ROOT / "config/qshop/shops/tmm.json").read_text())
-    candidate, audit = generate(facts, values, policy, template)
+    candidate, audit = generate(facts, values, policy, template, variants)
     # No overwrite and no live config filename: explicit review/cutover required.
     args.output_dir.mkdir(parents=True, exist_ok=False)
     (args.output_dir / "shop-candidate.json").write_text(json.dumps(candidate, indent=2) + "\n")
