@@ -41,6 +41,8 @@ jobs:
           ref: 5beae36105a61e5671d5a9e12989bfa0a8ae2904
           path: density-overlay
           persist-credentials: false
+      - name: Verify exact C1 JARs and declared server dependency closure (no game)
+        run: python scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/c1-pin-check" --tectonic --pins-only
       - name: Verify exact density overlay against frozen baseline (no game)
         run: python scripts/run_worldgen_density_pilot.py --tools audit-tools --pack-root frozen-pack --density-root density-overlay --work "$RUNNER_TEMP/not-created" --check-only
       - name: Read-only registered workflow diagnostics

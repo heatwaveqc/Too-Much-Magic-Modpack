@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 import shutil
@@ -21,6 +22,85 @@ BUFFER = 4
 TECTONIC = "tectonic-3.0.28-neoforge-21.1.jar"
 TECTONIC_URL = "https://cdn.modrinth.com/data/lWDHr9jE/versions/n4iyW7aB/" + TECTONIC
 TECTONIC_SHA512 = "e07b9cb54f078b7bf74c925c5cebd6643f0b4c210b8f94474e68659b69468ece7d61432f70eafe7abaa1dfa798e4638aad297987c121dc127588c2623b7f7a81"
+
+LITHOSTITCHED = "lithostitched-1.8.1-neoforge-21.1.jar"
+LITHOSTITCHED_URL = "https://cdn.modrinth.com/data/XaDC71GB/versions/cZu4cHY3/" + LITHOSTITCHED
+LITHOSTITCHED_SHA512 = "6c02b8b269269d5aa84cb03bf824a1b5d52838e806c2fec8727eb4049925592dac9bb65c996858751fbb722f22ac59c4be09860e1f01e8f7b97c95be3faf7a57"
+C1_PINS = ((TECTONIC, TECTONIC_URL, TECTONIC_SHA512),
+           (LITHOSTITCHED, LITHOSTITCHED_URL, LITHOSTITCHED_SHA512))
+
+def read_native_metadata(path):
+    with zipfile.ZipFile(path) as z:
+        if z.testzip() is not None:
+            raise ValueError("JAR CRC failed: " + path.name)
+        return tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode())
+
+def embedded_metadata(path):
+    """Discover actual NeoForge JarJar-declared nested mod archives, not arbitrary ZIPs."""
+    result = {}
+    def visit(z, label, depth):
+        if depth > 5:
+            raise ValueError("nested dependency depth exceeded")
+        name = "META-INF/jarjar/metadata.json"
+        if name not in z.namelist():
+            return
+        for entry in json.loads(z.read(name))["jars"]:
+            nested = entry["path"]
+            info = z.getinfo(nested)
+            if info.file_size > 64*1024*1024:
+                raise ValueError("nested dependency too large: " + nested)
+            with zipfile.ZipFile(io.BytesIO(z.read(info))) as child:
+                if child.testzip() is not None:
+                    raise ValueError("nested JAR CRC failed: " + nested)
+                child_label = label + "!" + nested
+                metadata = "META-INF/neoforge.mods.toml"
+                if metadata in child.namelist():
+                    result[child_label] = tomllib.loads(child.read(metadata).decode())
+                visit(child,child_label,depth+1)
+    with zipfile.ZipFile(path) as z:
+        visit(z,path.name,0)
+    return result
+
+def dependency_closure(metadata, tectonic):
+    """Check top-level server mod IDs; NeoForge validates actual version ranges at boot."""
+    owners = {}
+    for filename, meta in metadata.items():
+        for mod in meta["mods"]:
+            mod_id = mod["modId"]
+            if mod_id in owners:
+                # NeoForge selects among bundled copies of the same library.
+                # Keep all actual providers, but reject two loose copies.
+                prior = owners[mod_id]
+                if "!" not in prior and "!" not in filename:
+                    raise ValueError("duplicate loose mod ID: " + mod_id)
+                if "!" not in filename:
+                    owners[mod_id] = filename
+            else:
+                owners[mod_id] = filename
+    if tectonic and not {"tectonic","lithostitched"} <= owners.keys():
+        raise ValueError("C1 must include Tectonic and Lithostitched")
+    available = set(owners) | {"minecraft","neoforge"}
+    required = []
+    for filename, meta in metadata.items():
+        for owner, deps in meta.get("dependencies", {}).items():
+            for dep in deps:
+                if dep.get("side","BOTH").upper() == "CLIENT":
+                    continue
+                if dep.get("type") != "required" and dep.get("mandatory") is not True:
+                    continue
+                target = dep["modId"]
+                if target not in available:
+                    raise ValueError(f"missing required server dependency: {owner} -> {target}")
+                required.append({"owner":owner,"target":target,"range":dep.get("versionRange",""),"source":filename})
+    return {"mod_ids":owners,"declared_required_server_dependencies":required,
+            "limitations":"Checks required IDs including JarJar-declared embedded providers; exact version selection, optional hooks and runtime linkage are validated by NeoForge and the server run."}
+
+def stage_c1_pins(mods, download):
+    for name, url, digest in C1_PINS:
+        download(url, mods/name)
+        if hashlib.sha512((mods/name).read_bytes()).hexdigest() != digest:
+            raise ValueError("exact pin mismatch: " + name)
+        read_native_metadata(mods/name)
 
 def surface_heights(data):
     # WORLD_SURFACE stores first air above highest non-air, relative to min_y.
@@ -132,9 +212,10 @@ def main():
     p.add_argument("--tools",required=True,type=Path)
     p.add_argument("--work",required=True,type=Path)
     p.add_argument("--authorized",action="store_true")
-    p.add_argument("--tectonic",action="store_true",help="C1 exact TMM Tectonic pin, no other content mods")
+    p.add_argument("--tectonic",action="store_true",help="C1 exact TMM Tectonic and Lithostitched pins")
+    p.add_argument("--pins-only",action="store_true",help="Download only isolated exact audit JARs and validate declared dependency IDs; never boot")
     a=p.parse_args()
-    if not a.authorized: p.error("explicit first-control authorization required")
+    if not a.authorized and not a.pins_only: p.error("explicit control authorization required")
     tools=a.tools.resolve();sys.path.insert(0,str(tools/"scripts"))
     import run_worldgen_pilot as pilot
     import audit_worldgen_regions as reader
@@ -155,16 +236,18 @@ def main():
         pilot.download(pilot.CARBON_URL.replace("edge.forgecdn.net","mediafilez.forgecdn.net"),mods/pilot.CARBON,pilot.CARBON_SHA)
     expected={FILE,pilot.PREGEN,pilot.CARBON}
     if a.tectonic:
-        pilot.download(TECTONIC_URL,mods/TECTONIC)
-        if hashlib.sha512((mods/TECTONIC).read_bytes()).hexdigest()!=TECTONIC_SHA512:
-            raise ValueError("Tectonic exact pin mismatch")
-        with zipfile.ZipFile(mods/TECTONIC) as z:
-            if z.testzip() is not None: raise ValueError("Tectonic CRC failed")
-            metadata=tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode())
-        (evidence/"tectonic-metadata.json").write_text(json.dumps(metadata,indent=2,default=str))
-        expected.add(TECTONIC)
-        (evidence/"worldgen-resource-inventory.json").write_text(json.dumps({n:worldgen_inventory(mods/n) for n in (FILE,TECTONIC)},indent=2))
+        stage_c1_pins(mods,pilot.download)
+        expected.update(name for name,_,_ in C1_PINS)
+        (evidence/"worldgen-resource-inventory.json").write_text(json.dumps({n:worldgen_inventory(mods/n) for n in (FILE,TECTONIC,LITHOSTITCHED)},indent=2))
     if {f.name for f in mods.iterdir()}!=expected: raise ValueError("unexpected roster")
+    metadata={name:read_native_metadata(mods/name) for name in sorted(expected)}
+    for name in sorted(expected):
+        metadata.update(embedded_metadata(mods/name))
+    (evidence/"native-metadata.json").write_text(json.dumps(metadata,indent=2,default=str))
+    closure=dependency_closure(metadata,a.tectonic)
+    (evidence/"dependency-closure.json").write_text(json.dumps(closure,indent=2))
+    print("CAVE_DEPENDENCY_CLOSURE "+json.dumps(closure),flush=True)
+    if a.pins_only: return 0
     installer=server/"installer.jar"
     installer_sha=pilot.download(f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{pilot.LOADER}/neoforge-{pilot.LOADER}-installer.jar",installer)
     pilot.run(["java","-jar","installer.jar","--installServer"],server,900)
