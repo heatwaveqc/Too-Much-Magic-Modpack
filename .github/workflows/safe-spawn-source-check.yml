@@ -21,9 +21,24 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
-      - name: Compile native adapter and run offline Java tests (NO GAME BOOT)
+      - name: Build only Safe Spawn and run offline Java tests (NO GAME BOOT)
         working-directory: compat/worldgen
-        run: gradle --no-daemon compileJava compileTestJava offlineChecks test
+        run: gradle --no-daemon clean build
+      - name: Verify Safe Spawn JAR with canonical first-party validators
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from scripts.first_party_runtime import validate_jar, validate_jar_license
+          from zipfile import ZipFile
+          module = Path("compat/worldgen")
+          jar = module / "build/libs/tmm_safe_spawn-0.1.0-dev.jar"
+          validate_jar(jar, "tmm_safe_spawn")
+          validate_jar_license(module, jar)
+          with ZipFile(jar) as z:
+              assert "io/github/heatwaveqc/tmm/worldgen/SafeSpawnMod.class" in z.namelist()
+              assert not any(p.endswith("AuditHarnessMod.class") or p.endswith("TectonicRegistryControl.class") or p.endswith(".jar") for p in z.namelist())
+          print("PASS: canonical first-party Safe Spawn JAR identity, license, notices and clean runtime contents")
+          PY
 
   tectonic-registry-check:
     runs-on: ubuntu-latest
