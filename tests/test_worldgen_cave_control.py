@@ -2,9 +2,25 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from run_worldgen_cave_control import decode,section_counts,surface_heights
+from run_worldgen_cave_control import decode,section_counts,surface_heights,dependency_closure,C1_PINS,TECTONIC,LITHOSTITCHED
 
 class CaveControlTests(unittest.TestCase):
+    def test_c1_dependency_closure(self):
+        def meta(mod_id, deps=()):
+            return {"mods":[{"modId":mod_id}],"dependencies":{mod_id:list(deps)}}
+        tectonic=meta("tectonic",[{"modId":"lithostitched","type":"required","side":"BOTH","versionRange":"[1.8.1,)"}])
+        with self.assertRaises(ValueError):
+            dependency_closure({"tectonic.jar":tectonic},True)
+        result=dependency_closure({"tectonic.jar":tectonic,"lithostitched.jar":meta("lithostitched")},True)
+        self.assertEqual(result["mod_ids"]["lithostitched"],"lithostitched.jar")
+        self.assertEqual({p[0] for p in C1_PINS},{TECTONIC,LITHOSTITCHED})
+    def test_dependency_closure_rejects_unknown_transitive(self):
+        meta={"mods":[{"modId":"library"}],"dependencies":{"library":[{"modId":"missing","type":"required","side":"SERVER"}]}}
+        with self.assertRaisesRegex(ValueError,"library -> missing"):
+            dependency_closure({"lib.jar":meta},False)
+    def test_client_only_does_not_block_server(self):
+        meta={"mods":[{"modId":"library"}],"dependencies":{"library":[{"modId":"client","type":"required","side":"CLIENT"}]}}
+        self.assertEqual(dependency_closure({"lib.jar":meta},False)["declared_required_server_dependencies"],[])
     def test_single(self):
         self.assertEqual(decode(["x"],None,64,1),["x"]*64)
     def test_non_spanning(self):
