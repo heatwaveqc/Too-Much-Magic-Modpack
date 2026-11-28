@@ -1,6 +1,6 @@
-# The Aurorian (unofficial port) — second Atlas pass
+# The Aurorian (unofficial port) — complete native capability dossier
 
-**Status: source-backed-partial / needs-research, 2026-11-28.** [Atlas #410](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/410). Independent dimension dossier, no shared intake/quest/config/runtime edits. Native functionality presumed working; distinguish exact port implementation from older guide descriptions.
+**Status: quest-source-ready / needs-review, 2026-11-28.** [Atlas #410](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/410). Independent dimension dossier, no shared intake/quest/config/runtime edits. Native functionality presumed working; distinguish exact port implementation from older guide descriptions.
 
 ## 1. Evidence and entry
 
@@ -99,9 +99,9 @@ Parent ancestry is not hard-coded lock; boss reward inventory alternate criterio
 | Axis | Evidence |
 |---|---|
 | gear | tiered native equipment and23 forge upgrades |
-| movement | dimension portal, boosted boots; precise mobility next |
+| movement | dimension portal, Slime Boots, Moon Shield charge, Levitation |
 | ore_processing | smelting and salvage; guide's auto-smelt pickaxe not confirmed in current port |
-| storage | bounded machine slots, no broad storage confirmed |
+| storage | Silentwood chest and bounded machine inventories; no general warehouse |
 | crafting | forge, scrap metallurgy |
 | logistics | no general item network established |
 | buffs | tea, weapons, armor and Curios |
@@ -112,8 +112,8 @@ Parent ancestry is not hard-coded lock; boss reward inventory alternate criterio
 | general_generation | renewable crops, loot/salvage |
 | direct_damage | special weapons, bows, beam, lightning |
 | block_breaking | tiered tools, tree cut, area shovel, selected block mining |
-| permanent_pets | not established |
-| temporary_pets | not established |
+| permanent_pets | absent; no dedicated native tameable combat companion established |
+| temporary_pets | absent |
 | defense | specialized shields, armor, boots |
 | healing_recovery | item repair, tea regen; not resurrection |
 | debuff_control | spectral cleanse, sap, poison/slow/levitation |
@@ -124,8 +124,8 @@ Parent ancestry is not hard-coded lock; boss reward inventory alternate criterio
 | equipment_augmentation | forge and self-leveling enchantments |
 | world_manipulation | dungeon gate removal, specialized block harvesting |
 | world_content |7 biomes,8 structures,3 boss progression |
-| death_respawn | ordinary bed/anchor supported, no independent rescue established |
-| trade_economy | no dedicated trade system confirmed |
+| death_respawn | absent as independent capability; ordinary bed/anchor support |
+| trade_economy | absent; no native dedicated trade system found |
 | progression_tiers | actual key chain, loot scrapping, forged upgrades |
 
 ## 8. Next pass
@@ -197,3 +197,89 @@ CapabilityRegistry registers NeoForge block item handlers for Moonlight Forge/Sc
 
 BaseAurorianTea uses fast DRINK animation, nutrition0, saturation0, stack16, returns container in finishUsingItem. Four actual registered teas: bright_bulb_tea Fire Resistance II600t; lavender_tea Resistance II600t; petunia_tea Strength II600t; silkberry_tea Regeneration II600t, probability1.0. This supersedes guide Lavender Seeds speed claim (no corresponding fifth tea registered). Do not award MXP solely from these effects or ignore TMM food policy. Other food/plant and animal specifics final pass. 
 Remaining narrow closure: all named major gear/armor values, Umbra Shield and Moon Shield, Slime Boots jump, spiked/strange food, crop and sap operations, arrows, key/loot acquisition and native 18 Mirror nodes, exact auto-smelt/treasure and Steel component discrepancy checks, final all15 advancement instructional map and separate11-domain evaluation. Direct world mutations Axe/Shovel/Chipper/gates and portal/loot/boss scaling are specific TMM policy integration questions, not observed bypass. No gameplay, quest, balance, config, pin or build changes.
+
+## 10. Final pass — remaining significant operating mechanics
+
+Reopened mounted exact theaurorian-1.21.1-1.0.6.jar (18,751,922 bytes); SHA512 3e545fd767812fde4f79be60200a20129f35007d48e7b7b6bf7717adf70da3baf2de2611962260605474507af9b9262b9b630f803a347afb00a5727a9302e63c and ZIP CRC (testzip None) match pin. Generated javap -p -c for 102 selected item/registry/event/crop classes using local Java tools, inspected relevant methods and exact guide, loot, recipe, mirror data. Earlier provisional notes are historical, resolved or bounded below. No runtime tests performed.
+
+### 10.1 Armor materials and equipment-local progression
+
+MaterialTiers.makeArmorMaterial maps array order BOOTS, LEGGINGS, CHESTPLATE, HELMET. Exact material constructor data:
+| Material | Helmet/chest/legs/boots | Raw armor sum if all four exist | Toughness/piece | Knockback resistance/piece | Enchantability |
+|---|---|---:|---:|---:|---:|
+| Cerulean |3/5/6/3|17|1|0|20|
+| Aurorian Steel |4/8/7/4|23|1|.1|10|
+| Spectral |4/6/6/4|20|0|0|25|
+| Knight |3/5/6/3|17|0|0|5|
+| Umbra |4/6/6/4|20|0|.2|20|
+| Spiked |3/5/6/3|17|1|0|15|
+| Aurorian Slime |1/3/2/1|7|0|0|20|
+
+Do not invent full sets for partial material registries: Umbra/Spiked chestplates and Slime Boots are actual specialized pieces; the theoretical material sum does not mean four pieces craftable. Armor values raw before pack caps. Aurorian Steel full set raw toughness4/KB.4. Steel tool and armor damage callbacks route to AurorianSteel.onItemDamage; eligible already-enchanted stack chooses first upgradeable existing enchantment in native iteration order; +1 XP per callback (not per point of damage), integer custom_data xp, float multiplier at least1; isMaxXP compares integer XP converted to float >= base100*multiplier. Upgrades one level within Enchantment.getMaxLevel(), resets xp0 and multiplies by1.25 default. Exact first five thresholds ceil(100*1.25^n):100,125,157,196,245. No player XP, no new enchant creation, no evidence supports Apotheosis overcap. CUSTOM_DATA persistence verified, not automatic preservation when recycling/forging. 
+UmbraChestplate.inventoryTick and SpikedChestplate.inventoryTick on server, only actual equipped chest stack: while crouching set Thorns III if lower; while standing remove Thorns entirely if present. Spiked additionally refreshes Slowness for10 ticks. This is direct enchantment component mutation, not a temporary attribute effect; existing manually applied Thorns may be erased on standing. Do not recommend enchanting valuable piece with Thorns. QA AUR-C07.
+Spectral cleanse, Curio modifiers and Lightning IV exact in §9. No general shared Curios compensation for Monk assumed.
+
+### 10.2 Remaining shield, mobility and weapons
+
+Moon Shield: durability512; getUseDuration50t; finishUsingItem if player grounded and not crouching pushes horizontal look vector*4, cooldown10t. inventoryTick while held includes nearby knockback check using horizontal velocity >1.5 on either axis and 2.5-block lateral AABB, excludes self and other players when cannot harm player. Native behavior charge/movement/knockback, not permanent flight or guaranteed hit damage. No generic shield durability loss on charge in finishUsingItem.
+Umbra Shield: use costs1 durability at activation, onUseTick overheat120t then stop and cooldown120t; while active moves wearer AABB inflated.7 in look direction, combat target predicate and igniteForSeconds(1) on targets each qualifying tick, sound/particles. Repeatedly refreshes fire in close frontal area, not long-range flamethrower or six-second fixed fire debuff. Slime Boots grounded crouch+jump adds1.25 vertical velocity, cooldown100t; fall event >3 cancels and pushes .75 upward, no durability decrement in examined handlers. 
+Aurorianite Shovel uses hit face axis to choose flat (2r+1)^2 plane, default radius1 =>3x3 nominal, compares destroy speed difference .15 and shovel tag/correct tool, direct world destroy calls; individual durability and actual number of blocks depend on eligibility. No blanket guarantee protection hooks apply. 
+Keeper's Bow onUseTick at full20t draw, actual ammo required, draw once; loops three shoot calls over same drawn list server side with projectile velocity3, inaccuracy6, critical flag at full draw, then stops. Native implementation intent triple shot, exact spawned projectile/ammo consumption and durability not guaranteed by loop alone because inherited shoot can mutate lists; no standard release shot. Use native ammo and inspect actual behavior if this matters to pack. Crystalline sword charge beam default8 damage and velocity2 (§9), Living Divining Rod and repair loops §9. 
+Crystalline Pickaxe discrepancy remains: source path client-only treasure, absent packaged treasure tag, no authoritative autosmelt handler located; do not give credit for unverified ore conversion. Forge fresh output component discrepancy §9.4. 
+Sticky Spiker/Webbing are actual throwable projectile items and corresponding registered entities; guide-supported poison/slow status use, not generic spell or farming system. Exact minor effect timing not needed for core progression. 
+
+### 10.3 Native food, farming and loot
+
+AurorianCropBlock extends vanilla CropBlock, mayPlaceOn allows exact Aurorian Farm Tile or vanilla Farmland; canSurvive only substrate check. Lavender and Silkberry seeds shapeless1 corresponding plant/fruit ->1 seed; ordinary grow/harvest, native sickles and plant fiber. Lavender bread three Lavender across row; jam four Silkberries (shaped/shapeless); sandwich jam+bread. Four teas native cup and repeated corresponding botanical ingredients; consult exact JEI recipe; actual 30s effects §9.5. Willow Sap converts existing Poison to Slowness with same duration/amplifier, removes Poison; fuel1600t. Strange Meat is reusable damageable food, use duration64t, finishUsingItem chooses uniformly one of Regeneration, Fire Resistance, Strength, Saturation, Haste at level I for6000t (5min), damages stack1, adds8 nutrition and .8 saturation modifier for Player. Actual effective duration of instantaneous Saturation semantics may differ; native calls FoodData.eat(8,.8) directly, not ordinary food component alone, relevant unified food policy audit (not automatically rewritten). No guaranteed TMM dietary effect, no score for unlimited food.
+Actual named loot routes (candidate entries, not per-chest guarantees):
+- Runestone common/uncommon/rare/epic: Aurorianite Scrap, Divining Rod, tools; Sapphire Amulet rare/epic; urn/ruins/ruined house tables contain Runestone Key. Keeper guaranteed separate amulet/loot key/trophy pools (default loot rules).
+- Darkstone low/med/high: Umbra Scrap, Greatsword, Pickaxe, Shield, Spectral Silk, Spiked Chestplate, Strange Meat, Absorption Orb. Spider drops Dark Amulet and trophy.
+- Moon Temple low/med/high: Crystalline Scrap, Sword/Pickaxe/Shield, Absorption Orb; high contains Moon Temple Key Fragment (weight1 entry, not guarantee each roll). Queen trophy.
+- Amulet of Chroma shapeless combines Sapphire+Ruby+Emerald. Sapphire actual chest route above; no Ruby/Emerald loot-table entries found in exact archive; possible non-loot acquisition not established, do not make Chroma required without verifying sources. These Curio item stats still legitimate registered functionality.
+- Spirit spectral silk, native Pig pork, Sheep mutton, Rabbit rabbit/hide, Dungeon Slime slime ball, Crystalline Sprite crystal, Hollow/Undead Knight/Moon Acolyte soulless flesh. Ordinary loot and native plant growth, no independent dedicated pet system. 
+Mirror of Guidance actual18 node IDs, data/theaurorian/mirror_of_guidance/: aurorian(root) -> dungeons, ores, crafting, agriculture, passives; dungeons -> dungeon_runestone,dungeon_moon_temple,boss_loot,locator; dungeon_runestone -> dungeon_darkstone,aurorianite; dungeon_darkstone -> umbra; dungeon_moon_temple -> crystalline; ores -> ore_cerulean,ore_moonstone,ore_geode; aurorianite and umbra -> aurorian_steel. UI graph not proof physical prerequisites or entire recipe inventory. Use guide and JEI, prefer verified port data over guide. 
+
+## 11. Instructional map — 34 proposed nodes
+
+A actual native advancement ID (theaurorian:), I inventory/craft, O observable operation. 15 native progress IDs represented exactly once; alternative inventory OR kill criteria preserved in §6, native boss sequence taught without forcing duplicate team kill credit. Proposed nodes, not implemented quests/rewards.
+| ID | Instruction and expected result | Evidence |
+|---|---|---|
+| AU01 | Craft portal frames and activate rectangular frame; enter Aurorian | A root |
+| AU02 | Craft/open Patchouli guide if available and Mirror of Guidance | I/O |
+| AU03 | Silentwood wood/sticks, stone tools and basic local crafting | I/O |
+| AU04 | Collect Cerulean, Moonstone, Coal, Crystal; smelt resources | A geologist |
+| AU05 | Make local furnace, learn chimney fuel-duration distinction | O |
+| AU06 | Craft one sickle, harvest fiber/Lavender | A sickle |
+| AU07 | Plant Lavender/Silkberry on farm tile or farmland; harvest | O |
+| AU08 | Cook Lavender Bread | A lavenderbread |
+| AU09 | Craft jam and optional sandwich | A silkberryjam |
+| AU10 | Craft any native tea, learn four effects | A tea |
+| AU11 | Willow sap poison conversion, native food and renewable materials | O |
+| AU12 | Explore ruins/urns and get Runestone Key; craft Lockpicks | A lockpicks |
+| AU13 | Craft Dungeon Locator, select Runestone and follow particles | I/O |
+| AU14 | Open intended Runestone gates, recognize lockpick failure/durability | O |
+| AU15 | Fight Keeper or obtain Keeper's Amulet, loot key and trophy | A liberated |
+| AU16 | Explore Aurorianite gear and Sapphire Amulet; tree/mining/levitation | I/O |
+| AU17 | Craft Darkstone Key using Keeper's Amulet | A darkstonekey |
+| AU18 | Locate Darkstone, explore and fight Spider Mother or obtain Dark Amulet | A exterminated |
+| AU19 | Umbra loot, Spectral Silk, chestplates and effects; Thorns warning | I/O |
+| AU20 | Build Scrapper, fuel Crystal, compare fresh/worn input and overhead block | O |
+| AU21 | Collect/craft any Aurorianite, Crystalline or Umbra ingot | A scrapper |
+| AU22 | Moon Gem and Dark Amulet -> Moon Temple Key | A moontemplekey |
+| AU23 | Enter Moon Temple, collect two cell fragments, craft Interior Key | O |
+| AU24 | Fight Moon Queen or obtain trophy | A dethroned |
+| AU25 | Crystalline gear and Orb repair; do not promise autosmelt pending QA | I/O |
+| AU26 | Combine five materials into two Aurorian Steel ingots | A auroriansteel |
+| AU27 | Craft Moonlight Forge, select high sky-exposed placement | A moonlightforge |
+| AU28 | Forge fresh Moonstone/Cerulean base into tier upgrades; component warning | O |
+| AU29 | Steel enchanted equipment, item-local XP and native max level | O |
+| AU30 | Keeper's Bow trophy upgrade, full draw and ammo | I/O |
+| AU31 | Moon Shield and Queen's Chipper trophy alternatives, separate trophies | I/O |
+| AU32 | Slime Boots jump/fall, Moon Shield movement; safe fixture | O |
+| AU33 | Lightning/Lightning Resistance, Spectral cleanse and optional Curios | I/O |
+| AU34 | Return portal, revisit optional dungeons/materials and remaining guide nodes | O |
+
+## 12. Research closure and QA handoff
+
+[Separate evaluation](the-aurorian-unofficial-port-evaluation.md): 31/55, six independent domains, Substantial. Native significant capability research complete: 29 axes,34 instructional nodes,15 native advancement IDs,23 forge and55 scrapper recipes, five actual Curios, two native enchantments,18 Mirror nodes. Ordinary recipe and decorative variants, minor exact attack timing and uncertain optional Ruby/Emerald acquisition not prerequisites for source-ready chapter; distinguish known optional item stats from confirmed survival source. Do not silently credit guide-only auto-smelt or legacy Tinkers recipes. 
+Owner specifically requested suspected discrepancies next QA: [#854](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/854), linked from comprehensive QA #274. AUR-A01 installed JAR/tags/config, C01 Forge component preservation, C02 pickaxe ore/treasure, C03 chimney fuel vs speed, C04 salvage, C05 protected-block tools, optional C06 scaling/trophy, C07 Thorns mutation. Native source findings not in-game PASS/FAIL. Candidate identity/authorization pending; all C NOT RUN. QA ledger pointer only, no build, game, implementation, balance, pin or quest changes.
