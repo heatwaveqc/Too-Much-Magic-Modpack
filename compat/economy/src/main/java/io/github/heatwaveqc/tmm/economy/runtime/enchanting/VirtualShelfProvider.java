@@ -84,7 +84,7 @@ public final class VirtualShelfProvider {
                         EnchantingStatRegistry.getEterna(state, null, null),
                         EnchantingStatRegistry.getQuanta(state, null, null),
                         EnchantingStatRegistry.getArcana(state, null, null),
-                        EnchantingStatRegistry.getClues(state, null, null));
+                        EnchantingStatRegistry.getBonusClues(state, null, null));
                 return eligible(shelfStats);
             }
             if (!(value instanceof EnchantingStatRegistry.Stats stats)) return Optional.empty();
