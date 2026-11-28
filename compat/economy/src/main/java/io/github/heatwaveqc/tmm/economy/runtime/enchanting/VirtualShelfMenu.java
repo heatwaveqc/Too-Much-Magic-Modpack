@@ -15,9 +15,13 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class VirtualShelfMenu extends AbstractContainerMenu {
     public static final int SLOTS = VirtualShelfState.SLOTS;
-    public static final int BACK = 1;
+    public static final int BACK = 1, NATIVE_BOOKS = 2, INSTALL_RAVEN = 3;
+    private final net.minecraft.world.inventory.DataSlot options = net.minecraft.world.inventory.DataSlot.standalone();
+    public boolean mayDeposit() { return (options.get() & 1) != 0; }
+    public boolean mayUseBooks() { return (options.get() & 2) != 0; }
+    public boolean mayInstallRaven() { return (options.get() & 4) != 0; }
     public static final int SHELF_X = 17, SHELF_Y = 25;
-    public static final int PLAYER_Y = 143, HOTBAR_Y = 201;
+    public static final int PLAYER_Y = 151, HOTBAR_Y = 209;
     private final Player owner;
     private final SimpleContainer display = new SimpleContainer(SLOTS);
 
@@ -35,12 +39,17 @@ public final class VirtualShelfMenu extends AbstractContainerMenu {
                 addSlot(new Slot(inventory, 9 + row * 9 + col, 8 + col * 18, PLAYER_Y + row * 18));
         for (int col = 0; col < 9; col++)
             addSlot(new Slot(inventory, col, 8 + col * 18, HOTBAR_Y));
+        addDataSlot(options);
         refresh();
     }
 
     private void refresh() {
         if (!(owner instanceof ServerPlayer server)) return;
-        var items = VirtualShelfService.items(server);
+        var items = VirtualShelfService.recoveryItems(server);
+        var route = PortableRavenMenus.route(server);
+        options.set((route == PortableEnchantingPolicy.Route.VIRTUAL ? 1 : 0)
+            | (route == PortableEnchantingPolicy.Route.NATIVE ? 2 : 0)
+            | (PortableRavenMenus.canInstall(server) ? 4 : 0));
         for (int i = 0; i < SLOTS; i++) {
             ItemStack next = items.size() == SLOTS ? items.get(i) : ItemStack.EMPTY;
             if (!ItemStack.matches(display.getItem(i), next)) display.setItem(i, next.copy());
@@ -56,7 +65,8 @@ public final class VirtualShelfMenu extends AbstractContainerMenu {
     @Override public boolean stillValid(Player player) {
         if (player != owner || !player.isAlive() || player.isSpectator()) return false;
         return !(player instanceof ServerPlayer server) ||
-            VirtualShelfService.items(server).size() == SLOTS;
+            PortableRavenMenus.route(server) != PortableEnchantingPolicy.Route.INVALID
+                && VirtualShelfService.recoveryItems(server).size() == SLOTS;
     }
 
     @Override public void broadcastChanges() {
@@ -73,7 +83,7 @@ public final class VirtualShelfMenu extends AbstractContainerMenu {
             (type == ClickType.PICKUP || type == ClickType.QUICK_MOVE) &&
             slotId >= 0 && slotId < slots.size()) {
             if (slotId < SLOTS) VirtualShelfService.withdraw(server, slotId);
-            else VirtualShelfService.deposit(server, getSlot(slotId).getContainerSlot());
+            else if (mayDeposit()) VirtualShelfService.deposit(server, getSlot(slotId).getContainerSlot());
         }
         // Never run vanilla drag/swap/clone/drop/cursor movement against the projection.
         refresh();
@@ -81,8 +91,13 @@ public final class VirtualShelfMenu extends AbstractContainerMenu {
     }
 
     @Override public boolean clickMenuButton(Player player, int id) {
-        if (id != BACK || player != owner || !(player instanceof ServerPlayer server) ||
+        if (player != owner || !(player instanceof ServerPlayer server) ||
             server.containerMenu != this || !stillValid(player) || !getCarried().isEmpty()) return false;
-        return VirtualShelfMenus.openRetired(server, false);
+        return switch (id) {
+            case BACK -> VirtualShelfMenus.openRetired(server, false);
+            case NATIVE_BOOKS -> PortableRavenMenus.openLegacy(server, true);
+            case INSTALL_RAVEN -> PortableRavenMenus.install(server, this);
+            default -> false;
+        };
     }
 }

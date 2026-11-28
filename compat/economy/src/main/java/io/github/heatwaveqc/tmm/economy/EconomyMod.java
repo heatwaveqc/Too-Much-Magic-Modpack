@@ -9,7 +9,9 @@ import net.neoforged.fml.common.Mod;
 
 @Mod("tmm_economy")
 public final class EconomyMod {
-    public EconomyMod(IEventBus bus) {
+    public EconomyMod(IEventBus bus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,
+            io.github.heatwaveqc.tmm.economy.runtime.enchanting.PortableEnchantingConfig.SPEC);
         // Native-only optional compatibility: no IS3 classes loaded when absent.
         if (io.github.heatwaveqc.tmm.economy.runtime.enchanting.EnchantingFeatureGate.enabled())
             io.github.heatwaveqc.tmm.economy.runtime.enchanting.ArcaneDiscriminationRegistration.register(bus);

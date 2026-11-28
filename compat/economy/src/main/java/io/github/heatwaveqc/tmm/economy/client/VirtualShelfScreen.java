@@ -9,11 +9,12 @@ import net.minecraft.world.entity.player.Inventory;
 
 /** Eight columns x four rows; native item tooltip and count rendering. */
 public final class VirtualShelfScreen extends AbstractContainerScreen<VirtualShelfMenu> {
+    private Button books, install;
     public VirtualShelfScreen(VirtualShelfMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         imageWidth = 176;
-        imageHeight = 225;
-        inventoryLabelY = 131;
+        imageHeight = 233;
+        inventoryLabelY = 140;
     }
 
     @Override protected void init() {
@@ -21,7 +22,24 @@ public final class VirtualShelfScreen extends AbstractContainerScreen<VirtualShe
         addRenderableWidget(Button.builder(Component.translatable("menu.tmm_economy.virtual_shelves.back"), button -> {
             if (minecraft != null && minecraft.gameMode != null)
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, VirtualShelfMenu.BACK);
-        }).bounds(leftPos + 112, topPos + 110, 56, 18).build());
+        }).bounds(leftPos + 112, topPos + 113, 56, 18).build());
+        books = addRenderableWidget(Button.builder(Component.translatable("menu.tmm_economy.native_books"), button -> {
+            if (minecraft != null && minecraft.gameMode != null)
+                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, VirtualShelfMenu.NATIVE_BOOKS);
+        }).bounds(leftPos + 8, topPos + 113, 47, 18).build());
+        install = addRenderableWidget(Button.builder(Component.translatable("menu.tmm_economy.install_raven"), button -> {
+            if (minecraft != null && minecraft.gameMode != null)
+                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, VirtualShelfMenu.INSTALL_RAVEN);
+        }).bounds(leftPos + 57, topPos + 113, 53, 18).build());
+        install.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+            Component.translatable("menu.tmm_economy.install_raven_hint")));
+        books.visible = menu.mayUseBooks();
+        install.visible = menu.mayInstallRaven();
+    }
+    @Override protected void containerTick() {
+        super.containerTick();
+        books.visible = menu.mayUseBooks();
+        install.visible = menu.mayInstallRaven();
     }
 
     @Override protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
@@ -41,8 +59,8 @@ public final class VirtualShelfScreen extends AbstractContainerScreen<VirtualShe
     @Override protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         super.renderLabels(g, mouseX, mouseY);
         g.drawString(font, Component.translatable("menu.tmm_economy.virtual_shelves.count", menu.occupied(), VirtualShelfMenu.SLOTS), 8, 15, 0x404040, false);
-        g.drawString(font, Component.translatable("menu.tmm_economy.virtual_shelves.deposit"), 8, 101, 0x404040, false);
-        g.drawString(font, Component.translatable("menu.tmm_economy.virtual_shelves.withdraw"), 8, 113, 0x404040, false);
+        g.drawString(font, Component.translatable(menu.mayDeposit() ?
+            "menu.tmm_economy.virtual_shelves.deposit" : "menu.tmm_economy.virtual_shelves.withdraw"), 8, 101, 0x404040, false);
     }
 
     @Override public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
