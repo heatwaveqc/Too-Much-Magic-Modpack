@@ -24,3 +24,31 @@ jobs:
       - name: Compile native adapter and run offline Java tests (NO GAME BOOT)
         working-directory: compat/worldgen
         run: gradle --no-daemon compileJava compileTestJava offlineChecks test
+
+  tectonic-registry-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+      - name: Fetch two pinned test-only dependencies and verify SHA512
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/tectonic-audit"
+          mkdir -p "$dir"
+          curl --fail --location --retry 2 --max-time 90 https://cdn.modrinth.com/data/lWDHr9jE/versions/n4iyW7aB/tectonic-3.0.28-neoforge-21.1.jar -o "$dir/tectonic-3.0.28-neoforge-21.1.jar"
+          curl --fail --location --retry 2 --max-time 90 https://cdn.modrinth.com/data/XaDC71GB/versions/cZu4cHY3/lithostitched-1.8.1-neoforge-21.1.jar -o "$dir/lithostitched-1.8.1-neoforge-21.1.jar"
+          cd "$dir"
+          echo 'e07b9cb54f078b7bf74c925c5cebd6643f0b4c210b8f94474e68659b69468ece7d61432f70eafe7abaa1dfa798e4638aad297987c121dc127588c2623b7f7a81  tectonic-3.0.28-neoforge-21.1.jar' | sha512sum -c
+          echo '6c02b8b269269d5aa84cb03bf824a1b5d52838e806c2fec8727eb4049925592dac9bb65c996858751fbb722f22ac59c4be09860e1f01e8f7b97c95be3faf7a57  lithostitched-1.8.1-neoforge-21.1.jar' | sha512sum -c
+      - name: Sample native mod-loaded worldgen registries (NO SERVER BOOT)
+        working-directory: compat/worldgen
+        run: gradle --no-daemon test -PtectonicAuditDir="$RUNNER_TEMP/tectonic-audit"
