@@ -1,8 +1,12 @@
 import sys
+import io
+import json
+import tempfile
+import zipfile
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from run_worldgen_cave_control import decode,section_counts,surface_heights,dependency_closure,C1_PINS,TECTONIC,LITHOSTITCHED
+from run_worldgen_cave_control import decode,section_counts,surface_heights,dependency_closure,C1_PINS,TECTONIC,LITHOSTITCHED,embedded_metadata
 
 class CaveControlTests(unittest.TestCase):
     def test_c1_dependency_closure(self):
@@ -21,6 +25,20 @@ class CaveControlTests(unittest.TestCase):
     def test_client_only_does_not_block_server(self):
         meta={"mods":[{"modId":"library"}],"dependencies":{"library":[{"modId":"client","type":"required","side":"CLIENT"}]}}
         self.assertEqual(dependency_closure({"lib.jar":meta},False)["declared_required_server_dependencies"],[])
+    def test_jarjar_declared_provider(self):
+        child=io.BytesIO()
+        with zipfile.ZipFile(child,"w") as z:
+            z.writestr("META-INF/neoforge.mods.toml",'[[mods]]\nmodId="apollib"\nversion="1.1.6"\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"outer.jar"
+            nested="META-INF/jarjar/apollib.jar"
+            with zipfile.ZipFile(path,"w") as z:
+                z.writestr(nested,child.getvalue())
+                z.writestr("META-INF/jarjar/metadata.json",json.dumps({"jars":[{"path":nested}]}))
+            metadata=embedded_metadata(path)
+            self.assertEqual(metadata["outer.jar!"+nested]["mods"][0]["modId"],"apollib")
+            metadata["tectonic.jar"]={"mods":[{"modId":"tectonic"}],"dependencies":{"tectonic":[{"modId":"apollib","type":"required"}]}}
+            self.assertIn("apollib",dependency_closure(metadata,False)["mod_ids"])
     def test_single(self):
         self.assertEqual(decode(["x"],None,64,1),["x"]*64)
     def test_non_spanning(self):

@@ -17,3 +17,5 @@ Exact Tectonic 3.0.28 NeoForge 21.1, Modrinth n4iyW7aB, current integration pin 
 
 ## C1 corrected retry authorized 2026-11-28
 Prior run 46160511237 stopped before generation: Tectonic construction could not load LithostitchedBuiltInRegistries. Add the already-indexed Lithostitched 1.8.1 NeoForge 21.1, Modrinth cZu4cHY3, SHA512 6c02b8b269269d5aa84cb03bf824a1b5d52838e806c2fec8727eb4049925592dac9bb65c996858751fbb722f22ac59c4be09860e1f01e8f7b97c95be3faf7a57. C1 exact five-JAR roster, verify archive CRC and native declared server dependency ID closure before server installation; offline CI downloads only those five JARs, no launch. Actual version compatibility remains NeoForge/runtime evidence. Same seed, area, buffer, original Infinity Cave and Tectonic pins; one owner-authorized rerun only, fresh nonce. No production changes.
+
+Offline preflight initially flagged apollib because its scanner ignored JarJar-declared nested libraries. Scan actual embedded archives and record their native IDs and requirements; do not add an unpinned external library or waive missing dependencies. Exact version selection remains NeoForge's responsibility.

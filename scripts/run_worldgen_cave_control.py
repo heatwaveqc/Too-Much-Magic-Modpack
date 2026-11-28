@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 import shutil
@@ -34,6 +35,32 @@ def read_native_metadata(path):
             raise ValueError("JAR CRC failed: " + path.name)
         return tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode())
 
+def embedded_metadata(path):
+    """Discover actual NeoForge JarJar-declared nested mod archives, not arbitrary ZIPs."""
+    result = {}
+    def visit(z, label, depth):
+        if depth > 5:
+            raise ValueError("nested dependency depth exceeded")
+        name = "META-INF/jarjar/metadata.json"
+        if name not in z.namelist():
+            return
+        for entry in json.loads(z.read(name))["jars"]:
+            nested = entry["path"]
+            info = z.getinfo(nested)
+            if info.file_size > 64*1024*1024:
+                raise ValueError("nested dependency too large: " + nested)
+            with zipfile.ZipFile(io.BytesIO(z.read(info))) as child:
+                if child.testzip() is not None:
+                    raise ValueError("nested JAR CRC failed: " + nested)
+                child_label = label + "!" + nested
+                metadata = "META-INF/neoforge.mods.toml"
+                if metadata in child.namelist():
+                    result[child_label] = tomllib.loads(child.read(metadata).decode())
+                visit(child,child_label,depth+1)
+    with zipfile.ZipFile(path) as z:
+        visit(z,path.name,0)
+    return result
+
 def dependency_closure(metadata, tectonic):
     """Check top-level server mod IDs; NeoForge validates actual version ranges at boot."""
     owners = {}
@@ -41,8 +68,15 @@ def dependency_closure(metadata, tectonic):
         for mod in meta["mods"]:
             mod_id = mod["modId"]
             if mod_id in owners:
-                raise ValueError("duplicate mod ID: " + mod_id)
-            owners[mod_id] = filename
+                # NeoForge selects among bundled copies of the same library.
+                # Keep all actual providers, but reject two loose copies.
+                prior = owners[mod_id]
+                if "!" not in prior and "!" not in filename:
+                    raise ValueError("duplicate loose mod ID: " + mod_id)
+                if "!" not in filename:
+                    owners[mod_id] = filename
+            else:
+                owners[mod_id] = filename
     if tectonic and not {"tectonic","lithostitched"} <= owners.keys():
         raise ValueError("C1 must include Tectonic and Lithostitched")
     available = set(owners) | {"minecraft","neoforge"}
@@ -59,7 +93,7 @@ def dependency_closure(metadata, tectonic):
                     raise ValueError(f"missing required server dependency: {owner} -> {target}")
                 required.append({"owner":owner,"target":target,"range":dep.get("versionRange",""),"source":filename})
     return {"mod_ids":owners,"declared_required_server_dependencies":required,
-            "limitations":"Checks top-level required IDs; exact version ranges, optional hooks and runtime linkage are validated by NeoForge and the server run."}
+            "limitations":"Checks required IDs including JarJar-declared embedded providers; exact version selection, optional hooks and runtime linkage are validated by NeoForge and the server run."}
 
 def stage_c1_pins(mods, download):
     for name, url, digest in C1_PINS:
@@ -207,6 +241,8 @@ def main():
         (evidence/"worldgen-resource-inventory.json").write_text(json.dumps({n:worldgen_inventory(mods/n) for n in (FILE,TECTONIC,LITHOSTITCHED)},indent=2))
     if {f.name for f in mods.iterdir()}!=expected: raise ValueError("unexpected roster")
     metadata={name:read_native_metadata(mods/name) for name in sorted(expected)}
+    for name in sorted(expected):
+        metadata.update(embedded_metadata(mods/name))
     (evidence/"native-metadata.json").write_text(json.dumps(metadata,indent=2,default=str))
     closure=dependency_closure(metadata,a.tectonic)
     (evidence/"dependency-closure.json").write_text(json.dumps(closure,indent=2))
