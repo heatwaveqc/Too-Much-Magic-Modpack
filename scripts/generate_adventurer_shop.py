@@ -149,6 +149,10 @@ def generate(facts, values, policy, template):
                 reason = "component_review"
             elif direction == "BUY":
                 eligible = [d for d in policy["dimensions"] if prefix + "eligible/" + d in tags]
+                theme = policy["relic_theme_gates"].get(item) if is_relic else None
+                if theme:
+                    # Owner-approved merchant progression overrides early mimic/structure loot.
+                    eligible = [theme] if theme in eligible else []
                 if not eligible:
                     reason = "acquisition_review"
                 else:

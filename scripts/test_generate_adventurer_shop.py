@@ -84,7 +84,9 @@ class ShopTest(unittest.TestCase):
             "example:ore_dust": row("buy/ores","eligible/overworld",block=False),
             "primalmagick:uranium_ore": row("buy/ores","eligible/overworld"),
             "artifacts:eternal_steak": row("buy/food","buy/artifacts","eligible/overworld",food=True,relic=True,stack=1),
-            "relics:ghostly_mantle": row("buy/relics","eligible/overworld",relic=True,stack=1),
+            "relics:ghostly_mantle": row("buy/relics","eligible/overworld","eligible/nether",relic=True,stack=1),
+            "artifacts:chorus_totem": row("buy/artifacts","eligible/end",relic=True,stack=1),
+            "artifacts:warp_drive": row("buy/artifacts","eligible/overworld",relic=True,stack=1),
             "relics:ring_of_the_seven_deadly_sins": row("buy/relics","eligible/overworld","buy/progression_excluded",relic=True,stack=1),
         }
         values = {key: 1024 for key in facts}
@@ -98,6 +100,12 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(by["primalmagick:uranium_ore"]["status"],"quoted")
         self.assertEqual(by["artifacts:eternal_steak"]["category"],"artifacts")
         self.assertEqual(by["relics:ghostly_mantle"]["price"],20)
+        self.assertEqual(by["relics:ghostly_mantle"]["dimension"],"nether")
+        self.assertEqual(by["artifacts:chorus_totem"]["dimension"],"end")
+        self.assertEqual(by["artifacts:warp_drive"]["status"],"acquisition_review")
+        self.assertEqual(by["artifacts:eternal_steak"]["dimension"],"overworld")
+        e = next(e for t in shop["tabs"] for e in t["entries"] if e["item"]["item"] == "relics:ghostly_mantle")
+        self.assertEqual(e["requiredStages"],["tmm_shop_nether"])
         self.assertEqual(by["relics:ring_of_the_seven_deadly_sins"]["status"],"progression_excluded")
         values.pop("minecraft:deepslate_iron_ore")
         _, audit = generate(facts,values,P,T)

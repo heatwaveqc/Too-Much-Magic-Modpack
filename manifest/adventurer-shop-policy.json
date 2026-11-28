@@ -33,7 +33,7 @@
     "artifacts",
     "reliquified_artifacts"
   ],
-  "notes": "Eligibility tags are reviewed acquisition evidence. Only one ore block per resource, earliest eligible dimension then Deepslate, no raw metal. Source-confirmed relic/artifact mimic stock uses canonical fresh-template EMC policy. Exact provider and gameplay acceptance pending.",
+  "notes": "Eligibility tags are reviewed acquisition evidence. Only one ore block per resource, earliest eligible dimension then Deepslate, no raw metal. Source-confirmed relic/artifact mimic stock uses canonical fresh-template EMC policy. Exact provider and gameplay acceptance pending. Thematic relic/artifact merchant gates override alternate natural loot access.",
   "dimension_labels": {
     "nether": "Visit the Nether",
     "end": "Visit the End",
@@ -101,5 +101,26 @@
     "minecraft:raw_gold",
     "occultism:raw_silver",
     "embers:raw_lead"
-  ]
+  ],
+  "relic_theme_gates": {
+    "relics:ghostly_mantle": "nether",
+    "relics:shield_of_retaliation": "nether",
+    "relics:reflective_necklace": "nether",
+    "relics:piglin_mask": "nether",
+    "relics:sphere_of_self_sacrifice": "nether",
+    "artifacts:withered_bracelet": "nether",
+    "artifacts:obsidian_skull": "nether",
+    "artifacts:strider_shoes": "nether",
+    "artifacts:feral_claws": "nether",
+    "artifacts:fire_gauntlet": "nether",
+    "artifacts:flame_pendant": "nether",
+    "relics:chorus_staff": "end",
+    "relics:clot_of_time": "end",
+    "relics:glitchy_mantle": "end",
+    "relics:midnight_mantle": "end",
+    "relics:kinetic_belt": "end",
+    "artifacts:chorus_totem": "end",
+    "artifacts:warp_drive": "end",
+    "artifacts:charm_of_shrinking": "end"
+  }
 }
