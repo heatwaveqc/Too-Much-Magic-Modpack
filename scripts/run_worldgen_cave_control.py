@@ -29,6 +29,13 @@ LITHOSTITCHED_SHA512 = "6c02b8b269269d5aa84cb03bf824a1b5d52838e806c2fec8727eb404
 C1_PINS = ((TECTONIC, TECTONIC_URL, TECTONIC_SHA512),
            (LITHOSTITCHED, LITHOSTITCHED_URL, LITHOSTITCHED_SHA512))
 
+ALEX = "alexscaves-1.1.2-neoforge+1.21.1.jar"
+CODXLIB = "codxlib-1.5.1-neoforge+1.21.1.jar"
+C2_PINS = ((ALEX,"https://cdn.modrinth.com/data/cO2CvXug/versions/wSeCJMlI/alexscaves-1.1.2-neoforge%2B1.21.1.jar","5682a99122d65df204d76e56795b5d11940fb4a387fe3b605f69086ce9bd7f94887d5b1f7bc3d7aeb709f644360edfc9f29c4cb7d7d016731f92e8bf931e21bc"),
+           (CODXLIB,"https://cdn.modrinth.com/data/6oyMM4yX/versions/FW5ZWCXm/codxlib-1.5.1-neoforge%2B1.21.1.jar","d3b71224c1514c9b055c3a73e07cc7c4c240b02a99f1e05f8a9d67b1007a56f3b87b2e4a2b3df55760202896b8f550602af8b7bd4cf691a8c73672d28826fc70"))
+# Exact tracked config contents from integration d99be05201a267432f328b7efffd9baa085f3099.
+ALEX_CONFIG = {"forlorn_hollows":"{\n  \"disabled_completely\": false,\n  \"distance_from_spawn\": 650,\n  \"alexscaves_rarity_offset\": 4,\n  \"continentalness\": [\n    0.4,\n    1\n  ],\n  \"depth\": [\n    0.3,\n    1.5\n  ],\n  \"dimensions\": [\n    \"minecraft:overworld\"\n  ]\n}\n","magnetic_caves":"{\n  \"disabled_completely\": false,\n  \"distance_from_spawn\": 400,\n  \"alexscaves_rarity_offset\": 0,\n  \"continentalness\": [\n    0.4,\n    1\n  ],\n  \"depth\": [\n    0.2,\n    1.5\n  ],\n  \"dimensions\": [\n    \"minecraft:overworld\"\n  ]\n}\n"}
+
 def read_native_metadata(path):
     with zipfile.ZipFile(path) as z:
         if z.testzip() is not None:
@@ -95,8 +102,8 @@ def dependency_closure(metadata, tectonic):
     return {"mod_ids":owners,"declared_required_server_dependencies":required,
             "limitations":"Checks required IDs including JarJar-declared embedded providers; exact version selection, optional hooks and runtime linkage are validated by NeoForge and the server run."}
 
-def stage_c1_pins(mods, download):
-    for name, url, digest in C1_PINS:
+def stage_c1_pins(mods, download, pins=C1_PINS):
+    for name, url, digest in pins:
         download(url, mods/name)
         if hashlib.sha512((mods/name).read_bytes()).hexdigest() != digest:
             raise ValueError("exact pin mismatch: " + name)
@@ -162,7 +169,7 @@ def inspect_jar(path):
             raise ValueError("unexpected native identity/range")
         return {"mod":mods[0],"dependencies":meta["dependencies"],"sha512":SHA512}
 
-def census_blocks(region, reader):
+def census_blocks(region, reader, bounds=INNER):
     # Reuse bounded Anvil reading and retain long arrays which the structure-only
     # parser intentionally discards. Do not modify frozen tooling on disk.
     base=reader.NBT
@@ -177,7 +184,7 @@ def census_blocks(region, reader):
     errors=[]; seen=set(); layers=defaultdict(Counter); biomes=defaultdict(Counter); sections=Counter(); surface={}; surface_errors=[]
     try:
         for path in sorted(region.glob("r.*.*.mca")):
-            for x,z,chunk in reader.read_region(path,INNER,errors):
+            for x,z,chunk in reader.read_region(path,bounds,errors):
                 if chunk.get("Status") not in ("minecraft:full","full"): continue
                 if (x,z) in seen:
                     errors.append({"chunk":[x,z],"error":"duplicate full chunk"}); continue
@@ -198,7 +205,7 @@ def census_blocks(region, reader):
                         errors.append({"chunk":[x,z],"section":sy,"error":str(e)})
     finally:
         reader.NBT=base
-    expected=(INNER[2]-INNER[0])*(INNER[3]-INNER[1])
+    expected=(bounds[2]-bounds[0])*(bounds[3]-bounds[1])
     missing={str(y):expected-sections[y] for y in range(-8,20) if sections[y]!=expected}
     heights=[v for row in surface.values() for v in row]
     return {"surface_world_surface":{"columns":len(heights),"min":min(heights,default=None),"max":max(heights,default=None),"mean":sum(heights)/len(heights) if heights else None,"histogram":dict(Counter(heights)),"by_chunk":surface,"errors":surface_errors,"definition":"Highest non-air block, including vegetation and structures; not bare ground."},"full_chunks":len(seen),"expected_chunks":expected,"sections_by_y":dict(sections),
@@ -212,7 +219,9 @@ def main():
     p.add_argument("--tools",required=True,type=Path)
     p.add_argument("--work",required=True,type=Path)
     p.add_argument("--authorized",action="store_true")
-    p.add_argument("--tectonic",action="store_true",help="C1 exact TMM Tectonic and Lithostitched pins")
+    group=p.add_mutually_exclusive_group()
+    group.add_argument("--tectonic",action="store_true",help="C1 exact TMM Tectonic and Lithostitched pins")
+    group.add_argument("--alex",action="store_true",help="C2 exact Alex and CodxLib pins, no Tectonic")
     p.add_argument("--pins-only",action="store_true",help="Download only isolated exact audit JARs and validate declared dependency IDs; never boot")
     a=p.parse_args()
     if not a.authorized and not a.pins_only: p.error("explicit control authorization required")
@@ -239,12 +248,22 @@ def main():
         stage_c1_pins(mods,pilot.download)
         expected.update(name for name,_,_ in C1_PINS)
         (evidence/"worldgen-resource-inventory.json").write_text(json.dumps({n:worldgen_inventory(mods/n) for n in (FILE,TECTONIC,LITHOSTITCHED)},indent=2))
+    if a.alex:
+        stage_c1_pins(mods,pilot.download,C2_PINS)
+        expected.update(name for name,_,_ in C2_PINS)
+        config=server/"config"/"alexscaves_biome_generation"
+        config.mkdir(parents=True)
+        for name,content in ALEX_CONFIG.items():
+            (config/(name+".json")).write_text(content)
+        (evidence/"alex-config.json").write_text(json.dumps(ALEX_CONFIG,indent=2))
     if {f.name for f in mods.iterdir()}!=expected: raise ValueError("unexpected roster")
     metadata={name:read_native_metadata(mods/name) for name in sorted(expected)}
     for name in sorted(expected):
         metadata.update(embedded_metadata(mods/name))
     (evidence/"native-metadata.json").write_text(json.dumps(metadata,indent=2,default=str))
     closure=dependency_closure(metadata,a.tectonic)
+    if a.alex and not {"alexscaves","codxlib"} <= closure["mod_ids"].keys():
+        raise ValueError("C2 expected native mod IDs missing")
     (evidence/"dependency-closure.json").write_text(json.dumps(closure,indent=2))
     print("CAVE_DEPENDENCY_CLOSURE "+json.dumps(closure),flush=True)
     if a.pins_only: return 0
@@ -261,14 +280,18 @@ def main():
         "max-tick-time=-1\nspawn-protection=0\ngenerate-structures=true\n")
     pilot.INNER=INNER;pilot.BUFFER=BUFFER;pilot.RADIUS=12
     pilot.START="pregen start gen radius tmm_audit SQUARE 0 0 12 minecraft:overworld NORMAL_GEN"
-    (evidence/"provenance.json").write_text(json.dumps({"mode":"infinity-cave-tectonic" if a.tectonic else "original-infinity-cave-control","minecraft":"1.21.1",
+    (evidence/"provenance.json").write_text(json.dumps({"mode":"infinity-cave-alex" if a.alex else "infinity-cave-tectonic" if a.tectonic else "original-infinity-cave-control","minecraft":"1.21.1",
         "loader":pilot.LOADER,"tools":TOOLS,"seed":pilot.SEED,"bounds":INNER,"buffer":BUFFER,
         "generation_command":pilot.START,"installer_sha256":installer_sha,
         "mods_sha256":{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in mods.iterdir()},
         "metadata_repaired":False},indent=2))
     # If the original artifact is rejected, generate raises with server.log and
     # execution.json preserved. Never silently repair, retry or advance the matrix.
-    result=pilot.generate(server,evidence,900,False)
+    if a.alex:
+        from run_worldgen_alex_target import generate_alex
+        result=generate_alex(pilot,server,evidence,reader,census_blocks)
+    else:
+        result=pilot.generate(server,evidence,900,False)
     summary=census_blocks(server/"world/region",reader)
     (evidence/"block-census.json").write_text(json.dumps(summary,indent=2,sort_keys=True))
     print("CAVE_CONTROL "+json.dumps({k:v for k,v in summary.items() if k not in ("blocks_by_y","biome_quarts_by_section","errors","surface_world_surface")}),flush=True)
@@ -280,7 +303,7 @@ def main():
     surface=summary["surface_world_surface"]
     print("CAVE_DEEP "+json.dumps(dict(deep)),flush=True)
     print("CAVE_SURFACE "+json.dumps({k:v for k,v in surface.items() if k not in ("by_chunk","histogram")}),flush=True)
-    print("CAVE_GENERATOR "+json.dumps({"generator":gen,"datapacks":level.get("DataPacks")}),flush=True)
+    print("CAVE_GENERATOR "+json.dumps({"settings":gen.get("generator",{}).get("settings"),"datapacks":level.get("DataPacks")}),flush=True)
     return int(bool(result) or not summary["complete"] or bool(surface["errors"]) or surface["columns"]!=summary["expected_chunks"]*256)
 
 if __name__=="__main__": raise SystemExit(main())
