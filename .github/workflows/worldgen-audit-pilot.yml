@@ -160,12 +160,13 @@ jobs:
           set -euo pipefail
           test "$(git -C launcher rev-parse HEAD)" = "$GITHUB_SHA"
           python launcher/scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/tmm-worldgen-audit" --alex --authorized
-      - name: Run C1 with isolated Lithostitched aquifer candidate
+      - name: Run C1 with isolated fluid-picker correction
         if: steps.authorization.outputs.mode == 'cave-aquifer'
         run: |
           set -euo pipefail
           test "$(git -C launcher rev-parse HEAD)" = "$GITHUB_SHA"
-          python launcher/scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/tmm-worldgen-audit" --tectonic --aquifer-candidate --authorized
+          gradle --no-daemon -p launcher/tests/fixtures/worldgen/infinity-tectonic-picker clean jar
+          python launcher/scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/tmm-worldgen-audit" --tectonic --aquifer-candidate --candidate-jar "launcher/tests/fixtures/worldgen/infinity-tectonic-picker/build/libs/tmm_cave_picker_audit-0.1.0-dev.jar" --authorized
       - name: Retain derived evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4

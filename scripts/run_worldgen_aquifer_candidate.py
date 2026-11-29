@@ -7,27 +7,8 @@ import shutil
 import subprocess
 import zipfile
 
-PACK_NAME = "tmm-infinity-tectonic-aquifer"
-PACK_ROOT = Path(__file__).resolve().parents[1]/"tests/fixtures/worldgen/infinity-tectonic-aquifer"
-TARGETS = {"infinity_deep_floodedness.json":("fluid_level_floodedness",-1),
-           "infinity_deep_lava_noise.json":("lava",0)}
-MODIFIER_DIR = "data/tmm/lithostitched/worldgen_modifier"
-
-def validate_pack(root=PACK_ROOT):
-    expected={"pack.mcmeta"}|{MODIFIER_DIR+"/"+n for n in TARGETS}
-    actual={p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
-    if actual!=expected: raise ValueError("unexpected candidate resources")
-    meta=json.loads((root/"pack.mcmeta").read_text())
-    if meta["pack"]["pack_format"]!=48: raise ValueError("wrong 1.21.1 pack format")
-    for name,(target,value) in TARGETS.items():
-        data=json.loads((root/MODIFIER_DIR/name).read_text())
-        expected_modifier={"type":"lithostitched:wrap_noise_router","priority":2000,
-            "dimension":"minecraft:overworld","target":target,
-            "wrapper_function":{"type":"minecraft:range_choice","input":"minecraft:y",
-                "min_inclusive":-123,"max_exclusive":-54,"when_in_range":value,
-                "when_out_of_range":{"type":"lithostitched:wrapped_marker"}}}
-        if data!=expected_modifier: raise ValueError("unexpected modifier contract: "+name)
-    return {p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in sorted(actual)}
+MOD_ID = "tmm_cave_picker_audit"
+JAR_NAME = "tmm_cave_picker_audit-0.1.0-dev.jar"
 
 def verify_pinned_hooks(mods, lithostitched):
     """Static check of exact staged artifact, not a codec/runtime execution."""
@@ -66,20 +47,38 @@ def verify_pinned_hooks(mods, lithostitched):
                                 capture_output=True,text=True,timeout=30)
             if proc.returncode: raise ValueError("javap failed for "+cls)
             disassembly[cls]=proc.stdout[:18000]
+    tectonic = disassembly.get("dev.worldgen.tectonic.mixin.NoiseBasedChunkGeneratorMixin","")
+    infinity = disassembly.get("com.frozy.infinity_cave.mixin.NoiseBasedChunkGeneratorMixin","")
+    if not all(token in tectonic for token in ("globalFluidPicker","HeightLimits.minY","bipush        10","getPath","String overworld")) or "bipush        -123" not in infinity:
+        raise ValueError("exact pinned fluid-picker conflict signature drift")
     return {"fluid_picker_disassembly":disassembly,"codec_class":codecs[0],"registration_string_evidence":found,
             "top_level_fluid_picker_symbol_references":picker,
             "limitations":"Constant-pool evidence only, not proof of registration or mixin application; nested jars not scanned here."}
 
-def stage_candidate(server,evidence,mods,lithostitched):
-    digests=validate_pack()
+def stage_candidate(server,evidence,mods,lithostitched,candidate_jar=None):
     hooks=verify_pinned_hooks(mods,lithostitched)
-    report={"pack":PACK_NAME,"sha256":digests,"hooks":hooks}
+    report={"hooks":hooks,"candidate_jar":None}
+    if candidate_jar is not None:
+        if candidate_jar.name!=JAR_NAME: raise ValueError("wrong candidate filename")
+        with zipfile.ZipFile(candidate_jar) as z:
+            names=set(z.namelist())
+            if z.testzip() is not None or not {
+                "META-INF/neoforge.mods.toml","tmm_cave_picker_audit.mixins.json",
+                "io/github/heatwaveqc/tmm/cavepicker/mixin/RestoreInfinityFluidPickerMixin.class",
+                "io/github/heatwaveqc/tmm/cavepicker/mixin/FluidPickerAccessor.class"} <= names:
+                raise ValueError("candidate JAR identity/integrity failure")
+            import tomllib
+            native=tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode())
+            if [m["modId"] for m in native["mods"]]!=[MOD_ID]:
+                raise ValueError("unexpected candidate mod ID")
+        dest=mods/JAR_NAME
+        shutil.copy2(candidate_jar,dest)
+        digest=hashlib.sha256(dest.read_bytes()).hexdigest()
+        if digest!=hashlib.sha256(candidate_jar.read_bytes()).hexdigest():
+            raise ValueError("candidate copy hash mismatch")
+        report["candidate_jar"]={"name":JAR_NAME,"sha256":digest}
     (evidence/"aquifer-candidate-static.json").write_text(json.dumps(report,indent=2))
     print("AQUIFER_CANDIDATE_STATIC "+json.dumps(report),flush=True)
-    dest=server/"world/datapacks"/PACK_NAME
-    dest.parent.mkdir(parents=True,exist_ok=True)
-    shutil.copytree(PACK_ROOT,dest)
-    if validate_pack(dest)!=digests: raise ValueError("staged pack mismatch")
     return report
 
 def diagnose_picker(server,evidence):
@@ -101,13 +100,14 @@ def diagnose_picker(server,evidence):
     (evidence/"fluid-picker-diagnostic.json").write_text(json.dumps(report,indent=2))
     print("AQUIFER_PICKER_DIAGNOSTIC "+json.dumps(report),flush=True)
 
-def assess_candidate(summary,level):
+def assess_candidate(summary,level,server_log):
     """Conservative same-seed acceptance screen; final playability still needs review."""
-    enabled=level.get("DataPacks",{}).get("Enabled",[])
+    settings=level.get("WorldGenSettings",{}).get("dimensions",{}).get("minecraft:overworld",{}).get("generator",{}).get("settings")
     deep={k:sum(row.get(k,0) for y,row in summary["blocks_by_y"].items() if -128<=int(y)<-64)
           for k in ("air","lava","water","bedrock","other")}
     floor=summary["blocks_by_y"].get(-128,summary["blocks_by_y"].get("-128",{})).get("bedrock",0)
-    gates={"candidate_enabled":"file/"+PACK_NAME in enabled,
+    gates={"candidate_applied":"TMM_CAVE_PICKER_RESTORED" in server_log,
+           "infinity_settings":settings=="infinity_cave:overworld",
            "full_depth_census":summary["complete"],
            "floor_intact":floor==65536,
            "air_restored":deep["air"]>=int(238780*.8),

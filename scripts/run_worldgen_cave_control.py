@@ -222,10 +222,13 @@ def main():
     group=p.add_mutually_exclusive_group()
     group.add_argument("--tectonic",action="store_true",help="C1 exact TMM Tectonic and Lithostitched pins")
     group.add_argument("--alex",action="store_true",help="C2 exact Alex and CodxLib pins, no Tectonic")
-    p.add_argument("--aquifer-candidate",action="store_true",help="Isolated C1 data-only aquifer experiment; requires --tectonic")
+    p.add_argument("--aquifer-candidate",action="store_true",help="Isolated C1 exact fluid-picker correction; requires --tectonic")
+    p.add_argument("--candidate-jar",type=Path,help="Locally built audit-only fluid-picker mod")
     p.add_argument("--pins-only",action="store_true",help="Download only isolated exact audit JARs and validate declared dependency IDs; never boot")
     a=p.parse_args()
     if a.aquifer_candidate and not a.tectonic: p.error("candidate requires exact C1 roster")
+    if a.aquifer_candidate and not a.pins_only and a.candidate_jar is None: p.error("runtime candidate requires freshly built JAR")
+    if a.candidate_jar is not None and (not a.aquifer_candidate or a.pins_only): p.error("unexpected candidate JAR")
     if not a.authorized and not a.pins_only: p.error("explicit control authorization required")
     tools=a.tools.resolve();sys.path.insert(0,str(tools/"scripts"))
     import run_worldgen_pilot as pilot
@@ -259,6 +262,11 @@ def main():
             (config/(name+".json")).write_text(content)
         (evidence/"alex-config.json").write_text(json.dumps(ALEX_CONFIG,indent=2))
     if {f.name for f in mods.iterdir()}!=expected: raise ValueError("unexpected roster")
+    if a.aquifer_candidate:
+        from run_worldgen_aquifer_candidate import stage_candidate,JAR_NAME
+        stage_candidate(server,evidence,mods,LITHOSTITCHED,a.candidate_jar)
+        if a.candidate_jar is not None: expected.add(JAR_NAME)
+    if {f.name for f in mods.iterdir()}!=expected: raise ValueError("unexpected corrected roster")
     metadata={name:read_native_metadata(mods/name) for name in sorted(expected)}
     for name in sorted(expected):
         metadata.update(embedded_metadata(mods/name))
@@ -268,9 +276,6 @@ def main():
         raise ValueError("C2 expected native mod IDs missing")
     (evidence/"dependency-closure.json").write_text(json.dumps(closure,indent=2))
     print("CAVE_DEPENDENCY_CLOSURE "+json.dumps(closure),flush=True)
-    if a.aquifer_candidate:
-        from run_worldgen_aquifer_candidate import stage_candidate
-        stage_candidate(server,evidence,mods,LITHOSTITCHED)
     if a.pins_only: return 0
     installer=server/"installer.jar"
     installer_sha=pilot.download(f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{pilot.LOADER}/neoforge-{pilot.LOADER}-installer.jar",installer)
@@ -316,7 +321,7 @@ def main():
     print("CAVE_GENERATOR "+json.dumps({"settings":gen.get("generator",{}).get("settings"),"datapacks":level.get("DataPacks")}),flush=True)
     if a.aquifer_candidate:
         from run_worldgen_aquifer_candidate import assess_candidate
-        assessment=assess_candidate(summary,level)
+        assessment=assess_candidate(summary,level,(evidence/"server.log").read_text(errors="replace"))
         (evidence/"aquifer-candidate-assessment.json").write_text(json.dumps(assessment,indent=2))
         print("AQUIFER_CANDIDATE_ASSESSMENT "+json.dumps(assessment),flush=True)
         result=int(bool(result) or not assessment["screen_pass"])
