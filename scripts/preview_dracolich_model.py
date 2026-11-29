@@ -29,7 +29,11 @@ def translation(p):
 
 
 def rotation(r):
-    x,y,z = np.radians(r)
+    # GeckoLib/Bedrock convention in model space: Rz(-z) Ry(y) Rx(-x).
+    # Applies to cube and bone rest rotations alike; the old Rz(z)Ry(y)Rx(x)
+    # preview hid mirrored bars and mis-posed legs. Previews show bind pose only:
+    # native animations (idle, walk) are what put the feet on the ground.
+    x,y,z = np.radians(r); x,z = -x,-z
     rx = np.array([[1,0,0],[0,np.cos(x),-np.sin(x)],[0,np.sin(x),np.cos(x)]])
     ry = np.array([[np.cos(y),0,np.sin(y)],[0,1,0],[-np.sin(y),0,np.cos(y)]])
     rz = np.array([[np.cos(z),-np.sin(z),0],[np.sin(z),np.cos(z),0],[0,0,1]])
@@ -123,7 +127,7 @@ def export_review_geo(model, output):
             new=copy.deepcopy(c)
             new['origin']=(wp+np.array(c['origin'])-pivot).round(5).tolist()
             new['pivot']=wp.round(5).tolist()
-            new['rotation']=Rotation.from_matrix(r).as_euler('xyz',degrees=True).round(5).tolist()
+            a,b,g=Rotation.from_matrix(r).as_euler('xyz',degrees=True); new['rotation']=np.round([-a,b,-g],5).tolist()
             cubes.append(new)
         result.append({'name':'mesh_'+b['name'],'pivot':[0,0,0],'cubes':cubes})
     geo={'format_version':'1.12.0','minecraft:geometry':[{'description':{
