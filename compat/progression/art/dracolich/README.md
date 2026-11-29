@@ -25,6 +25,17 @@ atlases in runtime resources. Sea prismarine/coral and Forest white bone/moss
 remain future texture passes. The neutral kit below retains its original
 material placeholders for structural reference.
 
+## Rotation convention (2026-11-29 fix)
+
+The runtime `cave_center.mesh.json` is in GeckoLib's convention:
+model-space rotation `Rz(-z) Ry(y) Rx(-x)`. The first release was authored
+and previewed as `Rz(z) Ry(y) Rx(x)`, which looked right offline but mirrored
+every rib, spine, claw and wing spar in-game. It was converted with
+`scripts/fix_dracolich_mesh_geckolib.py`, and the preview scripts now use the
+GeckoLib convention. `build_dracolich_mesh.py` / `build_dracolich_cave_skin.py`
+still author in the old convention, so pipe their output through the fixer
+before shipping. The neutral `dracolich.mesh.json` kit is unconverted.
+
 ## Files
 
 | File | Purpose |
