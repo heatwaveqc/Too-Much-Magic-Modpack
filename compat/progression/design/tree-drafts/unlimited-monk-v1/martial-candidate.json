@@ -2762,7 +2762,7 @@
       "title": "Shattering Palm",
       "lane": "Earthly Arts",
       "phase": "unlimited",
-      "description": "Toggle planar barehand mining on scoped pickaxe/shovel blocks. Sneak to mine an eligible plane of radius one, two or three (3x3, 5x5, 7x7 including origin); actual breaks respect hardness, native harvest, claims, loaded chunks and distance.",
+      "description": "Toggle planar barehand mining on scoped pickaxe/shovel blocks. Sneak to mine 3x3, 5x5 or 7x7 including the struck block. On a grounded wall strike, place the struck block one row above the lowest row; airborne wall strikes and floor/ceiling strikes remain centered. Native hardness, harvest, claims, loaded chunks and distance still apply.",
       "max_rank": 3,
       "base_cost": 1,
       "step_cost": 0,
@@ -2780,7 +2780,8 @@
             "max_radius": 3,
             "hardness_multiplier": 3,
             "cooldown_ticks": 20,
-            "sneak_only": true
+            "sneak_only": true,
+            "grounded_wall_anchor": true
           }
         }
       ],
