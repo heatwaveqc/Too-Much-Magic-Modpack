@@ -10,6 +10,7 @@ on:
       - 'scripts/run_worldgen_aquifer_candidate.py'
       - 'tests/fixtures/worldgen/infinity-tectonic-picker/**'
       - 'scripts/run_worldgen_alex_target.py'
+      - 'scripts/compare_worldgen_c3.py'
       - 'tests/test_worldgen_cave_control.py'
       - 'tests/test_worldgen_audit_dispatch.py'
       - '.github/workflows/worldgen-audit-dispatch.yml'
@@ -57,6 +58,10 @@ jobs:
         run: gradle --no-daemon -p tests/fixtures/worldgen/infinity-tectonic-picker clean build -PauditDir="$RUNNER_TEMP/c1-pin-check/server/mods"
       - name: Verify exact C2 JARs and declared server dependency closure (no game)
         run: python scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/c2-pin-check" --alex --pins-only
+      - name: Verify combined C3 dependency closure (no game)
+        run: python scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/c3-pin-check" --tectonic --alex --aquifer-candidate --pins-only
+      - name: Verify Tectonic-only dependency closure (no game)
+        run: python scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/tectonic-only-pin-check" --tectonic-only --pins-only
       - name: Verify exact density overlay against frozen baseline (no game)
         run: python scripts/run_worldgen_density_pilot.py --tools audit-tools --pack-root frozen-pack --density-root density-overlay --work "$RUNNER_TEMP/not-created" --check-only
       - name: Read-only registered workflow diagnostics
