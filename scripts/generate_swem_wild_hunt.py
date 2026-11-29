@@ -13,6 +13,7 @@ from fractions import Fraction
 from pathlib import Path
 from zipfile import ZipFile
 
+CHEST_MODIFIERS = {'bastion', 'bastion_treasure', 'dungeon', 'end_city_treasure', 'nether_bridge', 'pillager_outpost', 'ruined_portal', 'stronghold', 'treasure', 'woodland_mansion'}
 SWEM_SHA1 = "55ba0684e7bd852ba298a666595ac9c9f83977af"
 CHAOS_SHA1 = "73704f38ac368c03716f9cc8f537470d3b352fa2"
 CHANCE = 0.075
@@ -63,9 +64,12 @@ def ids_from_conditions(conditions):
 def native_modifiers(jar):
     reg = read(jar, "data/neoforge/loot_modifiers/global_loot_modifiers.json")
     ids = [x for x in reg["entries"] if x.startswith("swem:")]
-    require(len(ids) == len(set(ids)) == 11, f"Expected eleven unique SWEM modifiers, got {ids}")
+    require(set(ids) == {"swem:grass_drops"} | {"swem:" + name for name in CHEST_MODIFIERS} and len(ids) == 11,
+            f"Unexpected native SWEM modifier inventory: {ids}")
     out = []
     for rid in ids:
+        if rid == "swem:grass_drops":
+            continue  # Preserve farming seed acquisition exactly.
         data = read(jar, path_for(rid, "loot_modifiers"))
         require(data["type"] == "neoforge:add_table", f"Review non-add-table modifier {rid}")
         targets = ids_from_conditions(data["conditions"])
@@ -77,12 +81,12 @@ def native_modifiers(jar):
     return out
 
 def mean_rolls(value):
-    if isinstance(value, int) and value > 0:
-        return Fraction(value)
+    if isinstance(value, (int, float)) and value > 0 and int(value) == value:
+        return Fraction(int(value))
     if isinstance(value, dict) and value.get("type") == "minecraft:uniform":
         lo, hi = value["min"], value["max"]
-        require(isinstance(lo, int) and isinstance(hi, int) and 0 <= lo <= hi, f"Unsupported rolls: {value}")
-        return Fraction(lo + hi, 2)
+        require(int(lo) == lo and int(hi) == hi and 0 <= lo <= hi, f"Unsupported rolls: {value}")
+        return Fraction(int(lo + hi), 2)
     raise ValueError(f"Unsupported rolls: {value}")
 
 def chance(conditions):
@@ -95,21 +99,22 @@ def chance(conditions):
     return product
 
 def weighted_native_entries(table):
-    """Yield expected native item draws (before conditioning on nonempty).
+    """Convert expected independent native item draws to one weighted draw.
 
-    Pools with independent random-chance conditions and ordinary weighted
-    item/empty entries are supported. Conditional entries, quality or
-    context-dependent functions require manual review rather than guessed odds.
+    Pinned SWEM chest tables use one random-chance item per pool and set_count
+    at pool level. The synthetic weighted item/empty case is also supported.
+    Unknown context-dependent combinations fail closed.
     """
+    require(table.get("type", "minecraft:chest") == "minecraft:chest", "Non-chest source")
     require(not table.get("functions"), "Review table-level functions")
     for pool in table["pools"]:
-        require(not pool.get("functions"), "Review pool-level functions")
         require(pool.get("bonus_rolls", 0) == 0, "Review luck-dependent bonus rolls")
         draws = mean_rolls(pool["rolls"]) * chance(pool.get("conditions", []))
         entries = pool["entries"]
         for e in entries:
             require(e["type"] in ("minecraft:item", "minecraft:empty"), f"Review compound native entry: {e}")
-            require(not e.get("conditions") and e.get("quality", 0) == 0, f"Review conditional/luck native entry: {e}")
+            require(e.get("quality", 0) == 0, f"Review luck-dependent entry: {e}")
+            require(len(entries) == 1 or not e.get("conditions"), f"Review competing conditional entries: {e}")
             require(isinstance(e.get("weight", 1), int) and e.get("weight", 1) > 0, f"Invalid weight: {e}")
         total = sum(e.get("weight", 1) for e in entries)
         require(total > 0, "Empty native pool")
@@ -117,36 +122,40 @@ def weighted_native_entries(table):
             if e["type"] == "minecraft:empty":
                 continue
             require(e["name"].startswith("swem:"), f"Refusing to remove non-SWEM injected loot: {e}")
-            # A single item draw must make exactly one nonempty stack. Preserve
-            # native quantities/components, but require a later stack-limit
-            # review for nontrivial native set_count functions.
-            require(all(f.get("function") == "minecraft:set_count" and not f.get("conditions")
-                        for f in e.get("functions", [])), f"Review native function: {e}")
-            for f in e.get("functions", []):
+            p = chance(e.get("conditions", []))
+            functions = e.get("functions", []) + pool.get("functions", [])
+            require(len(functions) <= 1, f"Review multiple native functions: {functions}")
+            for f in functions:
+                require(f.get("function") == "minecraft:set_count" and not f.get("conditions")
+                        and not f.get("add", False), f"Review native function: {f}")
                 count = f["count"]
-                if isinstance(count, int):
+                if isinstance(count, (int, float)):
                     lo = hi = count
                 else:
                     require(count.get("type") == "minecraft:uniform", f"Review count: {count}")
                     lo, hi = count["min"], count["max"]
-                require(isinstance(lo, int) and isinstance(hi, int) and 1 <= lo <= hi <= 64
-                        and not f.get("add", False), f"Review stack bounds: {f}")
+                require(int(lo) == lo and int(hi) == hi and 1 <= lo <= hi <= 64,
+                        f"Review stack bounds: {f}")
             item = copy.deepcopy(e)
-            item.pop("weight", None)
-            item.pop("quality", None)
-            yield item, draws * Fraction(e.get("weight", 1), total)
+            for k in ("weight", "quality", "conditions", "functions"):
+                item.pop(k, None)
+            if functions:
+                # Only confirmed bulk materials retain their original count
+                # distribution. Gear, XP potions and other uncertain stack
+                # limits conservatively award one item so one draw cannot
+                # produce multiple inventory stacks. No change to native tables.
+                material = item["name"].split(":", 1)[1]
+                if material.startswith(("plate_", "rivet_", "leather_")) or material in (
+                    "glistening_melon", "star_worm", "star_worm_goop"
+                ):
+                    item["functions"] = copy.deepcopy(functions)
+            yield item, draws * p * Fraction(e.get("weight", 1), total)
 
-def shared_pool(jar, mods):
-    # Each distinct original source table contributes its native expected item
-    # draws once; duplicates would artificially favor multi-target tables.
-    # Preserve within-source weighted rarity and retain dimension-specific
-    # horse XP potions as opt-in rewards. This is a new across-table mixture.
+def single_draw(table):
     weights = {}
-    for source in sorted({m[3] for m in mods}):
-        table = read(jar, path_for(source, "loot_table"))
-        for item, weight in weighted_native_entries(table):
-            key = json.dumps(item, sort_keys=True, separators=(",", ":"))
-            weights[key] = weights.get(key, Fraction(0)) + weight
+    for item, weight in weighted_native_entries(table):
+        key = json.dumps(item, sort_keys=True, separators=(",", ":"))
+        weights[key] = weights.get(key, Fraction(0)) + weight
     weights = {k: v for k, v in weights.items() if v > 0}
     require(weights, "No eligible SWEM items")
     denominator = math.lcm(*(v.denominator for v in weights.values()))
@@ -158,23 +167,31 @@ def shared_pool(jar, mods):
 
 def overlay(jar):
     mods = native_modifiers(jar)
-    pool = shared_pool(jar, mods)
-    targets = sorted(set().union(*(m[2] for m in mods)))
-    terms = [{"condition": "neoforge:loot_table_id", "loot_table_id": x} for x in targets]
-    out = {path_for(POOL, "loot_table"): pool}
-    # Reuse exactly one existing registered SWEM modifier; turn off the ten
-    # others in place. No global registry replacement or unrelated GLM edits.
-    for n, (rid, data, _, _) in enumerate(mods):
-        if n == 0:
-            replacement = {"type": "neoforge:add_table", "table": POOL,
-                           "conditions": [{"condition": "minecraft:any_of", "terms": terms},
-                                          {"condition": "minecraft:random_chance", "chance": CHANCE}]}
-        else:
-            replacement = copy.deepcopy(data)
-            replacement["conditions"].append({"condition": "minecraft:random_chance", "chance": 0.0})
+    out = {}
+    targets = set()
+    report = []
+    # The ten native modifier target sets are disjoint. Preserve the original
+    # source-specific item rarity and dimensional gear gates; each modifier
+    # now draws from its own normalized one-item pool at the same 7.5% chance.
+    # Ordinary dungeon and both Wild Hunt variants share exactly one pool.
+    for rid, data, chest_ids, source in mods:
+        require(not (targets & chest_ids), f"Overlapping chest targets: {targets & chest_ids}")
+        targets.update(chest_ids)
+        name = rid.split(":", 1)[1]
+        dest_id = POOL if name == "dungeon" else "tmm:chests/swem/" + name
+        native = read(jar, path_for(source, "loot_table"))
+        draw = single_draw(native)
+        out[path_for(dest_id, "loot_table")] = draw
+        replacement = copy.deepcopy(data)
+        replacement["table"] = dest_id
+        replacement["conditions"].append({"condition": "minecraft:random_chance", "chance": CHANCE})
         out[path_for(rid, "loot_modifiers")] = replacement
-    return out, {"native_modifiers": [m[0] for m in mods], "targets": targets,
-                 "native_sources": sorted({m[3] for m in mods}), "entries": len(pool["pools"][0]["entries"])}
+        report.append({"modifier": rid, "source": source, "replacement": dest_id,
+                       "targets": sorted(chest_ids), "entries": len(draw["pools"][0]["entries"]),
+                       "native_expected_stacks": float(sum(w for _, w in weighted_native_entries(native)))})
+    return out, {"native_modifiers": report, "targets": sorted(targets),
+                 "dungeon_entries": len(out[path_for(POOL, "loot_table")]["pools"][0]["entries"]),
+                 "preserved_nonchest_modifier": "swem:grass_drops"}
 
 def enemy(rid, count, **extra):
     return dict(entity=rid, count=count, finalize_spawn=True, **extra)
