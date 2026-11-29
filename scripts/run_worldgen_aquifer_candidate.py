@@ -56,7 +56,17 @@ def verify_pinned_hooks(mods, lithostitched):
                     terms=[s.decode() for s in (b"createFluidPicker",b"computeSubstance",b"globalFluidPicker") if s in data]
                     if terms: hits.append({"class":n,"references":terms})
             if hits: picker[file.name]=hits
-    return {"codec_class":codecs[0],"registration_string_evidence":found,
+    disassembly={}
+    for file,hits in picker.items():
+        for hit in hits:
+            if "globalFluidPicker" not in hit["references"] and "createFluidPicker" not in hit["references"]:
+                continue
+            cls=hit["class"][:-6].replace("/",".")
+            proc=subprocess.run(["javap","-p","-c","-classpath",str(mods/file),cls],
+                                capture_output=True,text=True,timeout=30)
+            if proc.returncode: raise ValueError("javap failed for "+cls)
+            disassembly[cls]=proc.stdout[:18000]
+    return {"fluid_picker_disassembly":disassembly,"codec_class":codecs[0],"registration_string_evidence":found,
             "top_level_fluid_picker_symbol_references":picker,
             "limitations":"Constant-pool evidence only, not proof of registration or mixin application; nested jars not scanned here."}
 
