@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 for name in names:
                     if not name.endswith(".class"): continue
                     b=z.read(name)
-                    if any(x in b for x in (b"getDayTime",b"getDifficulty",b"theappearanceoftheNightmareStalker",b"theappearanceofthe_nightmare_stalker",b"NightmareStalkerSpawn",b"getDayCount")) or "GameRules" in name:
+                    if any(x in b for x in (b"getDayTime",b"getDifficulty",b"theappearanceoftheNightmareStalker",b"theappearanceofthe_nightmare_stalker",b"NightmareStalkerSpawn",b"getDayCount",b"THEAPPEARANCEOFTHENIGHTMARESTALKER",b"getGameTime",b"dayTime",b"m_46468_",b"m_46467_",b"m_7292_",b"m_6106_")) or "GameRules" in name or ("/procedures/" in name and re.search(r"nightmare|day|time|spawn|world|tick|difficulty|slozh|den|noch",name,re.I)) :
                         if not any(x in name for x in ("/procedures/","GameRules","/entity/")): continue
                         cls=name[:-6].replace("/",".")
                         print("CLASS_MATCH",cls)
@@ -53,9 +53,9 @@ with tempfile.TemporaryDirectory() as tmp:
                             out=subprocess.run(["javap","-p","-c","-classpath",str(f),cls],capture_output=True,text=True,timeout=25).stdout
                             lines=out.splitlines()
                             # Context around time, difficulty and gamerule calls; avoid dumping full vendor code.
-                            matches=[i for i,l in enumerate(lines) if re.search(r"getDayTime|getDifficulty|getGameRules|getBoolean|theappearanceofthe|GameRules.register|String .*Spawn|String .*difficulty|String .*day|String .*nightmare",l,re.I)]
+                            matches=[i for i,l in enumerate(lines) if re.search(r"getDayTime|getDifficulty|getGameRules|getBoolean|THEAPPEARANCEOFTHENIGHTMARESTALKER|theappearanceofthe|GameRules.register|String .*Spawn|String .*difficulty|String .*day|String .*nightmare|m_46468_|m_46467_|240000|24000|72000|360000|600000|1200000|2400000|MISSIONARYSPAWN|LIFESTEALERSPAWN|KRAMPUSSPAWN",l,re.I)]
                             keep=set(j for i in matches for j in range(max(0,i-2),min(len(lines),i+9)))
-                            for i in sorted(keep)[:140]: print("ABI",lines[i])
+                            for i in sorted(keep)[:220]: print("ABI",lines[i])
             else:
                 for name in names:
                     if name.endswith("ConfigHandler$Naga.class") or name.endswith("ConfigHandler$SpawnConfig.class"):
