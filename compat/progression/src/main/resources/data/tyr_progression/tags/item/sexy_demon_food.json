@@ -6,7 +6,7 @@
       "required": false
     },
     {
-      "id": "#c:foods/charred",
+      "id": "#tmm:foods/charred",
       "required": false
     }
   ]
