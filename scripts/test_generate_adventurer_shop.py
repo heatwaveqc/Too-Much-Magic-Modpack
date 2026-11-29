@@ -26,10 +26,19 @@ class ShopTest(unittest.TestCase):
                         self.assertGreaterEqual(price, 1)
                         self.assertLessEqual(price, P["max_price"])
                         self.assertTrue(Fraction(75,100) <= efficiency <= Fraction(85,100))
-        self.assertEqual(quote(6400, 1, "BUY", P)[:2], (1,125))
-        self.assertEqual(quote(6400, 1, "SELL", P)[:2], (1,80))
+        self.assertEqual(quote(6400, 1, "BUY", P)[:2], (1,500))
+        self.assertEqual(quote(6400, 1, "SELL", P)[:2], (1,320))
         self.assertIsNone(quote(1, 1, "SELL", P))
         self.assertIsNone(quote(0, 64, "BUY", P))
+
+    def test_new_denomination_and_measured_iron_prices(self):
+        anchor = json.loads((ROOT / "config/ProjectE/custom_emc.json").read_text())
+        coin = next(e["emc"] for e in anchor["entries"] if e["id"] == "tmm:coin")
+        self.assertEqual(coin, 16)
+        self.assertEqual(P["coin_emc"], coin)
+        for emc, price in [(40,3),(62,5),(90,7),(144,11),(126,10),(72,6)]:
+            self.assertEqual(quote(emc,1,"BUY",P)[:2],(1,price))
+        self.assertEqual(quote(1024,1,"BUY",P)[:2],(1,80))
 
     def test_catalogue(self):
         facts = {
@@ -101,7 +110,7 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(by["example:ore_dust"]["status"],"not_ore_block")
         self.assertEqual(by["primalmagick:uranium_ore"]["status"],"quoted")
         self.assertEqual(by["artifacts:eternal_steak"]["category"],"artifacts")
-        self.assertEqual(by["relics:ghostly_mantle"]["price"],20)
+        self.assertEqual(by["relics:ghostly_mantle"]["price"],80)
         self.assertEqual(by["relics:ghostly_mantle"]["dimension"],"nether")
         self.assertEqual(by["artifacts:chorus_totem"]["dimension"],"end")
         self.assertEqual(by["artifacts:warp_drive"]["status"],"acquisition_review")
@@ -135,17 +144,17 @@ class ShopTest(unittest.TestCase):
         validate_gem_variants(rows, True)
         shop, audit = generate({}, {}, P,T,rows)
         tab = next(t for t in shop["tabs"] if t["name"] == "Sell Apotheosis Gems")
-        self.assertEqual(len(tab["entries"]),3)
+        self.assertEqual(len(tab["entries"]),4)
         self.assertTrue(all(e["type"] == "SELL" and isinstance(e["item"],str) for e in tab["entries"]))
         by = {(r["gem_id"],r["purity"]):r for r in audit if "gem_id" in r}
         cheap = by["apotheosis:one","cracked"]
-        self.assertEqual((cheap["count"],cheap["price"]),(2,3))
-        self.assertEqual(by["apotheosis:one","perfect"]["price"],80)
-        self.assertEqual(by["apotheosis:two","perfect"]["price"],160)
+        self.assertEqual((cheap["count"],cheap["price"]),(2,13))
+        self.assertEqual(by["apotheosis:one","perfect"]["price"],320)
+        self.assertEqual(by["apotheosis:two","perfect"]["price"],640)
         self.assertEqual(by["apotheosis:three","flawed"]["status"],"missing_emc")
         self.assertEqual(by["apotheosis:four","normal"]["status"],"codec_mismatch")
-        self.assertEqual(by["apotheosis:five","cracked"]["status"],"no_valid_lot")
-        self.assertEqual(len({e["uuid"] for e in tab["entries"]}),3)
+        self.assertEqual(by["apotheosis:five","cracked"]["status"],"quoted")
+        self.assertEqual(len({e["uuid"] for e in tab["entries"]}),4)
         self.assertEqual((shop,audit),generate({}, {}, P,T,list(reversed(rows))))
         with self.assertRaises(ValueError):
             validate_gem_variants(rows + [rows[0]], True)

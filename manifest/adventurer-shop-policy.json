@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "coin_emc": 64,
+  "coin_emc": 16,
   "target_efficiency_pct": 80,
   "min_efficiency_pct": 75,
   "max_efficiency_pct": 85,
@@ -34,7 +34,7 @@
     "artifacts",
     "reliquified_artifacts"
   ],
-  "notes": "Eligibility tags are reviewed acquisition evidence. Only one ore block per resource, earliest eligible dimension then Deepslate, no raw metal. Source-confirmed relic/artifact mimic stock uses canonical fresh-template EMC policy. Exact provider and gameplay acceptance pending. Thematic relic/artifact merchant gates override alternate natural loot access. Canonical Apotheosis gem sale variants use same-census effective component EMC and verified compressed stack lots, not bare gem items.",
+  "notes": "Eligibility tags are reviewed acquisition evidence. Only one ore block per resource, earliest eligible dimension then Deepslate, no raw metal. Source-confirmed relic/artifact mimic stock uses canonical fresh-template EMC policy. Exact provider and gameplay acceptance pending. Thematic relic/artifact merchant gates override alternate natural loot access. Canonical Apotheosis gem sale variants use same-census effective component EMC and verified compressed stack lots, not bare gem items. Owner decision 2026-11-29: 16 EMC/coin supersedes 64; atomic denomination cutover required.",
   "dimension_labels": {
     "nether": "Visit the Nether",
     "end": "Visit the End",
