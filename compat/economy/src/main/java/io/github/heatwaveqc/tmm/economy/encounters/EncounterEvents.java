@@ -10,6 +10,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -22,7 +24,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class EncounterEvents {
     private static final String REQUIRED = "tmm_economy:encounter_minimum";
     private static final String TIER = "tmm_economy:encounter_tier";
-    private static final double RADIUS_SQ = 128 * 128;
     private static final java.util.List<TagKey<EntityType<?>>> TIERS = java.util.List.of(
         tag("haven"), tag("frontier"), tag("ascent"), tag("summit"), tag("pinnacle"));
     private static final TagKey<EntityType<?>> NATIVE_RATE = tag("native_rate");
@@ -36,18 +37,17 @@ public final class EncounterEvents {
         NeoForge.EVENT_BUS.addListener(EncounterEvents::onEntityTick);
         NeoForge.EVENT_BUS.addListener(EncounterEvents::onPlayerTick);
     }
-    private static boolean real(ServerPlayer p) {
-        return p.isAlive() && !p.isSpectator() && !p.isCreative() && !(p instanceof FakePlayer);
+    /** Match Apotheosis 8.9.0 ApothMobEvents.finalizeMobSpawns exactly:
+     * native nearest-player query, no range cap, no highest/lowest-tier aggregation.
+     * No player context means no ambient managed spawn.
+     */
+    public static int nearbyTier(ServerLevelAccessor level, double x, double y, double z) {
+        Player player = level.getNearestPlayer(x, y, z, -1, false);
+        return player instanceof ServerPlayer p ? ApotheosisEncounterBridge.effectiveTier(p) : -1;
     }
-    public static int lowestNearby(ServerLevel level, double x, double y, double z) {
-        int lowest = -1;
-        for (ServerPlayer p : level.players()) {
-            if (!real(p) || p.distanceToSqr(x, y, z) > RADIUS_SQ) continue;
-            int tier = ApotheosisEncounterBridge.effectiveTier(p);
-            lowest = lowest < 0 ? tier : Math.min(lowest, tier);
-            if (lowest == 0) break;
-        }
-        return lowest;
+    public static void markAmbient(Mob mob, int minimum, int tier) {
+        mob.getPersistentData().putInt(REQUIRED, minimum);
+        mob.getPersistentData().putInt(TIER, tier);
     }
     static int recordedTier(net.minecraft.world.entity.Entity e) {
         return e.getPersistentData().contains(TIER) ? e.getPersistentData().getInt(TIER) : -1;
@@ -62,21 +62,22 @@ public final class EncounterEvents {
     }
     private static double chance(EntityType<?> type) {
         // Native weight overrides already handle Born in Chaos common mobs and Naga.
-        return type.is(NATIVE_RATE) ? 1.0 : 0.5;
+        String namespace = BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace();
+        // Vanilla-equivalent replacement mods keep their own native rates.
+        return type.is(NATIVE_RATE) || namespace.equals("creeperoverhaul") || namespace.equals("endermanoverhaul") ? 1.0 : 0.5;
     }
     private static void onFinalize(FinalizeSpawnEvent event) {
         if (event.getSpawnType() != MobSpawnType.NATURAL || event.isSpawnCancelled()) return;
         Mob mob = event.getEntity();
         if (!managed(mob.getType())) return;
         int minimum = required(mob.getType());
-        int tier = lowestNearby(event.getLevel().getLevel(), event.getX(), event.getY(), event.getZ());
+        int tier = nearbyTier(event.getLevel(), event.getX(), event.getY(), event.getZ());
         if (!EncounterPolicy.allowSpawn(minimum, tier, chance(mob.getType()), mob.getRandom().nextDouble())) {
             event.setSpawnCancelled(true);
             return;
         }
         // Persist only the provenance of newly accepted natural spawns, not deliberate encounters.
-        mob.getPersistentData().putInt(REQUIRED, minimum);
-        mob.getPersistentData().putInt(TIER, tier);
+        markAmbient(mob, minimum, tier);
     }
     private static boolean mayTarget(Mob mob, ServerPlayer target) {
         if (!mob.getPersistentData().contains(REQUIRED)) return true;

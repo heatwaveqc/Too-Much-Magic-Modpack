@@ -13,7 +13,7 @@ public final class BornInChaosTierBridge {
     private BornInChaosTierBridge() {}
     public static long spawnGate(LevelAccessor level, double x, double y, double z, int minimum, long threshold) {
         if (!(level instanceof ServerLevelAccessor access)) return 0L;
-        return EncounterEvents.lowestNearby(access.getLevel(), x, y, z) >= minimum ? threshold : 0L;
+        return EncounterEvents.nearbyTier(access, x, y, z) >= minimum ? threshold : 0L;
     }
     private static boolean stalker(Entity e) {
         return e != null && BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString().equals("born_in_chaos_v1:nightmare_stalker");
@@ -25,7 +25,7 @@ public final class BornInChaosTierBridge {
         if (tier < 0 && first instanceof ServerPlayer p) tier = ApotheosisEncounterBridge.effectiveTier(p);
         if (tier < 0 && second instanceof ServerPlayer p) tier = ApotheosisEncounterBridge.effectiveTier(p);
         if (tier < 0 && level instanceof ServerLevelAccessor access)
-            tier = EncounterEvents.lowestNearby(access.getLevel(), x, y, z);
+            tier = EncounterEvents.nearbyTier(access, x, y, z);
         return EncounterPolicy.combatAge(tier);
     }
 }

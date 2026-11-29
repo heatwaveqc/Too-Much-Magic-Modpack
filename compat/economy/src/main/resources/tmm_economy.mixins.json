@@ -57,7 +57,8 @@
     "BornChaosStalkerTickMixin",
     "BornChaosStalkerHurtMixin",
     "BornChaosStalkerDamageMixin",
-    "BornChaosTerrifyingPresenceMixin"
+    "BornChaosTerrifyingPresenceMixin",
+    "GraveyardHordeEncounterMixin"
   ],
   "injectors": {
     "defaultRequire": 1

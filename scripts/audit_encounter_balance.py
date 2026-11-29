@@ -87,4 +87,45 @@ with zipfile.ZipFile(io.BytesIO(raw)) as z:
     patched["requirements"].remove(["tmm_graduated"])
     assert patched==native, "Native Frontier advancement differs beyond additive graduation criterion"
 print("VERIFIED_FRONTIER_NATIVE_PARITY",pin["download"]["hash"])
+# Exact Graveyard horde and replacement mod checks (no game boot).
+def exact_jar(slug):
+    pin=tomllib.loads((ROOT/f"mods/{slug}.pw.toml").read_text())
+    if "url" in pin["download"]:
+        urls=[pin["download"]["url"]]
+    else:
+        cf=pin["update"]["curseforge"]
+        num=cf["file-id"]
+        filename=urllib.parse.quote(pin["filename"],safe="")
+        urls=[f"https://{host}/files/{num//1000}/{num%1000}/{filename}" for host in ("edge.forgecdn.net","mediafilez.forgecdn.net")]
+    for url in urls:
+        try:
+            data=urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"TMM exact-pin QA/1.0"}),timeout=30).read()
+            if hashlib.new(pin["download"]["hash-format"],data).hexdigest()==pin["download"]["hash"]:
+                print("VERIFIED_EXACT_PIN",slug,pin["download"]["hash"])
+                return data
+        except Exception as exc:
+            print("PIN_FETCH_ERROR",slug,str(exc))
+    raise RuntimeError(f"Could not verify {slug}")
+with tempfile.TemporaryDirectory() as tmp:
+    raw=exact_jar("the-graveyard")
+    f=pathlib.Path(tmp)/"graveyard.jar";f.write_bytes(raw)
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        assert z.testzip() is None
+        print("GRAVEYARD_METADATA",z.read("META-INF/neoforge.mods.toml").decode()[:3000])
+    cls="com.lion.graveyard.entities.horde.GraveyardHordeSpawner"
+    out=subprocess.run(["javap","-p","-c","-s","-classpath",str(f),cls],capture_output=True,text=True,check=True).stdout
+    for l in out.splitlines():
+        if re.search(r"descriptor:|isSpectator:|addFreshEntityWithPassengers:|spawnHordeEntity\(|finalizeSpawn:|Field.*PATROL",l):
+            print("GRAVEYARD_ABI",l.strip())
+    assert out.count("net/minecraft/world/entity/player/Player.isSpectator:()Z")==1
+    assert out.count("net/minecraft/server/level/ServerLevel.addFreshEntityWithPassengers:(Lnet/minecraft/world/entity/Entity;)V")==1
+    assert "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;ZZ)Z" in out
+    assert "(Lnet/minecraft/server/level/ServerLevel;ZZ)I" in out
+    print("VERIFIED_GRAVEYARD_HORDE_ABI")
+for slug, namespace in (("creeper-overhaul","creeperoverhaul"),("enderman-overhaul","endermanoverhaul")):
+    with zipfile.ZipFile(io.BytesIO(exact_jar(slug))) as z:
+        assert z.testzip() is None
+        names=z.namelist()
+        assert any(n.startswith("data/"+namespace+"/") or n.startswith("assets/"+namespace+"/") for n in names), namespace
+        print("VERIFIED_REPLACEMENT_NAMESPACE",namespace)
 print("AUDIT_FINISHED")
