@@ -1,0 +1,87 @@
+# Registry warehouse and agent indexes
+
+Start with [the current installed-build survey](2026-11-29-2fb5d1cf/README.md), then its `inventory.json` and `indexes/manifest.json`. This is a reusable offline/runtime pipeline, not a replacement for native registries. Static definitions, observed runtime records and unknown values remain separate.
+
+## What is preserved
+
+`scripts/registry_index.py build` inventories installed JARs, embedded JARs/datapacks, vanilla when explicitly supplied, installed KubeJS data/scripts, configs and explicitly selected world datapacks. It records exact artifact SHA-256, declared/resolved mod versions, full BUILD-MANIFEST, build SHA, capture UTC and schema version. Unresolved version placeholders remain null rather than guessed from filenames. A version-matched optional runtime capture adds observed values.
+
+SQLite tables:
+
+| Table | Meaning |
+| --- | --- |
+| metadata | Schema, build, capture time and scope |
+| artifacts / mods | Archive hashes and native metadata, including nested container identity |
+| sources / blobs | Source path and evidence kind; deduplicated, zlib-compressed **exact original bytes**, SHA-256 and byte count |
+| entries | Registry/type, exact ID, namespace, source, evidence, canonical full payload and semantic hash |
+| facts | Top-level payload fields as JSON; no field truncation |
+| tags / tag_members | Observed tags separately from static tag definitions and nested/optional members |
+| capabilities | Explicit observed capabilities and clearly marked lexical search leads |
+| class_witnesses | Native Luck-related symbol candidates; not automatic consumer approvals |
+| errors | Resource/metadata parse failures needing review |
+
+Raw capture envelopes and every captured field are retained. Native JSON resources are preserved even when their type is unknown. No source layer is silently selected as effective. Static resource IDs are definitions, not proof of registered objects or enabled datapacks. Missing fields are unknown, never zero/false by default. Default stacks do not enumerate every legal component-bearing stack variant.
+
+Full SQLite/payload indexes stay in the owner's external `registry-artifacts/<date>-<build>/` evidence directory. The repository contains compact, asset-free ID indexes and research summaries. It does not redistribute upstream assets, full code, installed configs or player saves. The current database's size/checksum and access path are documented with the snapshot. Remote agents without local evidence access can consume the compact indexes and reproduce the warehouse from matching artifacts; they cannot treat local-only evidence as a publicly downloadable artifact.
+
+## Commands
+
+Python 3.11+; standard library only. Never starts Minecraft or downloads the roster. Use a fresh database/output path for each capture.
+
+```text
+python scripts/registry_index.py build --minecraft <instance/minecraft> --database <external/survey.sqlite> --vanilla-jar <minecraft-client.jar>
+python scripts/registry_index.py build --minecraft <instance/minecraft> --database <external/runtime.sqlite> --vanilla-jar <minecraft-client.jar> --capture <tmm-registry-capture.json>
+python scripts/registry_index.py export --database <survey.sqlite> --output <empty/full-index-directory>
+python scripts/registry_index.py catalog --database <survey.sqlite> --output <empty/compact-index-directory>
+python scripts/registry_index.py diff --before <previous.sqlite> --after <current.sqlite> --output <comparison.json>
+python scripts/registry_audits.py --database <survey.sqlite> --mods <instance/minecraft/mods> --output <external/audits>
+python scripts/registry_report.py --database <survey.sqlite> --audits <external/audits> --output <compact-report-directory>
+```
+
+`--datapack <directory-or-zip>` can be repeated for explicitly selected world datapacks; no saves are traversed automatically. Enabled/disabled state and pack order require runtime evidence. `registry_audits.py` additionally accepts `--java-bin`, `--vanilla-jar` and `--bytecode-dir` for native disassembly outside Git. Its exact-hash evidence rules are in `scripts/registry-audit-rules.json`: an artifact update invalidates prior approvals rather than reusing stale conclusions.
+
+Existing JSON food/runtime survey exports can be adapted without losing their envelopes:
+
+```text
+python scripts/registry_index.py import-legacy --capture <existing.json-or-json.gz> --metadata <metadata.json> --database <historical.sqlite>
+```
+
+Metadata must explicitly supply `build_sha` and `captured_utc`; include provenance and known limitations. This creates a **separate historical warehouse**. Legacy booleans/tags do not become full components, native tiers or current-build observations. The new capture importer rejects a wrong build/schema. Reports from two collection times remain separate.
+
+## Locate and query
+
+Compact `indexes/namespace/<namespace>/NNNN.json` and `indexes/capability/<capability>/NNNN.json` list exact IDs, registry/type and evidence kind. Shards are sorted and listed with checksums in the manifest. Full `export` shards contain payloads/source references, bounded by 128 rows and 256 KiB by default; an oversized payload stays in SQLite with an explicit lookup marker. Catalog shards contain at most 1,024 rows. For one registry ID, use the database rather than reading every shard:
+
+```sql
+SELECT e.registry_id,e.evidence,s.artifact,s.path,e.payload_json
+FROM entries e JOIN sources s ON e.source=s.id
+WHERE e.registry='item' AND e.registry_id='aquaculture:gold_fishing_rod';
+
+SELECT e.registry_id,f.field,f.value_json FROM entries e JOIN facts f ON f.entry=e.id
+WHERE e.evidence='runtime' AND f.field IN ('default_components','durability','tier','armor_material','attributes','food');
+
+SELECT e.registry_id,s.artifact,s.path FROM entries e JOIN sources s ON s.id=e.source
+WHERE e.registry='loot_table' AND e.payload_json LIKE '%"quality":%';
+```
+
+Decode a raw source with `zlib.decompress(blob)` and verify its SHA-256. `json_extract(payload_json, '$.field')` supports deeper queries on normal SQLite builds. A lack of query rows can mean missing capture coverage, not absence of a capability.
+
+Diffs compare semantic JSON, ignoring whitespace/key order, and report added/removed/changed definitions independently by evidence kind, registry, ID and source resource path. Duplicate layers are retained as a multiset of hashes. Archive filenames/version changes alone do not create recipe changes. Static diffs are not effective registry diffs; compare like-for-like complete runtime captures before claiming registered entries were removed.
+
+## Optional capture in an existing authorized world
+
+Reuse the QA suite's opt-in/build-copy conventions with `scripts/qa-surveys/prepare_registry_capture.py --minecraft <instance/minecraft>`. It refuses existing helper/config overwrites and writes a hash-guarded cleanup receipt. It stages a server-only observer, never launches the client or runs commands. As OP, run vanilla `/reload`, then `/tmm_registry_capture`. Collect `kubejs/export/tmm-registry-capture.json`; inspect **errors, registry coverage and per-field unknown statuses**. Codec/getter interoperability is unaccepted until a real capture succeeds.
+
+The helper enumerates built-in and dynamic registry IDs/tags; attempts complete default component serialization, names, durability, armor material, tiers/repair ingredients, equipment slots, food, attributes, enchantments, entities, fluids, damage types, structures, effective recipes and reloadable loot tables. It also captures selected loot resource JSON separately from generated/effective tables. Unsupported native/custom getters are explicit unknowns. Full serialization may stall the client briefly; use a test world, not a busy multiplayer server.
+
+After collection run the preparer with `--cleanup`, then `/reload` to unload the in-memory command. Cleanup removes only the staged files when their hashes match the receipt; it retains the export. Do not put enabled helpers in releases.
+
+## Validation
+
+```text
+python -m unittest discover -s tests -p test_registry_index.py -v
+python -m py_compile scripts/registry_index.py scripts/registry_audits.py scripts/registry_report.py scripts/qa-surveys/prepare_registry_capture.py
+node --check scripts/qa-surveys/server_scripts/tmm_registry_capture.js
+```
+
+Tests cover lossless bytes, source-layer preservation, nested archive provenance, tag relationships, wrong-build rejection, unknown retention, deterministic bounded shards and semantic build differences. QA A evidence does not claim gameplay acceptance. See [QA hub](../qa/README.md).
