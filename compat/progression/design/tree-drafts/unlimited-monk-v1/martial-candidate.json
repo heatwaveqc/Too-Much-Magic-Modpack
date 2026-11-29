@@ -629,6 +629,23 @@
       ],
       "xp": 0,
       "points": 0
+    },
+    {
+      "id": "tyr_progression:unlimited/elixir_rite",
+      "title": "Golden Nectar",
+      "notify_progress": true,
+      "after": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "criteria": [
+        {
+          "event": "food_consumed",
+          "target": "minecraft:enchanted_golden_apple",
+          "count": 1
+        }
+      ],
+      "xp": 0,
+      "points": 0
     }
   ],
   "skills": [
@@ -2860,6 +2877,375 @@
           "operation": "add_value",
           "per_rank": 5.0216666666666665,
           "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/boundless_reservoir",
+      "title": "Boundless Reservoir",
+      "lane": "Magical Cultivation",
+      "phase": "unlimited",
+      "description": "Expand supported personal capacity while unarmored: additional Ars and Iron +400 mana each, Psi +20,000; Mahou and Roots add up to another 100% of native capacity within provider limits.",
+      "max_rank": 40,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/inner_reservoir"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
+          "operation": "add_value",
+          "unarmored": true,
+          "per_rank": 10
+        },
+        {
+          "type": "attribute",
+          "attribute": "irons_spellbooks:max_mana",
+          "operation": "add_value",
+          "unarmored": true,
+          "per_rank": 10
+        },
+        {
+          "type": "attribute",
+          "attribute": "psi:total_psi",
+          "operation": "add_value",
+          "unarmored": true,
+          "per_rank": 500
+        },
+        {
+          "type": "magic_resource_capacity",
+          "target": "mahoutsukai:personal_mana",
+          "unarmored": true,
+          "per_rank": 0.025
+        },
+        {
+          "type": "magic_resource_capacity",
+          "target": "rootsclassic:terra",
+          "unarmored": true,
+          "per_rank": 0.025
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/eternal_wellspring",
+      "title": "Eternal Wellspring",
+      "lane": "Magical Cultivation",
+      "phase": "unlimited",
+      "description": "Improve supported native recovery while unarmored: additional Ars +10, Iron +4, Psi +100 and Aureal +10 in provider units; Mahou and Roots add another 100% native positive recovery within existing limits.",
+      "max_rank": 40,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/inner_wellspring"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
+          "operation": "add_value",
+          "unarmored": true,
+          "per_rank": 0.25
+        },
+        {
+          "type": "attribute",
+          "attribute": "irons_spellbooks:mana_regen",
+          "operation": "add_value",
+          "unarmored": true,
+          "per_rank": 0.1
+        },
+        {
+          "type": "attribute",
+          "attribute": "psi:regen",
+          "operation": "add_value",
+          "unarmored": true,
+          "per_rank": 2.5
+        },
+        {
+          "type": "attribute",
+          "attribute": "forbidden_arcanus:generic.aureal_regeneration",
+          "operation": "add_value",
+          "unarmored": true,
+          "per_rank": 0.25
+        },
+        {
+          "type": "magic_resource_recovery",
+          "target": "mahoutsukai:personal_mana",
+          "unarmored": true,
+          "per_rank": 0.025
+        },
+        {
+          "type": "magic_resource_recovery",
+          "target": "rootsclassic:terra",
+          "unarmored": true,
+          "per_rank": 0.025
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/perfect_efficiency",
+      "title": "Perfect Efficiency",
+      "lane": "Magical Cultivation",
+      "phase": "unlimited",
+      "description": "Improve the supported Goety and Neo Vitae cost attributes by another 60 percentage points at mastery, reaching nominal 90% combined with Classic. Native cost floors and provider-specific limits apply; does not make paid spells free.",
+      "max_rank": 20,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/inner_thrift"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "goety:soul_discount",
+          "operation": "add_value",
+          "unarmored": true,
+          "per_rank": 0.03
+        },
+        {
+          "type": "attribute",
+          "attribute": "neovitae:sigil_cost_reduction",
+          "operation": "add_value",
+          "unarmored": true,
+          "per_rank": 3
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/transcendent_potency",
+      "title": "Transcendent Potency",
+      "lane": "Magical Cultivation",
+      "phase": "unlimited",
+      "description": "Improve native personal spell potency while unarmored: additional Ars +20 spell damage, Iron +2 spell power, Goety +200 native potency units. Native spell scaling and limits apply; no universal magic damage multiplier.",
+      "max_rank": 40,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/inner_potency"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "ars_nouveau:ars_nouveau.perk.spell_damage",
+          "operation": "add_value",
+          "unarmored": true,
+          "per_rank": 0.5
+        },
+        {
+          "type": "attribute",
+          "attribute": "irons_spellbooks:spell_power",
+          "operation": "add_value",
+          "unarmored": true,
+          "per_rank": 0.05
+        },
+        {
+          "type": "attribute",
+          "attribute": "goety:spell_potency",
+          "operation": "add_value",
+          "unarmored": true,
+          "per_rank": 5
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/arcane_mastery",
+      "title": "Arcane Mastery",
+      "lane": "Magical Cultivation",
+      "phase": "unlimited",
+      "description": "Improve supported native casting and cooldown modifiers by 0.005 per rank, reaching a nominal combined 0.25 with Classic Attunement. Actual time changes use the owning provider formula and positive duration floor.",
+      "max_rank": 45,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/arcane_attunement"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "per_rank": 0.005,
+          "operation": "add_value",
+          "unarmored": true
+        },
+        {
+          "type": "attribute",
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "per_rank": 0.005,
+          "operation": "add_value",
+          "unarmored": true
+        },
+        {
+          "type": "attribute",
+          "attribute": "goety:casting_speed",
+          "per_rank": 0.005,
+          "operation": "add_value",
+          "unarmored": true
+        },
+        {
+          "type": "attribute",
+          "attribute": "goety:cooldown_discount",
+          "per_rank": 0.005,
+          "operation": "add_value",
+          "unarmored": true
+        },
+        {
+          "type": "attribute",
+          "attribute": "ars_conflux:cast_time_reduction",
+          "per_rank": 0.005,
+          "operation": "add_value",
+          "unarmored": true
+        },
+        {
+          "type": "attribute",
+          "attribute": "ars_conflux:cooldown_reduction",
+          "per_rank": 0.005,
+          "operation": "add_value",
+          "unarmored": true
+        },
+        {
+          "type": "magic_cooldown_reduction",
+          "target": "primalmagick:spell",
+          "per_rank": 0.005,
+          "unarmored": true
+        },
+        {
+          "type": "magic_cooldown_reduction",
+          "target": "scriptor:personal_spell",
+          "per_rank": 0.005,
+          "unarmored": true
+        },
+        {
+          "type": "magic_cooldown_reduction",
+          "target": "scriptor:artifact_spell",
+          "per_rank": 0.005,
+          "unarmored": true
+        },
+        {
+          "type": "magic_cast_time_reduction",
+          "target": "voidscape:spell_tome",
+          "per_rank": 0.005,
+          "unarmored": true
+        },
+        {
+          "type": "magic_cooldown_reduction",
+          "target": "voidscape:spell_tome",
+          "per_rank": 0.005,
+          "unarmored": true
+        },
+        {
+          "type": "magic_cooldown_reduction",
+          "target": "hexcasting:packaged_hex",
+          "per_rank": 0.005,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/meditative_elixir",
+      "title": "Meditative Elixir",
+      "lane": "Magical Cultivation",
+      "phase": "unlimited",
+      "description": "Extend newly applied finite beneficial potion effects by two percentage points per rank, up to 20%, while unarmored. Does not restore effects blocked by a bound Elixir of Life.",
+      "max_rank": 10,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/inner_wellspring"
+      ],
+      "effects": [
+        {
+          "type": "beneficial_duration_bonus",
+          "target": "*",
+          "per_rank": 0.02,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/enlightenment",
+      "title": "Enlightenment",
+      "lane": "Spiritual Journey",
+      "phase": "unlimited",
+      "description": "Reduce the growth factor used for future ordinary MXP awards by 0.001 per rank. At default 1.020, mastery reaches 1.002; fixed awards and previously earned XP are unchanged. Original 100–950 invested-rank schedule retained, but Classic graduation is mandatory.",
+      "max_rank": 18,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "xp_growth_reduction",
+          "per_rank": 0.001,
+          "params": {
+            "xp_system": "tyr_progression:mxp"
+          }
+        }
+      ],
+      "rank_invested_requirements": [
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/elixir_of_life",
+      "title": "Elixir of Life",
+      "lane": "Spiritual Journey",
+      "phase": "unlimited",
+      "description": "After earning the Golden Nectar rite, the first approved beverage you genuinely consume becomes your personal Elixir. Each verified serving grants 10 fixed MXP, +6 saturation and the configured regeneration and absorption buffs. Binding restricts other ordinary saturation and tagged beneficial effects; protected effects remain. Persists until Path reset.",
+      "max_rank": 1,
+      "base_cost": 0,
+      "auto_achievements": [
+        "tyr_progression:unlimited/elixir_rite"
+      ],
+      "effects": [
+        {
+          "type": "personal_elixir",
+          "target": "#tyr_progression:elixir_candidates",
+          "params": {
+            "fixed_mxp": 10,
+            "saturation": 6,
+            "effects": "minecraft:regeneration,1,100;minecraft:absorption,0,2400",
+            "restricted_effects": "#tyr_progression:elixir_restricted_effects",
+            "protected_effects": "#tyr_progression:elixir_protected_effects",
+            "reset_on_path_reset": true,
+            "stack_meditative": false
+          }
         }
       ]
     }
