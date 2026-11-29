@@ -1,0 +1,29 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+version = '0.1.0-dev'
+base { archivesName = 'tmm_cave_picker_audit' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = '21.1.265'
+    mods { tmm_cave_picker_audit { sourceSet sourceSets.main } }
+    unitTest { enable(); testedMod = mods.tmm_cave_picker_audit }
+}
+repositories { mavenCentral() }
+def auditDir = providers.gradleProperty('auditDir')
+dependencies {
+    if (auditDir.isPresent()) {
+        testRuntimeOnly files("${auditDir.get()}/tectonic-3.0.28-neoforge-21.1.jar",
+            "${auditDir.get()}/lithostitched-1.8.1-neoforge-21.1.jar",
+            "${auditDir.get()}/infinity_cave-0.7-NeoForge-1.21.1.jar")
+    }
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    doFirst { if (!auditDir.isPresent()) throw new GradleException('Exact pinned auditDir required for native test') }
+    maxHeapSize = '2g'
+    testLogging { events 'passed','failed','skipped'; showStandardStreams = true; exceptionFormat = 'full' }
+}

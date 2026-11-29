@@ -9,6 +9,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from run_worldgen_cave_control import decode,section_counts,surface_heights,dependency_closure,C1_PINS,TECTONIC,LITHOSTITCHED,embedded_metadata
 
 class CaveControlTests(unittest.TestCase):
+    def test_aquifer_screen_rejects_flooding_and_missing_hook(self):
+        from run_worldgen_aquifer_candidate import assess_candidate
+        s={"complete":True,"blocks_by_y":{-128:{"bedrock":65536},-88:{"air":238780,"lava":1435}}}
+        level={"WorldGenSettings":{"dimensions":{"minecraft:overworld":{"generator":{"settings":"infinity_cave:overworld"}}}}}
+        self.assertTrue(assess_candidate(s,level,"TMM_CAVE_PICKER_RESTORED")["screen_pass"])
+        self.assertFalse(assess_candidate(s,level,"")["screen_pass"])
+        s["blocks_by_y"][-88]={"air":26,"lava":270202}
+        self.assertFalse(assess_candidate(s,level,"TMM_CAVE_PICKER_RESTORED")["screen_pass"])
     def test_c1_dependency_closure(self):
         def meta(mod_id, deps=()):
             return {"mods":[{"modId":mod_id}],"dependencies":{mod_id:list(deps)}}
