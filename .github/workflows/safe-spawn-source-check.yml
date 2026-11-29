@@ -67,3 +67,13 @@ jobs:
       - name: Sample native mod-loaded worldgen registries (NO SERVER BOOT)
         working-directory: compat/worldgen
         run: gradle --no-daemon test -PtectonicAuditDir="$RUNNER_TEMP/tectonic-audit"
+
+      - name: Fetch exact Infinity Cave test-only pin
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/tectonic-audit"
+          curl --fail --location --retry 2 --max-time 90 https://cdn.modrinth.com/data/DEq97NAA/versions/6XJT5mi4/infinity_cave-0.7-NeoForge-1.21.1.jar -o infinity_cave-0.7-NeoForge-1.21.1.jar
+          echo 'e96cb77cf8fb3ff1fa6af7bd08a57e5cad017be3917b91b3ecec781d5886f7c137d84a3e4f3bb90d2d7500e9ff2d678663dea3060fa803e024a439a26a4125a3  infinity_cave-0.7-NeoForge-1.21.1.jar' | sha512sum -c
+      - name: Verify production compatibility mixin with exact providers (NO SERVER BOOT)
+        working-directory: compat/worldgen
+        run: gradle --no-daemon test -PtectonicAuditDir="$RUNNER_TEMP/tectonic-audit" -PcavePickerAudit
