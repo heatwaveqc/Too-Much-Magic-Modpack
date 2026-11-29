@@ -160,4 +160,38 @@ with tempfile.TemporaryDirectory() as tmp:
                         if re.match(r"^  (public|private|protected|static).*\(.*\).*[;]$",lines[j]):
                             keep.update(range(j,min(j+3,len(lines))));break
                 for i in sorted(keep)[:240]: print("ENCOUNTER_ABI",lines[i].strip())
+# Verify precisely which infection paths attach the Pathogen to the host.
+with tempfile.TemporaryDirectory() as tmp:
+    raw=exact_jar("creature-feature")
+    f=pathlib.Path(tmp)/"creature-feature.jar"; f.write_bytes(raw)
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        classes=[n for n in z.namelist() if n.endswith(("LivingEntityGoopMixin.class","MonsterEntityMixin.class"))]
+        assert len(classes)==2,classes
+        for name in classes:
+            cls=name[:-6].replace("/",".")
+            out=subprocess.run(["javap","-p","-c","-s","-classpath",str(f),cls],capture_output=True,text=True,check=True).stdout
+            print("PATHOGEN_CLASS",cls)
+            if "MonsterEntityMixin" in cls:
+                print(out)
+            else:
+                lines=out.splitlines()
+                for i,l in enumerate(lines):
+                    if re.search(r"^  (public|private|protected|static).*[(].*[)].*;$",l):
+                        end=next((j for j in range(i+1,len(lines)) if re.search(r"^  (public|private|protected|static).*[(].*[)].*;$",lines[j])),len(lines))
+                        block=lines[i:end]
+                        if any(re.search(r"Bacterial|PATHOGEN|Bacterial|bacterial|Pathogenesis|setDelay|getDelay",t) for t in block):
+                            print("\n".join(block[:280]))
+# Assert provisional ambient tier tags only use actual pinned biome-spawn IDs.
+with zipfile.ZipFile(io.BytesIO(raw)) as z:
+    natural=set()
+    for n in z.namelist():
+        if "/biome_modifier/" in n and n.endswith(".json"):
+            j=json.loads(z.read(n))
+            if j.get("type")=="neoforge:add_spawns": natural.add(j["spawners"]["type"])
+    for tier in ("frontier","ascent"):
+        j=json.loads((ROOT/f"compat/economy/src/main/resources/data/tmm/tags/entity_type/encounters/{tier}.json").read_text())
+        ids={v["id"] if isinstance(v,dict) else v for v in j["values"]}
+        selected={v for v in ids if v.startswith("creaturefeature:")}
+        assert selected<=natural, selected-natural
+        print("VERIFIED_CF_TIER_TAG",tier,sorted(selected))
 print("AUDIT_FINISHED")

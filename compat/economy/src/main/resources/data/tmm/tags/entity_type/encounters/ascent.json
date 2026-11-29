@@ -80,6 +80,30 @@
     {
       "id": "mowziesmobs:naga",
       "required": false
+    },
+    {
+      "id": "creaturefeature:beauty",
+      "required": false
+    },
+    {
+      "id": "creaturefeature:minds",
+      "required": false
+    },
+    {
+      "id": "creaturefeature:sinister",
+      "required": false
+    },
+    {
+      "id": "creaturefeature:detritus",
+      "required": false
+    },
+    {
+      "id": "creaturefeature:coat_of_arms",
+      "required": false
+    },
+    {
+      "id": "creaturefeature:trichael",
+      "required": false
     }
   ]
 }
