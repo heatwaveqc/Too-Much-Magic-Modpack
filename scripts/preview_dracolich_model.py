@@ -29,11 +29,10 @@ def translation(p):
 
 
 def rotation(r):
-    # Bedrock/GeckoLib bind convention, expressed in Bedrock model space.
-    # GeckoLib 4.9.3 mirrors X and negates the X/Y angles before applying
-    # Z, Y, X, which in model space is Rz(-z) Ry(y) Rx(-x). The earlier
-    # Rz(z) Ry(y) Rx(x) preview hid mirrored ribs/spines/wings that only
-    # appeared in-game. See scripts/fix_dracolich_mesh_geckolib.py.
+    # GeckoLib/Bedrock convention in model space: Rz(-z) Ry(y) Rx(-x).
+    # Applies to cube and bone rest rotations alike; the old Rz(z)Ry(y)Rx(x)
+    # preview hid mirrored bars and mis-posed legs. Previews show bind pose only:
+    # native animations (idle, walk) are what put the feet on the ground.
     x,y,z = np.radians(r); x,z = -x,-z
     rx = np.array([[1,0,0],[0,np.cos(x),-np.sin(x)],[0,np.sin(x),np.cos(x)]])
     ry = np.array([[np.cos(y),0,np.sin(y)],[0,1,0],[-np.sin(y),0,np.cos(y)]])
