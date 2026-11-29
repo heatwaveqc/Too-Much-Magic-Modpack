@@ -35,3 +35,38 @@ Remaining martial provisional allocation 96 points if 220 target retained; no fi
 - [Mahou Atlas](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/test/full-integration/docs/mod-capabilities/mods/mahou-tsukai.md), native 1.36.31; [1.21 upstream attribute declarations](https://github.com/Shadows-of-Fire/Apothic-Attributes/blob/1.21/src/main/java/dev/shadowsoffire/apothic_attributes/api/ALObjects.java) corroborate registry names/base, not a substitute for exact JAR.
 - PathJson max 100 ranks, rank_values support stunning_strike; ProgressionMath requires actual milestones for purchases; FlyingKick selects largest radius; StunningStrike selects strongest duration, max 60 ticks; NativeLootBonuses sums contributions and uses highest max_total. EffectRuntime generic attribute resolution and native melee clamp inspected at 6a7d7c6806974a1e01d9a7f97e037bc8e777c580.
 - A structural validation: 65 unique authored nodes; 55 unchanged Classic nodes; 28 Classic paid skills / 125 points; ten new paid nodes / 124 points; all 10 graduation-gated one-point ranks. Original mastery gate preserved, no full build. Candidate lives under design, not auto-loaded, so ordinary CI does not by itself prove this fixture parses. Require exact engine parser test of candidate and real gate negative/positive, verify native attribute IDs and caps, no leaking weapon/arrow/spell benefit, no duplicate stun/kick, Looting scope, save/respec and UI phase inspector on authorized candidate. Do not modify ClassicCandidateTest's fixed 125-point assertion against Classic-only draft.
+
+
+## Second implementation pass — 2026-11-28
+
+Same PR and non-shipping JSON. **333 provisional one-point Unlimited ranks in 23 skills; 542 remain.** Original 65 nodes and every existing gate/field preserved byte-for-byte structurally; new nodes appended only. Filename martial-candidate.json retained for existing links, now multi-discipline. No live config update. First checkpoint exact 2bbd7d8 all four quick checks PASS; this did not load the candidate.
+
+### Adamantine Palm (40-rank conventional baseline candidate)
+Native attack_damage +6.603058375/rank, +264.122335 at mastery. Native base 1 + contribution + Classic Iron Palm's 19 incoming flat damage = nominal 284.122335 full-charge noncritical, before other effects. Native attribute applies before vanilla charge and Apothic crit on the native portion; Classic's 19 uses existing event hook and does not necessarily share multipliers. This avoids pushing the legacy melee_bonus path higher toward its 1M clamp. It does NOT solve Morgan equivalence: endpoint and rank count provisional, replace this same skill's schedule before live release if evidence supports larger value. Native effective attack attribute limit, event ordering, offhand/spell exposure and Classic flat bonus clamp still require QA. No duplicate damage skill.
+
+### Tempering the Body (169 provisional ranks)
+
+| Skill | Ranks | Endpoint including Classic where appropriate |
+|---|---:|---|
+| Diamond Body | 40 | 1238.360620875 armor raw |
+| Adamantine Bones | 9 | 30 toughness; default Apothic 60% bypass resistance ceiling |
+| Invulnerability | 2 | 20 virtual Protection points, not immunity |
+| Boundless Vitality | 40 | 1103.59704 HP raw |
+| Unmovable Mountain | 6 | 100% knockback resistance |
+| Immortal Flesh | 12 | 8 nominal HP/s before healing received |
+| Inner Harmony | 20 | 3.1625x healing received |
+| Blast Ward | 10 | 57.75% native explosion tag stage reduction |
+| Spellward | 10 | 58.2395% exact minecraft:magic stage reduction |
+| Alchemical Ward | 10 | 58.2395% exact minecraft:indirect_magic stage reduction |
+| Withering Ward | 5 | 50% exact minecraft:wither stage reduction |
+| Dragonbreath Ward | 5 | 50% exact minecraft:dragon_breath stage reduction |
+
+Source: R2 Atlas raw independent armor/HP/healing witnesses and default mitigation formula. Toughness raw witness 211.2642 is not selected: bypass resistance caps at toughness 30 in default ALCombatRules. Raw knockback witness 10.695 exceeds functional 1.0; no filler. Armor and HP endpoints are raw not runtime guarantees; loaded AttributeFix caps unresolved, verify before actual integration. Health change on load/armor/Path switch must not duplicate free healing; coordinate #846/#853. Regeneration endpoint 8 HP/s and exact wither/breath wards 50% are explicit balance proposals, not measured equipment maxima. Broad native magic witness reused as narrow exact-type ward target, not a claim of equivalent coverage. Existing damage_multiplier applies before later mitigation, so multiplicative composition; no catch-all damage multiplier or void immunity. All defense effects require no armor but do not require an empty hand, consistent with Classic. No new fire/fall perks.
+
+### Revised engineering/decision queue
+- Perfect Evasion: no node in this candidate. Classic already grants 30% direct dodge vs independently optimized R2 .2875. Additional evasion requires an explicit above-equipment goal; no redundant ranks or second independent Apothic dodge roll.
+- Invulnerability: VirtualProtectionMixin caps earned virtual EPF at 20 even with Apotheosis installed. Classic provides 16; two useful +2 ranks staged. Actual native Apothic cap 34 unpierced; raw witness 48 potentially useful against pierce. Need provider-aware extension in shared engine with fallback 20 in vanilla, bypass tests and precise source/version check; then expand this same skill rather than create another. Do not claim 85% from current 20 points.
+- Perfect Metabolism: existing hunger_efficiency only reduces exhaustion; status_pulse would introduce potion effects and is not the desired intrinsic saturation grant. Need generic configurable periodic saturation restoration respecting food/diet, Feign Death and lifecycle, no passive status icon. Do not code an approximation in Path data.
+- Flowing Counter: recommend a counter following a verified successful direct-melee dodge against an eligible hostile in reach and line of sight, using native physical player-attributed attack, separate configurable short recovery, no recursive counter/area cascade, no extra keybind. On-hit reflection is rejected as Thorns-like. Exact proc/cooldown/rank effect requires owner design; shared engine handler separate. No existing anonymous magic counter substituted.
+- Morgan: native 1.36.31 exact packwiz pin and Atlas reconfirmed; no tracked effective Mahou/AttributeFix configuration. Attempt to retrieve pinned JAR for independent tier-list check failed, no verified maximum loaded innate cap. Obtain actual server config or exact binary evidence; native safety cap not an attainable TMM benchmark. Ordinary damage candidate above is not a final Morgan target. Native charged attack and crit pipeline must be validated before live.
+- Budget: provisional martial 164, body 169, total 333 /875. 542 unallocated; do not fill with ineffective ranks or assume 220/225 lane targets fixed. Separate capstone 1. Next Lightness/Earthly and magic after these decisions; reconcile #836. No new live mechanics or build.

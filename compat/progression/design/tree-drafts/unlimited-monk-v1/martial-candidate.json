@@ -2181,6 +2181,309 @@
           "unarmored": true
         }
       ]
+    },
+    {
+      "id": "tyr_progression:unlimited/adamantine_palm",
+      "title": "Adamantine Palm",
+      "lane": "Martial Arts",
+      "phase": "unlimited",
+      "description": "Provisional conventional-weapon benchmark only: add native unarmed attack damage while unarmored, reaching approximately 284.122335 nominal combined full-charge noncritical damage with mastered Iron Palm before other effects and mitigation. Morgan-scale endpoint pending.",
+      "max_rank": 40,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/iron_palm"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "add_value",
+          "per_rank": 6.603058375000001,
+          "empty_hand": true,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/diamond_body",
+      "title": "Diamond Body",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Build natural armor beyond Classic's 20 points, adding 30.459015521875 per rank. The configured total approaches 1238.360620875 before other modifiers; effective attribute limits and native armor formulas apply.",
+      "max_rank": 40,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/natural_armor"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:generic.armor",
+          "operation": "add_value",
+          "per_rank": 30.459015521875,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/adamantine_bones",
+      "title": "Adamantine Bones",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Add two toughness per rank, reaching 30 with mastered Classic. Under default Apothic combat rules this reaches 60% resistance to armor bypass; no additional ranks are reserved for toughness beyond that functional threshold.",
+      "max_rank": 9,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/natural_toughness"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:generic.armor_toughness",
+          "operation": "add_value",
+          "per_rank": 2,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/invulnerability",
+      "title": "Invulnerability",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Add two virtual Protection points per rank, reaching 20 with mastered Classic. This is protection, not immunity; current engine contribution cap and native combat rules apply.",
+      "max_rank": 2,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/protection"
+      ],
+      "effects": [
+        {
+          "type": "virtual_protection",
+          "per_rank": 2,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/boundless_vitality",
+      "title": "Boundless Vitality",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Add 26.589926 maximum health per rank, reaching 1103.59704 maximum health with Classic and a native 20 HP base, before other modifiers and effective attribute limits.",
+      "max_rank": 40,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/vitality"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:generic.max_health",
+          "operation": "add_value",
+          "per_rank": 26.589926000000002,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/unmovable_mountain",
+      "title": "Unmovable Mountain",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Add ten percentage points of knockback resistance per rank, reaching a configured 100% with mastered Rooted Body. Native knockback mechanics and bypasses still apply.",
+      "max_rank": 6,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/rooted_body"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:generic.knockback_resistance",
+          "operation": "add_value",
+          "per_rank": 0.1,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/immortal_flesh",
+      "title": "Immortal Flesh",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Add 0.6 health per second per rank, reaching a nominal eight health per second with Classic Regeneration before healing received and native modifiers. Paused during Feign Death.",
+      "max_rank": 12,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/regeneration"
+      ],
+      "effects": [
+        {
+          "type": "delayed_regeneration",
+          "per_rank": 0.6,
+          "unarmored": true,
+          "params": {
+            "interval_ticks": 20,
+            "after_damage_ticks": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/inner_harmony",
+      "title": "Inner Harmony",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Add 10.8125 percentage points of native healing received per rank, reaching a 3.1625x multiplier from a 1x base before other modifiers.",
+      "max_rank": 20,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "apothic_attributes:healing_received",
+          "operation": "add_value",
+          "per_rank": 0.108125,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/blast_ward",
+      "title": "Blast Ward",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Reduce damage in the native explosion tag by 5.775 percentage points per rank, up to 57.75% of the incoming stage before other mitigation.",
+      "max_rank": 10,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "damage_multiplier",
+          "damage_tag": "#minecraft:is_explosion",
+          "per_rank": 0.05775,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/spellward",
+      "title": "Spellward",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Reduce the exact vanilla magic damage type by 5.82395 percentage points per rank, up to 58.2395%; does not cover every mod spell or indirect magic.",
+      "max_rank": 10,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "damage_multiplier",
+          "damage_tag": "minecraft:magic",
+          "per_rank": 0.0582395,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/alchemical_ward",
+      "title": "Alchemical Ward",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Reduce the exact vanilla indirect_magic damage type by 5.82395 percentage points per rank, up to 58.2395%; separate from direct magic.",
+      "max_rank": 10,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "damage_multiplier",
+          "damage_tag": "minecraft:indirect_magic",
+          "per_rank": 0.0582395,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/withering_ward",
+      "title": "Withering Ward",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Reduce the exact vanilla wither damage type by ten percentage points per rank, up to 50%; does not grant status immunity.",
+      "max_rank": 5,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "damage_multiplier",
+          "damage_tag": "minecraft:wither",
+          "per_rank": 0.1,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/dragonbreath_ward",
+      "title": "Dragonbreath Ward",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Reduce the exact vanilla dragon_breath damage type by ten percentage points per rank, up to 50%; no general dragon or magic immunity.",
+      "max_rank": 5,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "damage_multiplier",
+          "damage_tag": "minecraft:dragon_breath",
+          "per_rank": 0.1,
+          "unarmored": true
+        }
+      ]
     }
   ],
   "harvest_generation": [
