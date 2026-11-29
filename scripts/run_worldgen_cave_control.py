@@ -109,10 +109,11 @@ def stage_c1_pins(mods, download, pins=C1_PINS):
             raise ValueError("exact pin mismatch: " + name)
         read_native_metadata(mods/name)
 
-def surface_heights(data):
+def surface_heights(data,min_y=-128,max_y=319):
     # WORLD_SURFACE stores first air above highest non-air, relative to min_y.
-    values=decode(list(range(449)),data,256,9)
-    return [v-129 for v in values]
+    height=max_y-min_y+1
+    values=decode(list(range(height+1)),data,256,(height).bit_length())
+    return [v+min_y-1 for v in values]
 
 def worldgen_inventory(path):
     with zipfile.ZipFile(path) as jar:
@@ -169,7 +170,7 @@ def inspect_jar(path):
             raise ValueError("unexpected native identity/range")
         return {"mod":mods[0],"dependencies":meta["dependencies"],"sha512":SHA512}
 
-def census_blocks(region, reader, bounds=INNER):
+def census_blocks(region, reader, bounds=INNER, min_section=-8, max_section=19):
     # Reuse bounded Anvil reading and retain long arrays which the structure-only
     # parser intentionally discards. Do not modify frozen tooling on disk.
     base=reader.NBT
@@ -190,12 +191,12 @@ def census_blocks(region, reader, bounds=INNER):
                     errors.append({"chunk":[x,z],"error":"duplicate full chunk"}); continue
                 seen.add((x,z))
                 try:
-                    surface[f"{x},{z}"]=surface_heights(chunk["Heightmaps"]["WORLD_SURFACE"])
+                    surface[f"{x},{z}"]=surface_heights(chunk["Heightmaps"]["WORLD_SURFACE"],16*min_section,16*max_section+15)
                 except (KeyError,ValueError,TypeError) as e:
                     surface_errors.append({"chunk":[x,z],"error":str(e)})
                 for s in chunk.get("sections",[]):
                     sy=s.get("Y")
-                    if not isinstance(sy,int) or not -8<=sy<=19 or "block_states" not in s or "biomes" not in s: continue
+                    if not isinstance(sy,int) or not min_section<=sy<=max_section or "block_states" not in s or "biomes" not in s: continue
                     try:
                         values,bio=section_counts(s)
                         sections[sy]+=1
@@ -206,7 +207,7 @@ def census_blocks(region, reader, bounds=INNER):
     finally:
         reader.NBT=base
     expected=(bounds[2]-bounds[0])*(bounds[3]-bounds[1])
-    missing={str(y):expected-sections[y] for y in range(-8,20) if sections[y]!=expected}
+    missing={str(y):expected-sections[y] for y in range(min_section,max_section+1) if sections[y]!=expected}
     heights=[v for row in surface.values() for v in row]
     return {"surface_world_surface":{"columns":len(heights),"min":min(heights,default=None),"max":max(heights,default=None),"mean":sum(heights)/len(heights) if heights else None,"histogram":dict(Counter(heights)),"by_chunk":surface,"errors":surface_errors,"definition":"Highest non-air block, including vegetation and structures; not bare ground."},"full_chunks":len(seen),"expected_chunks":expected,"sections_by_y":dict(sections),
             "missing_or_duplicate_sections":missing,"blocks_by_y":dict(layers),"biome_quarts_by_section":dict(biomes),
@@ -219,13 +220,15 @@ def main():
     p.add_argument("--tools",required=True,type=Path)
     p.add_argument("--work",required=True,type=Path)
     p.add_argument("--authorized",action="store_true")
-    group=p.add_mutually_exclusive_group()
-    group.add_argument("--tectonic",action="store_true",help="C1 exact TMM Tectonic and Lithostitched pins")
-    group.add_argument("--alex",action="store_true",help="C2 exact Alex and CodxLib pins, no Tectonic")
+    p.add_argument("--tectonic",action="store_true",help="Exact TMM Tectonic and Lithostitched pins")
+    p.add_argument("--alex",action="store_true",help="Exact Alex and CodxLib pins")
+    p.add_argument("--tectonic-only",action="store_true",help="Matched Tectonic and Lithostitched without Infinity or Alex")
     p.add_argument("--aquifer-candidate",action="store_true",help="Isolated C1 exact fluid-picker correction; requires --tectonic")
     p.add_argument("--candidate-jar",type=Path,help="Locally built audit-only fluid-picker mod")
     p.add_argument("--pins-only",action="store_true",help="Download only isolated exact audit JARs and validate declared dependency IDs; never boot")
     a=p.parse_args()
+    if a.tectonic_only and (a.tectonic or a.alex or a.aquifer_candidate): p.error("Tectonic-only is a separate control")
+    if a.tectonic and a.alex and not a.aquifer_candidate: p.error("C3 requires the verified fluid-picker correction")
     if a.aquifer_candidate and not a.tectonic: p.error("candidate requires exact C1 roster")
     if a.aquifer_candidate and not a.pins_only and a.candidate_jar is None: p.error("runtime candidate requires freshly built JAR")
     if a.candidate_jar is not None and (not a.aquifer_candidate or a.pins_only): p.error("unexpected candidate JAR")
@@ -238,21 +241,23 @@ def main():
     evidence=work/"evidence";evidence.mkdir()
     server=work/"server";server.mkdir()
     mods=server/"mods";mods.mkdir()
-    pilot.progress("download original Infinity Cave and audit dependencies only")
-    pilot.download(URL,mods/FILE)
-    jar=inspect_jar(mods/FILE)
-    (evidence/"original-metadata.json").write_text(json.dumps(jar,indent=2))
+    pilot.progress("download exact isolated audit roster")
+    if not a.tectonic_only:
+        pilot.download(URL,mods/FILE)
+        jar=inspect_jar(mods/FILE)
+        (evidence/"original-metadata.json").write_text(json.dumps(jar,indent=2))
     pilot.download(pilot.PREGEN_URL,mods/pilot.PREGEN,pilot.PREGEN_SHA)
     try:
         pilot.download(pilot.CARBON_URL,mods/pilot.CARBON,pilot.CARBON_SHA)
     except urllib.error.HTTPError as e:
         if e.code not in (403,404): raise
         pilot.download(pilot.CARBON_URL.replace("edge.forgecdn.net","mediafilez.forgecdn.net"),mods/pilot.CARBON,pilot.CARBON_SHA)
-    expected={FILE,pilot.PREGEN,pilot.CARBON}
-    if a.tectonic:
+    expected={pilot.PREGEN,pilot.CARBON}
+    if not a.tectonic_only: expected.add(FILE)
+    if a.tectonic or a.tectonic_only:
         stage_c1_pins(mods,pilot.download)
         expected.update(name for name,_,_ in C1_PINS)
-        (evidence/"worldgen-resource-inventory.json").write_text(json.dumps({n:worldgen_inventory(mods/n) for n in (FILE,TECTONIC,LITHOSTITCHED)},indent=2))
+        (evidence/"worldgen-resource-inventory.json").write_text(json.dumps({n:worldgen_inventory(mods/n) for n in sorted(expected) if n in (FILE,TECTONIC,LITHOSTITCHED)},indent=2))
     if a.alex:
         stage_c1_pins(mods,pilot.download,C2_PINS)
         expected.update(name for name,_,_ in C2_PINS)
@@ -271,7 +276,9 @@ def main():
     for name in sorted(expected):
         metadata.update(embedded_metadata(mods/name))
     (evidence/"native-metadata.json").write_text(json.dumps(metadata,indent=2,default=str))
-    closure=dependency_closure(metadata,a.tectonic)
+    closure=dependency_closure(metadata,a.tectonic or a.tectonic_only)
+    if a.tectonic_only and ({'infinity_cave','alexscaves'} & closure['mod_ids'].keys()):
+        raise ValueError('contaminated Tectonic-only control')
     if a.alex and not {"alexscaves","codxlib"} <= closure["mod_ids"].keys():
         raise ValueError("C2 expected native mod IDs missing")
     (evidence/"dependency-closure.json").write_text(json.dumps(closure,indent=2))
@@ -290,24 +297,24 @@ def main():
         "max-tick-time=-1\nspawn-protection=0\ngenerate-structures=true\n")
     pilot.INNER=INNER;pilot.BUFFER=BUFFER;pilot.RADIUS=12
     pilot.START="pregen start gen radius tmm_audit SQUARE 0 0 12 minecraft:overworld NORMAL_GEN"
-    (evidence/"provenance.json").write_text(json.dumps({"mode":"infinity-cave-tectonic-aquifer-candidate" if a.aquifer_candidate else "infinity-cave-alex" if a.alex else "infinity-cave-tectonic" if a.tectonic else "original-infinity-cave-control","minecraft":"1.21.1",
+    (evidence/"provenance.json").write_text(json.dumps({"mode":"tectonic-only" if a.tectonic_only else "infinity-tectonic-alex-aquifer-candidate" if a.alex and a.aquifer_candidate else "infinity-cave-tectonic-aquifer-candidate" if a.aquifer_candidate else "infinity-cave-alex" if a.alex else "infinity-cave-tectonic" if a.tectonic else "original-infinity-cave-control","minecraft":"1.21.1",
         "loader":pilot.LOADER,"tools":TOOLS,"seed":pilot.SEED,"bounds":INNER,"buffer":BUFFER,
         "generation_command":pilot.START,"installer_sha256":installer_sha,
         "mods_sha256":{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in mods.iterdir()},
         "metadata_repaired":False},indent=2))
     # If the original artifact is rejected, generate raises with server.log and
     # execution.json preserved. Never silently repair, retry or advance the matrix.
-    if a.alex:
-        from run_worldgen_alex_target import generate_alex
-        result=generate_alex(pilot,server,evidence,reader,census_blocks)
-    else:
-        try:
+    try:
+        if a.alex:
+            from run_worldgen_alex_target import generate_alex
+            result=generate_alex(pilot,server,evidence,reader,census_blocks)
+        else:
             result=pilot.generate(server,evidence,900,False)
-        finally:
-            if a.aquifer_candidate:
-                from run_worldgen_aquifer_candidate import diagnose_picker
-                diagnose_picker(server,evidence)
-    summary=census_blocks(server/"world/region",reader)
+    finally:
+        if a.aquifer_candidate:
+            from run_worldgen_aquifer_candidate import diagnose_picker
+            diagnose_picker(server,evidence)
+    summary=census_blocks(server/"world/region",reader,min_section=-4 if a.tectonic_only else -8)
     (evidence/"block-census.json").write_text(json.dumps(summary,indent=2,sort_keys=True))
     print("CAVE_CONTROL "+json.dumps({k:v for k,v in summary.items() if k not in ("blocks_by_y","biome_quarts_by_section","errors","surface_world_surface")}),flush=True)
     level=reader.NBT(gzip.decompress((server/"world/level.dat").read_bytes())).root()["Data"]
@@ -319,6 +326,9 @@ def main():
     print("CAVE_DEEP "+json.dumps(dict(deep)),flush=True)
     print("CAVE_SURFACE "+json.dumps({k:v for k,v in surface.items() if k not in ("by_chunk","histogram")}),flush=True)
     print("CAVE_GENERATOR "+json.dumps({"settings":gen.get("generator",{}).get("settings"),"datapacks":level.get("DataPacks")}),flush=True)
+    if a.tectonic_only:
+        if gen.get("generator",{}).get("settings")!="minecraft:overworld" or "tectonic" not in level.get("DataPacks",{}).get("Enabled",[]):
+            raise ValueError("Tectonic-only effective generator/datapack mismatch")
     if a.aquifer_candidate:
         from run_worldgen_aquifer_candidate import assess_candidate
         assessment=assess_candidate(summary,level,(evidence/"server.log").read_text(errors="replace"))

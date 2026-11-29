@@ -25,3 +25,15 @@ C1 corrected runtime 46180028430 boot/full coverage PASS but generation acceptan
 
 ## #864: corrected root-cause candidate (not shipping)
 C2 origin: 1,407 lava, 239,827 air, 960 water; Magnetic Caves target quart count 25,196, deep air 59,986, lava 612 in 64 chunks. Abyssal Chasm locate returned no nearby biome; C2 incomplete. C1 lava stops at -54. Exact original Infinity JAR javap confirms its createFluidPicker HEAD injection uses -123. Exact Tectonic 3.0.28 javap confirms its constructor handler replaces globalFluidPicker with a memoized picker using configured HeightLimits.minY + 10 and a path-only "overworld" comparison; this also matches infinity_cave:overworld. Lithostitched 1.8.1 registers wrap_noise_router and wrapped_marker but no wrap_aquifers. Abandon data-only suppression: it would change intended aquifers and cannot undo the global picker. Audit-only first-party module at tests/fixtures/worldgen/infinity-tectonic-picker restores Minecraft's original (already Infinity-patched) createFluidPicker supplier on the exact infinity_cave:overworld holder after Tectonic constructor injection (callback order 2000), with exact required mod versions and minY=-128 guard. No hard-coded replacement of terrain, aquifer noise, fluids or biome definitions; no upstream JAR mutation. Native NeoForge unit test uses exact pins and checks constructed Infinity and minecraft:overworld pickers, without launching a server. Candidate remains absent from production manifest. Distinct one-shot C1 candidate receipt, fresh seed/bounds, assert module log, floor, full census and conservative screen (>=80% C0 air and <=3x C0 lava); capture transformed picker diagnostic and compare C1 surface height columns. Actual terrain fidelity still requires Tectonic-only control, C3 and gameplay. Separate future authorization required for server execution. Handoff accepted repair to worldgen module writer #851; do not collide with active spawn module work. Command on #746: /tmm worldgen cave-aquifer 990c97ce355aac191419354809ab013efddb10f0 <nonce>.
+
+## C3 and Tectonic-only matched pair — owner approved 2026-11-29
+One authorized pair, two sequential fresh disposable worlds (no retries). C3
+uses exact C1+C2 roster and C1-proven isolated audit JAR; target Alex biomes
+as in C2. Retain all six origin gates, independently report missing targets.
+Tectonic-only excludes Infinity Cave, Alex, and audit correction; same seed,
+chunk bounds, buffer, loader, Tectonic/Lithostitched and observer. Decode its
+native -64..319 range, not the Infinity -128 offset. Compare actual aligned
+WORLD_SURFACE columns; no arbitrary pass threshold or assumption of perfect
+surface fidelity. Combined differences do not isolate individual causes.
+Artifacts retain both results even if one fails. No production pack boot.
+One-shot command on #746: /tmm worldgen cave-c3-pair 990c97ce355aac191419354809ab013efddb10f0 <nonce>.

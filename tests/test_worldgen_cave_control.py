@@ -66,6 +66,19 @@ class CaveControlTests(unittest.TestCase):
         values=[0,1,65,192,448]+[128]*251
         data=[sum(x<<(9*j) for j,x in enumerate(values[i:i+7])) for i in range(0,256,7)]
         self.assertEqual(surface_heights(data)[:5],[-129,-128,-64,63,319])
+    def test_tectonic_only_surface(self):
+        values=[0,1,64,128,384]+[128]*251
+        data=[sum(x<<(9*j) for j,x in enumerate(values[i:i+7])) for i in range(0,256,7)]
+        self.assertEqual(surface_heights(data,-64,319)[:5],[-65,-64,-1,63,319])
+    def test_matched_comparator(self):
+        from compare_worldgen_c3 import compare
+        def sample(vals):
+            return {"complete":True,"surface_world_surface":{"by_chunk":{"0,0":vals},"errors":[]}}
+        result=compare(sample([100,101,102,103]),sample([100,100,104,103]),expected_columns=4)
+        self.assertEqual(result["identical"],2)
+        self.assertEqual(result["mean_absolute_delta"],0.75)
+        self.assertEqual(result["max_absolute_delta"],2)
+        with self.assertRaises(ValueError): compare(sample([100]),sample([100,101]),expected_columns=2)
     def test_deep_section(self):
         layers,bio=section_counts({"Y":-8,"block_states":{"palette":[{"Name":"minecraft:lava"}]},
                                   "biomes":{"palette":["infinity_cave:test"]}})
