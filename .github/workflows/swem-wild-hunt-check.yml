@@ -54,6 +54,13 @@ jobs:
         run: |
           python scripts/generate_swem_wild_hunt.py --swem "$RUNNER_TEMP/swem-input/swem.jar" --born-in-chaos "$RUNNER_TEMP/swem-input/chaos.jar" --out "$RUNNER_TEMP/swem-overlay"
           python -m json.tool "$RUNNER_TEMP/swem-overlay/report.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "swem-overlay"
+          for p in sorted(root.rglob("*.json")):
+              print("OVERLAY", p.relative_to(root), json.dumps(json.loads(p.read_text()), separators=(",",":")))
+          PY
       - name: Upload generated review data (never mod JARs)
         uses: actions/upload-artifact@v4
         with:
