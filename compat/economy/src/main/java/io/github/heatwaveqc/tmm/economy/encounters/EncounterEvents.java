@@ -49,6 +49,9 @@ public final class EncounterEvents {
         }
         return lowest;
     }
+    static int recordedTier(net.minecraft.world.entity.Entity e) {
+        return e.getPersistentData().contains(TIER) ? e.getPersistentData().getInt(TIER) : -1;
+    }
     private static int required(EntityType<?> type) {
         for (int i = TIERS.size() - 1; i >= 0; i--) if (type.is(TIERS.get(i))) return i;
         return 0;

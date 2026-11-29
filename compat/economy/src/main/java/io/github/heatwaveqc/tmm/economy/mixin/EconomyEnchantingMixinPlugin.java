@@ -11,6 +11,12 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /** Decide before resolving optional target types, not after injection. */
 public final class EconomyEnchantingMixinPlugin implements IMixinConfigPlugin {
     @Override public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.startsWith("io.github.heatwaveqc.tmm.economy.mixin.BornChaos")) {
+            LoadingModList mods = LoadingModList.get();
+            return mods != null && mods.getMods().stream().anyMatch(m -> m.getModId().equals("born_in_chaos_v1") && m.getVersion().toString().equals("1.7.6"))
+                && mods.getMods().stream().anyMatch(m -> m.getModId().equals("apotheosis") && m.getVersion().toString().equals("8.9.0"))
+                && mods.getMods().stream().anyMatch(m -> m.getModId().equals("tyr_progression"));
+        }
         if (mixinClassName.endsWith(".ApotheosisEncounterTierMixin")) {
             LoadingModList mods = LoadingModList.get();
             return mods != null && mods.getMods().stream().anyMatch(m -> m.getModId().equals("apotheosis") && m.getVersion().toString().equals("8.9.0"))

@@ -9,6 +9,15 @@ public final class EncounterPolicy {
     public static boolean allowSpawn(int required, int lowestNearby, double probability, double roll) {
         return lowestNearby >= 0 && lowestNearby >= required && roll >= 0 && roll < probability;
     }
+    /** Native BIC combat breakpoints; not the actual world clock. */
+    public static long combatAge(int tier) {
+        return switch (tier) {
+            case 2 -> 360000L;
+            case 3 -> 1200000L;
+            case 4 -> 2400000L;
+            default -> 0L;
+        };
+    }
     public static boolean allowTarget(int required, int active, boolean retaliation) {
         return retaliation || active >= required;
     }

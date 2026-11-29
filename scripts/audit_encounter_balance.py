@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory() as tmp:
                             lines=out.splitlines()
                             if "/procedures/" in name and "dayTime:()J" in out:
                                 print("AGE_PROCEDURE", cls)
-                                print("AGE_SIGNATURE", next((l.strip() for l in lines if "static " in l and " execute(" in l), "unknown"))
+                                print("AGE_SIGNATURES", " | ".join(l.strip() for l in lines if "static " in l and " execute(" in l))
                                 for i,l in enumerate(lines):
                                     if "dayTime:()J" in l:
                                         print("AGE_SITE", " | ".join(x.strip() for x in lines[max(0,i-2):i+7]))

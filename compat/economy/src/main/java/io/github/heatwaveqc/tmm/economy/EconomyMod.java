@@ -10,7 +10,7 @@ import net.neoforged.fml.common.Mod;
 @Mod("tmm_economy")
 public final class EconomyMod {
     public EconomyMod(IEventBus bus) {
-        if (ModList.get().isLoaded("apotheosis") && ModList.get().isLoaded("tyr_progression"))
+        if (ModList.get().getModContainerById("apotheosis").map(c -> c.getModInfo().getVersion().toString().equals("8.9.0")).orElse(false) && ModList.get().isLoaded("tyr_progression"))
             io.github.heatwaveqc.tmm.economy.encounters.EncounterEvents.register();
         // Native-only optional compatibility: no IS3 classes loaded when absent.
         if (io.github.heatwaveqc.tmm.economy.runtime.enchanting.EnchantingFeatureGate.enabled())

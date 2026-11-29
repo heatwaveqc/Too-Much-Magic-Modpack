@@ -18,6 +18,14 @@ class EncounterPolicyTest {
         assertTrue(EncounterPolicy.allowSpawn(2,4,0.5,0.4999));
         assertFalse(EncounterPolicy.allowSpawn(2,4,0.5,0.5));
     }
+    @Test void combatBreakpointsDoNotReadWorldAge() {
+        assertEquals(0L, EncounterPolicy.combatAge(-1));
+        assertEquals(0L, EncounterPolicy.combatAge(0));
+        assertEquals(0L, EncounterPolicy.combatAge(1));
+        assertEquals(360000L, EncounterPolicy.combatAge(2));
+        assertEquals(1200000L, EncounterPolicy.combatAge(3));
+        assertEquals(2400000L, EncounterPolicy.combatAge(4));
+    }
     @Test void targetProtectionWithRetaliation() {
         assertFalse(EncounterPolicy.allowTarget(3,2,false));
         assertTrue(EncounterPolicy.allowTarget(3,3,false));
