@@ -60,7 +60,7 @@ class TipsStarterA(unittest.TestCase):
         manifest = load("manifest/starter_guidebooks.json")
         self.assertEqual(manifest["schema"], 1)
         books = manifest["books"]
-        self.assertGreaterEqual(len(books), 12)
+        self.assertGreaterEqual(len(books), 22)
         self.assertEqual(len({b["mod"] for b in books}), len(books))
         self.assertEqual(len({(b["item"], tuple(sorted(b.get("components", {}).items())))
                               for b in books}), len(books))
@@ -80,6 +80,25 @@ class TipsStarterA(unittest.TestCase):
         self.assertEqual(by_mod["feywild"]["item"], "feywild:feywild_lexicon")
         self.assertEqual(by_mod["feywild"]["components"], {})
         self.assertEqual(by_mod["astralsorcery"]["item"], "astralsorcery:tome")
+        approved_additions = {
+            "witchery": "witchery:guidebook",
+            "mahoutsukai": "mahoutsukai:guidebook",
+            "malum": "malum:encyclopedia_arcana",
+            "pastel": "pastel:guidebook",
+            "aura": "aura:encyclopedia_aura",
+            "arcanearchives": "arcanearchives:tome_arcana",
+            "embers": "embers:ancient_codex",
+            "gaze": "gaze:encyclopedia_unveiled",
+            "aether": "aether:book_of_lore",
+            "eternal_starlight": "eternal_starlight:book",
+        }
+        for mod, item in approved_additions.items():
+            self.assertEqual(by_mod[mod]["item"], item)
+            self.assertEqual(by_mod[mod]["components"], {})
+        self.assertNotIn("draconicevolution:info_tablet", {b["item"] for b in books})
+        self.assertNotIn("scriptor:book_of_books", {b["item"] for b in books})
+        self.assertTrue(any(b["item"] == "draconicevolution:info_tablet" for b in manifest["excluded"]))
+        self.assertTrue(any(b.get("candidate") == "scriptor:book_of_books" for b in manifest["pending_review"]))
         self.assertTrue(manifest["pending_review"])
 
         def render_stack(book):

@@ -11,9 +11,6 @@
     "f": {
       "item": "occultism:awakened_feather"
     },
-    "p": {
-      "tag": "c:dyes/yellow"
-    },
     "a": {
       "type": "neoforge:compound",
       "children": [
@@ -28,9 +25,8 @@
     }
   },
   "pattern": [
-    "cpf",
-    "pbp",
-    "ap "
+    "caf",
+    " b "
   ],
   "result": {
     "count": 1,
