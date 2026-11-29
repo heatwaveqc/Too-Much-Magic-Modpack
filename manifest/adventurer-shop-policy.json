@@ -123,5 +123,25 @@
     "artifacts:chorus_totem": "end",
     "artifacts:warp_drive": "end",
     "artifacts:charm_of_shrinking": "end"
+  },
+  "diamond_stock": {
+    "tab_uuid": "tmm-generated-buy-enchanted_diamond",
+    "items": [
+      "minecraft:diamond_sword",
+      "minecraft:diamond_axe",
+      "minecraft:diamond_pickaxe",
+      "minecraft:diamond_helmet",
+      "minecraft:diamond_chestplate",
+      "minecraft:diamond_leggings",
+      "minecraft:diamond_boots"
+    ],
+    "multipliers": [
+      2,
+      4
+    ],
+    "refresh_game_days": 7,
+    "refresh_when_empty": true,
+    "allowed_enchant_namespace": "minecraft",
+    "price_basis": "appraised EMC, ordinary 80% BUY efficiency"
   }
 }

@@ -137,7 +137,7 @@ class ShopTest(unittest.TestCase):
         tab = next(t for t in shop["tabs"] if t["name"] == "Sell Apotheosis Gems")
         self.assertEqual(len(tab["entries"]),3)
         self.assertTrue(all(e["type"] == "SELL" and isinstance(e["item"],str) for e in tab["entries"]))
-        by = {(r["gem_id"],r["purity"]):r for r in audit}
+        by = {(r["gem_id"],r["purity"]):r for r in audit if "gem_id" in r}
         cheap = by["apotheosis:one","cracked"]
         self.assertEqual((cheap["count"],cheap["price"]),(2,3))
         self.assertEqual(by["apotheosis:one","perfect"]["price"],80)
@@ -156,6 +156,13 @@ class ShopTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_gem_variants([{**rows[0], "status":"codec_mismatch"}], True)
         self.assertEqual(validate_gem_variants([],False),[])
+
+    def test_diamond_managed_tab(self):
+        shop, audit = generate({}, {}, P, T)
+        tab = next(t for t in shop["tabs"] if t["uuid"] == P["diamond_stock"]["tab_uuid"])
+        self.assertEqual(tab["entries"], [])
+        self.assertTrue(tab["hideWhenEmpty"])
+        self.assertEqual(len([r for r in audit if r["status"] == "runtime_rotation_pending"]), 7)
 
 if __name__ == "__main__":
     unittest.main()

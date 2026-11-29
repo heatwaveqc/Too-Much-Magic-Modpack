@@ -174,7 +174,7 @@ def gem_offers(rows, policy):
                        "currency": "coins", "price": price})
         audit.append({**record, "status": "quoted", "count": count, "price": price,
                       "efficiency_pct": round(float(efficiency * 100), 4), "uuid": uid,
-                      "codec": "qshop_1_8_5_builtin_registry_roundtrip"})
+                      "codec": "qshop_1_8_5_server_registry_roundtrip"})
     return offers, audit
 
 
@@ -297,6 +297,14 @@ def generate(facts, values, policy, template, gem_variants=()):
     if any(e["price"] != 1 or e["item"]["count"] != 1 or e["currency"] != "coins"
            for e in exchange[0]["entries"]):
         raise ValueError("Coin exchange is not 1:1")
+    # Empty managed tab is opt-in for the runtime rotator. Nothing is
+    # installed in the live shop by this offline generator.
+    diamond = policy["diamond_stock"]
+    tabs.append({"uuid": diamond["tab_uuid"], "name": "Enchanted Diamond",
+                 "icon": "minecraft:diamond_sword", "entries": [], "hideWhenEmpty": True})
+    for item in diamond["items"]:
+        audit.append({"item": item, "direction": "BUY", "category": "enchanted_diamond",
+                      "unit_emc": values.get(item), "status": "runtime_rotation_pending"})
     return {**template, "tabs": tabs + exchange}, audit
 
 
