@@ -222,8 +222,10 @@ def main():
     group=p.add_mutually_exclusive_group()
     group.add_argument("--tectonic",action="store_true",help="C1 exact TMM Tectonic and Lithostitched pins")
     group.add_argument("--alex",action="store_true",help="C2 exact Alex and CodxLib pins, no Tectonic")
+    p.add_argument("--aquifer-candidate",action="store_true",help="Isolated C1 data-only aquifer experiment; requires --tectonic")
     p.add_argument("--pins-only",action="store_true",help="Download only isolated exact audit JARs and validate declared dependency IDs; never boot")
     a=p.parse_args()
+    if a.aquifer_candidate and not a.tectonic: p.error("candidate requires exact C1 roster")
     if not a.authorized and not a.pins_only: p.error("explicit control authorization required")
     tools=a.tools.resolve();sys.path.insert(0,str(tools/"scripts"))
     import run_worldgen_pilot as pilot
@@ -266,13 +268,16 @@ def main():
         raise ValueError("C2 expected native mod IDs missing")
     (evidence/"dependency-closure.json").write_text(json.dumps(closure,indent=2))
     print("CAVE_DEPENDENCY_CLOSURE "+json.dumps(closure),flush=True)
+    if a.aquifer_candidate:
+        from run_worldgen_aquifer_candidate import stage_candidate
+        stage_candidate(server,evidence,mods,LITHOSTITCHED)
     if a.pins_only: return 0
     installer=server/"installer.jar"
     installer_sha=pilot.download(f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{pilot.LOADER}/neoforge-{pilot.LOADER}-installer.jar",installer)
     pilot.run(["java","-jar","installer.jar","--installServer"],server,900)
     installer.unlink()
     (server/"eula.txt").write_text("eula=true\n")
-    (server/"user_jvm_args.txt").write_text("-Xms2G\n-Xmx6G\n")
+    (server/"user_jvm_args.txt").write_text("-Xms2G\n-Xmx6G\n"+("-Dmixin.debug.export=true\n-Dmixin.debug.export.filter=net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator\n" if a.aquifer_candidate else ""))
     (server/"server.properties").write_text(
         f"server-ip=127.0.0.1\nserver-port=25565\nlevel-name=world\nlevel-seed={pilot.SEED}\n"
         "level-type=minecraft:normal\nonline-mode=true\nwhite-list=true\nenforce-whitelist=true\n"
@@ -280,7 +285,7 @@ def main():
         "max-tick-time=-1\nspawn-protection=0\ngenerate-structures=true\n")
     pilot.INNER=INNER;pilot.BUFFER=BUFFER;pilot.RADIUS=12
     pilot.START="pregen start gen radius tmm_audit SQUARE 0 0 12 minecraft:overworld NORMAL_GEN"
-    (evidence/"provenance.json").write_text(json.dumps({"mode":"infinity-cave-alex" if a.alex else "infinity-cave-tectonic" if a.tectonic else "original-infinity-cave-control","minecraft":"1.21.1",
+    (evidence/"provenance.json").write_text(json.dumps({"mode":"infinity-cave-tectonic-aquifer-candidate" if a.aquifer_candidate else "infinity-cave-alex" if a.alex else "infinity-cave-tectonic" if a.tectonic else "original-infinity-cave-control","minecraft":"1.21.1",
         "loader":pilot.LOADER,"tools":TOOLS,"seed":pilot.SEED,"bounds":INNER,"buffer":BUFFER,
         "generation_command":pilot.START,"installer_sha256":installer_sha,
         "mods_sha256":{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in mods.iterdir()},
@@ -291,7 +296,12 @@ def main():
         from run_worldgen_alex_target import generate_alex
         result=generate_alex(pilot,server,evidence,reader,census_blocks)
     else:
-        result=pilot.generate(server,evidence,900,False)
+        try:
+            result=pilot.generate(server,evidence,900,False)
+        finally:
+            if a.aquifer_candidate:
+                from run_worldgen_aquifer_candidate import diagnose_picker
+                diagnose_picker(server,evidence)
     summary=census_blocks(server/"world/region",reader)
     (evidence/"block-census.json").write_text(json.dumps(summary,indent=2,sort_keys=True))
     print("CAVE_CONTROL "+json.dumps({k:v for k,v in summary.items() if k not in ("blocks_by_y","biome_quarts_by_section","errors","surface_world_surface")}),flush=True)
@@ -304,6 +314,12 @@ def main():
     print("CAVE_DEEP "+json.dumps(dict(deep)),flush=True)
     print("CAVE_SURFACE "+json.dumps({k:v for k,v in surface.items() if k not in ("by_chunk","histogram")}),flush=True)
     print("CAVE_GENERATOR "+json.dumps({"settings":gen.get("generator",{}).get("settings"),"datapacks":level.get("DataPacks")}),flush=True)
+    if a.aquifer_candidate:
+        from run_worldgen_aquifer_candidate import assess_candidate
+        assessment=assess_candidate(summary,level)
+        (evidence/"aquifer-candidate-assessment.json").write_text(json.dumps(assessment,indent=2))
+        print("AQUIFER_CANDIDATE_ASSESSMENT "+json.dumps(assessment),flush=True)
+        result=int(bool(result) or not assessment["screen_pass"])
     return int(bool(result) or not summary["complete"] or bool(surface["errors"]) or surface["columns"]!=summary["expected_chunks"]*256)
 
 if __name__=="__main__": raise SystemExit(main())

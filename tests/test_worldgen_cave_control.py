@@ -9,6 +9,26 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from run_worldgen_cave_control import decode,section_counts,surface_heights,dependency_closure,C1_PINS,TECTONIC,LITHOSTITCHED,embedded_metadata
 
 class CaveControlTests(unittest.TestCase):
+    def test_aquifer_candidate_fixture(self):
+        from run_worldgen_aquifer_candidate import validate_pack,PACK_ROOT,MODIFIER_DIR
+        self.assertEqual(len(validate_pack()),3)
+        with tempfile.TemporaryDirectory() as tmp:
+            import shutil
+            copy=Path(tmp)/"candidate"
+            shutil.copytree(PACK_ROOT,copy)
+            p=copy/MODIFIER_DIR/"infinity_deep_lava_noise.json"
+            data=json.loads(p.read_text())
+            data["dimension"]="minecraft:the_nether"
+            p.write_text(json.dumps(data))
+            with self.assertRaises(ValueError): validate_pack(copy)
+    def test_aquifer_screen_rejects_flooding_and_missing_pack(self):
+        from run_worldgen_aquifer_candidate import assess_candidate,PACK_NAME
+        s={"complete":True,"blocks_by_y":{-128:{"bedrock":65536},-88:{"air":238780,"lava":1435}}}
+        level={"DataPacks":{"Enabled":["file/"+PACK_NAME]}}
+        self.assertTrue(assess_candidate(s,level)["screen_pass"])
+        self.assertFalse(assess_candidate(s,{"DataPacks":{"Enabled":[]}})["screen_pass"])
+        s["blocks_by_y"][-88]={"air":26,"lava":270202}
+        self.assertFalse(assess_candidate(s,level)["screen_pass"])
     def test_c1_dependency_closure(self):
         def meta(mod_id, deps=()):
             return {"mods":[{"modId":mod_id}],"dependencies":{mod_id:list(deps)}}

@@ -7,6 +7,8 @@ on:
       - 'scripts/run_worldgen_vanilla_control.py'
       - 'scripts/run_worldgen_density_pilot.py'
       - 'scripts/run_worldgen_cave_control.py'
+      - 'scripts/run_worldgen_aquifer_candidate.py'
+      - 'tests/fixtures/worldgen/infinity-tectonic-aquifer/**'
       - 'scripts/run_worldgen_alex_target.py'
       - 'tests/test_worldgen_cave_control.py'
       - 'tests/test_worldgen_audit_dispatch.py'
@@ -43,7 +45,7 @@ jobs:
           path: density-overlay
           persist-credentials: false
       - name: Verify exact C1 JARs and declared server dependency closure (no game)
-        run: python scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/c1-pin-check" --tectonic --pins-only
+        run: python scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/c1-pin-check" --tectonic --aquifer-candidate --pins-only
       - name: Verify exact C2 JARs and declared server dependency closure (no game)
         run: python scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/c2-pin-check" --alex --pins-only
       - name: Verify exact density overlay against frozen baseline (no game)
