@@ -25,6 +25,31 @@ jobs:
           curl --fail --location --retry 2 --max-time 180 -o "$RUNNER_TEMP/swem-input/swem.jar" 'https://mediafilez.forgecdn.net/files/9156/395/swem-1.21.1-1.6.14.jar'
           curl --fail --location --retry 2 --max-time 180 -o "$RUNNER_TEMP/swem-input/chaos.jar" 'https://mediafilez.forgecdn.net/files/8268/280/born_in_chaos_%5BNeoforge%5D_1.21.1_1.7.6.jar'
           sha1sum "$RUNNER_TEMP/swem-input/"*.jar
+      - name: Inspect native pinned modifier and table shapes
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from zipfile import ZipFile
+          root = Path(os.environ["RUNNER_TEMP"]) / "swem-input"
+          assert hashlib.sha1((root / "swem.jar").read_bytes()).hexdigest() == "55ba0684e7bd852ba298a666595ac9c9f83977af"
+          assert hashlib.sha1((root / "chaos.jar").read_bytes()).hexdigest() == "73704f38ac368c03716f9cc8f537470d3b352fa2"
+          with ZipFile(root / "swem.jar") as jar:
+              reg = json.loads(jar.read("data/neoforge/loot_modifiers/global_loot_modifiers.json"))
+              for rid in reg["entries"]:
+                  ns, path = rid.split(":",1)
+                  mod = json.loads(jar.read(f"data/{ns}/loot_modifiers/{path}.json"))
+                  print("MODIFIER", rid, json.dumps(mod, separators=(",",":")))
+                  if "table" in mod and isinstance(mod["table"],str):
+                      ns, path = mod["table"].split(":",1)
+                      table = json.loads(jar.read(f"data/{ns}/loot_table/{path}.json"))
+                      print("SOURCE", mod["table"], json.dumps(table, separators=(",",":")))
+          with ZipFile(root / "chaos.jar") as jar:
+              lang = json.loads(jar.read("assets/born_in_chaos_v1/lang/en_us.json"))
+              for k,v in lang.items():
+                  if k.startswith("entity.") and any(x in k.lower() for x in ("felsteed", "pumpkinhead", "pumpkin_head", "headless", "fallen_chaos")):
+                      print("ENTITY", k, v)
+          PY
       - name: Generate isolated overlay from verified pins
         run: |
           python scripts/generate_swem_wild_hunt.py --swem "$RUNNER_TEMP/swem-input/swem.jar" --born-in-chaos "$RUNNER_TEMP/swem-input/chaos.jar" --out "$RUNNER_TEMP/swem-overlay"
