@@ -52,6 +52,14 @@ with tempfile.TemporaryDirectory() as tmp:
                         if "/procedures/" in name or "GameRules" in name:
                             out=subprocess.run(["javap","-p","-c","-classpath",str(f),cls],capture_output=True,text=True,timeout=25).stdout
                             lines=out.splitlines()
+                            if "/procedures/" in name and "dayTime:()J" in out:
+                                print("AGE_PROCEDURE", cls)
+                                print("AGE_SIGNATURE", next((l.strip() for l in lines if "static " in l and " execute(" in l), "unknown"))
+                                for i,l in enumerate(lines):
+                                    if "dayTime:()J" in l:
+                                        print("AGE_SITE", " | ".join(x.strip() for x in lines[max(0,i-2):i+7]))
+                            if cls.endswith(("BadFeelingactivationProcedure","WarningSoundProcedure","NightmareStalkerNaturalnoieUsloviiePoiavlieniiaSushchnostiProcedure","MissionarySpawnProProcedure","LifestealerSpawnProProcedure","KrampusSpawnProProcedure")):
+                                print("SELECTED_SIGNATURES",cls, " | ".join(l.strip() for l in lines if " execute(" in l or "onPlayer" in l))
                             # Context around time, difficulty and gamerule calls; avoid dumping full vendor code.
                             matches=[i for i,l in enumerate(lines) if re.search(r"getDayTime|getDifficulty|getGameRules|getBoolean|THEAPPEARANCEOFTHENIGHTMARESTALKER|theappearanceofthe|GameRules.register|String .*Spawn|String .*difficulty|String .*day|String .*nightmare|m_46468_|m_46467_|240000|24000|72000|360000|600000|1200000|2400000|MISSIONARYSPAWN|LIFESTEALERSPAWN|KRAMPUSSPAWN",l,re.I)]
                             keep=set(j for i in matches for j in range(max(0,i-2),min(len(lines),i+9)))
