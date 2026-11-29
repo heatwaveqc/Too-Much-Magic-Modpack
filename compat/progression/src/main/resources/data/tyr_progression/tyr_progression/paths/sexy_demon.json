@@ -19,7 +19,7 @@
       "system": "tyr_progression:mxp",
       "source": "tyr_progression:demon_magical_food",
       "event": "food_consumed",
-      "target": "#c:foods/magical",
+      "target": "#tmm:foods/magical",
       "base_mxp": 5,
       "once_per_target": false
     },
