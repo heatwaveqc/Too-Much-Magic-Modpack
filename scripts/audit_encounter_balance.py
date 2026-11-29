@@ -1,6 +1,8 @@
 """Read-only exact-pin encounter research; no game boot or packaging."""
 import hashlib, io, json, pathlib, re, subprocess, tempfile, tomllib, urllib.request, urllib.parse, zipfile
 ROOT=pathlib.Path.cwd()
+EXPECTED_AGE_SITES={"BadFeelingactivationProcedure":4,"KrampusSpawnProProcedure":1,"LifestealerSpawnProProcedure":1,"MissionarySpawnProProcedure":1,"NightmareStalkerDamProcedure":3,"NightmareStalkerGonProcedure":4,"NightmareStalkerNaturalnoieUsloviiePoiavlieniiaSushchnostiProcedure":1,"NightmareStalkerPriRanieniiSushchnostiProcedure":2,"TerrifyingPresenceKazhdyiTikVoVriemiaEffiektaProcedure":3,"WarningSoundProcedure":2}
+seen_age_sites={}
 for folder in ["compat/progression/src/main", "compat/economy/src/main", "compat/worldgen/src/main", "kubejs", "config", "defaultconfigs"]:
     for p in (ROOT/folder).rglob("*"):
         if p.is_file() and p.suffix in {".java",".js",".mcfunction",".toml",".json",".snbt"}:
@@ -26,7 +28,7 @@ with tempfile.TemporaryDirectory() as tmp:
             except Exception as exc:
                 print("DOWNLOAD_FAILURE",slug,url,str(exc))
         if raw is None:
-            print("EXACT_BINARY_UNAVAILABLE",slug); continue
+            raise RuntimeError(f"Exact binary unavailable: {slug}")
         print("EXACT_BINARY_VERIFIED",slug,len(raw),hashlib.sha1(raw).hexdigest())
         f=pathlib.Path(tmp)/f"{slug}.jar"; f.write_bytes(raw)
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -50,9 +52,10 @@ with tempfile.TemporaryDirectory() as tmp:
                         cls=name[:-6].replace("/",".")
                         print("CLASS_MATCH",cls)
                         if "/procedures/" in name or "GameRules" in name:
-                            out=subprocess.run(["javap","-p","-c","-classpath",str(f),cls],capture_output=True,text=True,timeout=25).stdout
+                            out=subprocess.run(["javap","-p","-c","-classpath",str(f),cls],capture_output=True,text=True,timeout=25,check=True).stdout
                             lines=out.splitlines()
                             if "/procedures/" in name and "dayTime:()J" in out:
+                                seen_age_sites[cls.rsplit(".",1)[1]]=sum("dayTime:()J" in l for l in lines)
                                 print("AGE_PROCEDURE", cls)
                                 print("AGE_SIGNATURES", " | ".join(l.strip() for l in lines if "static " in l and " execute(" in l))
                                 for i,l in enumerate(lines):
@@ -71,4 +74,17 @@ with tempfile.TemporaryDirectory() as tmp:
                         out=subprocess.run(["javap","-p","-c","-classpath",str(f),cls],capture_output=True,text=True,timeout=25).stdout
                         print("NAGA_ABI",cls)
                         for l in out.splitlines()[:115]: print(l)
+assert seen_age_sites == EXPECTED_AGE_SITES, (seen_age_sites, EXPECTED_AGE_SITES)
+print("VERIFIED_EXACT_AGE_SITES", json.dumps(seen_age_sites,sort_keys=True))
+pin=tomllib.loads((ROOT/"mods/apotheosis.pw.toml").read_text())
+raw=urllib.request.urlopen(urllib.request.Request(pin["download"]["url"],headers={"User-Agent":"TMM exact-pin QA/1.0"}),timeout=45).read()
+assert hashlib.new(pin["download"]["hash-format"],raw).hexdigest()==pin["download"]["hash"]
+with zipfile.ZipFile(io.BytesIO(raw)) as z:
+    assert z.testzip() is None
+    native=json.loads(z.read("data/apotheosis/advancement/progression/frontier.json"))
+    patched=json.loads((ROOT/"kubejs/data/apotheosis/advancement/progression/frontier.json").read_text())
+    assert patched["criteria"].pop("tmm_graduated")=={"trigger":"minecraft:impossible"}
+    patched["requirements"].remove(["tmm_graduated"])
+    assert patched==native, "Native Frontier advancement differs beyond additive graduation criterion"
+print("VERIFIED_FRONTIER_NATIVE_PARITY",pin["download"]["hash"])
 print("AUDIT_FINISHED")
