@@ -1,6 +1,6 @@
-# Aquamirae + Aquamirae & Nouveau — second exact-binary Atlas pass
+# Aquamirae + Aquamirae & Nouveau — complete exact-binary family dossier
 
-**Status: source-backed-partial / needs-research, 2026-11-28 (Phoenix).** [Atlas #410](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/410). Combined adventure + bridge boundary; parent Ars Nouveau chapter not duplicated. No runtime, configuration, balance, quest or shared index changes.
+**Status: quest-source-ready / needs-review, 2026-11-28 (Phoenix).** [Atlas #410](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/410). Combined adventure + bridge boundary; parent Ars Nouveau chapter not duplicated. No runtime, configuration, balance, quest or shared index changes.
 
 ## 1. Evidence and scope
 
@@ -18,7 +18,7 @@ Base archive1157 entries/421 classes;38 recipe JSONs,29 advancement JSONs (18 ad
 
 Ice Maze is configured Overworld biome content, default minecraft:deep_frozen_ocean AND minecraft:deep_cold_ocean. Four biome tag files dynamically populated from CommonConfig (empty static ice_maze/has_blizzard values not evidence absent): blizzard targets #aquamirae:ice_maze, shipbreaker and water-freezing exemption likewise. No portal entry. Structures pirate_outpost,pirate_shelter,pirate_ship,shipwreck,surface/arch,surface/spiral. Configurable placement: pirate ship spacing35 separation10; other placements and feature counts next pass. Logbook narrative entries from pirate ships and shelters; frozen key and underground cargo progression. Native world features/creatures not global mob replacements inferred.
 Shell Horn from maze_captain loot, not ordinary crafted recipe. CommonConfig use mode ICE_MAZE, search radius12, spawn offset−4, summon delay3s, cooldown5s. ShellHornItem.use server plays sound, imposes cooldown even when no valid pos, consumes one horn outside creative only if valid pos, schedules SummonEvent. Teach valid open Ice Maze area; exact spawn position predicates and delayed failure behavior next. Captain Cornelia config raw300HP,16 armor, attack base1 (weapon loadout matters), speed.2, .75 KB resistance, follow128, depths_fury/resilience2. Eel raw160–200HP,20 armor,8 attack; Maze Mother100HP/10 armor/5 attack; suspicious native movement_speed set(64) string for Maze Mother (do not assume effective value before attribute loader); Shellback30–50HP/10–20 armor. Actual attacks and phase/loadout next. Cornelia native loot includes Frozen Key, enchanted Salvager Helmet, Treasure Pouch and rare disc roll; Tidepiercer advancement says loot weapon from fallen Captain, not in ordinary table—trace equipment drop next. Frozen chest table includes Rune of Storm, Dagger of Greed, Treasure Pouches, Totem and ordinary treasure (candidate entries, not all guaranteed). Exact frozen lock and rune smithing serializer next pass.
-Pirate/Treasure Pouch table single candidate weights Pirate empty70/fin20/Terrible template10; Treasure empty30 and seven weight10 entries (emerald, abyssal amethyst, void squid, cracked record, esca skewer, sea casserole, terrible template). Nested pool roll counts and stash use next; no unconditional per-pouch odds until full table and StashItem. Maze Mother drops Abyssal Amethyst candidate2–6, sharp bones6–24, prismarine crystals4–24; Eel loot includes fins8–16, bones12–24, spinefish8–16, dead sea scroll2–6, treasure pouches2–6 (weighted, not all guaranteed). Anglerfish Esca/Fins/Fang and echo candidates. Scyphoid jelly, Scuttler string/echo; check exact conditions. Do not require players to intentionally take lethal Shipbreaker hit.
+Pirate/Treasure Pouch table single candidate weights Pirate keepsake_armor70/fin20/Terrible template10; Treasure nested golden_moth loot30 and seven weight10 entries (emerald, abyssal amethyst, void squid, cracked record, esca skewer, sea casserole, terrible template). Nested pool roll counts and stash use next; no unconditional per-pouch odds until full table and StashItem. Maze Mother drops Abyssal Amethyst candidate2–6, sharp bones6–24, prismarine crystals4–24; Eel loot includes fins8–16, bones12–24, spinefish8–16, dead sea scroll2–6, treasure pouches2–6 (weighted, not all guaranteed). Anglerfish Esca/Fins/Fang and echo candidates. Scyphoid jelly, Scuttler string/echo; check exact conditions. Do not require players to intentionally take lethal Shipbreaker hit.
 Shipbreaker actual TickableEvent (not ordinary killable registered boss entity). Default spawning true, griefing false, cooldown30 and variance10/retry1 config fields (units verified next via scheduler). ShipbreakerEvent.killEntitiesNear uses custom damage source and Float.MAX_VALUE (3.4028235e38) damage attempt; surviving noncreative nonspectator ServerPlayer is recorded in event invulnerable UUID set and playerSurvived called. Not proof any ordinary armor can survive, nor proof no modded protection applies; damage source tags/actual defensive mechanism next. Separate encounter/survival advancements. Echo Compass = compass+4 Ship Graveyard Echo. inventoryTick client branch once20 ticks scans own expanded128 AABB, takes first matching entity, tracks dimension+position data component, removes when none. Matching entities dropped Echo items and Scuttlers carrying Echo; not general structure locator nor necessarily nearest. 
 Dreadwake requires Maelstrom Vestige+4 Abyssal Amethyst+2 Echo+stick (pattern 322/212/023), source of Vestige and Shipbreaker rewards next pass. Native item component awakening thresholds250/500/1000 Abyssal Charges; exact earning and upper bound next.
 
@@ -37,9 +37,9 @@ Dreadwake requires Maelstrom Vestige+4 Abyssal Amethyst+2 Echo+stick (pattern 32
 | Shatterspike | armor−10% per stack,12s,5 cap; full-stack weapon bonus6 damage |
 | Tidepiercer | underwater damage bonus2% per block below sea level, cap+200%; check exact depth clamp |
 | Dagger of Greed | attacks villagers/pillagers can drop emerald, weapon break chance; precise rates next, TMM villager policy |
-| Tempest Trident | Superconductor stack/chain lightning, duration and acquisition next |
+| Tempest Trident | tooltip promises Superconductor; compiled underwater multiplier conflicts, see final pass |
 | Jawbreaker | usable as food by spending durability, exact food and cost next |
-| Dreadwake |250 charges +50% damage to enemies below half HP;500 charges tooltip promises execution below20% HP; compiled ability confirms three shards on qualifying kills, execution not established;1000 charges tooltip split3, actual projectile behavior next |
+| Dreadwake |250 charges +50% damage to enemies below half HP;500 charges tooltip promises execution below20% HP; compiled ability confirms three shards on qualifying kills; execution not established. Full-scale native shards already split at break, no separate 1000-charge gate in examined projectile |
 | Terrible Chakram / Maze Rose | thrown returning native projectiles, Maze Rose monster homing; exact cooldown/durability/return next |
 
 No generic mining tier or permanent player skill tree inferred. Raw reduction/bonus variables do not establish event order or guarantee effect on every target; code-level effect modifiers and actual ability resolution next pass.
@@ -125,7 +125,7 @@ Ancestry is instructional, not proof hard-coded material gating. Echo obtainable
 | equipment_augmentation | smithing upgrades, native sets, glyph augment synergy |
 | world_manipulation | regional ice, blizzard and optional Shipbreaker destruction |
 | world_content | Ice Maze, six structures, Cornelia/Eel/Maze Mother and event |
-| death_respawn | Tiara defers death, not verified permanent revival |
+| death_respawn | Tiara delays death, fatal event on removal; not permanent revival |
 | trade_economy | Dagger emerald proc, no dedicated trading system |
 | progression_tiers | actual gear, templates and charge tiers, 18 advancements |
 
@@ -156,7 +156,7 @@ Likely density explanation: override removes native competitors, aquatic predica
 
 ShipbreakerSpawner.pickCooldown reads minutesToTicks(round(minutes*1200)); default30min, triangular jitter centered0 with variance parameter10min (approx20–40min range), clamp min600t. Failed attempt retry1min; initial and actual successful scheduling depend on eligible players/ticks. Not 30s. ShipbreakerEvent playerSurvived triggers actual survival advancement and grants one Maelstrom Vestige directly via addItem, drops if full. UUID set prevents repeated reward for same player during same event. No ordinary boss kill required. Damage type aquamirae:shipbreaker and aquamirae:crystallization are in minecraft:bypasses_armor; no bypasses_invulnerability tag in packaged data for them. Shipbreaker head hit attempts Float.MAX_VALUE, player-survival branch checks noncreative/nonspectator and still alive; no guarantee a Totem or other specific protection works under loaded TMM. Native Tiara death interception is a plausible route supported by its generic fatal handler, not proof of successful actual survival; do not teach deliberate direct hit as safe.
 Abyssal full-set Tiara cancelDeath rejects Crystallization damage and already affected wearer, applies Crystallization6000t (300s), sets health to maximum and cancels death. Effect applies −.8 ADD_MULTIPLIED_TOTAL attack damage and speed. **When effect is removed (not only natural expiry), HookLivingEntity.onEffectRemoved schedules CrystallizationEvent, which attempts 999999 damage with armor-bypassing crystallization source.** Cannot cancel that damage via same Tiara ability. Milk/other cleanse is not a safe escape, no claim other mod protection can never interfere. Pack keep-inventory/death/Path effects are actual integration considerations. 
-FrozenChestBlock.useItemOn accepts Frozen Key, shrinks1, replaces block with vanilla chest retaining facing, assigns aquamirae:chests/frozen_chest loot table with randomized seed. Opens progression loot, consumes key. No reusable key. Claim/world mutation interaction separate. Rune and Tidepiercer acquisition/loadout exact final pass.
+FrozenChestBlock.useItemOn accepts Frozen Key, shrinks1, replaces block with vanilla chest retaining facing, assigns aquamirae:chests/frozen_chest loot table with randomized seed. Opens progression loot, consumes key. No reusable key. Claim/world mutation interaction separate. Rune and Tidepiercer acquisition/loadout see final pass.
 
 ### 9.3 Shellback transport and armor
 
@@ -176,3 +176,90 @@ Exact Conflux0.1.56 SHA1/CRC above. All seven implementing glyph classes (Aquami
 Aura start checks caster/host alive, same server level, loaded host chunk, nonspectator and Conflux Allies.areAllies; one active session per host UUID+ability. CreatureAuraGlyph computes duration clamp [1,maxAuraTicks], raw base+SpellStats.durationMultiplier*200; range min32, base sqrt150 (~12.247) for Eel Roar,10 for Vortex, plus2*bounded AoE multiplier (0..16); Vortex maxHP limit max(1,100+50*clamp(floor(amp),−18,18)), so default100 and max1000. Compatible Roar Extend/AOE, Vortex Amplify/Extend/AOE, Conflux reduction equivalents added. 
 **Correction:** CreatureAuras.start constructs ExecutionSession with repeat billing true at cost12/16 per trigger. Initial ResourceCharge triggers start; on each subsequent elapsed20t boundary CreatureAuras driver calls session.activate, whose compiled Conflux lambda uses repeatPayments -> TriggerPayment.trigger; if unsuccessful ends session. Other ticks pulse without extra payment. Therefore upkeep is recurring for each extra second, not all prepaid at start. Base uninterrupted duration nominal Eel Roar5s, Vortex10s; approximate cost base80+4*12=128, 120+9*16=264 before other spell parts (boundary details and start billing transaction final verify). Do not require exact aggregate in quest; initial cost and recurring payment are source-verified. Session closes/remove aura and calls cooldown ended; caster/host death, dimension mismatch, disabled glyph, effect removed or payment failure stops it. Aura lifetime capped15/20s, post-end recovery min20/15s; final exact cooldown ledger and hostile-target pulse geometry. 
 Final pass: weapon/food exact meaningful missing mechanics, Dreadwake actual projectile and tooltip discrepancy, Tempest/Tidepiercer correction, native attribute and freezing hooks, Cornelia loadout/frozen loot/rune, Shellback permission/drop/evolution, Conflux projectile payload and final all12 glyph augments/tiers/cooldowns, instructional map and separate 11-domain evaluation. No blanket QA requirement; specifically flag unresolved actual execution and ownership/death integration only. Anglerfish answer complete at native-default level, effective installed population not measured. 
+
+## 10. Final pass — exact operating mechanics and owner spawn decision
+
+2026-11-28 Phoenix. Reopened four mounted exact pinned JARs with hashlib.sha1 and zipfile.testzip; all four match §1/§9, CRC None. Generated 65 targeted javap -p -c listings plus 14 selected supplementary classes, verbose AquamiraeItems bootstrap mapping, raw class-reference sweep for rune/ability components and exact JSON/localization readback. No runtime execution. Some minor coefficients remain bounded rather than fabricated. User confirmed Anglerfish sightings consistent with intended Ice Maze biomes and accepts native spawn behavior; plans a Deep Cold Ocean distance-from-spawn restriction in a separate worldgen workstream. No spawn adjustment, no radius invented and no assertion restriction implemented. Deep Frozen Ocean also remains an Ice Maze biome; if worldgen intent is to keep entire Ice Maze away from spawn, account for that other biome separately.
+
+### 10.1 Adventure, seasonal rewards and storage
+
+Native structure_set JSONs/config: pirate ship spacing35/separation10, outpost18/10, shelter30/20; shipwreck6/1; surface4/0 with arch weight66 and spiral33. Chunk placement settings, not guaranteed surface structures per grid cell. Owner worldgen investigation distinct. 
+CaptainCorneliaBoss.dropEquipment server random <=.2 produces getSeasonalWeapon default Tidepiercer, winter-event Jawbreaker instead. Exact ordinary loot table one Frozen Key, enchanted Salvager Helmet level10–30 treasure allowed,6–10 Treasure Pouches,10% Forsaken Drownage disc. Actual player attribution and loot overrides separate. Frozen Key single-use chest unlock §9.2. Frozen chest has multiple weighted pools, including valuables8–12 rolls and gear1–3 rolls, other named rewards per §2. Stash table correction: pirate pouch one roll keepsake_armor custom entry70, fin20, template10; treasure pouch one roll nested entities/golden_moth table30, seven individual item entries each10 (emerald, amethyst, void squid, cracked record, skewer, casserole, template). Not literal empty70/30; custom keepsake result and nested loot vary. Use ordinary pouch interaction and JEI/loot sources; template duplication provides reliable later route. 
+Shellback 108 slots/4x27, saddle slots2, initial taming by riding, growth from Jellyfish Jelly Scuttler as §§4/9.3. Do not promise more than two independently equipped saddle positions or ownership-protected storage; exact edge cases not essential to teaching. 
+Salvager full set HookPlayer.tickSalvagerArmor refills air to280 when <=0, plays air sound. Without full set, survival nonspectator noncreative player in Ice Maze water/bubble, not riding, frozen ticks<=3*required ticks, increases freeze4/tick. Full set skips this custom freezing path; not general immunity to every freezing source. User can use native exploration armor and Shellback as alternate travel without adding generic backpacks.
+
+### 10.2 Weapon corrections and progression
+
+Remnant Saber global HookLivingEntity.onDamageDealt calls RemnantSaberAbility.onDamageDealtCallback before ability dispatch, for living attacker and dead/dying target. Callback checks Player and target #aquamirae:ice_maze_creatures, adds config .001 to PlayerHelper stored bonus. **Does not require saber held** for accumulating qualifying kills. Actual damage bonus on wielding min(2,.1+stored bonus); nominal +200% after1900 qualifying callbacks (float accumulation may shift threshold slightly), multiplier3. Not proof every indirect kill counts or death/respawn persistence across all pack states. 
+Dreadwake base +1 item charge per qualifying kill; tier1 +50% against below-half target; tier2 onDamageDealt after victim dead/dying spawns3 scale1 AbyssalShard. Tier2 tooltip execution threshold .2 not implemented in examined handler; raw class reference search and relevant damage hooks did not establish separate execution. Tier3 class only variable map (absorption, regeneration, duration8, shards3), no damage handler. AbyssalShard.getDamage=10*scale, homing radius16, successful entity hit Weakness I50t(2.5s). AbstractShard invokes doBreak on entity or block hit; AbyssalShard.onBreak if scale>.75 spawns3 scale.5 shards, each damage5, cannot recursively split by same threshold. No Dreadwake tier check in onBreak; full-size tier2 shards already eligible. Do NOT promise 1000-only split or tooltip below20% execution; specific source mismatch for later focused observation. 
+Tidepiercer actual ability underwater wielder multiplies by1+min(max(0,seaLevel-Y)*.02,2). TempestTridentAbility separate **tooltip/code discrepancy**: tooltip says Superconductor20s and chain shock1s, compiled modifyOutgoingDamage checks wielder isUnderWater and multiplies by 1+computeVariable("duration",wielder), constant duration20 =>21x damage attempt if this ability actually active in equipment resolver. No chain-lightning handler evidenced here; no claim survival acquisition (no ordinary recipe) or proven 21x effective damage. Exclude from required quest until actual availability/registration and behavior resolved. 
+Dagger of Greed exact onDamageDealt Emerald roll .5 on AbstractVillager,1 on Pillager, then separate break roll .01 and shrink mainhand stack after onEquippedItemBroken. Not kill-only, not trade system; TMM villager protection and economy separate. Teach hostile target or describe, not require attacking villagers. JawbreakerItem.finishUsingItem uses copy for LivingEntity.eat then hurts original10 durability; seasonal drop above. Shatter effects exact ADD_MULTIPLIED_TOTAL armor−.1 per level, maxHP−.05 per level; base stacks caps5/10 and 12s, so fully stacked each −50% corresponding attribute before other effects. Native burst conditions §5. Terrible weapons and returning projectiles as §§3/9; minor exact cooldown/damage coefficient not necessary to duplicate. 
+RuneSmithingRecipe: empty template slot; base TieredItem or ArmorItem without either rune component, addition Rune of Storm. assemble copies base and sets protection for armor else damage. Actual AquamiraeCombatRules mainhand rune multiplies outgoing damage1.4 in biome base temperature<=0. Armor checks four equipment slots, sums .1 per protection rune, multiplier1−sum; four gives.6. Not limited to Aquamirae gear or Ice Maze, no multiple runes on one item. Actual Fury/Resilience effect modifiers +.1 ADD_MULTIPLIED_BASE per level to respective custom attribute; HookLivingEntity delegates only when AquamiraeHelper target predicates qualify. Native combat rules depend on difficulty (default BALANCED), clamped attributes mapped from1–2; not universal flat10% damage/resistance per level.
+
+### 10.3 Food and resource interactions
+
+Exact AquamiraeItems bootstrap IDs map to supplier lambdas57–64. FoodProperties nutrition/saturationModifier (not actual saturation points), native before pack food overrides:
+| Food | Nutrition | Sat modifier | Native effects |
+|---|---:|---:|---|
+| Esca Skewer |8|1.2|Fury III 8min|
+| Spinefish |3|0|none|
+| Cooked Spinefish |8|.8|Resilience II 3min|
+| Jellyfish Jelly |1|2|10% Poison III 3s|
+| Sea Casserole |6|.4|Resilience III 8min|
+| Sea Stew |12|1.2|Resilience III and Strength I 5min|
+| Poseidon Breakfast |20|1.6|Fury IV, Resilience IV, Strength II 10min|
+| Void Squid |20|2|Devouring Curse I 10min|
+
+Effects guaranteed except jelly. Bowl-return stew/breakfast. Void Squid curse actual DevouringCurseEffect attempts2 starvation damage every effect tick at food<=0; separate AquamiraeCombatRules.applyDevouringCurse handles starvation while cursed by reducing food level2 clamped0 and multiplying damage0, counterintuitive source behavior. Do not claim ordinary starvation damage reliably occurs while curse handler cancels it; specific interaction with TMM food rewrite and damage ordering. Native recipes, food component effects and Jawbreaker direct durability route should be considered in unified food policy. Wisteria/Oxyhelium materials, no independent agricultural automation. 
+
+### 10.4 Ars Nouveau bridge closure
+
+All12 recipe-backed glyphs in §5, tier1 and actual trigger/recurring mana §9.5. Compatible augment methods: AquamiraeGlyph (armor_shatter/fury/resilience) Amplify+Extend Time+Conflux reductions; Scyphoid Sting and Eel Bite same; ShatterBurstGlyph empty compatible augment set; Cornelia Vortex Amplify+Extend+AOE and reductions, Eel Roar Extend+AOE and reductions; ChakramGlyph Accelerate. AbyssalShardGlyph and ChakramGlyph implement Conflux ProjectileForm as AbstractAugment rather than normal free-standing cast form; GlyphCatalog configures eligible carrier profiles with form augments and Amplify on carriers when shard available. Teach valid carrier spell + projectile-form augment, not generic standalone projectile method; native spell validator registers aquamirae_nouveau:payload_rules. No blanket guarantee all parent/addon forms or arbitrary combinations. Native shard mixins modify damage/split behavior for bridge payload, not proof base weapon shard tier gating; no standalone Health Shatter glyph. Spell glyph recipes have Source Gem + native item, raw exp27; actual parent Scribe Table consumes item and XP, follow JEI. Avoid using only rare key/weapon copy, explain tradeoff. Aura target and mana limits §9.5; actual cumulative cost approximate, not fixed regardless of interruption. Exact native cooldown fields §5 and aura post-end minimum §9.5. Parent spellbook, mana, glyph learning and spell carriers not double-counted. 
+
+## 11. Proposed instructional map (38 nodes)
+
+A = native advancement prefix aquamirae:adventure/, I = craft/possession, O = actual operation/manual lesson. All18 native adventure IDs represented exactly once, plus all12 glyph recipes. Group related glyphs under adventure cross-link from Ars, not re-teach parent book. No new FTB quest implementation. Do not require lethal encounter or consume only copy of rare gear.
+| ID | Instruction | Evidence |
+|---|---|---|
+| AQ01 | Start Aquamirae adventure, explain cold ocean search and gear preparation | A root |
+| AQ02 | Locate Ice Maze, identify cold/frozen deep ocean and blizzard | A find_ice_maze |
+| AQ03 | Explore pirate structures, logs and loot | O |
+| AQ04 | Obtain Pirate Pouch, open and understand weighted loot | A obtain_pirate_pouch |
+| AQ05 | Collect local fins, fangs, bones, Esca, jelly and echo; identify Anglerfish/Maze Mother | O |
+| AQ06 | Obtain Terrible Template, duplicate before upgrading | A obtain_terrible_upgrade_smithing_template |
+| AQ07 | Craft/upgrade all four Terrible armor pieces; two/four set effects | A obtain_all_terrible_armor |
+| AQ08 | Obtain five Terrible weapons; native poison, missing-health and saber kill progression | A obtain_all_terrible_weapons |
+| AQ09 | Throw Terrible Chakram safely and recover/return | O |
+| AQ10 | Feed Scuttler Jellyfish Jelly, evolve, tame Shellback | A tame_shellback |
+| AQ11 | Saddle, ride, attach chests and access four independent inventories | O |
+| AQ12 | Obtain Shell Horn from Maze Captain; choose valid Ice Maze summon area | A obtain_shell_horn |
+| AQ13 | Summon/fight Cornelia, obtain Frozen Key | A obtain_frozen_key |
+| AQ14 | Find frozen chest; unlock with key and explore loot | O |
+| AQ15 | Obtain Salvager Helmet, craft three remaining parts; air/freezing demonstration | A obtain_all_salvager_armor |
+| AQ16 | Obtain Rune of Storm; apply to eligible armor/weapon | A obtain_rune_of_the_storm |
+| AQ17 | Obtain Tidepiercer from Cornelia seasonal drop (optional repeat boss, seasonal caveat) | A obtain_tidepiercer |
+| AQ18 | Hunt eel and Maze Mother, obtain abyssal materials and scrolls | O |
+| AQ19 | Upgrade Terrible template into Abyssal template | A obtain_abyssal_upgrade_smithing_template |
+| AQ20 | Craft Abyssal armor, choose Heaume or Tiara; explain Crystallization fatal removal | A obtain_all_abyssal_armor |
+| AQ21 | Craft Shatterblade, Shatterspike, Maze Rose; demonstrate native debuff/return | A obtain_all_abyssal_weapons |
+| AQ22 | Encounter Shipbreaker at safe distance, learn scheduled event | A encounter_the_shipbreaker |
+| AQ23 | Obtain Echo; make Echo Compass and locate matching entities | A obtain_ship_graveyard_echo |
+| AQ24 | Optional Shipbreaker survival achievement, warn lethal risk and no guaranteed protection | A survive_the_shipbreaker |
+| AQ25 | Obtain Maelstrom Vestige by actual survival reward; craft Dreadwake | I/O |
+| AQ26 | Learn item-local charges250/500/1000; proven shards, note tooltip discrepancy | O |
+| AQ27 | Cook Spinefish and Esca Skewer, compare native buffs | I/O |
+| AQ28 | Sea Stew, Poseidon Breakfast, other loot foods; note curse and TMM rules | I/O |
+| AQ29 | Ars cross-link, scribe Aquamirae glyph using native item+Source Gem | O |
+| AQ30 | Armor Shatter and Armor Burst, five stacks and burst eligibility | I/O |
+| AQ31 | Health Burst requires native Shatterblade stacks, no Health Shatter glyph | I/O |
+| AQ32 | Fury and Resilience glyphs, duration/Amplify | I/O |
+| AQ33 | Scyphoid Sting poison/blindness and augments | I/O |
+| AQ34 | Abyssal Shard valid carrier augmentation and split | I/O |
+| AQ35 | Terrible Chakram and Maze Rose carrier augmentations/Accelerate | I/O |
+| AQ36 | Eel Roar on eligible ally, area/duration, recurring mana | I/O |
+| AQ37 | Eel Bite/Siphoning Bite damage and heal based on actual HP lost | I/O |
+| AQ38 | Cornelia Vortex allied aura, target health/Amplify limits and mana upkeep | I/O |
+
+## 12. Source closure and integration boundary
+
+[Separate family evaluation](aquamirae-evaluation.md):30/55, six independent domains, Substantial. Verified29 axes,38 instructional nodes,18 adventure advancements,12 glyphs,38+12 recipes and four exact relevant binaries. Instruction-ready, ordinary JEI recipes not duplicated. Actual source mismatches: Dreadwake execution/1000-tier split, Tempest Trident tooltip vs compiled method and acquisition uncertain, Devouring Curse damage/food handler and exact loaded behavior. These are narrow later observational/integration questions, not verified runtime defects. Owner accepts Anglerfish settings; planned Deep Cold Ocean distance restriction belongs to existing worldgen scope. No gameplay, config, quest, balance, build or worldgen changes.
