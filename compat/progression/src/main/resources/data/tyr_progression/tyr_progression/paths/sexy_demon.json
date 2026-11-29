@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "title": "Sexy Demon",
-  "description": "Partial admin-only QA candidate: physiology, vision and companionship; hover, cosmetic form, final initiation and affinity work pending.",
+  "description": "Partial admin-only QA candidate: physiology, surface hover, cosmetic forms, vision and companionship; final initiation and magic affinity work pending.",
   "xp_channel": "tyr_progression:mxp",
   "enrollment": "admin",
   "exclusive_group": "tyr_progression:human_disciplines",
@@ -258,6 +258,33 @@
       ]
     },
     {
+      "id": "tyr_progression:sexy_demon/demonic_visage",
+      "title": "Demonic Visage",
+      "description": "Horns in both forms. Toggle to switch between Incubus (off) and Succubus (on); no mechanical change. Your selection persists through death and relog.",
+      "lane": "Innate",
+      "max_rank": 1,
+      "base_cost": 0,
+      "auto_ranks": [
+        1
+      ],
+      "activation": {
+        "mode": "toggle"
+      },
+      "effects": [
+        {
+          "type": "cosmetic_horns",
+          "per_rank": 1,
+          "params": {
+            "passive": true
+          }
+        },
+        {
+          "type": "cosmetic_torso",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
       "id": "tyr_progression:sexy_demon/dark_vision",
       "title": "Dark Vision",
       "lane": "Demonic Journey",
@@ -336,6 +363,26 @@
           "params": {
             "trial_milestone": "tyr_progression:sexy_demon/tame_trial"
           }
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:sexy_demon/hover",
+      "title": "Hover",
+      "description": "Float just above the ground or water/lava. Toggle on after Hot Stuff; crouch to descend. Knockback temporarily interrupts it. No flight or damaging-fall immunity.",
+      "lane": "Demonic Journey",
+      "max_rank": 1,
+      "base_cost": 0,
+      "auto_achievements": [
+        "tyr_progression:sexy_demon/hover_trial"
+      ],
+      "activation": {
+        "mode": "toggle"
+      },
+      "effects": [
+        {
+          "type": "surface_hover",
+          "per_rank": 1
         }
       ]
     },
@@ -450,6 +497,24 @@
             "type": "player_state",
             "state": "burning"
           }
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:sexy_demon/devils_grace",
+      "title": "Devil's Grace",
+      "lane": "Infernal Biology",
+      "description": "+10% base movement speed per rank while hovering.",
+      "max_rank": 3,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:sexy_demon/hover_trial"
+      ],
+      "effects": [
+        {
+          "type": "hover_speed",
+          "per_rank": 0.1
         }
       ]
     },
