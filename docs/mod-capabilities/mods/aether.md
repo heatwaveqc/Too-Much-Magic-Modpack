@@ -1,4 +1,4 @@
-# The Aether — first exact-binary Atlas pass
+# The Aether — second exact-binary Atlas pass
 
 **Status: source-backed-partial / needs-research, 2026-11-29.** [Atlas #410](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/410). Independent adventure dimension survey. Documentation only.
 
@@ -71,7 +71,7 @@ Craft8 Holystone+1 Ambrosium Torch. Fuel torch500t; all3 egg incubation recipes1
 Raw spawn_chance not percentage; selection algorithm next. Multiple air jumps not creative flight. Phyg and Flying Cow mounts, parachutes, aercloud travel, full Valkyrie and cape flight mechanics next.
 
 ### Life Shards
-Gold dungeon reward candidate, right-click LifeShardItem when not creative and count<limit consumes shard, increments AETHER_PLAYER attachment lifeShards, server config maximum_life_shards default10. AetherPlayerAttachment.getLifeShardHealthAttributeModifier returns ADD_VALUE 2*count. **+2 maximum HP per shard, +20 HP default cap, ordinary vanilla20→40 before other modifiers.** Actual serialized persistence/death clone handling next. No automatic Monk compensation decision; this is separate permanent power, relevant to progression balance.
+Gold dungeon reward candidate, right-click LifeShardItem when not creative and count<limit consumes shard, increments AETHER_PLAYER attachment lifeShards, server config maximum_life_shards default10. AetherPlayerAttachment.getLifeShardHealthAttributeModifier returns ADD_VALUE 2*count. **+2 maximum HP per shard, +20 HP default cap, ordinary vanilla20→40 before other modifiers.** Serialized player attachment and copyOnDeath confirmed in §10.2. No automatic Monk compensation decision; this is separate permanent power, relevant to progression balance.
 
 ## 5. Native accessory system and gear
 
@@ -143,12 +143,12 @@ Inventory multi-criterion requirements and detailed item predicates to parse in 
 | external_compatibility | bundled Accessories, data maps/tags, optional Quark projectile tags |
 | mob_farming | native fauna/eggs and incubator, no independent general farm |
 | ore_generation | natural ore, Holystone bonus resource |
-| permanent_power | Life Shards +20 default cap |
+| permanent_power | Life Shards +20 default cap, serialized and copied on death |
 | general_generation | native crops/animal drops and tool bonus |
 | direct_damage | darts, specialized weapons, bosses, minions |
 | block_breaking | tiered tools, Gravitite movement and Valkyrie reach candidate |
 | permanent_pets | Moa and native mount ownership |
-| temporary_pets | Cloud Staff minions, exact cap/life next |
+| temporary_pets | Cloud Staff two shoulder minions, 180s lifetime |
 | defense | armor sets, shield/capes, slow fall and fire abilities |
 | healing_recovery | food, Regeneration Stone, Vampire Blade, full repair |
 | debuff_control | poison/remedy, specialized weapons |
@@ -166,3 +166,45 @@ Inventory multi-criterion requirements and detailed item predicates to parse in 
 ## 9. Next pass
 
 Resolve exact boss vulnerability and activation/reset/chest keys, Sun Altar time authority, native lore and loot routes, armor and all accessory effect numerical values, player Life Shard persistence and actual slot integration, portal and sky-fall, mounts/air jumps and taming, Cloud Staff cap and lifetime, food/Swet Ball and Skyroot bucket economy, tool bonus tags and claim interactions, actual machine automation. Final all30 advancement instructional map and separate editorial breadth evaluation. No rating yet. No gameplay, config, quest, balance, worldgen or build changes.
+
+## 10. Second pass — native mechanics from exact compiled classes
+
+2026-11-29. Reopened mounted aether-1.21.1-1.5.10-neoforge.jar, exact SHA512 in §1 and ZIP CRC None. Generated 97 selected javap -p -c listings (ability listeners, weapons, armor, accessories, dimension hooks, attachments, bosses, Moa, CloudMinion, portal and Sun Altar), plus AetherConfig$Server, EquipmentUtil and LevelUtil. Relevant methods reviewed; not every method in every listing. No game process or gameplay. Current pin verified unchanged. Earlier provisional findings superseded below.
+
+### 10.1 Boss activation and damage conditions
+
+Slider.canDamageSlider rejects ordinary damage in Peaceful. For a LivingEntity direct source, if dungeon tracker present, attacker must be inside room interior. Mainhand must perform NeoForge ItemAbilities.PICKAXE_DIG OR belong to SLIDER_DAMAGING_ITEMS OR isCorrectToolForDrops(Carved Stone). Last branch broader than pickaxe tag. Projectile branch checks owner LivingEntity, room and accepted projectile tag; do not presume arbitrary projectile spell qualifies. Slider.hurt separately permits DamageTypeTags.BYPASSES_INVULNERABILITY, otherwise requires accepted attacker and successful superclass hurt. Starts encounter on first successful qualifying hit when not fighting, slows current motion*.75 and tracks aggro. Teach actual pickaxe; Monk empty-hand harvest must be reconciled with actual ItemStack predicates rather than assuming magic fist qualifies.
+ValkyrieQueen interaction requires non-Peaceful and inventory.countItem(VICTORY_MEDAL)>=10. Calls readyUp then removes exactly10 medals across inventory menu stacks. Ordinary dialogue/arena challenge, not consumption of ten medals per attack. Medal collection from native Valkyries; precise room reset/chest behavior final.
+SunSpirit.isInvulnerableTo: unless frozen, rejects damage not tagged BYPASSES_INVULNERABILITY or aether:is_cold. While frozen rejects damage unless causing entity LivingEntity and not SunSpirit. Successful server hurt from direct IceCrystal with living causing entity and surviving boss sets frozen true and duration175t (8.75s), spawns one FireMinion targeting attacker. Return its ice crystal and attack during vulnerable window; other cold damage may hurt without invoking exact freeze branch. No arbitrary damage amount inferred. Reflected crystal base damage and key chest consumption final. Cross-mod cold damage tag integration, not evidence other ice spells automatically freeze boss.
+
+### 10.2 Life Shards, sets, flight and accessories
+
+AetherDataAttachments AETHER_PLAYER builder.serialize(AetherPlayerAttachment.CODEC).copyOnDeath(); player attachment handles respawn and reapplies transient unique MAX_HEALTH modifier every server update by removing previous same-ID and adding count*2 ADD_VALUE. Count serialized, native death copies attachment. Durable earned maxHP through ordinary death/rejoin, not lost with equipment, not additive stacking each tick. Config default maximum_life_shards10, cap+20; external progression max-health policy separate.
+EquipmentUtil.hasArmorSet requires exact helmet/chest/legs/boots and, if SERVER.require_gloves true (native default true), matching glove item found in Accessories. All full-set lesson prerequisites include gloves; false permits four armor pieces. Relevant to TMM slot purchase work. Wisp Forest Accessories positions in §5 separate API, not automatically controlled by Curios. No slot changes.
+- ValkyrieArmor.handleFlight checks full set, Player, not vanilla abilities.flying. Jump held airborne increments attachment flightTimer up to52t, first3 timer ticks before powered vertical update, subsequent modifier+.25 up to nominal max15; active when timer>2 and <52, setDeltaMovement(current X,.025*flightModifier,current Z). 52t total timer (2.6s nominal; powered portion shorter), vertical velocity ramp, not creative or indefinite flight. Releasing jump resets modifier1 but not timer; on ground OR in fluid resets timer0 and modifier1. Reset server aboveGroundTickCount while ability active. Realized height depends on physics/input. No permission to remove native flight.
+- GravititeArmor.boostedJump requires full set and grounded player with isGravititeJumpActive, push(0,1,0); keybind activation, not continuous flight.
+- NeptuneArmor.boostWaterSwimming requires full set and water/bubble; player submerge length +.1/t capped1, input-relative acceleration .04*DepthStrider-derived boost*submerge length, additional vertical movement when swimming/rising/crouching. Not fixed total swim speed multiplier. Exact Depth Strider curve and Phoenix cooling/conversion final.
+- GoldenFeatherItem and ValkyrieCapeItem both invoke SlowFallAccessory.handleSlowFall and allowWalkingOnSnow TRUE. SlowFall requires y velocity<=−.06, not grounded, fall-flying, in fluid or sneaking, gravity>.0075; multiply vertical velocity*.6, call checkSlowFallDistance and reset aboveGroundTickCount. Hold sneak to descend faster. Cape not full armor flight.
+- Regeneration Stone tick heals1HP when damaged and tickCount%50==0 (half-heart/2.5s per equipped item tick, nominal .4HP/s). No duration/cost in examined tick. Multiple copies and loaded slot availability not guaranteed.
+- Iron Bubble sets air supply30 every tick while underwater, sustains air rather than Water Breathing or topping to300.
+- Agility Cape +.5 STEP_HEIGHT ADD_VALUE.
+- Zanite ring/pendant handleMiningSpeed multiplies incoming speed by (1.4+damage/(3*maxDamage)); fresh1.4x, worn approaches1.733x per invocation. Stacking/cost and full Zanite tool/armor formulas final.
+- Shield of Repulsion checks ProjectileImpactEvent entity target, #aether:deflectable_projectiles and equipped Accessories item; player stationary condition includes movement flag or exact horizontal/vertical rest conditions. Not generic spell immunity or guaranteed during movement; exact durability/tag list final.
+- Invisibility Cloak toggle native key mapping syncs enabled state; server balance_invisibility_cloak default false. If enabled, attackedWithInvisibility gate temporarily clears equipment invisibility; actual AI visibility and attack cooldown final. Not automatically identical to vanilla potion or guaranteed no hostile aggro.
+- Vampire Blade player heal deferred via attachment handleVampireHealing heals1HP server when flag set then clears. Exact hit gates final.
+Full armor raw material maps, tools and weapon detail final.
+
+### 10.3 Summons, Moa and emergency descent
+
+CloudStaffItem durability60. Right-click only when player's attachment cloudMinions list empty creates two CloudMinions, left/right, costs1 durability outside instabuild. No per-shot durability in inspected swing handler. Existing minions plus crouch right-click sets each lifespan0 (dismiss); ordinary right-click while list nonempty no extra pair. Constructor life3600t=180s, decrements per entity tick, discards at<=0, follows owner shoulder/rotation. Staff swing checks player isHitting and cooldown, flags both shouldShoot; while at shoulder each produces one CloudCrystal on activation with yaw offset±2 degrees, follows aim. Config cloud_staff_cooldown40t(2s) outside creative; no assumption actual hit damage or all shots connect. Temporary support, not permanent pets or autonomous mob farm. Owner death removal; crystal damage next.
+Moa.mobInteract server: player-grown baby, hungry, amountFed<3, item in native Moa food tag -> consume1 unless creative, increment feed count, set growth age via switch, hungry false; at three feedings baby false. Aechor Petal route through tag, wait for hungry cue; not eight feeds. Player-grown mature Moa ride/saddle route, native sit/follow item branch toggles sitting or following UUID, costs1 durability of control item; exact item/permissions final. Jump and incubation §4.
+AetherPlayerAttachment.activateParachute skips creative, sneaking, Elytra flight and passengers; falling vertical velocity<−1.5 and inventory contains deployable_parachutes -> selects first ParachuteItem in main inventory, creates corresponding entity below player, deploys. Carry emergency parachute and don't sneak if relying on automatic activation. Manual activation/reuse and dimension fall behavior final.
+
+### 10.4 Portal and Sun Altar authority
+
+AetherPortalBlock.getLevelPortalTransitionTime uses vanilla gamerules RULE_PLAYERS_NETHER_PORTAL_CREATIVE_DELAY or DEFAULT_DELAY depending on player's invulnerable ability, min1 tick players; nonplayers0. Destination uses LevelUtil.destinationDimension/returnDimension rather than fixed source assumption; target ServerLevel must exist, coordinate scale/world border clamp, exit portal routine. Default frame entry §2; exact config dimension values, shape, water bucket, fall transfer and placement restrictions final.
+SunAltarBlock.useWithoutItem server: sun_altar_whitelist false default. If enabled requires permission level4 OR SunAltarWhitelist membership. Native sun_altar_dimensions defaults [aether:the_aether]; sync_aether_time false. With sync enabled, Overworld and Aether both allowed plus configured list. Cannot open control when dimension attachment reports eternal day, displays in_control message; otherwise opens time selection screen. Actual packet update and Sun Spirit eternal-day release next. Shared-world multiplayer authority; no time control config changes approved.
+
+### 10.5 Remaining final-pass scope
+
+Verify dungeon key unlock/reset, portal frame creation/fall and dimension defaults, time-setting packet and eternal-day release, Moa ride/jump/egg and Aerbunny, numerical armor material tables, remaining accessory/weapon/tool values, native food/grass/Swet and machine sided automation. Final all30 advancement lesson map and separate editorial evaluation. No claim runtime failure; specific integration interactions Curios vs Accessories/glove gate, Monk Slider empty-hand checks, Life Shards innate HP, cold/flight policy. No gameplay, config, quest, balance or build changes.
