@@ -1033,6 +1033,74 @@ file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/ge
 hash = "73b5ccae96cf3134e75ea9dd4daea08a38795888775daa54119fb758dba83ec9"
 
 [[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/black_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/blue_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/brown_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/cyan_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/gray_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/green_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/light_blue_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/light_gray_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/lime_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/magenta_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/orange_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/pink_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/purple_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/red_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/white_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/yellow_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_afrit.json"
 hash = "2a2ce22249e43661ed1dc22c141d98bc7ae034abb34195a0b946a4fc878503f6"
 
