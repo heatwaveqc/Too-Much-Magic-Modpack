@@ -370,7 +370,7 @@ hash = "2ee49d93fe81c76bc0743548b464618332d3b82b67d4fd7556bad1ea54250c0a"
 
 [[files]]
 file = "kubejs/assets/tmm/lang/en_us.json"
-hash = "a7b21c3200122e4c08666eafd17aa842cf54df73fbb5519b64e973d3f4dc6c31"
+hash = "9a3c5190a474f48dd1f8283f6223675718518a5a034425e38c5e78577403b92e"
 
 [[files]]
 file = "kubejs/assets/tmm/textures/item/replica_nugget.png"
@@ -1014,7 +1014,7 @@ hash = "9b2b527e0831e79d2bc8e6108a8cb0953f998bbe19c4ab1ae56670fcbb082552"
 
 [[files]]
 file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/equivalent_exchange.json"
-hash = "612a3423492b90fe67ace897145a0093ea1c5edc4bc74aaa9e52d58a6a81c160"
+hash = "8d16d07da8a5001990ad16d06b9d5c0f352128bb842cb8981173482f31957e66"
 
 [[files]]
 file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/tmm_ink_rituals.json"
@@ -1022,7 +1022,7 @@ hash = "2c99d359f9106203a3843e6a097573e79c90b44de751bdd40188ee03332da891"
 
 [[files]]
 file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/tmm_perpetual_life.json"
-hash = "efd8351d1db6be16143ecec7b9492da8a7b6bed2c6bad9a54d7e97095fefe365"
+hash = "877f6a501b9fb9034b9c16720ec23048beafb32747e5d4dfcfdbf06ab02768fd"
 
 [[files]]
 file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/getting_started/books_of_binding.json"
@@ -1034,35 +1034,35 @@ hash = "73b5ccae96cf3134e75ea9dd4daea08a38795888775daa54119fb758dba83ec9"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_afrit.json"
-hash = "2a2ce22249e43661ed1dc22c141d98bc7ae034abb34195a0b946a4fc878503f6"
+hash = "794c3bcb41b24728035c5c1753a41be6feb8355fb5b44a90266b99a33c6d7e6e"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_afrit_from_empty.json"
-hash = "5bea3050da70c781645e222435ab38a20d8d241b2cb07372ade30a8b55b95e7e"
+hash = "9737602e69a91ed11882c392fa14421edb66f4fe5f885eb32396493799e91cad"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_djinni.json"
-hash = "8d66ba1f054e000e37fe2d48698a8362fab1dad5c452439a13ee993fe3bb0b32"
+hash = "ea9e86494f9ef119bf0432bd16c22a3d78d8438aac41201a3f2f3df670a9f342"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_djinni_from_empty.json"
-hash = "45c9c16557a037ffa36c280313ac669e47222b48b851e8ac564011cd2f8bff51"
+hash = "fa37e4f4fef6bcf6087f816f1355f15b9b497dac3afb8f7f310466848aebe159"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_foliot.json"
-hash = "564eb1519217282aa4e1afa34a11961c9ddfd5b71e67b55d6d4cd1827761aae8"
+hash = "cd32fa83cf8ce6955f6fb8a2f6074dbbb52400b81aa38c8779fe702aad437a74"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_foliot_from_empty.json"
-hash = "839ee4b4cdb259a5ef74644b6895147789414188cba831105bef344c77435b0d"
+hash = "55c4a3da27e2ec28655bfab0dc77555682be4319011fb9a581399a619a01764a"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_marid.json"
-hash = "3232d819e168bfe0014b50d497b2e96f4ce9d6c2d1adb5b5876b405279dcdd9b"
+hash = "d1887958f5bb0ceb6ced4a4bf33e84c2534254d482ac75e770d72a362b7ec3b4"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_marid_from_empty.json"
-hash = "e9195ea42f49e126302411062821fdaf28984f88ee88e6c86c0c122db4d7cb75"
+hash = "0e0fe04ddebb8de9337cb79a08d4f9ee340bf6b493c20830e4757d4ad7c2caf7"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/miner/ores/draconium_ore.json"
