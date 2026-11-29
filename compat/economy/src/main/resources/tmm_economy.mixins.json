@@ -48,7 +48,17 @@
     "PortableEnchantingLegacyMenuMixin",
     "PortableEnchantingLegacyBooksMixin",
     "PortableAnvilOpenMixin",
-    "QShopRegistryCodecMixin"
+    "QShopRegistryCodecMixin",
+    "ApotheosisEncounterTierMixin",
+    "BornChaosSummitSpawnMixin",
+    "BornChaosPinnacleSpawnMixin",
+    "BornChaosBadFeelingMixin",
+    "BornChaosWarningSoundMixin",
+    "BornChaosStalkerTickMixin",
+    "BornChaosStalkerHurtMixin",
+    "BornChaosStalkerDamageMixin",
+    "BornChaosTerrifyingPresenceMixin",
+    "GraveyardHordeEncounterMixin"
   ],
   "injectors": {
     "defaultRequire": 1

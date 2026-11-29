@@ -3643,3 +3643,119 @@ file = "resourcepacks/cathobb-unified-64.pw.toml"
 hash = "4e414e3b03da6cbd0c30f9562686e461b03790765ef1b733137190e381734f01"
 metafile = true
 
+[[files]]
+file = "config/mowziesmobs-common.toml"
+hash = "f870a8ca4b2dd0ad8f7162daad9fe2f62a1ec2e35ff6ffc0fdb19dbe1ee45c87"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/baby_skeleton_biome_modifier.json"
+hash = "fc252fb1c511366b45bc29c3d37d9e8f436f5a587bebc6c120df8a201d6d8c74"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/baby_spider_biome_modifier.json"
+hash = "9130bec6be5a9870ca49174ea36b0b72afce2a33f2602fd357cac666ff1603e1"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/barrel_zombie_biome_modifier.json"
+hash = "c42d568ed9ca2ef93876296150e3ade3ecf17636e081067821a5a12e2f04597a"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/bloody_gadfly_biome_modifier.json"
+hash = "2ad87f0e8cde243f460999937cd9fd831fbf5c0b6dc6017bd38d5ee5546f15c5"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/bone_imp_biome_modifier.json"
+hash = "5701cfc9264b5c63d3a11ad401cdbf4cb47415235253f9d261f86e6a384eae6d"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/bonescaller_biome_modifier.json"
+hash = "4f2d8889f3a924044d1cf7180d123b7fda8848ff15705fe4edbf33013367d2fd"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/dark_vortex_biome_modifier.json"
+hash = "689033910622ffcbec93d04749fe08645657c3858225c7c3e8132141b3106bbf"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/decaying_zombie_biome_modifier.json"
+hash = "822dfc987aca442ce0b938ed3a5cf3fa4f7d4709c36c619ffa84b9f2c52a5cca"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/decrepit_skeleton_biome_modifier.json"
+hash = "dfabd816171f045ec08be1372a814ab0e7326107282b20e2012bc17c1b313f38"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/door_knight_biome_modifier.json"
+hash = "dd2dda0a65c1e9b49ef273bf8d45ca0d04fd21e6d379c43a4c8275223f025c7f"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/dread_hound_biome_modifier.json"
+hash = "ca8a3bd384c580aa191c798ae680cef019071fd2f135e029c4c12480de5aee0c"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/fallen_chaos_knight_biome_modifier.json"
+hash = "e644dd44809d63ba79a38f48ed5b42c7b250eeccf8bcdeae6d678ded928eb6c0"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/firelight_biome_modifier.json"
+hash = "38c5d9e156e7c4e93c3f91941536ec8f2df12537c45d011e6f378b34dd0be8e2"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/mother_spider_biome_modifier.json"
+hash = "9e916e0de0783610cbd9406c2616c93fc7759fd6423f56989373973b0c3295a3"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/phantom_creeper_biome_modifier.json"
+hash = "b78d5d71a6155d550b3b9c9a8458ddf4c3c69282ef1834e9037cd45ed7acd0b7"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/restless_spirit_biome_modifier.json"
+hash = "cc39f8f2c75655ca0524952e09c7f6d2f094627abd5d07fe2a769dcc097e24f7"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/siamese_skeletons_biome_modifier.json"
+hash = "6a6b4e841461f8a98bfb5c2f4d97be53fa11074b19e21fff92a97130258927d4"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/skeleton_demoman_biome_modifier.json"
+hash = "463b97defbeee0833cc898f4655842685bcf010ddaf2bdd733f32c7903efcfa4"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/skeleton_thrasher_biome_modifier.json"
+hash = "71615425e872ff713fbd62911357e321b84a26b00711bb6a9af1c0a45d6e510b"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/spirit_guide_assistant_biome_modifier.json"
+hash = "ee4948b27dd8ffaff2761c877309a8ad9c15efb69ff714b60e1d97a3be8678a8"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/spirit_guide_biome_modifier.json"
+hash = "f9e44d3242e955616aed6e190f4396d5f356cd28854f62be2171703f2d8bec71"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/spiritof_chaos_biome_modifier.json"
+hash = "16eb7cbb1f21b546008a177dbe20c05010cfededb6f83117792f3f49fc282333"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/swarmer_biome_modifier.json"
+hash = "de20be694f849103c0f1f76e2d01004cba7ca80bd6aa69394de1bb4161f2650d"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/zombie_bruiser_biome_modifier.json"
+hash = "5230fadc17aa7264d697e88df3d02c7c05ef984fd3af3a7dcc09b2d0321cd229"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/zombie_clown_biome_modifier.json"
+hash = "02439263b49d900141b17066214fac1e432e9215876ca414eecc4f91b87c8694"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/zombie_fisherman_biome_modifier.json"
+hash = "4400854cfbcec87b1c437a01db9bfb285729ed500648755152459c181fe477e2"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/zombie_lumberjack_biome_modifier.json"
+hash = "f54d0283e5fc50807d6f4dddab3cd2bc6d27855b2aef4d7b627c034e6b8a5513"
+
+[[files]]
+file = "kubejs/data/apotheosis/advancement/progression/frontier.json"
+hash = "e2cc60dbc9961a4c6cfbaaaada20862ac76fe9a2a71aeeee4ea79691ffdd1110"
+
