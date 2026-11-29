@@ -11,6 +11,11 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /** Decide before resolving optional target types, not after injection. */
 public final class EconomyEnchantingMixinPlugin implements IMixinConfigPlugin {
     @Override public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.endsWith(".ApotheosisEncounterTierMixin")) {
+            LoadingModList mods = LoadingModList.get();
+            return mods != null && mods.getMods().stream().anyMatch(m -> m.getModId().equals("apotheosis") && m.getVersion().toString().equals("8.9.0"))
+                && mods.getMods().stream().anyMatch(m -> m.getModId().equals("tyr_progression"));
+        }
         // The shop toolbar is client-only and must not resolve absent FTB classes.
         if (mixinClassName.equals("io.github.heatwaveqc.tmm.economy.mixin.QuestShopToolbarMixin")) {
             LoadingModList mods = LoadingModList.get();

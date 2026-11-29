@@ -48,7 +48,8 @@
     "PortableEnchantingLegacyMenuMixin",
     "PortableEnchantingLegacyBooksMixin",
     "PortableAnvilOpenMixin",
-    "QShopRegistryCodecMixin"
+    "QShopRegistryCodecMixin",
+    "ApotheosisEncounterTierMixin"
   ],
   "injectors": {
     "defaultRequire": 1

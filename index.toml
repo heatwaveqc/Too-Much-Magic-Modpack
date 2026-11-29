@@ -3756,10 +3756,6 @@ file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/zombie_lumberjack_b
 hash = "f54d0283e5fc50807d6f4dddab3cd2bc6d27855b2aef4d7b627c034e6b8a5513"
 
 [[files]]
-file = "kubejs/data/minecraft/tags/function/load.json"
-hash = "b1f7727841feac6fa09ffc32435bac5b9e669faa29eb5cc2094b016a83973cdf"
-
-[[files]]
-file = "kubejs/data/tmm/function/encounters/apply_defaults.mcfunction"
-hash = "ac11c18e008269ecc263db2ae79ae18f29f948ef695445aeabfd4c672015d662"
+file = "kubejs/data/apotheosis/advancement/progression/frontier.json"
+hash = "e2cc60dbc9961a4c6cfbaaaada20862ac76fe9a2a71aeeee4ea79691ffdd1110"
 
