@@ -5,12 +5,6 @@
     "b": {
       "item": "occultism:book_of_binding_empty"
     },
-    "o": {
-      "tag": "c:dyes/green"
-    },
-    "p": {
-      "tag": "c:dyes/green"
-    },
     "a": {
       "type": "neoforge:compound",
       "children": [
@@ -25,9 +19,8 @@
     }
   },
   "pattern": [
-    " o ",
-    "pbp",
-    "ao "
+    "b",
+    "a"
   ],
   "result": {
     "count": 1,
