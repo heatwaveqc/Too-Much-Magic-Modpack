@@ -128,4 +128,36 @@ for slug, namespace in (("creeper-overhaul","creeperoverhaul"),("enderman-overha
         names=z.namelist()
         assert any(n.startswith("data/"+namespace+"/") or n.startswith("assets/"+namespace+"/") for n in names), namespace
         print("VERIFIED_REPLACEMENT_NAMESPACE",namespace)
+# Focused second encounter census: native spawning and conversion pathways.
+with tempfile.TemporaryDirectory() as tmp:
+    for slug in ("sons-of-sins","creature-feature"):
+        raw=exact_jar(slug)
+        f=pathlib.Path(tmp)/f"{slug}.jar"; f.write_bytes(raw)
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            assert z.testzip() is None
+            for name in z.namelist():
+                if name.endswith(".json") and ("/biome_modifier/" in name or "/loot_table/entities/" in name or "/loot_tables/entities/" in name):
+                    j=json.loads(z.read(name))
+                    if "/biome_modifier/" in name:
+                        print("ENCOUNTER_BIOME",slug,name,json.dumps(j,separators=(",",":"))[:900])
+                    else:
+                        items=sorted(set(re.findall(r'"name"\s*:\s*"([^"]+)"',json.dumps(j))))
+                        print("ENCOUNTER_LOOT",slug,name,",".join(items))
+                if not name.endswith(".class"): continue
+                b=z.read(name)
+                if not (any(t in b for t in (b"addFreshEntity",b"addFreshEntityWithPassengers",b"finalizeSpawn",b"SpawnPlacement",b"MobSpawnType",b"EntityJoinLevelEvent",b"LivingDeathEvent",b"PlayerTickEvent",b"LevelTickEvent",b"CustomSpawner",b"convertTo")) or re.search(r"(Config|LivingEntityGoopMixin|MonsterEntityMixin|OminousItemSpawnerMixin|EntityInit|EntityRegistry)",name)): continue
+                cls=name[:-6].replace("/",".")
+                out=subprocess.run(["javap","-p","-c","-s","-classpath",str(f),cls],capture_output=True,text=True,check=True,timeout=25).stdout
+                lines=out.splitlines()
+                # Emit method signatures and narrowly bounded spawn/convert/config callsite windows.
+                indexes=[i for i,l in enumerate(lines) if re.search(r"addFreshEntity|finalizeSpawn|convertTo|MobSpawnType\.(NATURAL|PATROL|EVENT|MOB_SUMMONED|TRIGGERED|CONVERSION|SPAWNER|CHUNK_GENERATION)|SpawnPlacement|String .*([Ss]pawn|[Pp]athogen|[Ff]lesh|[Gg]oop|[Gg]uzzler|[Dd]evourer)|EntityJoinLevelEvent|LivingDeathEvent|PlayerTickEvent|LevelTickEvent",l)]
+                if not indexes: continue
+                print("ENCOUNTER_CLASS",slug,cls)
+                keep=set()
+                for i in indexes:
+                    keep.update(range(max(0,i-12),min(len(lines),i+9)))
+                    for j in range(i,-1,-1):
+                        if re.match(r"^  (public|private|protected|static).*\(.*\).*[;]$",lines[j]):
+                            keep.update(range(j,min(j+3,len(lines))));break
+                for i in sorted(keep)[:240]: print("ENCOUNTER_ABI",lines[i].strip())
 print("AUDIT_FINISHED")
