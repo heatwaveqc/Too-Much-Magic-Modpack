@@ -1,0 +1,37 @@
+name: SWEM Wild Hunt isolated source check
+on:
+  pull_request:
+    paths:
+      - scripts/generate_swem_wild_hunt.py
+      - scripts/test_swem_wild_hunt.py
+      - .github/workflows/swem-wild-hunt-check.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Synthetic unit tests
+        run: python -m unittest discover -s scripts -p test_swem_wild_hunt.py
+      - name: Fetch only two exact pinned JARs (no Minecraft)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/swem-input"
+          curl --fail --location --retry 2 --max-time 180 -o "$RUNNER_TEMP/swem-input/swem.jar" 'https://mediafilez.forgecdn.net/files/9156/395/swem-1.21.1-1.6.14.jar'
+          curl --fail --location --retry 2 --max-time 180 -o "$RUNNER_TEMP/swem-input/chaos.jar" 'https://mediafilez.forgecdn.net/files/8268/280/born_in_chaos_%5BNeoforge%5D_1.21.1_1.7.6.jar'
+          sha1sum "$RUNNER_TEMP/swem-input/"*.jar
+      - name: Generate isolated overlay from verified pins
+        run: |
+          python scripts/generate_swem_wild_hunt.py --swem "$RUNNER_TEMP/swem-input/swem.jar" --born-in-chaos "$RUNNER_TEMP/swem-input/chaos.jar" --out "$RUNNER_TEMP/swem-overlay"
+          python -m json.tool "$RUNNER_TEMP/swem-overlay/report.json"
+      - name: Upload generated review data (never mod JARs)
+        uses: actions/upload-artifact@v4
+        with:
+          name: swem-wild-hunt-review-data
+          path: ${{ runner.temp }}/swem-overlay/
+          retention-days: 7
