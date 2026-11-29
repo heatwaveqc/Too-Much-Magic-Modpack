@@ -70,3 +70,39 @@ Source: R2 Atlas raw independent armor/HP/healing witnesses and default mitigati
 - Flowing Counter: recommend a counter following a verified successful direct-melee dodge against an eligible hostile in reach and line of sight, using native physical player-attributed attack, separate configurable short recovery, no recursive counter/area cascade, no extra keybind. On-hit reflection is rejected as Thorns-like. Exact proc/cooldown/rank effect requires owner design; shared engine handler separate. No existing anonymous magic counter substituted.
 - Morgan: native 1.36.31 exact packwiz pin and Atlas reconfirmed; no tracked effective Mahou/AttributeFix configuration. Attempt to retrieve pinned JAR for independent tier-list check failed, no verified maximum loaded innate cap. Obtain actual server config or exact binary evidence; native safety cap not an attainable TMM benchmark. Ordinary damage candidate above is not a final Morgan target. Native charged attack and crit pipeline must be validated before live.
 - Budget: provisional martial 164, body 169, total 333 /875. 542 unallocated; do not fill with ineffective ranks or assume 220/225 lane targets fixed. Separate capstone 1. Next Lightness/Earthly and magic after these decisions; reconcile #836. No new live mechanics or build.
+
+
+## Third implementation pass — 2026-11-29
+
+Same non-shipping candidate. 14 new nodes (7 Lightness, 7 Earthly), 190 provisional ranks. 37 Unlimited skills /523 ranks, 352 unallocated; final capstone separate. All previously authored nodes/arrays/fields unchanged, actual graduation receipt required for all new purchases. Prior 77dd73a all four applicable quick checks PASS, not a candidate parser test.
+
+### Purification check — owner question
+Verified existing Classic node tyr_progression:classic/purification in #866 and the live dev/progression config (the candidate copies it unchanged): Spiritual Journey, zero-point wither_trial automatic receipt, interval_ticks=10, empty exclusion list. ClassAbilities.java on dev/progression removes registered MobEffectCategory.HARMFUL instances every configured interval; leaves neutral/beneficial effects and active ordeal blindness intact. No protection from non-potion curse systems or instantaneous damage. Original inventory monk-original-21-gate-inventory-v1.json also records purification. No Unlimited duplicate, no cost/cadence change. Earlier design contemplated protected boss/system effects; empty list means no general exception for these presently. Runtime C: earned versus unearned, harmful vs beneficial/neutral, ordeal exception, modded registered harmful effects, continuous reapplication and any boss effect exclusions needed; no gameplay test run.
+
+### Lightness Arts (92 ranks)
+| Skill | Ranks | Endpoint |
+|---|---:|---|
+| Wind Step | 40 | 16.8665095227 walk attribute with Classic, before sprint/other mods |
+| Heavenward Leap | 10 | 2.62 nominal jump impulse, not measured height |
+| Flowing Water | 20 | 8.211 native swim speed multiplier |
+| Ghost Step | 5 | 1.0 sneak ratio |
+| Shadow Form | 10 | 17.5% of original native acquisition range remaining with Classic, subject to min 2 blocks / 5% floor and retaliation rules |
+| Sixth Sense | 2 | 32 / 64 block radius, not additive to Classic |
+| Cloud Riding | 5 | +0.1 glide_control_bonus, max existing thrust gain +0.004/tick at level pitch (25% improvement to .016 base) |
+
+Wind/Leap/Flow are optional toggles default off; Classic remains when disabled. Raw movement witness deliberately extreme; no promise of actual blocks/s, anti-cheat compatibility, effective caps or fine-grained speed control. Need eventual selectable sub-rank throttle if owner wants fine control beyond off/on. Native swim attribute independent of water_movement_efficiency; verified NeoForge documentation and 1.21.1 upstream issue #1852 notes vertical fluid behavior beyond water, require actual pack test. Ghost ratio cap1; Shadow multiplicative (0.7*0.25) not additive; Sixth strongest radius plus existing 64-target limit and cooldown; Cloud caps at 0.1 control and existing 1.05 horizontal thrust cutoff. Nether Step omitted: Classic Soul Step already native III, PhysicalMasteryMath and SoulStep hard cap 3; no redundant ranks. New terrain-specific speed would be a distinct engine mechanic/owner decision. No extra Step Assist or fire/fall immunity ranks.
+
+### Earthly Arts (98 ranks)
+| Skill | Ranks | Endpoint |
+|---|---:|---|
+| Mountain Breaking Palm | 30 | 377.8971875 nominal break-speed factor with Classic |
+| Heavenly Fortune | 10 | Fortune XIII with Classic III |
+| Resonant Palm | 5 | 15 additional connected ore breaks + original (16 total maximum) |
+| Shattering Palm | 3 | 3x3 / 5x5 / 7x7 eligible plane |
+| Far-Reaching Hands | 10 | 13.225 raw block reach |
+| Bountiful Harvest | 10 | 100% chance of one extra supported plain crop item |
+| Worldly Fortune | 30 | 150.65 raw Luck before augments |
+
+Mining factor 49*7.7121875 is deliberately a provisional comparison of existing barehand baseline to independent Apothic multiplier, NOT the full enchanted tool maximum; Efficiency +6 on a sufficiently high existing enchantment and Haste require separate witness including effective loaded cap. Existing breakSpeed multiplies event speed by summed scale, hard caps 100000, native tool permissions independent. Luck, reach raw equipment witnesses; Fortune XIII provisional III+10 from Atlas, not a verified loaded enchantment cap. Crop handler only supports actual mature CropBlock and plain wheat/carrot/potato/beetroot drop; no fabricated modded yield, no duplicate component drops. Vein and radial exclusive toggle group, default off, sneak-only; no keybind. Native bulk path max distance 8 blocks, checks world border, loaded chunks, protection/claim guards, actual native harvest, block entities, cooldown; no extending these safety guards via reach stat. Native radial tag pickaxe/shovel, ore target #c:ores (native ore check also present). Need C test correct no-drop behavior, actual counts, claims, tool forms, Silk/Fortune, high speed prediction and multiplayer. Dynamic material permission above Diamond NOT implemented by these nodes: existing generator explicit excludes netherite, phase/gate and ID/receipt migration for an additional post-graduation capability graph require separate engine/registry design. No alteration to existing generation or graduation.
+
+Evidence: exact Classic config and ClassAbilities, EffectRuntime, DangerSenseRuntime, SoulStep, MechanicalSpec, MiningUtilities, UtilityEffects and ActivationSpec at dev/progression 34ab79e. R2 Atlas independent movement/swim/mining/reach/luck witness, prior Classic vanilla benchmark. NeoForge upstream docs https://github.com/neoforged/Documentation/blob/main/docs/entities/attributes.md and 1.21.1 swim issue https://github.com/neoforged/NeoForge/issues/1852 corroborate registry/behavior, not loaded pack verification. Provisional rank increments and jump/crop endpoints are implementation proposals. No live tree/build/merge. Remaining magic/spiritual and engine gaps (Morgan, counter, saturation, Protection, higher harvest), exact 875 allocation and capstone. Keep candidate on same PR and reconcile approved #859/#866/#836 only at canonical application.

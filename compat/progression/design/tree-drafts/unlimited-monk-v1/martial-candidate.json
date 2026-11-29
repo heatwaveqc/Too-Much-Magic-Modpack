@@ -2484,6 +2484,383 @@
           "unarmored": true
         }
       ]
+    },
+    {
+      "id": "tyr_progression:unlimited/wind_step",
+      "title": "Wind Step",
+      "lane": "Lightness Arts",
+      "phase": "unlimited",
+      "description": "Toggle advanced movement speed. At mastery, walking movement attribute reaches the independent 16.8665095227 raw equipment witness before ordinary sprint and other modifiers. Classic movement remains when switched off; effective speed, movement limits and control need gameplay validation.",
+      "max_rank": 40,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/swift_step"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:generic.movement_speed",
+          "operation": "add_value",
+          "per_rank": 0.4171627380675,
+          "unarmored": true
+        }
+      ],
+      "activation": {
+        "mode": "toggle"
+      }
+    },
+    {
+      "id": "tyr_progression:unlimited/heavenward_leap",
+      "title": "Heavenward Leap",
+      "lane": "Lightness Arts",
+      "phase": "unlimited",
+      "description": "Toggle advanced jump impulse: add 0.2 blocks/tick per rank to Classic's 0.62, reaching 2.62 nominal impulse. This is not jump height; native gravity and collision apply.",
+      "max_rank": 10,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/monk_leap"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:generic.jump_strength",
+          "operation": "add_value",
+          "per_rank": 0.2,
+          "unarmored": true
+        }
+      ],
+      "activation": {
+        "mode": "toggle"
+      }
+    },
+    {
+      "id": "tyr_progression:unlimited/flowing_water",
+      "title": "Flowing Water",
+      "lane": "Lightness Arts",
+      "phase": "unlimited",
+      "description": "Toggle increased native swim-speed multiplier, reaching 8.211 from a 1x base. Classic Depth Strider remains independent; the native swim attribute can also affect vertical movement in other fluids.",
+      "max_rank": 20,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/depth_strider"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "neoforge:swim_speed",
+          "operation": "add_value",
+          "per_rank": 0.36055000000000004,
+          "unarmored": true
+        }
+      ],
+      "activation": {
+        "mode": "toggle"
+      }
+    },
+    {
+      "id": "tyr_progression:unlimited/ghost_step",
+      "title": "Ghost Step",
+      "lane": "Lightness Arts",
+      "phase": "unlimited",
+      "description": "Increase sneak movement ratio by five percentage points per rank, from Classic's 0.75 to 1.0. Does not prevent mob detection by itself.",
+      "max_rank": 5,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/silent_step"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:player.sneaking_speed",
+          "operation": "add_value",
+          "per_rank": 0.05,
+          "unarmored": true
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/shadow_form",
+      "title": "Shadow Form",
+      "lane": "Lightness Arts",
+      "phase": "unlimited",
+      "description": "While sneaking, each rank reduces the remaining native hostile acquisition range by another 7.5 percentage points of its pre-Unlimited value. At mastery, Classic's 70% remaining range becomes 17.5% of original before minimum detection floor; does not erase existing aggro.",
+      "max_rank": 10,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/hide_in_shadows"
+      ],
+      "effects": [
+        {
+          "type": "detection_range",
+          "target": "#tyr_progression:monk_training_hostiles",
+          "per_rank": 0.075,
+          "params": {
+            "native_range": true,
+            "sneak_only": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/sixth_sense",
+      "title": "Sixth Sense",
+      "lane": "Lightness Arts",
+      "phase": "unlimited",
+      "description": "Expand the strongest configured Danger Sense radius from Classic's 24 blocks to 32 at rank one and 64 at rank two. Existing targeting, alert cooldown and bounded target snapshot remain.",
+      "max_rank": 2,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/danger_sense"
+      ],
+      "effects": [
+        {
+          "type": "danger_sense",
+          "target": "#tyr_progression:monk_training_hostiles",
+          "per_rank": 32,
+          "params": {
+            "alert_cooldown_ticks": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/cloud_riding",
+      "title": "Cloud Riding",
+      "lane": "Lightness Arts",
+      "phase": "unlimited",
+      "description": "Increase wingless glide forward thrust contribution by 0.02 per rank, up to 0.1. Existing native glide rules, pitch limits and maximum added speed remain; this does not grant creative flight.",
+      "max_rank": 5,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/momentum_glide"
+      ],
+      "effects": [
+        {
+          "type": "glide_control_bonus",
+          "per_rank": 0.02
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/mountain_breaking_palm",
+      "title": "Mountain Breaking Palm",
+      "lane": "Earthly Arts",
+      "phase": "unlimited",
+      "description": "Toggle advanced barehand mining factor on the existing tool-mineable selector. At mastery the nominal factor is 49 times the independent 7.7121875 Apothic mining multiplier (377.8971875); not a claim of the maximum enchanted tool speed. Does not grant harvest eligibility.",
+      "max_rank": 30,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/hand_mining"
+      ],
+      "effects": [
+        {
+          "type": "break_speed",
+          "target": "#tyr_progression:classic_mineable",
+          "per_rank": 10.963239583333332,
+          "unarmored": true,
+          "empty_hand": true
+        }
+      ],
+      "activation": {
+        "mode": "toggle"
+      }
+    },
+    {
+      "id": "tyr_progression:unlimited/heavenly_fortune",
+      "title": "Heavenly Fortune",
+      "lane": "Earthly Arts",
+      "phase": "unlimited",
+      "description": "Add one native Fortune level per rank to Classic's three for scoped pickaxe blocks, reaching XIII as a provisional existing-level-plus-ten witness. Silk Touch remains exclusive with Fortune; native loot rules apply.",
+      "max_rank": 10,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "requires_skills": [
+        "tyr_progression:classic/fortunate_hands"
+      ],
+      "effects": [
+        {
+          "type": "virtual_fortune",
+          "target": "#minecraft:mineable/pickaxe",
+          "per_rank": 1,
+          "unarmored": true,
+          "empty_hand": true,
+          "params": {
+            "max_total": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/resonant_palm",
+      "title": "Resonant Palm",
+      "lane": "Earthly Arts",
+      "phase": "unlimited",
+      "description": "Toggle connected ore vein mining. Each rank allows up to three additional eligible native breaks, maximum fifteen extra plus the original; sneak to activate. Respects native harvest, loaded blocks, claim checks and bounded radius.",
+      "max_rank": 5,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "vein_mining",
+          "target": "#c:ores",
+          "per_rank": 3,
+          "unarmored": true,
+          "empty_hand": true,
+          "params": {
+            "radius": 6,
+            "max_blocks": 15,
+            "cooldown_ticks": 20,
+            "sneak_only": true
+          }
+        }
+      ],
+      "activation": {
+        "mode": "toggle",
+        "exclusive_group": "tyr_progression:unlimited/bulk_mining"
+      }
+    },
+    {
+      "id": "tyr_progression:unlimited/shattering_palm",
+      "title": "Shattering Palm",
+      "lane": "Earthly Arts",
+      "phase": "unlimited",
+      "description": "Toggle planar barehand mining on scoped pickaxe/shovel blocks. Sneak to mine an eligible plane of radius one, two or three (3x3, 5x5, 7x7 including origin); actual breaks respect hardness, native harvest, claims, loaded chunks and distance.",
+      "max_rank": 3,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "radial_mining",
+          "target": "#tyr_progression:radial_mineable",
+          "per_rank": 1,
+          "unarmored": true,
+          "empty_hand": true,
+          "params": {
+            "max_radius": 3,
+            "hardness_multiplier": 3,
+            "cooldown_ticks": 20,
+            "sneak_only": true
+          }
+        }
+      ],
+      "activation": {
+        "mode": "toggle",
+        "exclusive_group": "tyr_progression:unlimited/bulk_mining"
+      }
+    },
+    {
+      "id": "tyr_progression:unlimited/far_reaching_hands",
+      "title": "Far-Reaching Hands",
+      "lane": "Earthly Arts",
+      "phase": "unlimited",
+      "description": "Toggle block interaction range, adding 0.8725 blocks per rank to a 4.5 base for 13.225 raw reach. Does not extend the existing eight-block bulk-mining safety radius.",
+      "max_rank": 10,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:player.block_interaction_range",
+          "operation": "add_value",
+          "per_rank": 0.8725,
+          "unarmored": true,
+          "empty_hand": true
+        }
+      ],
+      "activation": {
+        "mode": "toggle"
+      }
+    },
+    {
+      "id": "tyr_progression:unlimited/bountiful_harvest",
+      "title": "Bountiful Harvest",
+      "lane": "Earthly Arts",
+      "phase": "unlimited",
+      "description": "Gain a ten-percentage-point chance per rank of one additional plain vanilla crop item from a mature eligible crop with a real matching drop, up to guaranteed one extra. Not a universal modded crop multiplier.",
+      "max_rank": 10,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "crop_bonus",
+          "target": "#minecraft:crops",
+          "per_rank": 0.1,
+          "unarmored": true,
+          "empty_hand": true,
+          "params": {
+            "chance": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/worldly_fortune",
+      "title": "Worldly Fortune",
+      "lane": "Earthly Arts",
+      "phase": "unlimited",
+      "description": "Add 150.65/30 native Luck per rank, reaching the independent raw equipment witness of 150.65 from base zero, before tier augments and other modifiers. Native loot pools decide whether Luck matters.",
+      "max_rank": 30,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:generic.luck",
+          "operation": "add_value",
+          "per_rank": 5.0216666666666665,
+          "unarmored": true
+        }
+      ]
     }
   ],
   "harvest_generation": [
