@@ -1,0 +1,21 @@
+name: Guidebook registry extraction (NO GAME BOOT)
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_guidebook_registry.py'
+      - '.github/workflows/guidebook-registry-audit.yml'
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: b45acf1ce188fff2a22364e4df8a2b364f848dc9
+          path: qa-source
+          sparse-checkout: docs/qa/census-2026-11-26-20729a36
+      - name: Extract candidate IDs from hash-verified snapshot
+        run: python scripts/audit_guidebook_registry.py qa-source/docs/qa/census-2026-11-26-20729a36
