@@ -49480,6 +49480,468 @@
           }
         }
       ]
+    },
+    {
+      "id": "tyr_progression:unlimited/spiritual_aegis",
+      "title": "Spiritual Aegis",
+      "lane": "Magical Cultivation",
+      "phase": "unlimited",
+      "description": "Toggle an intrinsic spiritual shield with capacity equal to 12.5% of the selected personal mana pool's MXP-normalized maximum per rank. Restore up to 5% of shield capacity per second after five seconds without damage, consuming real personal mana and earning ordinary MXP from confirmed expenditure. No item or world mana, no fallback pool, and no free charge.",
+      "max_rank": 8,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "activation": {
+        "mode": "toggle"
+      },
+      "effects": [
+        {
+          "type": "rechargeable_resource_shield",
+          "per_rank": 0.125,
+          "unarmored": true,
+          "params": {
+            "recharge_fraction": 0.05,
+            "after_damage_ticks": 100,
+            "payer_priority": "irons_spellbooks:mana,mahoutsukai:personal_mana,psi:personal"
+          }
+        }
+      ],
+      "rank_invested_requirements": [
+        125,
+        175,
+        225,
+        300,
+        375,
+        550,
+        625,
+        800
+      ],
+      "rank_purchase_when": [
+        {
+          "label": "Frontier realm mastery",
+          "when": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "advancement",
+                "id": "apotheosis:progression/frontier"
+              },
+              {
+                "type": "and",
+                "conditions": [
+                  {
+                    "type": "milestone",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:classic/unlimited_unlocked"
+                  },
+                  {
+                    "type": "invested_ranks",
+                    "path": "tyr_progression:monk",
+                    "minimum": 125
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Frontier realm mastery",
+          "when": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "advancement",
+                "id": "apotheosis:progression/frontier"
+              },
+              {
+                "type": "and",
+                "conditions": [
+                  {
+                    "type": "milestone",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:classic/unlimited_unlocked"
+                  },
+                  {
+                    "type": "invested_ranks",
+                    "path": "tyr_progression:monk",
+                    "minimum": 125
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Frontier realm mastery",
+          "when": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "advancement",
+                "id": "apotheosis:progression/frontier"
+              },
+              {
+                "type": "and",
+                "conditions": [
+                  {
+                    "type": "milestone",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:classic/unlimited_unlocked"
+                  },
+                  {
+                    "type": "invested_ranks",
+                    "path": "tyr_progression:monk",
+                    "minimum": 125
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Ascent realm mastery",
+          "when": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "advancement",
+                "id": "apotheosis:progression/ascent"
+              },
+              {
+                "type": "and",
+                "conditions": [
+                  {
+                    "type": "milestone",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:classic/unlimited_unlocked"
+                  },
+                  {
+                    "type": "invested_ranks",
+                    "path": "tyr_progression:monk",
+                    "minimum": 300
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/adamantine_palm",
+                    "minimum": 9
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/diamond_body",
+                    "minimum": 6
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/boundless_vitality",
+                    "minimum": 6
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/wind_step",
+                    "minimum": 6
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/mountain_breaking_palm",
+                    "minimum": 5
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/boundless_reservoir",
+                    "minimum": 6
+                  },
+                  {
+                    "type": "advancement",
+                    "id": "apotheosis:progression/frontier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Ascent realm mastery",
+          "when": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "advancement",
+                "id": "apotheosis:progression/ascent"
+              },
+              {
+                "type": "and",
+                "conditions": [
+                  {
+                    "type": "milestone",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:classic/unlimited_unlocked"
+                  },
+                  {
+                    "type": "invested_ranks",
+                    "path": "tyr_progression:monk",
+                    "minimum": 300
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/adamantine_palm",
+                    "minimum": 9
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/diamond_body",
+                    "minimum": 6
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/boundless_vitality",
+                    "minimum": 6
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/wind_step",
+                    "minimum": 6
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/mountain_breaking_palm",
+                    "minimum": 5
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/boundless_reservoir",
+                    "minimum": 6
+                  },
+                  {
+                    "type": "advancement",
+                    "id": "apotheosis:progression/frontier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Summit realm mastery",
+          "when": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "advancement",
+                "id": "apotheosis:progression/summit"
+              },
+              {
+                "type": "and",
+                "conditions": [
+                  {
+                    "type": "milestone",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:classic/unlimited_unlocked"
+                  },
+                  {
+                    "type": "invested_ranks",
+                    "path": "tyr_progression:monk",
+                    "minimum": 550
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/adamantine_palm",
+                    "minimum": 25
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/diamond_body",
+                    "minimum": 17
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/boundless_vitality",
+                    "minimum": 17
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/wind_step",
+                    "minimum": 17
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/mountain_breaking_palm",
+                    "minimum": 13
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/boundless_reservoir",
+                    "minimum": 17
+                  },
+                  {
+                    "type": "advancement",
+                    "id": "apotheosis:progression/ascent"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Summit realm mastery",
+          "when": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "advancement",
+                "id": "apotheosis:progression/summit"
+              },
+              {
+                "type": "and",
+                "conditions": [
+                  {
+                    "type": "milestone",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:classic/unlimited_unlocked"
+                  },
+                  {
+                    "type": "invested_ranks",
+                    "path": "tyr_progression:monk",
+                    "minimum": 550
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/adamantine_palm",
+                    "minimum": 25
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/diamond_body",
+                    "minimum": 17
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/boundless_vitality",
+                    "minimum": 17
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/wind_step",
+                    "minimum": 17
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/mountain_breaking_palm",
+                    "minimum": 13
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/boundless_reservoir",
+                    "minimum": 17
+                  },
+                  {
+                    "type": "advancement",
+                    "id": "apotheosis:progression/ascent"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Pinnacle realm mastery; Enlightenment 14",
+          "when": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "advancement",
+                "id": "apotheosis:progression/pinnacle"
+              },
+              {
+                "type": "and",
+                "conditions": [
+                  {
+                    "type": "milestone",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:classic/unlimited_unlocked"
+                  },
+                  {
+                    "type": "invested_ranks",
+                    "path": "tyr_progression:monk",
+                    "minimum": 800
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/adamantine_palm",
+                    "minimum": 41
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/diamond_body",
+                    "minimum": 28
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/boundless_vitality",
+                    "minimum": 28
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/wind_step",
+                    "minimum": 28
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/mountain_breaking_palm",
+                    "minimum": 21
+                  },
+                  {
+                    "type": "skill_rank",
+                    "path": "tyr_progression:monk",
+                    "id": "tyr_progression:unlimited/boundless_reservoir",
+                    "minimum": 28
+                  },
+                  {
+                    "type": "advancement",
+                    "id": "apotheosis:progression/summit"
+                  }
+                ]
+              },
+              {
+                "type": "skill_rank",
+                "path": "tyr_progression:monk",
+                "id": "tyr_progression:unlimited/enlightenment",
+                "minimum": 14
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "harvest_generation": [
