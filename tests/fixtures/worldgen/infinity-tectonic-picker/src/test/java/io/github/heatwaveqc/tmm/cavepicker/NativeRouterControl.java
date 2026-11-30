@@ -12,6 +12,7 @@ import net.minecraft.world.level.DataPackConfig;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.validation.DirectoryValidator;
 import net.neoforged.neoforge.registries.DataPackRegistriesHooks;
@@ -41,7 +42,12 @@ public final class NativeRouterControl {
             }
             var layers=RegistryLayer.createRegistryAccess();
             var worldgen=RegistryDataLoader.load(resources,layers.getAccessForLoading(RegistryLayer.WORLDGEN),DataPackRegistriesHooks.getDataPackRegistries());
-            return layers.replaceFrom(RegistryLayer.WORLDGEN,worldgen).compositeAccess();
+            var worldgenLayers=layers.replaceFrom(RegistryLayer.WORLDGEN,worldgen);
+            // Dedicated-server world loading reads datapack level stems separately
+            // from world presets. Infinity ships data/minecraft/dimension/overworld.json,
+            // and its custom preset is infinity_cave:normal, NOT minecraft:normal.
+            var dimensions=RegistryDataLoader.load(resources,worldgenLayers.getAccessForLoading(RegistryLayer.DIMENSIONS),RegistryDataLoader.DIMENSION_REGISTRIES);
+            return worldgenLayers.replaceFrom(RegistryLayer.DIMENSIONS,dimensions).compositeAccess();
         }
     }
 
@@ -64,7 +70,22 @@ public final class NativeRouterControl {
         assertEquals(-128,combined.noiseSettings().minY());
         assertEquals(448,combined.noiseSettings().height());
         assertEquals(-64,candidate.lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(TECTONIC).value().noiseSettings().minY());
-        var generator=candidate.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.NORMAL).value().createWorldDimensions().overworld();
+        var baselineStem=baseline.lookupOrThrow(Registries.LEVEL_STEM).getOrThrow(LevelStem.OVERWORLD).value();
+        var candidateStem=candidate.lookupOrThrow(Registries.LEVEL_STEM).getOrThrow(LevelStem.OVERWORLD).value();
+        var nativeBaseline=(NoiseBasedChunkGenerator)baselineStem.generator();
+        assertEquals(INFINITY,nativeBaseline.generatorSettings().unwrapKey().orElseThrow(),"baseline level stem must match C1/C3 evidence");
+        assertEquals(-128,candidateStem.type().value().minY());
+        assertEquals(448,candidateStem.type().value().height());
+        var generator=candidateStem.generator();
+        // Preserve both preset identities; do not override the vanilla preset or
+        // replace the dimension's explicit biome list with the custom preset.
+        var presets=candidate.lookupOrThrow(Registries.WORLD_PRESET);
+        var vanillaPreset=(NoiseBasedChunkGenerator)presets.getOrThrow(WorldPresets.NORMAL).value().createWorldDimensions().overworld();
+        assertEquals(TECTONIC,vanillaPreset.generatorSettings().unwrapKey().orElseThrow());
+        var infinityPreset=ResourceKey.create(Registries.WORLD_PRESET,ResourceLocation.fromNamespaceAndPath("infinity_cave","normal"));
+        var customPreset=(NoiseBasedChunkGenerator)presets.getOrThrow(infinityPreset).value().createWorldDimensions().overworld();
+        assertEquals(INFINITY,customPreset.generatorSettings().unwrapKey().orElseThrow());
+        System.out.println("NATIVE_DIMENSION_CONTROL baseline and candidate level stem use Infinity; vanilla preset remains Tectonic; custom preset retains Infinity");
         assertInstanceOf(NoiseBasedChunkGenerator.class,generator);
         assertEquals(INFINITY,((NoiseBasedChunkGenerator)generator).generatorSettings().unwrapKey().orElseThrow());
         var picker=((FluidPickerAccessor)(Object)generator).tmm$getGlobalFluidPicker().get();
