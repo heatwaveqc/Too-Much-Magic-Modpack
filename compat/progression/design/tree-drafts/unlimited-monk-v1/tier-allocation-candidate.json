@@ -1,5 +1,5 @@
 {
-  "status": "nonshipping design fixture; only invested schedules applied to current draft; tier and per-rank contextual conditions require engine support",
+  "status": "owner-approved tier allocation; actual Path candidate 746 compatible ranks, 129 remaining; native advancement overlays staged outside live data, engine #923/#924 pending; final candidate requires all planned ranks, Morgan, other engine prerequisites",
   "basis": "b5ee6bc0fc44d86ea5161221afbfb3f4f950b12e",
   "classic_points": 125,
   "advanced_points": 875,
@@ -5162,18 +5162,21 @@
         {
           "id": "flame_fist",
           "native_reference": "apothic_attributes:fire_damage",
-          "proposed_max": 91.77
+          "proposed_max": 91.77,
+          "status": "authored in nonshipping candidate"
         },
         {
           "id": "frost_fist",
           "native_reference": "apothic_attributes:cold_damage",
-          "proposed_max": 91.77
+          "proposed_max": 91.77,
+          "status": "authored in nonshipping candidate"
         },
         {
           "id": "thunder_fist",
           "native_reference": "apotheosis thunderstruck",
           "proposed_max_chain_damage": 8,
-          "requires_engine": true
+          "requires_engine": true,
+          "status": "authored in nonshipping candidate"
         }
       ]
     }
