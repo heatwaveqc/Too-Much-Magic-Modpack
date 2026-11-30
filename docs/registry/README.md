@@ -76,12 +76,17 @@ The helper enumerates built-in and dynamic registry IDs/tags; attempts complete 
 
 After collection run the preparer with `--cleanup`, then `/reload` to unload the in-memory command. Cleanup removes only the staged files when their hashes match the receipt; it retains the export. Do not put enabled helpers in releases.
 
+**Owner-authorized second capture (November 29):** the collector is now iterator-driven across ticks rather than synchronous. The command queues work and returns immediately. Each tick processes at most 64 entries and cooperatively yields after a 5 ms target; a single native getter/codec or file write can exceed that target. Shards flush at 128 rows or a 256 Ki-character target, with oversized individual records explicitly identified rather than truncated. A small manifest/checkpoint is saved periodically. Keep the existing world open until the completion message; do not reload again mid-export. Opt-in removal stops further work. The original recovered export stays archived separately.
+
+The new capture also records native tier identity without `getClass`, separate repair-ingredient probe failures, native effective attribute modifiers plus their raw component, and exact native codec JSON text alongside parsed values. Use `raw_json` when integer precision beyond JavaScript's safe-number range matters. Schema v2 manifests and shards must be kept together for ingestion. Three Node fixtures exercise bounded ticks/shards, duplicate-job rejection, opt-in/permission gating, partial-stop preservation, precise native text and the attribute getter distinction. They are not a claim of live native interoperability.
+
 ## Validation
 
 ```text
 python -m unittest discover -s tests -p 'test_registry_*.py' -v
 python -m py_compile scripts/registry_index.py scripts/registry_audits.py scripts/registry_report.py scripts/qa-surveys/prepare_registry_capture.py
 node --check scripts/qa-surveys/server_scripts/tmm_registry_capture.js
+node --test tests/test_registry_capture.cjs
 ```
 
 Tests cover lossless bytes, source-layer preservation, nested archive provenance, tag relationships, wrong-build rejection, unknown retention, deterministic bounded shards and semantic build differences. QA A evidence does not claim gameplay acceptance. See [QA hub](../qa/README.md).

@@ -1,133 +1,204 @@
-// QA ONLY: optional manual capture. Not packaged or installed automatically.
-// Uses the existing suite's explicit opt-in and reduced build manifest.
-ServerEvents.commandRegistry(event => {
-  let C = Java.loadClass('net.minecraft.commands.Commands');
-  event.register(C.literal('tmm_registry_capture').requires(s => s.hasPermission(2)).executes(ctx => {
+// QA ONLY: explicit OP command. Tick batches, bounded shards; no gameplay changes.
+var TMMRegistryCapture = (function () {
+  let active = null;
+  let loaded = {};
+  let ROWS_PER_TICK = 64, TICK_BUDGET_MS = 5, SHARD_ROWS = 128, SHARD_CHARACTERS = 262144;
+  function cls(name) {
+    if (!loaded[name]) loaded[name]=Java.loadClass(name);
+    return loaded[name];
+  }
+  function probe(fn) {
+    try { return {status:'observed',value:fn()}; }
+    catch(e) { return {status:'unknown',reason:String(e)}; }
+  }
+  function message(source,text) {
+    try { source.sendSuccess(() => cls('net.minecraft.network.chat.Component').literal(text),false); }
+    catch(e) { console.info(text+' (chat notification unavailable: '+String(e)+')'); }
+  }
+  function encoded(job,getter) {
     try {
-    JsonIO.write('kubejs/export/tmm-registry-progress.json',{phase:'command_started'});
-    let config = JsonIO.read('kubejs/config/tmm-surveys.json');
-    if (!config || config.enabled !== true) throw Error('QA surveys are not explicitly enabled');
-    let build = JsonIO.read('kubejs/config/tmm-survey-build.json');
-    if (!build || !/^[a-f0-9]{40}$/.test(String(build.integration_commit))) throw Error('Missing exact build SHA');
-    let server = ctx.getSource().getServer();
-    let cls = name => Java.loadClass(name);
-    let R = cls('net.minecraft.core.registries.BuiltInRegistries');
-    let J = cls('com.mojang.serialization.JsonOps').INSTANCE;
-    let ops = cls('net.minecraft.resources.RegistryOps').create(J, server.registryAccess());
-    let parse = value => JSON.parse(String(value));
-    let encode = (codec, value) => parse(codec.encodeStart(ops, value).getOrThrow());
-    let probe = fn => { try { return {status: 'observed', value: fn()}; }
-      catch (e) { return {status: 'unknown', reason: String(e)}; } };
-    let result = {schema: 'tmm-registry-capture/2', build_sha: String(build.integration_commit),
-      captured_utc: String(cls('java.time.Instant').now()), shards: [], total_entries:0, errors: [], coverage: {},
-      limits: ['Default stacks only; component variants are not an enumerated registry.',
-        'Unknown codec/getter failures remain explicit. Not gameplay acceptance.']};
-    let pending = [], directory='tmm-registry-captures/'+String(Date.now())+'/';
-    let flush = () => {
-      if (!pending.length) return;
-      let file=directory+String(result.shards.length)+'.json';
-      JsonIO.write('kubejs/export/'+file,JsonIO.parseRaw(JSON.stringify(pending)));
-      result.shards.push({file:file,entries:pending.length});pending=[];
-    };
-    let addEntry = row => {pending.push(row);result.total_entries++;if(pending.length>=128)flush();};
-    let checkpoint = phase => {
-      flush(); result.completed_phase=phase;
-      JsonIO.write('kubejs/export/tmm-registry-progress.json',{phase:phase,entries:result.total_entries,errors:result.errors});
-      JsonIO.write('kubejs/export/tmm-registry-capture.json',JsonIO.parseRaw(JSON.stringify(result)));
-    };
-    let codecs = {
-      enchantment: () => cls('net.minecraft.world.item.enchantment.Enchantment').DIRECT_CODEC,
-      damage_type: () => cls('net.minecraft.world.damagesource.DamageType').CODEC,
-      'worldgen/structure': () => cls('net.minecraft.world.level.levelgen.structure.Structure').DIRECT_CODEC,
-      loot_table: () => cls('net.minecraft.world.level.storage.loot.LootTable').DIRECT_CODEC
-    };
-    let registries = {};
-    let visit = (name, registry) => {
-      if (registries[name]) return;
-      registries[name] = true;
-      let kind = name.replace(/^minecraft:/, '');
-      if (kind === 'worldgen/structure') kind = 'structure';
-      let count = 0;
-      registry.entrySet().forEach(entry => {
-        let value = entry.getValue();
-        let row = {registry: kind, id: String(entry.getKey().location()), value: {tags: []}};
-        row.value.tags_observation = probe(() => {
-          registry.wrapAsHolder(value).tags().forEach(t => row.value.tags.push(String(t.location())));
-          row.value.tags.sort(); return true;
-        });
-        try { if (kind === 'item') {
-          let stack = value.getDefaultInstance();
-          row.value.display_name = probe(() => String(stack.getHoverName().getString()));
-          row.value.default_stack = probe(() => encode(cls('net.minecraft.world.item.ItemStack').CODEC, stack));
-          row.value.default_components = probe(() => encode(cls('net.minecraft.core.component.DataComponentMap').CODEC,stack.getComponents()));
-          row.value.durability_observation = probe(() => Number(stack.getMaxDamage()));
-          if (row.value.durability_observation.status === 'observed') row.value.durability = row.value.durability_observation.value;
-          row.value.equipment_slot_observation = probe(() => String(value.getEquipmentSlot()));
-          if (row.value.equipment_slot_observation.status === 'observed') row.value.equipment_slot = row.value.equipment_slot_observation.value;
-          row.value.tier = probe(() => ({name: String(value.getTier()),
-            uses: Number(value.getTier().getUses()), speed: Number(value.getTier().getSpeed()),
-            attack_damage_bonus: Number(value.getTier().getAttackDamageBonus()),
-            enchantability: Number(value.getTier().getEnchantmentValue()),
-            repair_ingredient: encode(cls('net.minecraft.world.item.crafting.Ingredient').CODEC,value.getTier().getRepairIngredient())}));
-          row.value.armor_material = probe(() => String(value.getMaterial().unwrapKey().get().location()));
-          row.value.food_observation = probe(() => {
-            let food = stack.get(cls('net.minecraft.core.component.DataComponents').FOOD);
-            return food == null ? null : encode(cls('net.minecraft.world.food.FoodProperties').DIRECT_CODEC, food);
-          });
-          if (row.value.food_observation.status === 'observed') row.value.food = row.value.food_observation.value;
-          row.value.attributes = probe(() => encode(cls('net.minecraft.world.item.component.ItemAttributeModifiers').CODEC,
-            stack.get(cls('net.minecraft.core.component.DataComponents').ATTRIBUTE_MODIFIERS)));
-        } else if (kind === 'entity_type') {
-          row.value.display_name = probe(() => String(value.getDescription().getString()));
-          row.value.category = probe(() => String(value.getCategory().getName()));
-        } } catch (e) { row.value.read_error = String(e); }
-        let codec = codecs[name.replace(/^minecraft:/, '')];
-        row.value.native_value = codec ? probe(() => encode(codec(),value)) : {status:'unknown', reason:'No generic value codec for this registry; ID/tags captured'};
-        addEntry(row); count++;
-      });
-      result.coverage[name] = {entries: count, status: 'enumerated'};
-    };
-    let safeVisit = (name, registry) => {
-      try { visit(name,registry); }
-      catch(e) { result.errors.push(name+': '+e); result.coverage[name]={status:'partial',reason:String(e)}; }
-    };
-    try { R.REGISTRY.entrySet().forEach(e => safeVisit(String(e.getKey().location()),e.getValue())); }
-    catch (e) { result.errors.push('Built-in registries: '+e); }
-    try { server.registryAccess().registries().forEach(e => safeVisit(String(e.key().location()),e.value())); }
-    catch (e) { result.errors.push('Dynamic registries: '+e); }
-    checkpoint('built_in_and_dynamic_registries_saved');
+      let pair=getter();
+      let raw=String(pair[0].encodeStart(job.ops,pair[1]).getOrThrow());
+      // Keep exact native JSON numerals alongside the convenient JS-double parsed view.
+      return {status:'observed',value:JSON.parse(raw),raw_json:raw};
+    } catch(e) { return {status:'unknown',reason:String(e)}; }
+  }
+  function flush(job) {
+    if (!job.pending.length) return;
+    let file=job.directory+String(job.result.shards.length)+'.json';
+    let text='['+job.pending.join(',')+']';
+    JsonIO.write('kubejs/export/'+file,JsonIO.parseRaw(text));
+    job.result.shards.push({file:file,entries:job.pending.length,json_characters:text.length});
+    job.pending=[];job.pendingCharacters=2;
+  }
+  function add(job,row) {
+    let text=JSON.stringify(row);
+    if (job.pending.length && job.pendingCharacters+text.length+1>SHARD_CHARACTERS) flush(job);
+    if (text.length>SHARD_CHARACTERS) job.result.oversized_records.push({registry:row.registry,id:row.id,characters:text.length});
+    job.pending.push(text);job.pendingCharacters+=text.length+1;job.result.total_entries++;
+    if (job.pending.length>=SHARD_ROWS) flush(job);
+  }
+  function checkpoint(job,phase) {
+    flush(job);job.result.completed_phase=phase;job.result.elapsed_ms=Date.now()-job.started;
+    JsonIO.write('kubejs/export/tmm-registry-capture.json',JsonIO.parseRaw(JSON.stringify(job.result)));
+    JsonIO.write('kubejs/export/tmm-registry-progress.json',{phase:phase,entries:job.result.total_entries,
+      shards:job.result.shards.length,running:job.result.running,errors:job.result.errors});
+  }
+  function finish(job,complete,reason) {
+    active=null;job.result.running=false;job.result.command_completed=complete;
+    if (reason) job.result.errors.push(reason);
+    checkpoint(job,complete?'capture_complete_with_declared_limits':'capture_stopped_partial');
+    message(job.source,complete?'Registry export finished: '+job.result.total_entries+' entries. Review field unknowns.':
+      'Registry export stopped; saved shards remain available. '+reason);
+  }
+  function item(job,value,row) {
+    let stack=value.getDefaultInstance(),D=cls('net.minecraft.core.component.DataComponents');
+    row.display_name=probe(() => String(stack.getHoverName().getString()));
+    row.default_stack=encoded(job,() => [cls('net.minecraft.world.item.ItemStack').CODEC,stack]);
+    row.default_components=encoded(job,() => [cls('net.minecraft.core.component.DataComponentMap').CODEC,stack.getComponents()]);
+    row.durability_observation=probe(() => Number(stack.getMaxDamage()));
+    if (row.durability_observation.status==='observed') row.durability=row.durability_observation.value;
+    row.equipment_slot_observation=probe(() => {
+      let slot;
+      try { slot=value.getEquipmentSlot(); } catch(e) { slot=stack.getEquipmentSlot(); }
+      return slot==null?null:String(slot);
+    });
+    if (row.equipment_slot_observation.status==='observed') row.equipment_slot=row.equipment_slot_observation.value;
+    row.tier=probe(() => {
+      let tier=value.getTier(),T=cls('net.minecraft.world.item.Tiers');
+      return {name:String(tier),vanilla_gold:probe(() => tier.equals(T.GOLD)),vanilla_netherite:probe(() => tier.equals(T.NETHERITE)),
+        uses:probe(() => Number(tier.getUses())),speed:probe(() => Number(tier.getSpeed())),
+        attack_damage_bonus:probe(() => Number(tier.getAttackDamageBonus())),
+        enchantability:probe(() => Number(tier.getEnchantmentValue())),
+        repair_ingredient:encoded(job,() => [cls('net.minecraft.world.item.crafting.Ingredient').CODEC,tier.getRepairIngredient()])};
+    });
+    row.armor_material=probe(() => String(value.getMaterial().unwrapKey().get().location()));
     try {
-      let key = cls('net.minecraft.core.registries.Registries').LOOT_TABLE;
-      server.reloadableRegistries().getKeys(key).forEach(id => {
-        let tableKey = cls('net.minecraft.resources.ResourceKey').create(key,id);
-        let table = server.reloadableRegistries().getLootTable(tableKey);
-        addEntry({registry:'loot_table',id:String(id),value:{native_value:probe(() => encode(cls('net.minecraft.world.level.storage.loot.LootTable').DIRECT_CODEC,table))}});
-      });
-    } catch(e) { result.errors.push('Effective reloadable loot tables: '+e); }
-    checkpoint('reloadable_loot_tables_saved');
+      let food=stack.get(D.FOOD);
+      row.food_observation=food==null?{status:'observed',value:null}:
+        encoded(job,() => [cls('net.minecraft.world.food.FoodProperties').DIRECT_CODEC,food]);
+    } catch(e) { row.food_observation={status:'unknown',reason:String(e)}; }
+    if (row.food_observation.status==='observed') row.food=row.food_observation.value;
+    row.attribute_component=encoded(job,() => [cls('net.minecraft.world.item.component.ItemAttributeModifiers').CODEC,stack.get(D.ATTRIBUTE_MODIFIERS)]);
+    // Native fallback + NeoForge hooks, rather than treating an empty component as all attributes.
+    row.attributes=encoded(job,() => [cls('net.minecraft.world.item.component.ItemAttributeModifiers').CODEC,stack.getAttributeModifiers()]);
+  }
+  function registryRow(job,task,entry) {
+    let value=entry.getValue();
+    let row={registry:task.kind,id:String(entry.getKey().location()),value:{tags:[]}};
+    row.value.tags_observation=probe(() => {
+      task.registry.wrapAsHolder(value).tags().forEach(t => row.value.tags.push(String(t.location())));
+      row.value.tags.sort();return true;
+    });
     try {
-      server.getRecipeManager().getRecipes().forEach(holder => {
-        let recipe=holder.value();
-        addEntry({registry:'recipe',id:String(holder.id()),value:{
-          type:probe(() => String(R.RECIPE_TYPE.getKey(recipe.getType()))),
-          output:probe(() => encode(cls('net.minecraft.world.item.ItemStack').CODEC,
-            recipe['getResultItem(net.minecraft.core.HolderLookup$Provider)'](server.registryAccess()))),
-          native_value:{status:'unknown',reason:'Generic Recipe.CODEC execution quarantined after two aborted live captures; selected recipe resources captured separately'}
-        }});
-      });
-    } catch (e) { result.errors.push('Effective recipes: '+e); }
-    checkpoint('effective_recipe_ids_saved');
-    // ResourceManager enumeration failed after the saved checkpoint. Preserve static source
-    // layers offline instead; do not repeat that optional traversal in a live command.
-    result.limits.push('Selected resource-pack recipe JSON not captured; generic recipe codec quarantined.');
-    checkpoint('capture_complete_with_declared_limits');
-    ctx.getSource().sendSuccess(() => cls('net.minecraft.network.chat.Component').literal('Registry survey written; review errors and coverage before claiming completeness.'), false);
-    return 1;
+      if (task.kind==='item') item(job,value,row.value);
+      else if (task.kind==='entity_type') {
+        row.value.display_name=probe(() => String(value.getDescription().getString()));
+        row.value.category=probe(() => String(value.getCategory().getName()));
+      }
+    } catch(e) { row.value.read_error=String(e); }
+    let codec=job.codecs[task.name.replace(/^minecraft:/,'')];
+    row.value.native_value=codec?encoded(job,() => [codec(),value]):
+      {status:'unknown',reason:'No generic value codec for this registry; ID/tags captured'};
+    return row;
+  }
+  function start(ctx) {
+    let source=ctx.getSource();
+    if (active) { message(source,'A registry export is already running.');return 0; }
+    try {
+      let config=JsonIO.read('kubejs/config/tmm-surveys.json');
+      if (!config || config.enabled!==true) throw Error('QA surveys are not explicitly enabled');
+      let build=JsonIO.read('kubejs/config/tmm-survey-build.json');
+      if (!build || !/^[a-f0-9]{40}$/.test(String(build.integration_commit))) throw Error('Missing exact build SHA');
+      let server=source.getServer(),started=Date.now(),R=cls('net.minecraft.core.registries.BuiltInRegistries');
+      let job={source:source,server:server,R:R,started:started,pending:[],pendingCharacters:2,
+        directory:'tmm-registry-captures/'+String(started)+'/',tasks:[],task:0,ticks:0,
+        ops:cls('net.minecraft.resources.RegistryOps').create(cls('com.mojang.serialization.JsonOps').INSTANCE,server.registryAccess()),
+        result:{schema:'tmm-registry-capture/2',collector:'tick-stream-v1',build_sha:String(build.integration_commit),
+          captured_utc:String(cls('java.time.Instant').now()),shards:[],total_entries:0,errors:[],coverage:{},
+          oversized_records:[],running:true,command_completed:false,
+          performance:{rows_per_tick_limit:ROWS_PER_TICK,tick_budget_ms:TICK_BUDGET_MS,shard_rows:SHARD_ROWS,
+            shard_character_target:SHARD_CHARACTERS,caveat:'A single native getter/codec or disk write can exceed the cooperative budget.'},
+          limits:['Default stacks only; arbitrary component variants not enumerated.',
+            'Unknown codecs/getters remain explicit; exact native JSON text retained alongside parsed views.',
+            'Generic Recipe.CODEC and optional ResourceManager traversal omitted; recipe IDs/types/results captured.',
+            'Native attribute hooks may initialize caches on detached default stacks.']}};
+      job.codecs={enchantment:() => cls('net.minecraft.world.item.enchantment.Enchantment').DIRECT_CODEC,
+        damage_type:() => cls('net.minecraft.world.damagesource.DamageType').CODEC,
+        'worldgen/structure':() => cls('net.minecraft.world.level.levelgen.structure.Structure').DIRECT_CODEC};
+      let seen={};
+      function queue(name,registry) {
+        if (seen[name]) return;seen[name]=true;
+        let kind=name.replace(/^minecraft:/,'');if(kind==='worldgen/structure')kind='structure';
+        job.tasks.push({name:name,kind:kind,registry:registry,open:() => registry.entrySet().iterator(),count:0});
+      }
+      R.REGISTRY.entrySet().forEach(e => queue(String(e.getKey().location()),e.getValue()));
+      server.registryAccess().registries().forEach(e => queue(String(e.key().location()),e.value()));
+      if (!seen['minecraft:loot_table']) job.tasks.push({name:'minecraft:loot_table',kind:'loot_table',count:0,
+        open:() => server.reloadableRegistries().getKeys(cls('net.minecraft.core.registries.Registries').LOOT_TABLE).iterator()});
+      job.tasks.push({name:'effective:recipe',kind:'recipe',count:0,open:() => server.getRecipeManager().getRecipes().iterator()});
+      checkpoint(job,'queued');active=job;
+      message(source,'Registry export started in small tick batches. Keep this world open; no rejoin or further command needed.');
+      return 1;
     } catch(e) {
       try { JsonIO.write('kubejs/export/tmm-registry-capture-error.json',{error:String(e)}); } catch(ignored) {}
-      console.error('TMM_REGISTRY_CAPTURE_FAILED '+String(e));
-      ctx.getSource().sendFailure(Java.loadClass('net.minecraft.network.chat.Component').literal('Registry capture failed: '+String(e)));
+      source.sendFailure(cls('net.minecraft.network.chat.Component').literal('Registry export could not start: '+String(e)));
       return 0;
     }
-  }));
+  }
+  function tick() {
+    if (!active) return;
+    let job=active;
+    try {
+      if (job.ticks++%20===0) {
+        let config=JsonIO.read('kubejs/config/tmm-surveys.json');
+        if (!config || config.enabled!==true || !job.source.hasPermission(2)) {
+          finish(job,false,'Opt-in or operator permission removed');return;
+        }
+      }
+      let begun=Date.now(),rows=0;
+      while (rows<ROWS_PER_TICK && Date.now()-begun<TICK_BUDGET_MS) {
+        if (job.task>=job.tasks.length) { finish(job,true,null);return; }
+        let task=job.tasks[job.task];
+        try {
+          if (!task.iterator) task.iterator=task.open();
+          if (!task.iterator.hasNext()) {
+            job.result.coverage[task.name]={entries:task.count,status:'enumerated'};
+            job.task++;continue;
+          }
+          let next=task.iterator.next(),row;
+          if (task.registry) row=registryRow(job,task,next);
+          else if (task.kind==='loot_table') {
+            row={registry:'loot_table',id:String(next),value:{native_value:encoded(job,() => {
+              let key=cls('net.minecraft.resources.ResourceKey').create(cls('net.minecraft.core.registries.Registries').LOOT_TABLE,next);
+              return [cls('net.minecraft.world.level.storage.loot.LootTable').DIRECT_CODEC,job.server.reloadableRegistries().getLootTable(key)];
+            })}};
+          } else {
+            let recipe=next.value();
+            row={registry:'recipe',id:String(next.id()),value:{type:probe(() => String(job.R.RECIPE_TYPE.getKey(recipe.getType()))),
+              output:encoded(job,() => [cls('net.minecraft.world.item.ItemStack').CODEC,
+                recipe['getResultItem(net.minecraft.core.HolderLookup$Provider)'](job.server.registryAccess())]),
+              native_value:{status:'unknown',reason:'Generic recipe codec quarantined; IDs/types/default outputs observed'}}};
+          }
+          add(job,row);task.count++;rows++;
+        } catch(e) {
+          job.result.errors.push(task.name+': '+String(e));
+          job.result.coverage[task.name]={entries:task.count,status:'partial',reason:String(e)};job.task++;
+        }
+      }
+      if (job.ticks%40===0) checkpoint(job,'running:'+job.tasks[Math.min(job.task,job.tasks.length-1)].name);
+    } catch(e) {
+      active=null;
+      try { finish(job,false,String(e)); } catch(writeError) {
+        console.error('TMM_REGISTRY_CAPTURE_STOPPED '+String(e)+'; checkpoint failed: '+String(writeError));
+      }
+    }
+  }
+  return {start:start,tick:tick};
+})();
+ServerEvents.commandRegistry(event => {
+  let C=Java.loadClass('net.minecraft.commands.Commands');
+  event.register(C.literal('tmm_registry_capture').requires(source => source.hasPermission(2))
+    .executes(ctx => TMMRegistryCapture.start(ctx)));
 });
+ServerEvents.tick(event => TMMRegistryCapture.tick());

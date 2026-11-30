@@ -114,6 +114,16 @@ def main():
         if damage and damage>0:runtime_damageable[namespace]+=1
         material=value.get('armor_material',{})
         native=material.get('value') if material.get('status')=='observed' else None
+        material_evidence='runtime-observed ArmorItem material holder key; not a name/recipe inference'
+        tier=value.get('tier',{})
+        if tier.get('status')=='observed' and isinstance(tier.get('value'),dict):
+            for field,material_id in [('vanilla_gold','minecraft:gold'),('vanilla_netherite','minecraft:netherite')]:
+                identity=tier['value'].get(field,{})
+                if identity.get('status')=='observed' and identity.get('value') is True:
+                    if native is not None and native!=material_id:
+                        material_evidence='Conflicting armor/tier materials; owner/native review required'
+                        native=None;break
+                    native=material_id;material_evidence='runtime-observed native Tier.equals vanilla material identity'
         if rid not in by_id and not (damage and damage>0) and native not in ('minecraft:gold','minecraft:netherite'):continue
         row=by_id.get(rid)
         if row is None:
@@ -126,7 +136,7 @@ def main():
         if damage and damage>0 and native in ('minecraft:gold','minecraft:netherite'):
             row.update({'classification':'native_gold_equipment' if native=='minecraft:gold' else 'native_netherite_equipment',
                 'native_material':native,'proposed_repair_inclusion':True,
-                'material_evidence':'runtime-observed ArmorItem material holder key; not a name/recipe inference'})
+                'material_evidence':material_evidence})
         row['unbreaking_tag_observed']='minecraft:enchantable/durability' in value.get('tags',[])
     for rule in rules['equipment']:
         if providers.get(rule['artifact'],{}).get('sha256')!=rule['sha256']:
@@ -134,7 +144,11 @@ def main():
         row=by_id.get(rule['id'])
         if row is None:
             row={'id':rule['id'],'runtime_observed':False};equipment.append(row)
-        row.update({k:v for k,v in rule.items() if k!='id'})
+        if row.get('material_evidence'):
+            row['reviewed_static_evidence']=rule
+            if row.get('native_material')!=rule.get('native_material'):
+                row['static_runtime_material_conflict']=True
+        else:row.update({k:v for k,v in rule.items() if k!='id'})
     for rule in rules['luck']:
         provider=providers.get(rule['artifact'])
         if provider and provider['sha256']==rule['sha256']:
