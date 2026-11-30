@@ -26,21 +26,25 @@ def compare(c3,tectonic,expected_columns=65536):
 
 def main():
     root=Path(sys.argv[1])
-    result={"c3_exit":int(sys.argv[2]),"tectonic_only_exit":int(sys.argv[3])}
+    mode=sys.argv[4] if len(sys.argv)>4 else "c3"
+    if mode not in ("c3","router-c1"): raise ValueError("Unsupported comparator mode")
+    result={mode.replace("-","_")+"_exit":int(sys.argv[2]),"tectonic_only_exit":int(sys.argv[3])}
     try:
-        a=json.loads((root/"c3/block-census.json").read_text())
+        a=json.loads((root/(mode+"/block-census.json")).read_text())
         b=json.loads((root/"tectonic-only/block-census.json").read_text())
-        pa=json.loads((root/"c3/provenance.json").read_text())
+        pa=json.loads((root/(mode+"/provenance.json")).read_text())
         pb=json.loads((root/"tectonic-only/provenance.json").read_text())
         for k in ("minecraft","loader","seed","bounds","buffer","tools"):
             if pa[k]!=pb[k]: raise ValueError("Unmatched provenance: "+k)
         for k,h in pb["mods_sha256"].items():
             if pa["mods_sha256"].get(k)!=h: raise ValueError("Unmatched common mod: "+k)
+        if mode=="router-c1" and (pa.get("router_candidate") is not True or pb.get("router_candidate") is not False): raise ValueError("Incorrect router-candidate provenance")
         result["surface"]=compare(a,b)
+        if mode=="router-c1": result["surface"]["limitation"]="WORLD_SURFACE includes vegetation/structures. Combined differences include Infinity and repaired aquifers as well as candidate router; compare historical repaired C1 separately."
     except (OSError,KeyError,ValueError) as e:
         result["error"]=str(e)
-    (root/"c3-tectonic-comparison.json").write_text(json.dumps(result,indent=2))
-    print("C3_TECTONIC_COMPARISON "+json.dumps(result),flush=True)
+    (root/(mode+"-tectonic-comparison.json")).write_text(json.dumps(result,indent=2))
+    print(("C3_TECTONIC_COMPARISON " if mode=="c3" else "ROUTER_C1_TECTONIC_COMPARISON ")+json.dumps(result),flush=True)
     return int("error" in result)
 
 if __name__=="__main__": raise SystemExit(main())

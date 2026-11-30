@@ -23,6 +23,7 @@ dependencies {
 }
 tasks.named('test', Test) {
     useJUnitPlatform()
+    if (providers.gradleProperty('routerPack').isPresent()) systemProperty 'tmm.routerPack', providers.gradleProperty('routerPack').get()
     doFirst { if (!auditDir.isPresent()) throw new GradleException('Exact pinned auditDir required for native test') }
     maxHeapSize = '2g'
     testLogging { events 'passed','failed','skipped'; showStandardStreams = true; exceptionFormat = 'full' }
