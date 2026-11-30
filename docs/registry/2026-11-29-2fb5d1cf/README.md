@@ -105,3 +105,7 @@ The `ArrowFunction…` text was a notification formatting bug: KubeJS's Componen
 Research payloads are now sharded too: [research-manifest.json](research-manifest.json), organized by equipment/loot namespace and provider coverage. Individual shards target 128 rows / 256 KiB and carry checksums; the snapshot's actual files stay within the target. Primary equipment/Luck JSON files are small case summaries and shard locators. No full raw upstream assets, saves or logs are uploaded.
 
 Default-stack repair negatives are explicit too: 116 registered translation leads have observed zero durability, plus the separately reviewed gold hook exclusion. They are not proposed for default-stack repair. Arbitrary component variants remain unreviewed; unregistered translation-key guesses do not establish registry membership. The complete case classification counts are in equipment.json.
+
+## Later resource-reload crash
+
+The same client session later exhausted its 8 GiB Java heap during an unfinished manual resource-pack reload. [Crash analysis and sanitized evidence](resource-reload-oom.md) distinguish the confirmed OOM from unresolved retained-memory ownership, including possible post-export cache effects. Capture completion and data integrity remain verified; the exporter is not claimed memory-exonerated. No game/config changes or reproduction were performed.
