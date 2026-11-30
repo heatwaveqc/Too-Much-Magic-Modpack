@@ -4,6 +4,7 @@ ServerEvents.commandRegistry(event => {
   let C = Java.loadClass('net.minecraft.commands.Commands');
   event.register(C.literal('tmm_registry_capture').requires(s => s.hasPermission(2)).executes(ctx => {
     try {
+    JsonIO.write('kubejs/export/tmm-registry-progress.json',{phase:'command_started'});
     let config = JsonIO.read('kubejs/config/tmm-surveys.json');
     if (!config || config.enabled !== true) throw Error('QA surveys are not explicitly enabled');
     let build = JsonIO.read('kubejs/config/tmm-survey-build.json');
@@ -21,6 +22,10 @@ ServerEvents.commandRegistry(event => {
       captured_utc: String(cls('java.time.Instant').now()), entries: [], errors: [], coverage: {},
       limits: ['Default stacks only; component variants are not an enumerated registry.',
         'Unknown codec/getter failures remain explicit. Not gameplay acceptance.']};
+    let checkpoint = phase => {
+      JsonIO.write('kubejs/export/tmm-registry-progress.json',{phase:phase,entries:result.entries.length,errors:result.errors});
+      JsonIO.write('kubejs/export/tmm-registry-capture.json',JsonIO.parseRaw(JSON.stringify(result)));
+    };
     let codecs = {
       enchantment: () => cls('net.minecraft.world.item.enchantment.Enchantment').DIRECT_CODEC,
       damage_type: () => cls('net.minecraft.world.damagesource.DamageType').CODEC,
@@ -81,6 +86,7 @@ ServerEvents.commandRegistry(event => {
     catch (e) { result.errors.push('Built-in registries: '+e); }
     try { server.registryAccess().registries().forEach(e => safeVisit(String(e.key().location()),e.value())); }
     catch (e) { result.errors.push('Dynamic registries: '+e); }
+    checkpoint('built_in_and_dynamic_registries_saved');
     try {
       let key = cls('net.minecraft.core.registries.Registries').LOOT_TABLE;
       server.reloadableRegistries().getKeys(key).forEach(id => {
@@ -89,19 +95,30 @@ ServerEvents.commandRegistry(event => {
         result.entries.push({registry:'loot_table',id:String(id),value:{native_value:probe(() => encode(cls('net.minecraft.world.level.storage.loot.LootTable').DIRECT_CODEC,table))}});
       });
     } catch(e) { result.errors.push('Effective reloadable loot tables: '+e); }
+    checkpoint('reloadable_loot_tables_saved');
     try {
-      server.getRecipeManager().getRecipes().forEach(holder => result.entries.push({registry:'recipe',
-        id:String(holder.id()),value:{native_value:probe(() => encode(cls('net.minecraft.world.item.crafting.Recipe').CODEC,holder.value()))}}));
+      server.getRecipeManager().getRecipes().forEach(holder => {
+        let recipe=holder.value();
+        result.entries.push({registry:'recipe',id:String(holder.id()),value:{
+          type:probe(() => String(R.RECIPE_TYPE.getKey(recipe.getType()))),
+          output:probe(() => encode(cls('net.minecraft.world.item.ItemStack').CODEC,
+            recipe['getResultItem(net.minecraft.core.HolderLookup$Provider)'](server.registryAccess()))),
+          native_value:{status:'unknown',reason:'Generic Recipe.CODEC execution quarantined after two aborted live captures; selected recipe resources captured separately'}
+        }});
+      });
     } catch (e) { result.errors.push('Effective recipes: '+e); }
+    checkpoint('effective_recipe_ids_saved');
     // ResourceManager returns the selected top resource. Preserve all source stack layers offline too.
     try {
-      server.getResourceManager().listResources('loot_table', p => String(p).endsWith('.json')).forEach((id,resource) => {
+      ['loot_table','recipe'].forEach(directory => {
+      server.getResourceManager().listResources(directory, p => String(p).endsWith('.json')).forEach((id,resource) => {
         let reader = resource.openAsReader();
         try {
           let element = cls('com.google.gson.JsonParser').parseReader(reader);
-          result.entries.push({registry:'loot_table_resource',id:String(id).replace(':loot_table/',':').replace(/\.json$/,''),
+          result.entries.push({registry:directory+'_resource',id:String(id).replace(':'+directory+'/',':').replace(/\.json$/,''),
             value:{json:parse(element),source_pack:String(resource.sourcePackId()),evidence:'selected_resource_not_runtime_generated_table'}});
         } finally { reader.close(); }
+      });
       });
     } catch(e) { result.errors.push('Selected loot resources: '+e); }
     // Deterministic sorting belongs to the offline indexer. Preserve capture order here.
@@ -110,8 +127,8 @@ ServerEvents.commandRegistry(event => {
     ctx.getSource().sendSuccess(() => cls('net.minecraft.network.chat.Component').literal('Registry survey written; review errors and coverage before claiming completeness.'), false);
     return 1;
     } catch(e) {
-      console.error('TMM_REGISTRY_CAPTURE_FAILED '+String(e));
       try { JsonIO.write('kubejs/export/tmm-registry-capture-error.json',{error:String(e)}); } catch(ignored) {}
+      console.error('TMM_REGISTRY_CAPTURE_FAILED '+String(e));
       ctx.getSource().sendFailure(Java.loadClass('net.minecraft.network.chat.Component').literal('Registry capture failed: '+String(e)));
       return 0;
     }
