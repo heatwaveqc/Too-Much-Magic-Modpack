@@ -77,8 +77,20 @@ def read_settings(root):
         overlays=[n for n in z.namelist() if n.startswith("resourcepacks/tectonic/overlay.") and n.endswith("/"+path)]
         # Newer-format overlays are not active in MC 1.21.1. Native registry test
         # independently compares actual effective 1.21.1 Tectonic settings.
-        if any(not n.startswith(("resourcepacks/tectonic/overlay.26_1/","resourcepacks/tectonic/overlay.26_2/")) for n in overlays):
-            raise ValueError("conditional noise settings root overlay: "+str(overlays))
+        reviewed={"overlay.26_1","overlay.26_2","overlay.clifftree","overlay.terratonic","overlay.terratonic_26_2"}
+        if any(n.split("/")[2] not in reviewed for n in overlays):
+            raise ValueError("unreviewed noise settings root overlay: "+str(overlays))
+        # The 1.21.1 conditional overlays require Terralith or mr_clifftree.
+        # The audit roster must exclude those providers; native parity is the
+        # independent check that the effective upper router matches.
+        from run_worldgen_cave_control import read_native_metadata, embedded_metadata
+        mod_ids=set()
+        for jar in root.glob("*.jar"):
+            all_meta=[read_native_metadata(jar),*embedded_metadata(jar).values()]
+            for meta in all_meta:
+                mod_ids.update(m["modId"] for m in meta.get("mods",[]))
+        if mod_ids & {"terralith","mr_clifftree","clifftree"}:
+            raise ValueError("unsupported Tectonic conditional-overlay provider")
     return infinity,tectonic
 
 def generate(root,output):
