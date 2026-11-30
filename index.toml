@@ -2330,7 +2330,7 @@ hash = "c7e9558cad133a6aca85da4d3bb6520a3ffba17bec4590ae2f5ad8eb05c6de32"
 
 [[files]]
 file = "kubejs/server_scripts/tmm_wandering_trader_magic_stock.js"
-hash = "e0d23af9003e0d11a225aa33ad3e49dd92e6b495bbcc41d52d4fde460f367770"
+hash = "fab36b40def326f1bcb8712584847d3e8f7b4977104776bf3de72910cb0ed41a"
 
 [[files]]
 file = "kubejs/server_scripts/zz_reactive_loot_books.js"

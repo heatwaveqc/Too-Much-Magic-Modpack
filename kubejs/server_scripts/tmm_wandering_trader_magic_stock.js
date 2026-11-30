@@ -10,22 +10,16 @@
 // Existing vanilla and Iron's normal random trades are retained.
 // NOT GAMEPLAY CERTIFIED until server + client smoke and real merchant testing.
 
+// Native KubeJS entity level()/getUUID() are hidden/remapped in 2101.
+// Resolve Java classes only when needed; a provider failure must not prevent registration.
 const TMM_StockVersion = 1;
-const TMM_Offer = Java.loadClass('net.minecraft.world.item.trading.MerchantOffer');
-const TMM_Cost = Java.loadClass('net.minecraft.world.item.trading.ItemCost');
-const TMM_Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
-const TMM_Items = Java.loadClass('net.minecraft.world.item.Items');
-const TMM_Optional = Java.loadClass('java.util.Optional');
-const TMM_GenContext = Java.loadClass('dev.shadowsoffire.apotheosis.tiers.GenContext');
-const TMM_WorldTier = Java.loadClass('dev.shadowsoffire.apotheosis.tiers.WorldTier');
-const TMM_Rarity = Java.loadClass('dev.shadowsoffire.apotheosis.loot.LootRarity');
-const TMM_LootController = Java.loadClass('dev.shadowsoffire.apotheosis.loot.LootController');
-const TMM_Affixes = Java.loadClass('dev.shadowsoffire.apotheosis.affix.AffixHelper');
-const TMM_GlyphRegistry = Java.loadClass('com.hollingsworth.arsnouveau.api.registry.GlyphRegistry');
-const TMM_ArsConfig = Java.loadClass('com.hollingsworth.arsnouveau.setup.config.Config');
-const TMM_InkItems = Java.loadClass('io.redspace.ironsspellbooks.registries.ItemRegistry');
 
 function tmmTrade(stack, emeralds, extraItem, extraCount, maxUses) {
+  const TMM_Offer = Java.loadClass('net.minecraft.world.item.trading.MerchantOffer');
+  const TMM_Cost = Java.loadClass('net.minecraft.world.item.trading.ItemCost');
+  const TMM_Items = Java.loadClass('net.minecraft.world.item.Items');
+  const TMM_Optional = Java.loadClass('java.util.Optional');
+
   if (stack === null || stack.isEmpty()) throw new Error('Empty magical trade output');
   if (emeralds < 1 || emeralds > 64) throw new Error('Emerald cost out of bounds: ' + emeralds);
   const cost = new TMM_Cost(TMM_Items.EMERALD, emeralds);
@@ -36,7 +30,15 @@ function tmmTrade(stack, emeralds, extraItem, extraCount, maxUses) {
 }
 
 function tmmAffixGear(trader) {
-  const level = trader.level();
+  const TMM_Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
+  const TMM_Items = Java.loadClass('net.minecraft.world.item.Items');
+  const TMM_GenContext = Java.loadClass('dev.shadowsoffire.apotheosis.tiers.GenContext');
+  const TMM_WorldTier = Java.loadClass('dev.shadowsoffire.apotheosis.tiers.WorldTier');
+  const TMM_Rarity = Java.loadClass('dev.shadowsoffire.apotheosis.loot.LootRarity');
+  const TMM_LootController = Java.loadClass('dev.shadowsoffire.apotheosis.loot.LootController');
+  const TMM_Affixes = Java.loadClass('dev.shadowsoffire.apotheosis.affix.AffixHelper');
+
+  const level = trader.getLevel();
   const rand = trader.getRandom();
   let ctx;
   // A trader is usually spawned near a player. Use that player's own Apotheosis
@@ -92,6 +94,11 @@ function tmmAffixGear(trader) {
 }
 
 function tmmGlyphForTier(trader, tier) {
+  const TMM_Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
+  const TMM_Items = Java.loadClass('net.minecraft.world.item.Items');
+  const TMM_GlyphRegistry = Java.loadClass('com.hollingsworth.arsnouveau.api.registry.GlyphRegistry');
+  const TMM_ArsConfig = Java.loadClass('com.hollingsworth.arsnouveau.setup.config.Config');
+
   const suppliers = TMM_GlyphRegistry.getGlyphItemMap().values().toArray();
   const starters = TMM_GlyphRegistry.getDefaultStartingSpells();
   const choices = [];
@@ -111,6 +118,10 @@ function tmmGlyphForTier(trader, tier) {
 }
 
 function tmmInkOffer(trader) {
+  const TMM_Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
+  const TMM_Items = Java.loadClass('net.minecraft.world.item.Items');
+  const TMM_InkItems = Java.loadClass('io.redspace.ironsspellbooks.registries.ItemRegistry');
+
   const roll = trader.getRandom().nextInt(100);
   // 55% Uncommon, 30% Rare, 12% Epic, 3% Legendary.
   // Never allow Common Ink in the guaranteed slot.
@@ -121,15 +132,16 @@ function tmmInkOffer(trader) {
 }
 
 // B20.1 — Player-approved premium rotation. Vanilla and Iron's stock remain intact.
-// Four distinct items per trader are drawn from the approved ten-item catalog.
+// Four distinct items per trader are drawn from the approved twelve-item catalog.
 // 1–128 emeralds via MerchantOffer's two price slots, capped at one purchase
 // except inexpensive consumables. No ore, boss trophies, or completed progression gates.
 const TMM_PremiumVersion = 1;
 const TMM_CollectibleStockVersion = 1;
-const TMM_Builtins = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
-const TMM_RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
 
 function tmmKnownItem(id) {
+  const TMM_Builtins = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
+  const TMM_RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
+
   const item = TMM_Builtins.ITEM.get(TMM_RL.parse(id));
   if (item === null || String(TMM_Builtins.ITEM.getKey(item)) !== id) {
     throw new Error('[TMM Trader] Missing registered item ' + id);
@@ -137,9 +149,14 @@ function tmmKnownItem(id) {
   return item;
 }
 
-function tmmNormalStack(id) { return new TMM_Stack(tmmKnownItem(id)); }
+function tmmNormalStack(id) {
+  const TMM_Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
+  return new TMM_Stack(tmmKnownItem(id));
+}
 
 function tmmExpensiveTrade(stack, emeralds, maxUses) {
+  const TMM_Items = Java.loadClass('net.minecraft.world.item.Items');
+
   if (emeralds < 1 || emeralds > 128) throw new Error('Premium emerald price out of bounds: ' + emeralds);
   return emeralds <= 64
     ? tmmTrade(stack, emeralds, null, 0, maxUses)
@@ -183,6 +200,8 @@ function tmmRandomEvilcraftBroom(trader) {
 }
 
 function tmmFullManaTablet() {
+  const TMM_Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
+
   // IMPORTANT: normal charged item, never creative_mana_tablet or creative flag.
   const BotaniaItems = Java.loadClass('velrondevs.botania.registry.BotaniaItems');
   const ManaTablet = Java.loadClass('velrondevs.botania.common.item.ManaTabletItem');
@@ -192,6 +211,8 @@ function tmmFullManaTablet() {
 }
 
 function tmmRandomBotaniaCurio(trader) {
+  const TMM_Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
+
   const BotaniaItems = Java.loadClass('velrondevs.botania.registry.BotaniaItems');
   // No Gaia rings, creative items, or high-tier boss reward accessories.
   const eligible = [
@@ -254,14 +275,14 @@ const TMM_PremiumCatalog = [
 // loot generation populates its rewards; Reliquified Artifacts can initialize
 // its progression data through the normal item mechanics.
 // Deliberately select *items*, not bosses, consumable materials, or placeholders.
-const TMM_RelicItem = Java.loadClass('it.hurts.sskirillss.relics.items.relics.base.RelicItem');
-const TMM_ArtifactItem = Java.loadClass('artifacts.item.ArtifactItem');
 
 // These remain registered even when excluded from world loot. Do not allow
 // the merchant's dynamic item registry scan to reintroduce them.
 const TMM_ForbiddenTraderItemIds = ['relics:ring_of_the_seven_deadly_sins'];
 
 function tmmIsForbiddenTraderItem(item) {
+  const TMM_Builtins = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
+
   return TMM_ForbiddenTraderItemIds.includes(String(TMM_Builtins.ITEM.getKey(item)));
 }
 
@@ -281,6 +302,12 @@ function tmmPurgeForbiddenTraderOffers(trader) {
 }
 
 function tmmRandomRelicOrArtifact(trader) {
+  const TMM_Builtins = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
+
+  let TMM_RelicItem = null;
+  let TMM_ArtifactItem = null;
+  try { TMM_RelicItem = Java.loadClass('it.hurts.sskirillss.relics.items.relics.base.RelicItem'); } catch (e) { console.warn('[TMM Trader] Relics API unavailable: ' + e); }
+  try { TMM_ArtifactItem = Java.loadClass('artifacts.item.ArtifactItem'); } catch (e) { console.warn('[TMM Trader] Artifacts API unavailable: ' + e); }
   const relics = [];
   const artifacts = [];
   const entries = TMM_Builtins.ITEM.entrySet().toArray();
@@ -288,9 +315,9 @@ function tmmRandomRelicOrArtifact(trader) {
   for (let i = 0; i < entries.length; i++) {
     const item = entries[i].getValue();
     if (tmmIsForbiddenTraderItem(item)) continue;
-    if (item instanceof TMM_RelicItem) {
+    if (TMM_RelicItem && item instanceof TMM_RelicItem) {
       relics.push(item);
-    } else if (item instanceof TMM_ArtifactItem && !item.isCosmetic()) {
+    } else if (TMM_ArtifactItem && item instanceof TMM_ArtifactItem && !item.isCosmetic()) {
       artifacts.push(item);
     }
   }
@@ -338,71 +365,80 @@ function tmmPremiumRotation(trader, count) {
   return chosen;
 }
 
-EntityEvents.spawned('minecraft:wandering_trader', event => {
-  const trader = event.entity;
-  if (trader.level().isClientSide()) return;
-  // This prohibition applies even to traders with all stock-version markers.
-  tmmPurgeForbiddenTraderOffers(trader);
-  const data = trader.getPersistentData();
-  const needsCore = data.getInt('tmmGuaranteedMagicStockVersion') < TMM_StockVersion;
-  const needsPremium = data.getInt('tmmRotatingMagicStockVersion') < TMM_PremiumVersion;
-  const needsCollectible = data.getInt('tmmRelicArtifactStockVersion') < TMM_CollectibleStockVersion;
-  if (!needsCore && !needsPremium && !needsCollectible) return;
+// Append one independently recoverable unit. Mark only after successful insertion;
+// rollback partial insertion if an offer or marker fails. Existing completed v1
+// core markers remain authoritative (no regrant for already-stocked traders).
+function tmmAppendStock(offers, data, marker, version, stock) {
+  const before = offers.size();
+  try {
+    for (let i = 0; i < stock.length; i++) offers.add(stock[i]);
+    data.putInt(marker, version);
+  } catch (e) {
+    while (offers.size() > before) offers.remove(offers.size() - 1);
+    throw e;
+  }
+}
 
-  // Preserve preexisting original B20 premium stock markers on old traders;
-  // upgrading from stock-v1 to rotation-v1 must never duplicate those five.
-  if (needsCore) {
+function tmmCoreStock(trader, offers, data, traderId) {
+  if (data.getInt('tmmGuaranteedMagicStockVersion') >= TMM_StockVersion) return;
+  const slots = [
+    { id: 'Affix', make: () => tmmAffixGear(trader) },
+    { id: 'Glyph1', make: () => tmmGlyphForTier(trader, 1) },
+    { id: 'Glyph2', make: () => tmmGlyphForTier(trader, 2) },
+    { id: 'Glyph3', make: () => tmmGlyphForTier(trader, 3) },
+    { id: 'Ink', make: () => tmmInkOffer(trader) }
+  ];
+  let complete = true;
+  for (let i = 0; i < slots.length; i++) {
+    const slot = slots[i];
+    const marker = 'tmmGuaranteedMagicStock' + slot.id + 'Version';
     try {
-      const required = [
-        tmmAffixGear(trader),
-        tmmGlyphForTier(trader, 1),
-        tmmGlyphForTier(trader, 2),
-        tmmGlyphForTier(trader, 3),
-        tmmInkOffer(trader)
-      ];
-      const offers = trader.getOffers();
-      const before = offers.size();
-      try {
-        for (let i = 0; i < required.length; i++) offers.add(required[i]);
-      } catch (e) {
-        while (offers.size() > before) offers.remove(offers.size() - 1);
-        throw e;
-      }
-      data.putInt('tmmGuaranteedMagicStockVersion', TMM_StockVersion);
-      console.info('[TMM Trader] Five base magic offers added: ' + trader.getUUID());
+      if (data.getInt(marker) >= TMM_StockVersion) continue;
+      tmmAppendStock(offers, data, marker, TMM_StockVersion, [slot.make()]);
+      console.info('[TMM Trader] Added core ' + slot.id + ' on ' + traderId);
     } catch (e) {
-      console.error('[TMM Trader] Five required magic offers FAILED: ' + e);
+      complete = false;
+      console.error('[TMM Trader] Core ' + slot.id + ' FAILED on ' + traderId + ': ' + e);
     }
   }
-  if (needsCollectible) {
+  if (complete) data.putInt('tmmGuaranteedMagicStockVersion', TMM_StockVersion);
+}
+
+EntityEvents.spawned('minecraft:wandering_trader', event => {
+  // Keep diagnostics around the shared setup too; a failed blacklist purge
+  // must fail closed, not allow a forbidden trade to be introduced by us.
+  try {
+    const trader = event.entity;
+    if (trader.getLevel().isClientSide()) return;
+    const traderId = String(trader.getUuid());
+    tmmPurgeForbiddenTraderOffers(trader);
+    const data = trader.getPersistentData();
+    const offers = trader.getOffers();
     try {
-      const selected = tmmRandomRelicOrArtifact(trader);
-      trader.getOffers().add(selected.offer);
-      data.putInt('tmmRelicArtifactStockVersion', TMM_CollectibleStockVersion);
-      console.info('[TMM Trader] Guaranteed ' + selected.family + ' collectible ' +
-        selected.itemId + ' on trader ' + trader.getUUID());
+      tmmCoreStock(trader, offers, data, traderId);
     } catch (e) {
-      console.error('[TMM Trader] Relic/Artifact offer FAILED: ' + e);
+      console.error('[TMM Trader] Core setup FAILED on ' + traderId + ': ' + e);
     }
-  }
-  if (needsPremium) {
     try {
-      // Four different premium offers, each exactly one of twelve reviewed item types.
-      // Avoids a trader GUI with 10+ extra high-value offers at every spawn.
-      const chosen = tmmPremiumRotation(trader, 4);
-      const offers = trader.getOffers();
-      const before = offers.size();
-      try {
-        for (let i = 0; i < chosen.length; i++) offers.add(chosen[i].offer);
-      } catch (e) {
-        while (offers.size() > before) offers.remove(offers.size() - 1);
-        throw e;
+      if (data.getInt('tmmRelicArtifactStockVersion') < TMM_CollectibleStockVersion) {
+        const selected = tmmRandomRelicOrArtifact(trader);
+        tmmAppendStock(offers, data, 'tmmRelicArtifactStockVersion', TMM_CollectibleStockVersion, [selected.offer]);
+        console.info('[TMM Trader] Guaranteed ' + selected.family + ' collectible ' + selected.itemId + ' on ' + traderId);
       }
-      data.putInt('tmmRotatingMagicStockVersion', TMM_PremiumVersion);
-      console.info('[TMM Trader] Four premium rotating offers: ' +
-        chosen.map(x => x.id).join(', ') + ' on trader ' + trader.getUUID());
     } catch (e) {
-      console.error('[TMM Trader] Premium stock FAILED, no rotation marker set: ' + e);
+      console.error('[TMM Trader] Relic/Artifact offer FAILED on ' + traderId + ': ' + e);
     }
+    try {
+      if (data.getInt('tmmRotatingMagicStockVersion') < TMM_PremiumVersion) {
+        const chosen = tmmPremiumRotation(trader, 4);
+        tmmAppendStock(offers, data, 'tmmRotatingMagicStockVersion', TMM_PremiumVersion, chosen.map(x => x.offer));
+        console.info('[TMM Trader] Four premium rotating offers: ' + chosen.map(x => x.id).join(', ') + ' on ' + traderId);
+      }
+    } catch (e) {
+      console.error('[TMM Trader] Premium stock FAILED on ' + traderId + ': ' + e);
+    }
+  } catch (e) {
+    console.error('[TMM Trader] Spawn setup FAILED (check entity API, offers, purge, persistent data): ' + e);
   }
 });
+console.info('[TMM Trader] B20 stock spawn handler registered');
