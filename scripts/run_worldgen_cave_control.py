@@ -298,7 +298,8 @@ def main():
     (server/"user_jvm_args.txt").write_text("-Xms2G\n-Xmx6G\n"+("-Dmixin.debug.export=true\n-Dmixin.debug.export.filter=net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator\n" if a.aquifer_candidate else ""))
     (server/"server.properties").write_text(
         f"server-ip=127.0.0.1\nserver-port=25565\nlevel-name=world\nlevel-seed={pilot.SEED}\n"
-        "level-type=minecraft:normal\nonline-mode=true\nwhite-list=true\nenforce-whitelist=true\n"
+        "level-type=minecraft:normal\nonline-mode=true\nwhite-list=true\nenforce-whitelist=true\n"+
+        ("initial-enabled-packs=vanilla,mod_data,infinity_cave,tectonic,file/tmm-cave-router\n" if a.router_candidate else "")+
         "enable-rcon=false\nenable-query=false\nview-distance=6\nsimulation-distance=4\n"
         "max-tick-time=-1\nspawn-protection=0\ngenerate-structures=true\n")
     pilot.INNER=INNER;pilot.BUFFER=BUFFER;pilot.RADIUS=12

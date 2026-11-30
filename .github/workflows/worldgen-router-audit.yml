@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/audit_worldgen_router.py'
+      - '.github/workflows/worldgen-audit-pilot.yml'
+      - 'scripts/worldgen_audit_dispatch.py'
       - 'scripts/generate_worldgen_router_pack.py'
       - 'tests/fixtures/worldgen/infinity-tectonic-picker/**'
       - '.github/workflows/worldgen-router-audit.yml'
