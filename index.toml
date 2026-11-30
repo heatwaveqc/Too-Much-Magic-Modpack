@@ -3742,3 +3742,23 @@ hash = "1b5347f8eea6b31ec0d315b074af26e30448779664870a1d43c40362186745bc"
 [[files]]
 file = "kubejs/data/ars_nouveau/market_presets/saplings.json"
 hash = "1b5347f8eea6b31ec0d315b074af26e30448779664870a1d43c40362186745bc"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/occultism/datura_seeds.json"
+hash = "ea9bcbd3017ba1d64fbf1139bb90ada64220f2ec8011ed18df990cb431c79aea"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/hexerei/sage_seed.json"
+hash = "45a67d6333da47e64c068ee33a1078c467ab0209e4df2f5889487f19157c1f02"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/hexerei/mahogany_sapling.json"
+hash = "ed02dd9528c4cadb93f40bbd8d1cd9e2974d27e4d4160ff6be26ed10e3be27a4"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/hexerei/willow_sapling.json"
+hash = "43b62854f85d26bf451076f043328f1f2366f81def0d60f82437c9b81726e1d7"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/hexerei/witch_hazel_sapling.json"
+hash = "e22e4a0c758578fba74bd55e8a4078ebfd5ca9f0876f89378f8dca8c0248541d"
