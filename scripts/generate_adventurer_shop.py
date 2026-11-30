@@ -288,15 +288,24 @@ def generate(facts, values, policy, template, gem_variants=()):
                 name, icon = LABELS[cat]
                 tabs.append({"uuid": "tmm-generated-" + direction.lower() + "-" + cat,
                              "name": name, "icon": icon, "entries": group})
-    # Keep exactly native parity exchange; never reprice the currency.
-    exchange = [tab for tab in template["tabs"]
-                if tab["entries"] and all(e.get("item", {}).get("item") == "tmm:coin"
-                                         for e in tab["entries"])]
-    if len(exchange) != 1 or sorted(e["type"] for e in exchange[0]["entries"]) != ["BUY","SELL"]:
-        raise ValueError("Expected exactly one two-way native coin exchange tab")
-    if any(e["price"] != 1 or e["item"]["count"] != 1 or e["currency"] != "coins"
-           for e in exchange[0]["entries"]):
-        raise ValueError("Coin exchange is not 1:1")
+    # Preserve both physical denominations at exact parity with the smallest wallet unit.
+    denominations = {"tmm:coin": 1}
+    large_emc = policy.get("merchant_coin_emc")
+    if large_emc is not None:
+        if large_emc <= 0 or large_emc % policy["coin_emc"]:
+            raise ValueError("Merchant coin is not an integral wallet denomination")
+        denominations["tmm:trade_coin"] = large_emc // policy["coin_emc"]
+    exchange = [tab for tab in template["tabs"] if tab["entries"] and
+                all(e.get("item", {}).get("item") in denominations for e in tab["entries"])]
+    if len(exchange) != 1:
+        raise ValueError("Expected one native denomination exchange tab")
+    entries = exchange[0]["entries"]
+    expected = {(item, side) for item in denominations for side in ("BUY", "SELL")}
+    actual = {(e["item"]["item"], e["type"]) for e in entries}
+    if actual != expected or len(entries) != len(expected) or any(
+            e["price"] != denominations[e["item"]["item"]] or
+            e["item"]["count"] != 1 or e["currency"] != "coins" for e in entries):
+        raise ValueError("Currency exchange is not exact parity")
     # Empty managed tab is opt-in for the runtime rotator. Nothing is
     # installed in the live shop by this offline generator.
     diamond = policy["diamond_stock"]
@@ -356,7 +365,7 @@ def main():
         "source_sha_label": report["source_sha_label"], "source_sha_verified": False,
         "projecte_map_generation": report["projecte_map_generation"], "counts": counts,
         "legacy_entries_not_migrated": [e["uuid"] for t in template["tabs"] for e in t["entries"]
-                                         if e.get("item", {}).get("item") != "tmm:coin"],
+                                         if e.get("item", {}).get("item") not in ("tmm:coin", "tmm:trade_coin")],
         "offers": audit, "install_ready": False}, indent=2) + "\n")
     print(json.dumps(counts, indent=2))
 

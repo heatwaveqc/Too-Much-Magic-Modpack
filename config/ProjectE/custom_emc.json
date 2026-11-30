@@ -1,5 +1,5 @@
 {
-  "comment": "Owner-approved non-transmutable documents: Bountiful's signed decrees and bounty slips. Keep the craftable bountyboard ordinarily priced. Merge existing personal custom-EMC entries rather than overwriting on migration. Owner-approved physical money: one tmm:coin = 16 EMC; deliberately transmutable.",
+  "comment": "Owner-approved non-transmutable documents: Bountiful's signed decrees and bounty slips. Keep the craftable bountyboard ordinarily priced. Merge existing personal custom-EMC entries rather than overwriting on migration. Owner-approved physical money: tmm:coin (Penny) = 16 EMC; tmm:trade_coin (Coin) = 16384 EMC (ProjectE emerald default); both deliberately transmutable.",
   "entries": [
     {
       "id": "bountiful:decree",
@@ -12,6 +12,10 @@
     {
       "id": "tmm:coin",
       "emc": 16
+    },
+    {
+      "id": "tmm:trade_coin",
+      "emc": 16384
     }
   ]
 }

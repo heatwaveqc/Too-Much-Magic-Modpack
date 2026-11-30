@@ -551,6 +551,26 @@
           },
           "currency": "coins",
           "price": 1
+        },
+        {
+          "uuid": "tmm-currency-trade-coin-buy",
+          "type": "BUY",
+          "item": {
+            "item": "tmm:trade_coin",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 1024
+        },
+        {
+          "uuid": "tmm-currency-trade-coin-sell",
+          "type": "SELL",
+          "item": {
+            "item": "tmm:trade_coin",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 1024
         }
       ]
     }

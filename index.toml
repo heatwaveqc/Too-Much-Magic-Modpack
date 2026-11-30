@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ProjectE/custom_emc.json"
-hash = "38b5bad25fbf30b225f25453cae0a101ef2fe1973da35c837cab63469b61f59d"
+hash = "559ab10a710505608b2947450faacf80ecab1340d79fdb533aa2638b370290fb"
 
 [[files]]
 file = "config/alexscaves_biome_generation/forlorn_hollows.json"
@@ -302,11 +302,11 @@ hash = "b3b7fb874426febf36e261c0f22f5f9b4380805bec42b8dcbe843b8be7b538b4"
 
 [[files]]
 file = "config/qshop/currencies.json"
-hash = "7fc38f1cf0430f89b8a8b4f1c753f0ebcad25c10a77feddfe5839dbbfeaab63b"
+hash = "954986e2a73d3f115d6ef9fb3721ba9718a479232bec36109a04eeaa5ec09bc9"
 
 [[files]]
 file = "config/qshop/shops/tmm.json"
-hash = "144dac606132d1c0c13488acdadf2e3306a9a393a5cf764bab7acb5cb0c8a8e4"
+hash = "a556738095dfc68b25567901fb0a00c5a1a155f6ff993b84899337ba98f1e3e5"
 
 [[files]]
 file = "config/relics.yaml"
@@ -2066,7 +2066,7 @@ hash = "bad53a8978f03e47c1bbd30b282e9c5085cd1f6553bea0eaf9d197a9af09b46e"
 
 [[files]]
 file = "kubejs/data/tmm/recipe/matter_values/adventurer_coin.json"
-hash = "bc09fc07b8a1f88186f02b532d218b83e62b5af211d67cbabb1b111c1c3be5d5"
+hash = "49a0eac56084048825c7e8da1018e7e884a79d7c3a7f63d1fe2faca3149f11b7"
 
 [[files]]
 file = "kubejs/data/tmm/recipe/miner/draconium_ore_eldritch.json"
@@ -2338,7 +2338,7 @@ hash = "0dc626dfc7c73a1b6b9f9eedd384d3dbba8543a7a523bf8a19befcdecfbd9083"
 
 [[files]]
 file = "kubejs/startup_scripts/adventurer_coin.js"
-hash = "33467fceaccc80fffa6e5758854d65330852b42ab79ba7694b2537ad31792e54"
+hash = "d16fdfb16c0740f412be22320cc4a9421b11b31eb0ddbbfb1565edfbfa876e02"
 
 [[files]]
 file = "kubejs/startup_scripts/bootstrap.js"
@@ -3643,3 +3643,6 @@ file = "resourcepacks/cathobb-unified-64.pw.toml"
 hash = "4e414e3b03da6cbd0c30f9562686e461b03790765ef1b733137190e381734f01"
 metafile = true
 
+[[files]]
+file = "kubejs/data/tmm/recipe/matter_values/merchant_coin.json"
+hash = "7872d62780c576c6e53442b1e5716d8fdf1e1df40c29bf440db417978c0defa2"
