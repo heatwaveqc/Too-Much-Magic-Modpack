@@ -721,6 +721,10 @@ file = "kubejs/data/c/tags/item/pasta.json"
 hash = "24bc87e3296c74599fc7c56eefed06c170e1e1e4890960ae46ac0c260244a08e"
 
 [[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/ruined_citadel_biomes.json"
+hash = "ec107e55f6a81c22e5f7df1056c73707bf6fd10dd214ab31a8b9cda6a247cb6a"
+
+[[files]]
 file = "kubejs/data/cocktailsdelight/recipe/pouring/soymilk_bottle.json"
 hash = "818760174753c306115d03434ae5ec5c6eef54394a99d14d4dba35814674e1ef"
 
@@ -777,6 +781,10 @@ file = "kubejs/data/dragonsurvival/data_maps/dragonsurvival/dragon_species/diet_
 hash = "b5c04d49f1dbd4811a4cff824e103004487c538839c7ab1f735efea2201a9115"
 
 [[files]]
+file = "kubejs/data/dragonsurvival/tags/worldgen/biome/is_treasure_end_spawn.json"
+hash = "ec107e55f6a81c22e5f7df1056c73707bf6fd10dd214ab31a8b9cda6a247cb6a"
+
+[[files]]
 file = "kubejs/data/dungeonsdelight/recipe/integration/aether/smoker/ae_cooked_marbled_meat_from_smoking.json"
 hash = "2eaff7bba5db25f8504d5795fd4be7adec08beecc784891a6eb76f0995c44d28"
 
@@ -795,6 +803,10 @@ hash = "12a0d9fa3ce6a3d6e8d908734f55573ec6a85b857e280d5def6e0d0f84b700e8"
 [[files]]
 file = "kubejs/data/forbidden_arcanus/neoforge/biome_modifier/add_lost_soul_overworld.json"
 hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/goety/tags/worldgen/biome/has_structure/final_terminal.json"
+hash = "ec107e55f6a81c22e5f7df1056c73707bf6fd10dd214ab31a8b9cda6a247cb6a"
 
 [[files]]
 file = "kubejs/data/goety/worldgen/structure_set/blighted_shack.json"
