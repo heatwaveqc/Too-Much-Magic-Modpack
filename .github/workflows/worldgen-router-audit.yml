@@ -1,0 +1,34 @@
+name: Exact worldgen noise router audit (no game)
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_worldgen_router.py'
+      - '.github/workflows/worldgen-router-audit.yml'
+permissions:
+  contents: read
+jobs:
+  router:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: 990c97ce355aac191419354809ab013efddb10f0
+          path: audit-tools
+          persist-credentials: false
+      - name: Verify exact existing worldgen pins without server boot
+        run: python scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/router-pins" --tectonic --aquifer-candidate --pins-only
+      - name: Compare exact bundled base pack JSON and density graphs
+        run: python scripts/audit_worldgen_router.py "$RUNNER_TEMP/router-pins/server/mods" "$RUNNER_TEMP/router-report"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-worldgen-router-evidence
+          path: ${{ runner.temp }}/router-report/
+          if-no-files-found: warn
