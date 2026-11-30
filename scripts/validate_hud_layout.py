@@ -11,7 +11,7 @@ from download_mods import fetch_verified
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
-    "config/mahoutsukai-client.toml": {"Client": {"CLIENT_GUI_MAHOU_PLACEMENT_X": 170, "CLIENT_GUI_MAHOU_PLACEMENT_Y": 48}},
+    "config/mahoutsukai-client.toml": {"Client": {"CLIENT_GUI_MAHOU_PLACEMENT_X": 200, "CLIENT_GUI_MAHOU_PLACEMENT_Y": 20}},
     "config/projectexpansion/client.toml": {"emcDisplayPosition": "BOTTOM_RIGHT"},
 }
 
