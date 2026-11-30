@@ -1,6 +1,6 @@
-# The Aether — second exact-binary Atlas pass
+# The Aether — complete exact-binary adventure dossier
 
-**Status: source-backed-partial / needs-research, 2026-11-29.** [Atlas #410](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/410). Independent adventure dimension survey. Documentation only.
+**Status: quest-source-ready / needs-review, 2026-11-29.** [Atlas #410](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/410). Independent adventure dimension survey. Documentation only.
 
 ## 1. Evidence and scope
 
@@ -103,7 +103,7 @@ Ambrosium enchant grass→enchanted Aether grass (single recipe), native Aechor 
 |zanite|inventory / enter_aether|
 |craft_altar|inventory / zanite|
 |icestone|inventory / craft_altar|
-|ice_accessory|ring/pendant inventory criteria / icestone|
+|ice_accessory|ring OR pendant inventory / icestone|
 |enchanted_gravitite|inventory / craft_altar|
 |gravitite_armor|5 gear inventory criteria / enchanted_gravitite|
 |bronze_dungeon|kill Slider / enchanted_gravitite|
@@ -112,10 +112,10 @@ Ambrosium enchant grass→enchanted Aether grass (single recipe), native Aechor 
 |zephyr_hammer|player_killed_entity / hammer_loot|
 |silver_dungeon|kill Queen / lance_loot|
 |regen_stone|inventory / silver_dungeon|
-|valkyrie_loot|9 gear inventory criteria / silver_dungeon|
+|valkyrie_loot|any one of nine gear inventory criteria (OR) / silver_dungeon|
 |valkyrie_hoe|item_used_on_block / valkyrie_loot|
 |gold_dungeon|kill Sun Spirit / regen_stone|
-|phoenix_armor|5 inventory criteria / gold_dungeon|
+|phoenix_armor|any one of five inventory criteria (OR) / gold_dungeon|
 |obsidian_armor|5 inventory criteria / phoenix_armor|
 |aether_sleep|slept_in_bed / gold_dungeon|
 |blue_aercloud|enter_block / enter_aether|
@@ -124,7 +124,7 @@ Ambrosium enchant grass→enchanted Aether grass (single recipe), native Aechor 
 |incubate_moa|aether:incubation_trigger / obtain_egg|
 |black_moa|started_riding / incubate_moa|
 |obtain_petal|inventory / obtain_egg|
-|prevent_aechor_petal_spawning|enchant_grass OR/AND place_flower conditions, exact requirements next / obtain_petal|
+|prevent_aechor_petal_spawning|enchant_grass OR place_flower conditions / obtain_petal|
 |prevent_swet_spawning|item_used_on_block / prevent_aechor_petal_spawning|
 
 Inventory multi-criterion requirements and detailed item predicates to parse in second pass; no inference that ancestry is hard mechanical gate. Final map all30 native IDs exactly once.
@@ -159,7 +159,7 @@ Inventory multi-criterion requirements and detailed item predicates to parse in 
 | equipment_augmentation | component-preserving repair, armor transitions |
 | world_manipulation | freeze, block movement, Sun Altar candidate |
 | world_content | dimension,4 biomes,3 dungeon families |
-| death_respawn | ordinary bed plus falling transfer candidate, Life Shards not resurrection |
+| death_respawn | bed and dimension-fall rescue, parachutes, Life Shards persist; no actual revival |
 | trade_economy | no native independent trading system identified |
 | progression_tiers | tiered ores/gear, boss keys,30 native advancements |
 
@@ -208,3 +208,115 @@ SunAltarBlock.useWithoutItem server: sun_altar_whitelist false default. If enabl
 ### 10.5 Remaining final-pass scope
 
 Verify dungeon key unlock/reset, portal frame creation/fall and dimension defaults, time-setting packet and eternal-day release, Moa ride/jump/egg and Aerbunny, numerical armor material tables, remaining accessory/weapon/tool values, native food/grass/Swet and machine sided automation. Final all30 advancement lesson map and separate editorial evaluation. No claim runtime failure; specific integration interactions Curios vs Accessories/glove gate, Monk Slider empty-hand checks, Life Shards innate HP, cold/flight policy. No gameplay, config, quest, balance or build changes.
+
+## 11. Final pass — source-backed significant operating mechanics
+
+2026-11-29. Reopened /mnt/data/aether-1.21.1-1.5.10-neoforge.jar, SHA512 in §1 and ZIP CRC None; current Packwiz pin unchanged. Generated 69 selected javap -p -c listings (/tmp/aetherfinal), including DimensionHooks, EntityMixin, EquipmentUtil, all relevant armor material factories, foods, weapon/tool abilities, treasure and Sun Altar handlers. Read exact 30 nonrecipe advancements and relevant native tags. Selected significant methods inspected, not every instruction in every class. No gameplay executed.
+
+### 11.1 Entry and fall route
+
+AetherPortalShape interior width2–21 and height3–21, Glowstone frame; corner-free 2x3 interior standard minimum. DimensionHooks.detectWaterInFrame checks actual water source block, valid shape, source dimension equals configured return or destination, disable_aether_portal false. Native direct activation item tag is empty; actual water placement neighbor-event route is sufficient, so teach water in frame, not a mandatory specific custom activation item. Native return minecraft:overworld, destination aether:the_aether, disable_aether_portal=false, disable_falling_to_overworld=false. Existing portal delay §10.4. 
+EntityMixin.travel at Y<=minBuildHeight in configured destination, server, not passenger, returns eligible player, vehicle or saddled entity, player-owned projectile, and tracked player-owned dropped item. Destination level must exist and differ. Transition preserves X/Z, movement and rotation, sets Y to return maxBuildHeight minus entity height (minus vehicle height if applicable). No automatic landing safety, fall velocity preserved; prepare parachute or safe landing. Ordinary unrelated mobs/items do not all transfer. Config can disable route. This is rescue from void, not resurrection, and interacts with pack-wide dimension and Voidscape/Abyss fall policy; do not require deliberately dangerous descent. 
+Sun Altar normal GUI and dimensions §10.4. SunAltarUpdatePacket.execute checks configured whitelist/permission and actual dimension list, then sets day time and broadcasts; no separate physical altar proximity or eternal-day check in examined update handler. GUI gate and server update not identical; flag permission/eternal-day policy review, not proven exploit or permission bypass. Default Aether-only native time, initially eternal day controlled by attachment and config; defeat Sun Spirit to end eternal day, normal sleeping then possible. Exact multi-boss world reset not established.
+TreasureChestBlock.useItemOn locked chest checks nonempty key DUNGEON_KIND matches chest kind and tryUnlock true, consumes1 outside creative; tryUnlock sets locked=false, marks changed and syncs. Once open, ordinary shared loot chest, not personal guaranteed rewards, no reuse on locked chest of another kind. Native dungeon loot candidates §3. Dungeon reset/repeat timing not established; teach exploring additional dungeons, not farming same room automatically.
+
+### 11.2 Gear and resource production
+
+Exact armor material mappings, factory lambda2/5/8/11/14/17/20 and associated EnumMap lambda0/3/6/9/12/15/18:
+|Material|Helmet/chest/legs/boots|Armor four-piece|Toughness/piece|KB resist/piece|Enchantability|
+|---|---|---:|---:|---:|---:|---:|
+|Zanite|2/6/5/2|15|0|0|9|
+|Gravitite|3/8/6/3|20|2|0|10|
+|Neptune|2/6/5/2|15|1|0|10|
+|Valkyrie|3/8/6/3|20|2|0|10|
+|Phoenix|3/8/6/3|20|2|0|10|
+|Obsidian|3/8/6/3|20|3|0|10|
+|Sentry|2/6/5/2|15 theoretical|0|0|9|
+Only Sentry Boots actually represented, do not invent full Sentry set. Exclude gloves from four-slot totals. Glove requirement §10.2 true default. Zanite tool and weapon EquipmentUtil.calculateZaniteBuff(base) = base*(.5+2*damage/maxDamage), fresh .5x,50% worn1.5x, near break approaches2.5x; uses base attribute value in relevant weapon modifier, not total final damage multiplier on all damage sources. Separate ring/pendant formula §10.2. Do not assume multiplicative stacking of all item bonuses or actual effective Zanite armor scaling from material map alone.
+SkyrootTool.doubleDrops checks no Silk Touch, block DOUBLE_DROPS flag or override tag, correct tool, doubles actual candidate output count. Native override tag empty. Do not treat as all ores/blocks; loot hooks and no_skyroot_double_drops exclusions include keys, medals, Zanite gems, Golden Amber, listed heads, Nether Star; native entity exclusions player/wither/dragon. HolystoneTool.dropAmbrosium: server, block hardness>0 and correct tool, random.nextInt(50)==0 -> one Ambrosium Shard; 2% qualifying mining chance, not guaranteed per50. Renewable fuel bonus, no FE or ore generation from nothing. Gravitite tools float eligible blocks via use-on with target conditions, not generic vein mining; Valkyrie reach equipment, gold dungeon weapon branches below. Exact rare minor coefficients and cross-mod tags are nonblocking reference depth.
+PhoenixArmor full set cancels IS_FIRE source via extinguishUser, boosts lava movement. Any equipped Phoenix item + water/rain/bubble, once per15 game ticks increments ObsidianConversionTime, reset when no Phoenix item/wet condition; at20 increments (~15s) converts applicable equipped pieces and gloves to Obsidian by copying component patch. Deliberate permanent equipment transition, not reversible by drying; existing enchantment/component preservation on examined conversion route. Do not promise material durability adjustment beyond copied patch. Sentry Boots protective fall route, Neptune swim, Valkyrie burst and Gravitite jump §10.2. 
+| Weapon/utility | Significant compiled action |
+|---|---|
+| Vampire Blade | Full-strength hit while attacker damaged sets one heal flag; +1HP next player update (direct heal for nonplayer). Not percentage life steal. |
+| Flaming Sword | Full-strength direct living attacker, correct mainhand; target ignited30s +4s per Fire Aspect level. |
+| Lightning Sword | Full-strength hurtEnemy creates actual lightning bolt at victim with owner tracker; no claim safe adjacent targets/terrain. |
+| Holy Sword | qualifying full-strength direct hit versus undead/inverted heal-and-harm adds8.25 to event newDamage, plus2.5 per Smite level read from target mainhand in actual bytecode (not attacker). Odd implementation; do not teach caster Smite as verified extra scaling. |
+| Pig Slayer | qualifying full-strength direct hit vs #aether:pigs adds16 to event newDamage; pigs, Phyg, Piglin, Piglin Brute, zombified Piglin, Hoglin, Zoglin. |
+| Cloud Staff | §10.3; CloudCrystal hit attempt5, +3 vs #aether:fire_mob (Blaze/Fire Minion), weakness handler after accepted hit. Two crystals per commanded paired shot; not guaranteed both accepted. |
+| Hammer of Kingbdogz | native projectile attack, 50t default cooldown; actual advancement requires direct hammer projectile kill Zephyr. |
+| Shield of Repulsion | stationary eligible projectile deflection §10.2; tag includes arrows, eggs, fireballs, snowball, llama spit, trident, shulker bullet, Aether darts/needle/Zephyr snowball/lightning knife/hammer projectile. Not broad spell immunity. |
+
+EquipmentUtil.isFullStrength checks attackStrengthScale(1)>=1 for player, >=1.95 if Combatify present, true for nonplayer. Do not assume spam clicks activate special sword powers. Additional native dungeon loot include darts/shooters, Phoenix Bow, Lightning Knife, Angelic Stone, Invisibility Cloak, Sentry Boots and named capes (§3/§5); teach correct equipment use and lore rather than invent unsupported exact attack timings.
+
+### 11.3 Food, companions and industrial transport
+
+AetherFoods native nutrition/saturationModifier (not absolute saturation), before TMM rewrites:
+| Food | Nutrition | Saturation modifier | Effects |
+|---|---:|---:|---|
+| Blue Berry |2|.3|fast ordinary food|
+| Enchanted Berry |6|.8|fast food, Altar upgrade|
+| White Apple |0|default0|always edible, Remedy I300t (15s), direct finishUsingItem hook|
+| Gummy Swet |20|.9|fast food default; alternate config healing_gummy_swets=false, if true heals maxHP instead and consumes item, no ordinary food property|
+| Healing Stone |0|default0|always edible, Regeneration I610t (30.5s), Altar Holystone upgrade|
+| Candy Cane |2|.2|fast seasonal food|
+| Gingerbread Man |2|.2|fast seasonal food|
+
+Gummy Swet full-health alternative is opt-in native configuration, NOT current default or recommendation. White Apple remedy and direct consumable effects relevant unified food integration. Blue Berry and trees renewable, local livestock/eggs/Swets, native bucket routes; exact food/XP policy elsewhere. Ambrosium enchanted grass, flowering deterrent and Swet Banner placement are meaningful native habitat control lessons. Aechor deterrent advancement actual OR: place deterrent on enchanted grass or use Ambrosium to enchant grass under existing deterrent. Swet Banner exact custom black banner component pattern; obtain native banner and use normally, not arbitrary black banner. No broad automated crop or dedicated ore-generation engine. 
+Moa egg incubation and 3 hungry Aechor Petal feedings as §4/§10; saddle once matured, native follow/sit controls, variants3/4/8 air jumps. Aerbunny can be picked up as passenger and puffs, owner movement hook while mounted supports descent; not a permanent flight provider. Phyg/Flying Cow ride and aerclouds/parachutes alternatives. Native skyroot chest boat ordinary portable chest storage, not a general magical network. 
+AbstractAetherFurnaceBlockEntity actual sided slots UP[0] input, sides[1] fuel, DOWN[2,0] output and input remainder; canPlaceItem rejects slot2 and validates fuel by getBurnDuration, canTakeItemThroughFace down/input allows matching crafting remainder (e.g. empty bucket), not arbitrary withdrawal of input through that face. Altar/Freezer standard hopper-like automation with burn resource data maps; no FE, no proof every third-party pipe respects sides. Incubator separate sided interface, native hatch/torch route §4. Direct block conversion, water/obsidian and placing banned items belong to native recipe tags and pack-specific interactions. 
+
+## 12. Proposed instructional map — 46 nodes
+
+A native advancement aether:<ID>; I inventory/craft; O operation/manual lesson. All30 nonrecipe advancement IDs exactly once. Both the_aether and enter_aether require entering aether:the_aether, same trip; do not require two portal trips. Gravitite/Obsidian five inventory criteria AND, Phoenix any of five OR, Valkyrie any of nine OR, Ice accessory either OR. For actual full-set powers still require matching five pieces unless config changed. Proposed only, no FTB edits.
+| ID | Instruction | Evidence |
+|---|---|---|
+| AE01 | Prepare Glowstone frame, water, portal; enter dimension | A the_aether |
+| AE02 | Establish safe arrival and return portal; same arrival can satisfy both native IDs | A enter_aether |
+| AE03 | Craft Book of Lore and read representative gear lore | A read_lore |
+| AE04 | Read Book of Lore's own lore entry | A loreception |
+| AE05 | Skyroot wood/tools, native double-drop conditions and Holystone tier | I/O |
+| AE06 | Find Ambrosium ore, torches and bonus Holystone drop | O |
+| AE07 | Mine Zanite; learn wear-dependent tools and gear | A zanite |
+| AE08 | Craft Altar, fuel Ambrosium and operate one recipe | A craft_altar |
+| AE09 | Restore damaged eligible equipment, observe preserved enchantments | O |
+| AE10 | Enchant berry, Healing Stone and poison-remedy conversion | I/O |
+| AE11 | Obtain Icestone, craft Freezer | A icestone |
+| AE12 | Freeze ring or pendant; demonstrate source-fluid freezing | A ice_accessory |
+| AE13 | Ice and obsidian production; hopper input/fuel/output/remainder | O |
+| AE14 | Process Gravitite ore in Altar | A enchanted_gravitite |
+| AE15 | Make all five Gravitite armor pieces, activate jump; block floating tools | A gravitite_armor |
+| AE16 | Find Bronze Dungeon, use correct tool to defeat Slider | A bronze_dungeon |
+| AE17 | Consume Bronze key on matching chest, learn loot sharing | O |
+| AE18 | Obtain Valkyrie Lance from Bronze loot | A lance_loot |
+| AE19 | Obtain Hammer of Kingbdogz | A hammer_loot |
+| AE20 | Kill Zephyr with actual Hammer projectile | A zephyr_hammer |
+| AE21 | Neptune set, Sentry Boots and representative Bronze loot; accessory slots | I/O |
+| AE22 | Dart shooters, dart variants and Phoenix Bow | I/O |
+| AE23 | Cloud Staff summon two, command shots and dismiss | O |
+| AE24 | Challenge ordinary Valkyries, collect ten Victory Medals, challenge Queen | A silver_dungeon |
+| AE25 | Consume Silver key, obtain Regeneration Stone | A regen_stone |
+| AE26 | Obtain any Valkyrie gear; complete five matching armor pieces for flight if desired | A valkyrie_loot |
+| AE27 | Till eligible ground with Valkyrie Hoe | A valkyrie_hoe |
+| AE28 | Gold Dungeon and return ice crystal, attack during vulnerability | A gold_dungeon |
+| AE29 | Consume Gold key, choose advanced treasure and weapons | O |
+| AE30 | Obtain Life Shards, explain +2 maxHP each, cap10 and persistence | I/O |
+| AE31 | Sun Altar control after eternal day, shared dimension permissions | O |
+| AE32 | Obtain any Phoenix armor piece; complete set for fire ability | A phoenix_armor |
+| AE33 | Convert all five Phoenix pieces to Obsidian using water/rain | A obsidian_armor |
+| AE34 | Sleep after Sun Spirit | A aether_sleep |
+| AE35 | Use Blue Aercloud movement | A blue_aercloud |
+| AE36 | Ride Phyg, compare Flying Cow | A mount_phyg |
+| AE37 | Obtain Moa egg | A obtain_egg |
+| AE38 | Incubator, two torch-equivalent fuel, hatch egg | A incubate_moa |
+| AE39 | Obtain Aechor Petal, feed baby when hungry three times, saddle | A obtain_petal |
+| AE40 | Ride Black Moa, learn limited air jumps | A black_moa |
+| AE41 | Aerbunny, parachute, Golden Feather and safe return/fall explanation | O |
+| AE42 | Enchanted grass + deterrent flower, prevent Aechor Plant spawning | A prevent_aechor_petal_spawning |
+| AE43 | Obtain/place native Swet Banner | A prevent_swet_spawning |
+| AE44 | Local berries, Gummy Swets, Skyroot buckets and Swet Ball conversions | I/O |
+| AE45 | Accessory variants, shield/capes, native glove requirement and invisibility toggle | I/O |
+| AE46 | Specialized dungeon weapon full-strength hits; Life Shards, cape/flight and repair review | O |
+
+## 13. Completion and handoff
+
+[Separate evaluation](aether-evaluation.md):34/55, seven independent domains, Substantial. Three exact binary passes, all29 axes and all30 adventure criteria represented, 46 instructional nodes, 368 native recipe records including97 component-preserving full repairs. Source-ready at significant instructional depth. Nonblocking remaining details: individual rare weapon coefficients, exact dungeon repeat/reset, multi-accessory Zanite stacking, native bucket and minor UI/loot details not all quantified. Do not claim confirmed behavior where source boundaries above remain. Specific integration review: Accessories vs Curios/glove requirements; Monk Slider held-item gate; Life Shards permanent HP; Aether fall transfer with other dimension hooks; Sun Altar authority; Holy Sword target-held Smite discrepancy. No confirmed runtime defect, no patch or gameplay/config/quest/balance/build changes. 
