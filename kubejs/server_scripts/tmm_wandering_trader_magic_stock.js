@@ -290,6 +290,7 @@ function tmmIsForbiddenTraderItem(item) {
 // not only this script's own random Relic/Artifact selection. Run before
 // checking stock markers so old traders get cleaned up on chunk load.
 function tmmPurgeForbiddenTraderOffers(trader) {
+  const TMM_Builtins = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
   const offers = trader.getOffers();
   for (let i = offers.size() - 1; i >= 0; i--) {
     const result = offers.get(i).getResult();

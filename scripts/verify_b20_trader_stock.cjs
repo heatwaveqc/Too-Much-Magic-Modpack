@@ -7,7 +7,6 @@ const source = fs.readFileSync(path.resolve(__dirname, '../kubejs/server_scripts
 function verify(source) {
   let handler;
   let failAffix = true;
-  let failPremium = false;
   const messages = [];
   const context = vm.createContext({
     EntityEvents: { spawned(type, callback) { assert.equal(type,'minecraft:wandering_trader'); handler=callback; } },
@@ -25,7 +24,7 @@ function verify(source) {
   context.tmmGlyphForTier = (_, tier) => offer('glyph'+tier);
   context.tmmInkOffer = () => offer('ink');
   context.tmmRandomRelicOrArtifact = () => ({ offer: offer('collectible'), family:'relics',itemId:'collectible' });
-  context.tmmPremiumRotation = () => { if(failPremium) throw Error('premium failure'); return [1,2,3,4].map(n=>({id:'premium'+n,offer:offer('premium'+n)})); };
+  context.tmmPremiumRotation = () => { return [1,2,3,4].map(n=>({id:'premium'+n,offer:offer('premium'+n)})); };
   function trader(initial, prior={}) {
     const list=initial.map(offer);
     const markers={...prior};
@@ -35,7 +34,7 @@ function verify(source) {
   }
   const t=trader(['native','relics:ring_of_the_seven_deadly_sins']);
   handler(t);
-  assert.equal(t.list.length,10,'native plus nine surviving custom offers; forbidden removed');
+  assert.equal(t.list.length,10,'native plus nine surviving custom offers; forbidden removed: '+messages.join('; '));
   assert.equal(t.markers.tmmGuaranteedMagicStockVersion,undefined);
   assert.ok(messages.some(x=>x.includes('Core Affix FAILED')));
   failAffix=false; handler(t); assert.equal(t.list.length,11);
