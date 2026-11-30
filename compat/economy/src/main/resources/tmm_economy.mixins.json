@@ -48,9 +48,7 @@
     "PortableEnchantingLegacyMenuMixin",
     "PortableEnchantingLegacyBooksMixin",
     "PortableAnvilOpenMixin",
-    "QShopRegistryCodecMixin",
-    "MerchantOfferCurrencyMixin",
-    "AbstractVillagerCurrencyMixin"
+    "QShopRegistryCodecMixin"
   ],
   "injectors": {
     "defaultRequire": 1

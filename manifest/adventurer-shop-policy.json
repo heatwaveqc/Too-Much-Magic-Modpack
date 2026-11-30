@@ -144,5 +144,5 @@
     "allowed_enchant_namespace": "minecraft",
     "price_basis": "appraised EMC, ordinary 80% BUY efficiency"
   },
-  "merchant_coin_emc": 16384
+  "penny_emc": 1
 }

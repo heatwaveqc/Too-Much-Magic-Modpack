@@ -36,10 +36,10 @@ class ShopTest(unittest.TestCase):
         coin = next(e["emc"] for e in anchor["entries"] if e["id"] == "tmm:coin")
         self.assertEqual(coin, 16)
         self.assertEqual(P["coin_emc"], coin)
-        large = next(e["emc"] for e in anchor["entries"] if e["id"] == "tmm:trade_coin")
-        self.assertEqual(large, 16384)
-        self.assertEqual(P["merchant_coin_emc"], large)
-        self.assertEqual(large // coin, 1024)
+        penny = next(e["emc"] for e in anchor["entries"] if e["id"] == "tmm:penny")
+        self.assertEqual(penny, 1)
+        self.assertEqual(P["penny_emc"], penny)
+        self.assertEqual(coin // penny, 16)
         for emc, price in [(40,3),(62,5),(90,7),(144,11),(126,10),(72,6)]:
             self.assertEqual(quote(emc,1,"BUY",P)[:2],(1,price))
         self.assertEqual(quote(1024,1,"BUY",P)[:2],(1,80))
@@ -88,9 +88,9 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(gated["requiredStageDescriptions"],["Visit the Nether"])
         self.assertFalse(any(e["item"]["item"] == "deeperdarker:gloomslate_iron_ore" for e in entries))
         self.assertEqual(len([e for e in entries if e["item"]["item"] == "tmm:coin"]),2)
-        exchange = [e for e in entries if e["item"]["item"] == "tmm:trade_coin"]
+        exchange = [e for e in entries if e["item"]["item"] == "tmm:penny"]
         self.assertEqual({(e["type"],e["price"],e["item"]["count"]) for e in exchange},
-                         {("BUY",1024,1),("SELL",1024,1)})
+                         {("BUY",1,16),("SELL",1,16)})
 
     def test_ore_selection_and_fresh_relics(self):
         facts = {

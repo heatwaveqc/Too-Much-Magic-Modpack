@@ -2,7 +2,7 @@
   "currencies": [
     {
       "id": "coins",
-      "name": "Pennies",
+      "name": "Coins",
       "color": "#FFD700"
     }
   ]

@@ -288,13 +288,13 @@ def generate(facts, values, policy, template, gem_variants=()):
                 name, icon = LABELS[cat]
                 tabs.append({"uuid": "tmm-generated-" + direction.lower() + "-" + cat,
                              "name": name, "icon": icon, "entries": group})
-    # Preserve both physical denominations at exact parity with the smallest wallet unit.
-    denominations = {"tmm:coin": 1}
-    large_emc = policy.get("merchant_coin_emc")
-    if large_emc is not None:
-        if large_emc <= 0 or large_emc % policy["coin_emc"]:
-            raise ValueError("Merchant coin is not an integral wallet denomination")
-        denominations["tmm:trade_coin"] = large_emc // policy["coin_emc"]
+    # Wallet remains coin-denominated; exchange physical pennies in exact lots.
+    denominations = {"tmm:coin": (1, 1)}
+    penny_emc = policy.get("penny_emc")
+    if penny_emc is not None:
+        if penny_emc <= 0 or policy["coin_emc"] % penny_emc:
+            raise ValueError("Coin is not an integral number of pennies")
+        denominations["tmm:penny"] = (policy["coin_emc"] // penny_emc, 1)
     exchange = [tab for tab in template["tabs"] if tab["entries"] and
                 all(e.get("item", {}).get("item") in denominations for e in tab["entries"])]
     if len(exchange) != 1:
@@ -303,8 +303,8 @@ def generate(facts, values, policy, template, gem_variants=()):
     expected = {(item, side) for item in denominations for side in ("BUY", "SELL")}
     actual = {(e["item"]["item"], e["type"]) for e in entries}
     if actual != expected or len(entries) != len(expected) or any(
-            e["price"] != denominations[e["item"]["item"]] or
-            e["item"]["count"] != 1 or e["currency"] != "coins" for e in entries):
+            (e["item"]["count"], e["price"]) != denominations[e["item"]["item"]] or
+            e["currency"] != "coins" for e in entries):
         raise ValueError("Currency exchange is not exact parity")
     # Empty managed tab is opt-in for the runtime rotator. Nothing is
     # installed in the live shop by this offline generator.
@@ -365,7 +365,7 @@ def main():
         "source_sha_label": report["source_sha_label"], "source_sha_verified": False,
         "projecte_map_generation": report["projecte_map_generation"], "counts": counts,
         "legacy_entries_not_migrated": [e["uuid"] for t in template["tabs"] for e in t["entries"]
-                                         if e.get("item", {}).get("item") not in ("tmm:coin", "tmm:trade_coin")],
+                                         if e.get("item", {}).get("item") not in ("tmm:coin", "tmm:penny")],
         "offers": audit, "install_ready": False}, indent=2) + "\n")
     print(json.dumps(counts, indent=2))
 

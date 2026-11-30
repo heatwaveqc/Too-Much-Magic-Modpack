@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ProjectE/custom_emc.json"
-hash = "559ab10a710505608b2947450faacf80ecab1340d79fdb533aa2638b370290fb"
+hash = "4c678cfb691aa154c31ff741f1c70532d967205d0ca6fe5c0c9899ea4882733e"
 
 [[files]]
 file = "config/alexscaves_biome_generation/forlorn_hollows.json"
@@ -302,11 +302,11 @@ hash = "b3b7fb874426febf36e261c0f22f5f9b4380805bec42b8dcbe843b8be7b538b4"
 
 [[files]]
 file = "config/qshop/currencies.json"
-hash = "954986e2a73d3f115d6ef9fb3721ba9718a479232bec36109a04eeaa5ec09bc9"
+hash = "7fc38f1cf0430f89b8a8b4f1c753f0ebcad25c10a77feddfe5839dbbfeaab63b"
 
 [[files]]
 file = "config/qshop/shops/tmm.json"
-hash = "a556738095dfc68b25567901fb0a00c5a1a155f6ff993b84899337ba98f1e3e5"
+hash = "6ddfe437bad38a4fe2bfd899436987b1815032f8ffb435f60be1d1f4afcabff9"
 
 [[files]]
 file = "config/relics.yaml"
@@ -2338,7 +2338,7 @@ hash = "0dc626dfc7c73a1b6b9f9eedd384d3dbba8543a7a523bf8a19befcdecfbd9083"
 
 [[files]]
 file = "kubejs/startup_scripts/adventurer_coin.js"
-hash = "d16fdfb16c0740f412be22320cc4a9421b11b31eb0ddbbfb1565edfbfa876e02"
+hash = "a85fe93c95533268340f9ac163f7527bdd957527cf8627c40a05b1a31a3a524c"
 
 [[files]]
 file = "kubejs/startup_scripts/bootstrap.js"
@@ -3642,7 +3642,3 @@ metafile = true
 file = "resourcepacks/cathobb-unified-64.pw.toml"
 hash = "4e414e3b03da6cbd0c30f9562686e461b03790765ef1b733137190e381734f01"
 metafile = true
-
-[[files]]
-file = "kubejs/data/tmm/recipe/matter_values/merchant_coin.json"
-hash = "7872d62780c576c6e53442b1e5716d8fdf1e1df40c29bf440db417978c0defa2"
