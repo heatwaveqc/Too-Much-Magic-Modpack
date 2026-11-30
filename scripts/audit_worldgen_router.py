@@ -68,12 +68,12 @@ def main(root,out):
     funcs_i={df_key(k):v for k,v in i.items() if df_key(k)}
     funcs_t={df_key(k):v for k,v in t.items() if df_key(k)}
     router_a=a["noise_router"];router_b=b["noise_router"]
-    assert set(router_a)==set(router_b)
+    fields=sorted(router_a.keys()|router_b.keys())
     conflicts={k for k in funcs_i.keys()&funcs_t.keys() if funcs_i[k]!=funcs_t[k]}
     combined={**funcs_t,**funcs_i}
     report={"noise": {"infinity":a["noise"],"tectonic":b["noise"]},
       "top_level_differences":sorted(k for k in a.keys()|b.keys() if a.get(k)!=b.get(k)),
-      "router":{k:{"equal":router_a[k]==router_b[k],"infinity":graph(router_a[k],combined),"tectonic":graph(router_b[k],combined)} for k in sorted(router_a)},
+      "router":{k:{"equal":k in router_a and k in router_b and router_a[k]==router_b[k],"infinity_present":k in router_a,"tectonic_present":k in router_b,"infinity":graph(router_a.get(k),combined),"tectonic":graph(router_b.get(k),combined)} for k in fields},
       "density_conflicts":sorted(conflicts),
       "shared_resource_conflicts":sorted(k for k in i.keys()&t.keys() if i[k]!=t[k]),
       "infinity_resources":len(i),"tectonic_resources":len(t),
@@ -89,7 +89,7 @@ def main(root,out):
         (out/"lithostitched-class-inventory.json").write_text(json.dumps(classes,indent=2))
     print("ROUTER_HEADER "+json.dumps({k:v for k,v in report.items() if k!="router"}))
     for k,v in report["router"].items():
-        print("ROUTER_FIELD "+json.dumps({"field":k,"equal":v["equal"],"infinity":router_a[k] if isinstance(router_a[k],(str,int,float)) else "inline","tectonic":router_b[k] if isinstance(router_b[k],(str,int,float)) else "inline","infinity_defs":len(v["infinity"]["defined"]),"tectonic_defs":len(v["tectonic"]["defined"])}))
+        print("ROUTER_FIELD "+json.dumps({"field":k,"equal":v["equal"],"infinity":router_a.get(k) if k not in router_a or isinstance(router_a[k],(str,int,float)) else "inline","tectonic":router_b.get(k) if k not in router_b or isinstance(router_b[k],(str,int,float)) else "inline","infinity_defs":len(v["infinity"]["defined"]),"tectonic_defs":len(v["tectonic"]["defined"])}))
     print("ROUTER_AUDIT PASS (static only)")
 if __name__=="__main__":
     main(*sys.argv[1:])
