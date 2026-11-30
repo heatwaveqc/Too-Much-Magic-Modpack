@@ -1,4 +1,4 @@
-# Alex's Caves Continued — first exact-binary Atlas pass
+# Alex's Caves Continued — second exact-binary Atlas pass
 
 **Status: source-backed-partial / needs-research, 2026-11-29.** [Atlas #410](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/410). Independent six-biome adventure and native equipment/utility survey; first pass not source-ready. Docs only.
 
@@ -100,7 +100,7 @@ abyssal_bucket, acid_create_rust, atlatitan_stomp, beholder_far_away, biolumines
 | automation_control | quarry, furnace, magnets, oven, drain |
 | agriculture | native trees, plants, mussels, livestock, sea life |
 | detection_information | tablet/codex/maps, Beholder, hologram, reputation |
-| equipment_augmentation | 51 native enchantments, trim |
+| equipment_augmentation | 51 native enchantments across 14 item families, exact caps §12.5; trim |
 | world_manipulation | actual biome conversion, magnets, drain, hazardous terrain effects |
 | world_content | six Overworld caves,14 structures, multiple encounter chains |
 | death_respawn | no independent player revival established |
@@ -110,3 +110,96 @@ abyssal_bucket, acid_create_rust, atlatitan_stomp, beholder_far_away, biolumines
 ## 11. Remaining research
 
 Second pass prioritize mechanical numerical depth across Magnetic/Toxic/Candy automation and food, cave locator/placement, radiation and Hazmat, Crucible target restrictions, Darkness flight, native enchantment max-level and supported-item ledger. Then creatures/taming/reputation/weapon/armor/transport and final all146 native advancement instructional map, separate editorial domain evaluation. Because of size may need more than two remaining passes, preserve coherent checkpoints. No rating yet. Actual pack config readback only two biome files, no inferred effective spawn safety or runtime failure. No gameplay, config, balance, worldgen, quest or build changes.
+
+## 12. Second pass — machinery, radiation, food, enchanting (2026-11-29)
+
+Reopened exact mounted 75,288,961-byte JAR; SHA512 matches §1 and zipfile.testzip None. Re-read compiled pass1 machinery/effect listings, generated16 supplementary javap -p -c listings in /tmp/ac2 including ACFoods, PlayerMixin, RaygunItem, HazmatArmorItem, PrimordialArmorItem, CaveBiomeMapWorldWorker, DrainBlock, ACServerConfig and ACEnchantmentRegistry. One duplicate basename LivingEntityMixin output may be overwritten by Citadel mixin; do not assert ordinary LivingEntity hook conclusively inspected. Parsed all51 enchantment JSON max_level/supported_items/effects, exact tags, food static initializer. Selected methods inspected, not every listing in full. CodxLib pin unchanged but binary not rehashed. Native defaults, not effective measured loaded pack.
+
+### 12.1 Quarry and Nuclear Furnace
+
+QuarryBlockEntity.findMinableBlock scans interior columns (minX+1..maxX exclusive, likewise Z), descends from current scan Y until eligible block or minBuildHeight+1, picks highest eligible position across columns. isMinable rejects #alexscaves:unmovable (native #minecraft:wither_immune), air, replaceable blocks and defaultDestroyTime<0. Not ordinary tool harvest-tier predicate. QuarrySmasherEntity.tick uses Level.destroyBlock(pos,true), sets blockBreakCooldown35t and item pulling20t afterward. At best one target per35 ticks (1.75s nominal floor between breaks; movement/target search adds delay). Not all drops guaranteed, direct world mutation not proof claim bypass. Four lights and search distance20 from §3, exact footprint bounds not completely resolved. No chunkloader or new ore generation inferred.
+Nuclear Furnace actual five slots: 0 cooking input,1 fuel rod,2 empty barrel,3 recipe output,4 Waste Drum output. Relative to FACING: clockwise side slot2, counterclockwise slot1, DOWN[3,4], remaining faces[0]. canPlaceItem checks recipe for slot0, rejects outputs3/4; fuel/barrel valid tags enforced during tick rather than sided insert validation. canTakeItemThroughFace returns true, exposed slots still matter. Native throughput: default blasting duration scaled .2, custom recipe mode .2, all smelting .1; fuel starts1280t default, decrements every ticking update even when input absent/output blocked, each consumed rod adds100 waste instantly. Actual cook completion after progress threshold may add one tick overhead, no guarantee64 output for arbitrary recipes. 
+Waste capacity1000, criticality0 below350,1 at350..599,2 at600..799,3 at>=800. At2 attempts spreadFire with probability.05 each server tick, at3 .2; not merely aesthetic warning. When waste>=100 and valid barrel and output space, barrelTime increments to100 then on subsequent tick consumes1 barrel, generates1 Waste Drum and removes100 waste. Interrupted conditions reset timer. At end of tick waste>=1000 invokes destroyWhileCritical(true); do not deliberately trigger meltdown for required lesson. Stop-meltdown criterion fires for last interacting player when barrel extraction reduces criticality3 to<=2. Rod/waste balance allows steady automation if barrel supply and output remain available; no proven claim protection on hazardous operations. Guide 64 items/rod is nominal example for100t blasting recipes, not universal yield. 
+No industrial recipe/config changes. Actual magnetic gauntlet, rail, bulb, magnet range and Drain throughput remain partially guide-backed; close significant missing coefficients in next pass as needed.
+
+### 12.2 Radiation and food-system interactions
+
+IrradiatedEffect.shouldTick returns false for amplifier0, otherwise interval floor(200/amplifier) ticks, tick when remainingDuration modulo interval equals floor(interval/2); interval<=1 always. Native effect level II (amp1) ~10s, III ~5s, IV ~3.3s between qualifying ticks, not fixed per-second damage. Raycat excluded explicitly in tick. Damage magnitude d=1−.25*N worn Hazmat pieces; damage attempt if randomFloat<d+.1. N0/1/2/3/4 gives d1/.75/.5/.25/0 and chance100/85/60/35/10%; zero magnitude with full set, not absolute removal of effect. Unarmored Player also causeFoodExhaustion(.4) on qualifying effect tick. Curative items empty; no ordinary milk cure assumed. Native #alexscaves:resists_radiation includes nucleeper,radgill,brainiac,gammaroach,raycat,tremorzilla. Exact effect application and healing suppression handlers, raygun and armor acquisition remaining pass3; do not generalize tag immunity to all incoming damage.
+Sack of Sating §8 verified direct FoodData.eat(1,.05), once100 ticks subject to shared timestamp>40 and food deficit. Native restricted_from_sack_of_sating tag empty. Native explodes_sack_of_sating optional IDs artifacts:eternal_steak, artifacts:everlasting_beef, foodexpansion:forbidden_fruit, foodexpansion:golden_feast; presence in tag alone not proof all four installed or actual explosion branch validated. Specific compatibility with our artifact food and diet rules, not confirmed bypass. 
+PlayerMixin.ac_eat intercepts ordinary FoodData.eat(FoodProperties) for #alexscaves:raw_meats; reads PrimordialArmorItem.getExtraSaturationFromArmor, if nonzero and food properties exist invokes FoodData.eat(original nutrition+bonus, original saturationModifier+.125*bonus). This is an independent direct nutrition/saturation route beyond food components; exact per-piece bonus and healing handler next pass. Unified diet/dragon/Monk food policy must account for this, not assume rewriting nutrition alone covers every path. No changed food tags or values.
+
+Native ACFoods static initializer all food initializer entries inspected (nutrition/saturation modifier, NOT actual saturation points). Relevant dishes:
+| Food | Nutrition | Sat modifier | Confirmed special effects/notes |
+|---|---:|---:|---|
+|Trilocaris Tail / cooked|2 /5|.3 /.5|meat|
+|Pine Nuts|2|.175|ordinary|
+|Dinosaur Nuggets|3|.3|fast meat|
+|Serene Salad|5|.35|bowl, separate Stun-removal item path guide|
+|Seething Stew|6|.6|Rage I2200t (110s), guaranteed|
+|Primordial Soup|6|.6|Haste I800t (40s), guaranteed|
+|Radgill / cooked|2 /5|.2 /.3|native irradiation effect path, exact probability next|
+|Spelunkie|2|.1|native food|
+|Slam|4|.5|native food|
+|Soylent Green|3|.35|native food|
+|Lanternfish / cooked|1 /2|.175 /.3|fish|
+|Tripodfish / cooked|2 /5|.2 /.34|fish|
+|Sea Pig|1|.2|native food|
+|Cooked Mussel|4|.3|native food|
+|Deep Sea Sushi Roll|7|.4|native food|
+|Stinky Fish|1|.1|native food|
+|Vesper Wing / Soup|3 /5|.2 /.3|native food|
+|Darkened Apple|4|.35|darkness utility, actual extension next|
+|Sundae|12|.35|Sugar Rush family; exact effect chance/duration next|
+|Hot Chocolate Bottle|4|.25|insomnia utility, exact handler next|
+|Alex Meal|40|5|native food definition, survival acquisition not established|
+|Biome Treat / bound|20 /1|.1 /.1|special biome binding|
+Other candy native food definitions: Block of Chocolate2/.1, Block of Frosting1/.1, Sweet Puff1/.1, Cake Layer1/.1, Cookie2/.1, Cookie Half1/.05, Dough2/.1, Licoroot3/.1, Licoroot Vine1/.1, Small Peppermint3/.15, Large Peppermint5/.15, Vanilla/Chocolate/Sweetberry Ice Cream each4/.2, Sprinkles1/.1, Giant Sweetberry5/.2, Candy Cane2/.1, Candy Cane Pole1/.1, Lollipop Bunch1/.1, Frostmint3/.1, Sugar Glass1/.1, Sundrop5/.2, Gummy Ring3/.15, Rock Candy2/.1, Jelly Bean1/.05, Gingerbread4/.1, Gingerbread Half2/.1, Gingerbread Crumbs1/.1, Purple Soda Bottle2/.1, Sweetish Fish2/.2, Gelatin3/.25, Peppermint Powder1/.1, Caramel2/.3, Caramel Apple6/.2, Gumball Pile3/.2. These values native only; actual effective food rewrite separate.
+
+SugarRushEffect.enterSlowMotion creates LocalEntityTickRateModifier keyed to consumer entity ID/dimension, numeric argument10.0, duration and scale; if matching modifier exists refreshes max duration. leaveSlowMotion removes matching modifier. Not an unconditional global server tick-rate change. Need inspect embedded tracker applicability and actual food effect probabilities before claiming exact other-player/mob speed. Darkness cloak native config charge1000t (50s), flight200t (10s); canChargeUp calls DarknessIncarnateEffect.isInLight(entity,11), actual activation/termination and key semantics next.
+
+### 12.3 Conversion Crucible
+
+Compiled convertBiome resolves target registry holder; if missing returns. getConversionAreaWidth=10; bounding box extends ceil(width*.5)+1=6 blocks each axis from crucible (13x13x13 inclusive search bounds). Actual biome writes through quart-coordinate resolver and already available FULL chunks (getChunk create=false); not exactly 1,000 blocks or entire chunk, no forced generation inferred. Terrain replacement separate recursive spread. Nearby non-spectator players in ±32 AABB get conversion advancement (not only owner); Nether biome advancement when target IS_NETHER and current dimension bedWorks. Actual target material and dimension gates from BiomeTreat/Crucible start need final verification; cannot claim arbitrary registry biome accessible. 
+Final sacrifice exact getFinalSacrificeForBiome:
+| Target | Item consumed for final sacrifice |
+|---|---|
+|Magnetic Caves|Heart of Iron|
+|Primordial Caves|Tectonic Shard|
+|Toxic Caves|Nuclear Bomb|
+|Abyssal Chasm|Enigmatic Engine|
+|Forlorn Hollows|Pure Darkness|
+|Candy Cavity|Sweet Tooth|
+|Nether-tagged biome|Netherite Ingot|
+|End-tagged biome|Dragon's Breath|
+|Other biome|Diamond|
+Ten fill stages and100t nominal conversion as §8. This is a legitimate costly biome-editing system, material cross-biome progression and claim/distance gate interaction; no proof bypass or proposal to disable. Exact requested block reroll and conversion shape/terrain count not yet quantified. Confection Oven five soldiers/100t cook/300t cooldown and team item collection §8; actual redstone trigger and lifetime next.
+
+### 12.4 Cave mapping and spawn controls
+
+Pack exact two biome overrides §1 remain unchanged. Native cave map search attempts128000, search width64, special serializer; CaveBiomeMapWorldWorker compiled listing generated but actual search coordinate/distance algorithm not yet fully reviewed. Do not infer guaranteed spawn radius or synchronous search. Spelunkery puzzle §2. 
+Native all six cave types independent; map travel and geometry are distinct from biome conversion. No gameplay/claim/worldgen changes.
+
+### 12.5 All51 enchantments: exact native item-family and max-level ledger
+
+All data/alexscaves/enchantment/*.json read, max_level and supported_items exact (each tag #alexscaves:enchantable/<family>). All51 effects JSON objects empty: behavior is in item/entity code rather than ordinary declarative enchantment effect components. Max levels below are native, not Apotheosis-adjusted effective levels. No claim overcap safe or guaranteed scaling. Actual behavioral descriptions beyond already traced families remain pass3, use item handlers/localization rather than infer by name.
+| Supported family | Enchantment IDs (native max level) |
+|---|---|
+|resistor_shield|arrow_inducting1, heavy_slam3|
+|totem_of_possession|astral_transferring1, detonating_death1, rapid_possession3, sightless1|
+|primitive_club|bonking1, dazing_sweep2, swiftwood3|
+|sea_staff|bouncing_bolt1, enveloping_bubble1, seapairing1, soak_seeking3, triple_splash1|
+|shot_gum|bouncy_ball3, explosive_flavor1, targeted_ricochet1, triple_split1|
+|magic_conch|charting_call4, lasting_morale3, taxing_bellow1|
+|extinction_spear|chomping_spirit2, herd_phalanx3, plummeting_flight3|
+|galena_gauntlet|crystallization1, ferrous_haste1, field_extension4|
+|dreadbow|dark_nock3, precise_volley1, relentless_darkness1, shaded_respite1, twilight_perfection3|
+|desolate_dagger|double_stab1, impending_stab3, sated_blade2|
+|raygun|energy_efficiency3, gamma_ray1, solar1, x_ray1|
+|candy_cane_hook|far_flung3, sharp_cane2, straight_hook1|
+|ortholance|flinging3, sea_swing1, second_wave1, tsunami1|
+|sugar_staff|humungous_hex2, multiple_mint2, peppermint_punting1, seekcandy1, spell_lasting3|
+Total51,14 families. Actual exclusive_set, cost/rarity and effects per handler next; no unsupported effects or broad enchantability assumed.
+
+### 12.6 Checkpoint and next pass
+
+Pass2 records actual waste accounting/automation and criticality, quarry target restrictions/cadence, radiation formulas, direct food paths, native food nutrition, actual Crucible final sacrifice/bounds, all51 enchantment item/max-level mappings. Detailed native magnet/oven/Drain controls, actual spawn/cave-map search, individual enchant behavior, food-effect probabilities, radiation application/healing, armor and creature mechanics remain incompletely reviewed. Continue agreed pass3 creatures, combat, mobility, equipment/enchant effects and remaining substantial operations; fourth instructional map all146 native IDs/evaluation. No rating yet, no gameplay/config/balance/quest/build changes.
