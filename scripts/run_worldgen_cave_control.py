@@ -225,8 +225,10 @@ def main():
     p.add_argument("--tectonic-only",action="store_true",help="Matched Tectonic and Lithostitched without Infinity or Alex")
     p.add_argument("--aquifer-candidate",action="store_true",help="Isolated C1 exact fluid-picker correction; requires --tectonic")
     p.add_argument("--candidate-jar",type=Path,help="Locally built audit-only fluid-picker mod")
+    p.add_argument("--router-candidate",action="store_true",help="Stage experimental scoped noise settings; requires verified aquifer correction")
     p.add_argument("--pins-only",action="store_true",help="Download only isolated exact audit JARs and validate declared dependency IDs; never boot")
     a=p.parse_args()
+    if a.router_candidate and (not a.aquifer_candidate or a.pins_only): p.error("router candidate requires actual corrected C1/C3 runtime")
     if a.tectonic_only and (a.tectonic or a.alex or a.aquifer_candidate): p.error("Tectonic-only is a separate control")
     if a.tectonic and a.alex and not a.aquifer_candidate: p.error("C3 requires the verified fluid-picker correction")
     if a.aquifer_candidate and not a.tectonic: p.error("candidate requires exact C1 roster")
@@ -284,6 +286,10 @@ def main():
     (evidence/"dependency-closure.json").write_text(json.dumps(closure,indent=2))
     print("CAVE_DEPENDENCY_CLOSURE "+json.dumps(closure),flush=True)
     if a.pins_only: return 0
+    if a.router_candidate:
+        from generate_worldgen_router_pack import generate,PACK
+        generate(mods,server/"world"/"datapacks"/PACK)
+        shutil.copytree(server/"world"/"datapacks"/PACK,evidence/PACK)
     installer=server/"installer.jar"
     installer_sha=pilot.download(f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{pilot.LOADER}/neoforge-{pilot.LOADER}-installer.jar",installer)
     pilot.run(["java","-jar","installer.jar","--installServer"],server,900)
@@ -301,7 +307,7 @@ def main():
         "loader":pilot.LOADER,"tools":TOOLS,"seed":pilot.SEED,"bounds":INNER,"buffer":BUFFER,
         "generation_command":pilot.START,"installer_sha256":installer_sha,
         "mods_sha256":{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in mods.iterdir()},
-        "metadata_repaired":False},indent=2))
+        "metadata_repaired":False,"router_candidate":a.router_candidate},indent=2))
     # If the original artifact is rejected, generate raises with server.log and
     # execution.json preserved. Never silently repair, retry or advance the matrix.
     try:
@@ -326,6 +332,8 @@ def main():
     print("CAVE_DEEP "+json.dumps(dict(deep)),flush=True)
     print("CAVE_SURFACE "+json.dumps({k:v for k,v in surface.items() if k not in ("by_chunk","histogram")}),flush=True)
     print("CAVE_GENERATOR "+json.dumps({"settings":gen.get("generator",{}).get("settings"),"datapacks":level.get("DataPacks")}),flush=True)
+    if a.router_candidate and "file/tmm-cave-router" not in level.get("DataPacks",{}).get("Enabled",[]):
+        raise ValueError("router candidate not enabled in saved world")
     if a.tectonic_only:
         if gen.get("generator",{}).get("settings")!="minecraft:overworld" or "tectonic" not in level.get("DataPacks",{}).get("Enabled",[]):
             raise ValueError("Tectonic-only effective generator/datapack mismatch")
