@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:pitcher_pod"
+    }
+  ],
+  "type": "farmingforblockheads:market",
+  "category": "farmingforblockheads:seeds",
+  "preset": "tmm:vanilla_special_starters",
+  "result": {
+    "item": "minecraft:pitcher_pod"
+  }
+}

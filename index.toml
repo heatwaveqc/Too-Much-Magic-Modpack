@@ -370,7 +370,7 @@ hash = "2ee49d93fe81c76bc0743548b464618332d3b82b67d4fd7556bad1ea54250c0a"
 
 [[files]]
 file = "kubejs/assets/tmm/lang/en_us.json"
-hash = "9a3c5190a474f48dd1f8283f6223675718518a5a034425e38c5e78577403b92e"
+hash = "cfdbc2e2b6ca5e9e1062368200b7e8d1fbb033511ab0d6f0fdbf6e29a5e4d056"
 
 [[files]]
 file = "kubejs/assets/tmm/textures/item/replica_nugget.png"
@@ -1654,7 +1654,7 @@ hash = "9408bbe7fec3f2c6f9269d2cf6df6c6e895407bd76166f194e32b6650359f144"
 
 [[files]]
 file = "kubejs/data/tmm/gateways/mob_irons_archevoker.json"
-hash = "671b0f4b66978494806dcdde6f98dead9e1ded4c047ff06721d6cca07d1288b7"
+hash = "418d9592f89ba9a87e0c1f21ffa7628e52a3ae5486f1240d338c43190eb965b1"
 
 [[files]]
 file = "kubejs/data/tmm/gateways/mob_irons_catacombs_zombie.json"
@@ -1666,7 +1666,7 @@ hash = "198e92d5d56f85eb414e443f098243733c2eeff0274844899b881a6ee8601ee6"
 
 [[files]]
 file = "kubejs/data/tmm/gateways/mob_irons_cryomancer.json"
-hash = "f31c0fbb165ffaef7fdd59d7887bc0b887c275a165192fdf01c38dd5ed89e5ca"
+hash = "71069c45dc3ca741ed3d3f7a2d6388dd6c4d24c565ec6d93f5577214b978929e"
 
 [[files]]
 file = "kubejs/data/tmm/gateways/mob_irons_cultist.json"
@@ -1686,11 +1686,11 @@ hash = "661f8211d77a6a058879ac9ce4dc7d89819bf8b122c6f18c15de827701160e9d"
 
 [[files]]
 file = "kubejs/data/tmm/gateways/mob_irons_necromancer.json"
-hash = "67f317e130f35706aed6727e58b8e5c0601e4cc66b1eccc0a30ba2ebe7601232"
+hash = "a8fc7fc18c21471c4eaf3aaa4f7acfb422e9c7a9c216c445fbf3f135f5146e89"
 
 [[files]]
 file = "kubejs/data/tmm/gateways/mob_irons_pyromancer.json"
-hash = "d869e9e6f47b00fa45c8682615a70cbbcdf0feeb60f2810bfda662c7f0d27968"
+hash = "8b4255f9c7f74bb67eb390c76e28d77cff1dfff3f841bfb5e94c3e453b7514f2"
 
 [[files]]
 file = "kubejs/data/tmm/loot_table/entities/empty.json"
@@ -3643,3 +3643,122 @@ file = "resourcepacks/cathobb-unified-64.pw.toml"
 hash = "4e414e3b03da6cbd0c30f9562686e461b03790765ef1b733137190e381734f01"
 metafile = true
 
+[[files]]
+file = "kubejs/data/tmm/gateways/forgotten_crypt.json"
+hash = "308d7cdbab4865b11901c74dfc519d62c907a621eff5b243647288ef7368cb3d"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/gateways/forgotten_crypt.json"
+hash = "882f4aa80a6ffd6c5287cc42f2eaa3f48ef46c9f49e0d41dcaee06b3c5f04f89"
+
+[[files]]
+file = "kubejs/data/tmm/gateways/restless_skies.json"
+hash = "e40266954e4ceab2718d442e4f22d7becd229dc0afc1a9d655c07a3e1698aa15"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/gateways/restless_skies.json"
+hash = "5978014a6d4fc12ebf9d7ed44e4f4fe3fa73cb3a9d3a607add88d02ed7b6d202"
+
+[[files]]
+file = "kubejs/data/tmm/gateways/drowned_shoals.json"
+hash = "d985d3edafbf890a45fc87a671dcae2ffe464406f10e4437417c8b3b15a27976"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/gateways/drowned_shoals.json"
+hash = "021100085a9837ef22766426d025864141509ada7ec43329c2e70f55a0dc2575"
+
+[[files]]
+file = "kubejs/data/tmm/gateways/bat_cavern.json"
+hash = "ebf11a9765a084deb88e16ecdf934bec8e933cdc99589af5700c13da084eca88"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/gateways/bat_cavern.json"
+hash = "64c468d69c9febad2a41763e84bfbc90bdebf83e883ffb0672d68c858c2a0388"
+
+[[files]]
+file = "kubejs/data/tmm/market_presets/rare_plant_starters.json"
+hash = "1b5347f8eea6b31ec0d315b074af26e30448779664870a1d43c40362186745bc"
+
+[[files]]
+file = "kubejs/data/tmm/market_presets/vanilla_special_starters.json"
+hash = "6ab5f2aab82cc2dc2cf9a78979253103b046e0603e6bbca68567bc88036cfa92"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/minecraft/torchflower_seeds.json"
+hash = "ed0e8bd581b32bd99455cab243c6ec1edc341b9e7a5306304df8a7f859249359"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/minecraft/pitcher_pod.json"
+hash = "4ab782e849865473fb1fa9b6ba77ef7a1854879ad33d2e5a45103ffeb51e73c7"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/minecraft/poisonous_potato.json"
+hash = "d6cdee7a8f2168dbafb1aeda3b580e69894792ecc6b0bbaee5342eb45bf852ed"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/enchanted/belladonna_seeds.json"
+hash = "e0172a3bd1bc07e92b9dd9962bc1c0c520842022772ea854cadc3d5bb52c611a"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/enchanted/mandrake_seeds.json"
+hash = "a834cd59fec970e368abe3124e3655c5c43fc7c1c25adcf324f277ff1293cde9"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/enchanted/snowbell_seeds.json"
+hash = "b3d02c98295bf47ad1b3fa5388928266d1735315af5562971d59c7073ece2cd3"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/enchanted/water_artichoke_seeds.json"
+hash = "2db1289455c42dc2b09b7f21e67c8be58f8e08c61ece9688029ee6fcc0276c87"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/enchanted/wolfsbane_seeds.json"
+hash = "d70802e86d6fd39130056821c72e059cb43832bc2a7fdc446df296b87f2e1ff5"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/enchanted/alder_sapling.json"
+hash = "9f38dc6c5b816c8545ec209fd405badb81f79cbac721518d163c9903dbd1f05a"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/enchanted/hawthorn_sapling.json"
+hash = "2d804294d366687df624580a6d3849e48a3e2522544093914bfaacbd6ad126a2"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/enchanted/rowan_sapling.json"
+hash = "3b03ba4ea8cb55c7ca88aac397a5aa4969847b7cab0a132b22bdb6cb59b879f6"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/eidolon_repraised/illwood_sapling.json"
+hash = "fe828b25d7168a986341c3a3838ea142c762564b56cc72bc040c9259d04d3405"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/feywild/mandrake.json"
+hash = "e7ad98c35efbff8ea5b19daf19e7c4de20c2166599eb00d0d606555add120968"
+
+[[files]]
+file = "kubejs/data/ars_nouveau/market_presets/seeds.json"
+hash = "1b5347f8eea6b31ec0d315b074af26e30448779664870a1d43c40362186745bc"
+
+[[files]]
+file = "kubejs/data/ars_nouveau/market_presets/saplings.json"
+hash = "1b5347f8eea6b31ec0d315b074af26e30448779664870a1d43c40362186745bc"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/occultism/datura_seeds.json"
+hash = "ea9bcbd3017ba1d64fbf1139bb90ada64220f2ec8011ed18df990cb431c79aea"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/hexerei/sage_seed.json"
+hash = "45a67d6333da47e64c068ee33a1078c467ab0209e4df2f5889487f19157c1f02"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/hexerei/mahogany_sapling.json"
+hash = "ed02dd9528c4cadb93f40bbd8d1cd9e2974d27e4d4160ff6be26ed10e3be27a4"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/hexerei/willow_sapling.json"
+hash = "43b62854f85d26bf451076f043328f1f2366f81def0d60f82437c9b81726e1d7"
+
+[[files]]
+file = "kubejs/data/tmm/recipe/market/hexerei/witch_hazel_sapling.json"
+hash = "e22e4a0c758578fba74bd55e8a4078ebfd5ca9f0876f89378f8dca8c0248541d"

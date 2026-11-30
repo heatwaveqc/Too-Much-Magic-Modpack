@@ -56,6 +56,13 @@
         "id": "improvableskills:parchment_fragment",
         "count": 2
       }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "irons_spellbooks:blank_rune",
+        "count": 1
+      }
     }
   ],
   "failures": []

@@ -37,7 +37,7 @@
     ],
     "future_audit": "Check pinned JAR entity registries, required mob-only drops, mob spawning route and recipe usage across every magic mod; expand catalog only after validation.",
     "friendly_mob_policy": "For rare naturally spawning utility creatures, award the living creature upon completion of combat waves; never require killing a friendly creature.",
-    "completion_reward_exceptions": "Five Iron's encounters award parchment fragments only on successful completion in addition to vanilla XP. Existing friendly-mob summon rewards unchanged."
+    "completion_reward_exceptions": "Five Iron's encounters award parchment fragments only on successful completion in addition to vanilla XP. Existing friendly-mob summon rewards unchanged. Four wizard encounters also award one Blank Runestone on successful completion (#523)."
   },
   "targets": [
     {
@@ -79,7 +79,8 @@
       "reason": "Randomly spawns in the Overworld; source-confirmed biome-modifier entity.",
       "origin": "source-registered",
       "verified_in_running_pack": false,
-      "parchment_completion_count": 1
+      "parchment_completion_count": 1,
+      "runestone_completion_count": 1
     },
     {
       "entity": "irons_spellbooks:pyromancer",
@@ -90,7 +91,8 @@
       "reason": "Provides controlled repeatable wizard encounter and drops.",
       "origin": "source-registered",
       "verified_in_running_pack": false,
-      "parchment_completion_count": 1
+      "parchment_completion_count": 1,
+      "runestone_completion_count": 1
     },
     {
       "entity": "irons_spellbooks:cryomancer",
@@ -101,7 +103,8 @@
       "reason": "Provides controlled repeatable wizard encounter and drops.",
       "origin": "source-registered",
       "verified_in_running_pack": false,
-      "parchment_completion_count": 1
+      "parchment_completion_count": 1,
+      "runestone_completion_count": 1
     },
     {
       "entity": "irons_spellbooks:archevoker",
@@ -112,7 +115,8 @@
       "reason": "Provides repeatable rare illager-mage encounter.",
       "origin": "source-registered",
       "verified_in_running_pack": false,
-      "parchment_completion_count": 2
+      "parchment_completion_count": 2,
+      "runestone_completion_count": 1
     },
     {
       "entity": "irons_spellbooks:magehunter_vindicator",

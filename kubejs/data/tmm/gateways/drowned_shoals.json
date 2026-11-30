@@ -1,0 +1,69 @@
+{
+  "type": "gateways:normal",
+  "size": "small",
+  "color": "#427D89",
+  "rules": {
+    "spawn_range": 8,
+    "leash_range": 32,
+    "spacing": 48,
+    "remove_mobs_on_failure": true,
+    "requires_nearby_player": true
+  },
+  "waves": [
+    {
+      "entities": [
+        {
+          "entity": "minecraft:drowned",
+          "count": 3,
+          "finalize_spawn": true
+        }
+      ],
+      "max_wave_time": 1400,
+      "setup_time": 100
+    },
+    {
+      "entities": [
+        {
+          "entity": "minecraft:drowned",
+          "count": 4,
+          "finalize_spawn": true
+        }
+      ],
+      "max_wave_time": 1400,
+      "setup_time": 160
+    },
+    {
+      "entities": [
+        {
+          "entity": "minecraft:drowned",
+          "count": 5,
+          "finalize_spawn": true
+        }
+      ],
+      "max_wave_time": 1400,
+      "setup_time": 160
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "minecraft:nautilus_shell",
+        "count": 1
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "reliquary:squid_beak",
+        "count": 1
+      }
+    },
+    {
+      "type": "gateways:experience",
+      "experience": 40,
+      "orb_size": 20
+    }
+  ],
+  "failures": []
+}
