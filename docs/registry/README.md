@@ -4,7 +4,7 @@ Start with [the current installed-build survey](2026-11-29-2fb5d1cf/README.md), 
 
 ## What is preserved
 
-`scripts/registry_index.py build` inventories installed JARs, embedded JARs/datapacks, vanilla when explicitly supplied, installed KubeJS data/scripts, configs and explicitly selected world datapacks. It records exact artifact SHA-256, declared/resolved mod versions, full BUILD-MANIFEST, build SHA, capture UTC and schema version. Unresolved version placeholders remain null rather than guessed from filenames. A version-matched optional runtime capture adds observed values.
+`scripts/registry_index.py build` inventories installed JARs, embedded JARs/datapacks, vanilla when explicitly supplied, installed KubeJS data/scripts, configs and explicitly selected world datapacks. It records exact artifact SHA-256, declared/resolved mod versions, full BUILD-MANIFEST, build SHA, capture UTC and schema version. Unresolved version placeholders remain null rather than guessed from filenames. A version-matched optional runtime capture adds observed values; both legacy monolithic v1 captures and streaming v2 shard manifests are supported.
 
 SQLite tables:
 
@@ -72,14 +72,14 @@ Diffs compare semantic JSON, ignoring whitespace/key order, and report added/rem
 
 Reuse the QA suite's opt-in/build-copy conventions with `scripts/qa-surveys/prepare_registry_capture.py --minecraft <instance/minecraft>`. It refuses existing helper/config overwrites and writes a hash-guarded cleanup receipt. It stages a server-only observer, never launches the client or runs commands. As OP, run vanilla `/reload`, then `/tmm_registry_capture`. Collect `kubejs/export/tmm-registry-capture.json`; inspect **errors, registry coverage and per-field unknown statuses**. Codec/getter interoperability is unaccepted until a real capture succeeds.
 
-The helper enumerates built-in and dynamic registry IDs/tags; attempts complete default component serialization, names, durability, armor material, tiers/repair ingredients, equipment slots, food, attributes, enchantments, entities, fluids, damage types, structures, effective recipes and reloadable loot tables. It also captures selected loot resource JSON separately from generated/effective tables. Unsupported native/custom getters are explicit unknowns. Full serialization may stall the client briefly; use a test world, not a busy multiplayer server.
+The helper enumerates built-in and dynamic registry IDs/tags; attempts complete default component serialization, names, durability, armor material, tiers/repair ingredients, equipment slots, food, attributes, enchantments, entities, fluids, damage types, structures, effective recipes and reloadable loot tables. Selected resource JSON remains an offline source layer; optional live ResourceManager traversal was removed after the recovered checkpoint. Unsupported native/custom getters are explicit unknowns. The initial whole-dataset collector caused excessive stalls. Future-source captures write 128-row shards and a small manifest instead of repeatedly serializing the full dataset. This streaming revision has fixture/parser checks but has not been rerun live. No further capture is requested for the recovered November 29 snapshot.
 
 After collection run the preparer with `--cleanup`, then `/reload` to unload the in-memory command. Cleanup removes only the staged files when their hashes match the receipt; it retains the export. Do not put enabled helpers in releases.
 
 ## Validation
 
 ```text
-python -m unittest discover -s tests -p test_registry_index.py -v
+python -m unittest discover -s tests -p 'test_registry_*.py' -v
 python -m py_compile scripts/registry_index.py scripts/registry_audits.py scripts/registry_report.py scripts/qa-surveys/prepare_registry_capture.py
 node --check scripts/qa-surveys/server_scripts/tmm_registry_capture.js
 ```

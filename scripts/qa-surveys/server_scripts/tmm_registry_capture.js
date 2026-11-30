@@ -18,12 +18,21 @@ ServerEvents.commandRegistry(event => {
     let encode = (codec, value) => parse(codec.encodeStart(ops, value).getOrThrow());
     let probe = fn => { try { return {status: 'observed', value: fn()}; }
       catch (e) { return {status: 'unknown', reason: String(e)}; } };
-    let result = {schema: 'tmm-registry-capture/1', build_sha: String(build.integration_commit),
-      captured_utc: String(cls('java.time.Instant').now()), entries: [], errors: [], coverage: {},
+    let result = {schema: 'tmm-registry-capture/2', build_sha: String(build.integration_commit),
+      captured_utc: String(cls('java.time.Instant').now()), shards: [], total_entries:0, errors: [], coverage: {},
       limits: ['Default stacks only; component variants are not an enumerated registry.',
         'Unknown codec/getter failures remain explicit. Not gameplay acceptance.']};
+    let pending = [], directory='tmm-registry-captures/'+String(Date.now())+'/';
+    let flush = () => {
+      if (!pending.length) return;
+      let file=directory+String(result.shards.length)+'.json';
+      JsonIO.write('kubejs/export/'+file,JsonIO.parseRaw(JSON.stringify(pending)));
+      result.shards.push({file:file,entries:pending.length});pending=[];
+    };
+    let addEntry = row => {pending.push(row);result.total_entries++;if(pending.length>=128)flush();};
     let checkpoint = phase => {
-      JsonIO.write('kubejs/export/tmm-registry-progress.json',{phase:phase,entries:result.entries.length,errors:result.errors});
+      flush(); result.completed_phase=phase;
+      JsonIO.write('kubejs/export/tmm-registry-progress.json',{phase:phase,entries:result.total_entries,errors:result.errors});
       JsonIO.write('kubejs/export/tmm-registry-capture.json',JsonIO.parseRaw(JSON.stringify(result)));
     };
     let codecs = {
@@ -55,7 +64,7 @@ ServerEvents.commandRegistry(event => {
           if (row.value.durability_observation.status === 'observed') row.value.durability = row.value.durability_observation.value;
           row.value.equipment_slot_observation = probe(() => String(value.getEquipmentSlot()));
           if (row.value.equipment_slot_observation.status === 'observed') row.value.equipment_slot = row.value.equipment_slot_observation.value;
-          row.value.tier = probe(() => ({class: String(value.getTier().getClass().getName()), name: String(value.getTier()),
+          row.value.tier = probe(() => ({name: String(value.getTier()),
             uses: Number(value.getTier().getUses()), speed: Number(value.getTier().getSpeed()),
             attack_damage_bonus: Number(value.getTier().getAttackDamageBonus()),
             enchantability: Number(value.getTier().getEnchantmentValue()),
@@ -74,7 +83,7 @@ ServerEvents.commandRegistry(event => {
         } } catch (e) { row.value.read_error = String(e); }
         let codec = codecs[name.replace(/^minecraft:/, '')];
         row.value.native_value = codec ? probe(() => encode(codec(),value)) : {status:'unknown', reason:'No generic value codec for this registry; ID/tags captured'};
-        result.entries.push(row); count++;
+        addEntry(row); count++;
       });
       result.coverage[name] = {entries: count, status: 'enumerated'};
     };
@@ -92,14 +101,14 @@ ServerEvents.commandRegistry(event => {
       server.reloadableRegistries().getKeys(key).forEach(id => {
         let tableKey = cls('net.minecraft.resources.ResourceKey').create(key,id);
         let table = server.reloadableRegistries().getLootTable(tableKey);
-        result.entries.push({registry:'loot_table',id:String(id),value:{native_value:probe(() => encode(cls('net.minecraft.world.level.storage.loot.LootTable').DIRECT_CODEC,table))}});
+        addEntry({registry:'loot_table',id:String(id),value:{native_value:probe(() => encode(cls('net.minecraft.world.level.storage.loot.LootTable').DIRECT_CODEC,table))}});
       });
     } catch(e) { result.errors.push('Effective reloadable loot tables: '+e); }
     checkpoint('reloadable_loot_tables_saved');
     try {
       server.getRecipeManager().getRecipes().forEach(holder => {
         let recipe=holder.value();
-        result.entries.push({registry:'recipe',id:String(holder.id()),value:{
+        addEntry({registry:'recipe',id:String(holder.id()),value:{
           type:probe(() => String(R.RECIPE_TYPE.getKey(recipe.getType()))),
           output:probe(() => encode(cls('net.minecraft.world.item.ItemStack').CODEC,
             recipe['getResultItem(net.minecraft.core.HolderLookup$Provider)'](server.registryAccess()))),
@@ -108,22 +117,10 @@ ServerEvents.commandRegistry(event => {
       });
     } catch (e) { result.errors.push('Effective recipes: '+e); }
     checkpoint('effective_recipe_ids_saved');
-    // ResourceManager returns the selected top resource. Preserve all source stack layers offline too.
-    try {
-      ['loot_table','recipe'].forEach(directory => {
-      server.getResourceManager().listResources(directory, p => String(p).endsWith('.json')).forEach((id,resource) => {
-        let reader = resource.openAsReader();
-        try {
-          let element = cls('com.google.gson.JsonParser').parseReader(reader);
-          result.entries.push({registry:directory+'_resource',id:String(id).replace(':'+directory+'/',':').replace(/\.json$/,''),
-            value:{json:parse(element),source_pack:String(resource.sourcePackId()),evidence:'selected_resource_not_runtime_generated_table'}});
-        } finally { reader.close(); }
-      });
-      });
-    } catch(e) { result.errors.push('Selected loot resources: '+e); }
-    // Deterministic sorting belongs to the offline indexer. Preserve capture order here.
-    console.info('TMM_REGISTRY_CAPTURE_SERIALIZING entries='+result.entries.length+' errors='+result.errors.length);
-    JsonIO.write('kubejs/export/tmm-registry-capture.json', JsonIO.parseRaw(JSON.stringify(result)));
+    // ResourceManager enumeration failed after the saved checkpoint. Preserve static source
+    // layers offline instead; do not repeat that optional traversal in a live command.
+    result.limits.push('Selected resource-pack recipe JSON not captured; generic recipe codec quarantined.');
+    checkpoint('capture_complete_with_declared_limits');
     ctx.getSource().sendSuccess(() => cls('net.minecraft.network.chat.Component').literal('Registry survey written; review errors and coverage before claiming completeness.'), false);
     return 1;
     } catch(e) {

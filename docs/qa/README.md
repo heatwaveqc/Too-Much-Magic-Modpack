@@ -4,6 +4,8 @@
 
 ## Start here
 
+- **[Reusable registry warehouse and agent indexes](../registry/README.md)**; [November 29 installed-build checkpoint](../registry/2026-11-29-2fb5d1cf/README.md) on `2fb5d1cf`, including EQUIP-A01/LUCK-A01 evidence and explicit unknowns. The command failed after saving valid data; no further capture requested.
+
 - **[Active Thanksgiving unstable QA checklist — run 45550879036](THANKSGIVING-QA-2026-11-24.md)** and [per-build results](THANKSGIVING-QA-RESULTS-2026-11-24.md); frozen installed SHA `721ea058`, published November 24, 2026. Prior November 17 checklist below is historical. Client and gameplay acceptance pending.
 
 - **[Historical unstable QA checklist — run 44108614695](UNSTABLE-QA-2026-11-17.md):** Codex A offline/source, owner B exact in-game commands, owner C play/setup. Frozen installed SHA `322cf3f9`; update its [results ledger](UNSTABLE-QA-RESULTS-2026-11-17.md). This supersedes yesterday's worksheet for this build, not the historical evidence.

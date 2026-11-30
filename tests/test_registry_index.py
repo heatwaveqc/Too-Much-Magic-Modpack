@@ -49,6 +49,14 @@ class RegistryIndexTest(unittest.TestCase):
         w.archive(outer,'parent.jar')
         self.assertEqual(w.db.execute('SELECT artifact FROM sources WHERE path LIKE "%recipe%"').fetchone()[0],'parent.jar!META-INF/jars/child.jar')
         self.assertEqual(w.db.execute('SELECT mod_id,declared_version FROM mods').fetchall(),[('test','1.2')])
+    def test_streamed_capture_shards_and_path_guard(self):
+        w=self.warehouse('stream.sqlite');part=self.root/'part.json'
+        part.write_text(json.dumps([{'registry':'recipe','id':'_magic_scroll:','value':{'type':'observed'}}]))
+        manifest={'schema':'tmm-registry-capture/2','build_sha':'a'*40,'total_entries':1,'shards':[{'file':'part.json','entries':1}]}
+        path=self.root/'manifest.json';path.write_text(json.dumps(manifest));w.capture(path,'a'*40)
+        self.assertEqual(w.db.execute('SELECT registry_id FROM entries').fetchone()[0],'_magic_scroll:')
+        manifest['shards'][0]['file']='../escape.json';path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError,'escapes'):w.capture(path,'a'*40)
     def test_deterministic_shards_and_semantic_diff(self):
         for file,values in [('a.sqlite',{'same':1,'changed':2,'removed':3}),('b.sqlite',{'same':1,'changed':8,'added':4})]:
             w=self.warehouse(file)

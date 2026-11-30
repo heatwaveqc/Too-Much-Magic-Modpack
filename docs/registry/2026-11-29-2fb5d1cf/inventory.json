@@ -3,9 +3,1492 @@
   "metadata": {
     "schema_version": 1,
     "build_sha": "2fb5d1cf11fb7c6e2ccaec5824c36698888ef956",
-    "captured_utc": "2026-11-29T23:26:11.672384+00:00",
+    "captured_utc": "2026-11-30T01:15:58.074184+00:00",
+    "python_version": "3.12.10",
     "capture_mode": "offline installed resources; runtime only if explicit matched capture supplied",
-    "field_policy": "Absent facts are unknown; static data never establishes effective registry membership"
+    "field_policy": "Absent facts are unknown; static data never establishes effective registry membership",
+    "launcher_components": [
+      {
+        "uid": "org.lwjgl3",
+        "version": "3.3.3"
+      },
+      {
+        "uid": "net.minecraft",
+        "version": "1.21.1"
+      },
+      {
+        "uid": "net.neoforged",
+        "version": "21.1.265"
+      }
+    ],
+    "runtime_capture/920c2ca3d4c80a0724dc6d18afae677e824c6c20932208ed1af0f9e52f9abaae": {
+      "build_sha": "2fb5d1cf11fb7c6e2ccaec5824c36698888ef956",
+      "captured_utc": "2026-11-30T01:12:50.316402100Z",
+      "coverage": {
+        "aether:advancement_sound_override": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "aether:moa_type": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "apotheosis:loot_category": {
+          "entries": 13.0,
+          "status": "enumerated"
+        },
+        "apothic_attributes:entity_equipment_slot": {
+          "entries": 7.0,
+          "status": "enumerated"
+        },
+        "apothic_attributes:entity_slot_group": {
+          "entries": 11.0,
+          "status": "enumerated"
+        },
+        "apothic_spawners:spawner_stat": {
+          "entries": 16.0,
+          "status": "enumerated"
+        },
+        "aquamirae:ability_set": {
+          "entries": 14.0,
+          "status": "enumerated"
+        },
+        "aquamirae:noise": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "aquamirae:path": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "ars_additions:mark_data": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "ars_additions:tag_modifiers": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "ars_nouveau:particle_configs": {
+          "entries": 14.0,
+          "status": "enumerated"
+        },
+        "ars_nouveau:particle_properties": {
+          "entries": 10.0,
+          "status": "enumerated"
+        },
+        "ars_nouveau:particle_timelines": {
+          "entries": 16.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:altar_effects": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:altar_output_modifier_types": {
+          "entries": 14.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:artifact_condition_types": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:artifact_effect_types": {
+          "entries": 7.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:artifact_types": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:constellations": {
+          "entries": 12.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:crystal_properties": {
+          "entries": 33.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:focal_node_types": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:liquid_interaction_result_types": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:liquid_starlight_output_modifier_types": {
+          "entries": 8.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:lumen": {
+          "entries": 15.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:lumen_binding_effect_types": {
+          "entries": 12.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:lumen_binding_usage_types": {
+          "entries": 7.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:perk_attribute_limits": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:perk_attribute_type_readers": {
+          "entries": 32.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:perk_attribute_types": {
+          "entries": 32.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:perk_converters": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:perk_custom_modifiers": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:perk_data_types": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:perk_modifier_sources": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:perk_requirement_types": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:perk_types": {
+          "entries": 30.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:research_node_condition_types": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:structure_marker_replacement_types": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:sync_data_types": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:tome_page_types": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "astralsorcery:transmission_nodes": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "blueprint:modded_biome_slices": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "blueprint:structure_repaletters": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "botania:brews": {
+          "entries": 27.0,
+          "status": "enumerated"
+        },
+        "brandonscore:hud_elements": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "brandonscore:world_entity": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "computercraft:pocket_upgrade": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "computercraft:pocket_upgrade_type": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "computercraft:recipe_function": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "computercraft:turtle_overlay": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "computercraft:turtle_upgrade": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "computercraft:turtle_upgrade_type": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "databank:dialogue_choice_action": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "databank:dialogue_style": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "databank:hidden_conditions": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "databank:hidden_types": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "databank:model_part_type": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "databank:multiblock_predicates": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "databank:music_conditions": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "databank:world_gui_components": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "databank:world_gui_types": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "draconicevolution:modules": {
+          "entries": 71.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:ability_block_effect": {
+          "entries": 11.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:ability_entity_effect": {
+          "entries": 32.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:ability_targeting": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:activation": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:activation_trigger": {
+          "entries": 8.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:dragon_ability": {
+          "entries": 61.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:dragon_body": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:dragon_emote_set": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:dragon_penalty": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:dragon_species": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:dragon_stage": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:penalty_effect": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:penalty_trigger": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:projectile_block_effect": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:projectile_data": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:projectile_entity_effect": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:projectile_targeting": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:projectile_world_effect": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "dragonsurvival:upgrade_type": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "enchanted:altar/block": {
+          "entries": 36.0,
+          "status": "enumerated"
+        },
+        "enchanted:altar/tag": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "enchanted:altar/upgrade": {
+          "entries": 25.0,
+          "status": "enumerated"
+        },
+        "enchanted:circle_magic/rite": {
+          "entries": 47.0,
+          "status": "enumerated"
+        },
+        "enchanted:circle_magic/shape": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "enchanted:mutagens": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:alloy_furnace_coolant": {
+          "entries": 25.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:astral_golem_material": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:biome_data": {
+          "entries": 25.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:boarwarf_profession": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:boarwarf_type": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:ent_variant": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:painting_variant": {
+          "entries": 38.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:post_effect": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:seeds_launcher_ammo_type": {
+          "entries": 8.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:seeker_variant": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:shimmer_lacewing_variant": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:vfx": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "eternal_starlight:weather": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:dark_trader_variant": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:enhancer/definition": {
+          "entries": 7.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:enhancer/effect": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:enhancer/effect_condition": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:hephaestus_forge/input": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:hephaestus_forge/ritual": {
+          "entries": 23.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:item_modifier": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:magic_circle": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:mundabitur_interaction": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:pedestal_effect": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:research/constellation": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:research/knowledge": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:residue_type": {
+          "entries": 11.0,
+          "status": "enumerated"
+        },
+        "forbidden_arcanus:ritual_result": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "goety:ritual_factory": {
+          "entries": 10.0,
+          "status": "enumerated"
+        },
+        "hammerlib:glint_providers": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "hammerlib:level_actions": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "hammerlib:obj_sources": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "hammerlib:recipe_replacer": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "hexcasting:action": {
+          "entries": 167.0,
+          "status": "enumerated"
+        },
+        "hexcasting:arithmetic": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "hexcasting:continuation_type": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "hexcasting:eval_sound": {
+          "entries": 7.0,
+          "status": "enumerated"
+        },
+        "hexcasting:iota_type": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "hexcasting:special_handler": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "improvableskills:ability": {
+          "entries": 7.0,
+          "status": "enumerated"
+        },
+        "improvableskills:pagelet": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "improvableskills:skill": {
+          "entries": 27.0,
+          "status": "enumerated"
+        },
+        "irons_spellbooks:schools": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "irons_spellbooks:spells": {
+          "entries": 120.0,
+          "status": "enumerated"
+        },
+        "irons_spellbooks:upgrade_orb_type": {
+          "entries": 14.0,
+          "status": "enumerated"
+        },
+        "lithostitched:bandlands": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "lithostitched:bandlands_band_type": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "lithostitched:biome_injector": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "lithostitched:biome_injector_type": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "lithostitched:fast_noise_config": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "lithostitched:fast_noise_config_type": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "lithostitched:holder_target_type": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "lithostitched:load_predicate_type": {
+          "entries": 8.0,
+          "status": "enumerated"
+        },
+        "lithostitched:modifier_type": {
+          "entries": 24.0,
+          "status": "enumerated"
+        },
+        "lithostitched:placement_condition_type": {
+          "entries": 11.0,
+          "status": "enumerated"
+        },
+        "lithostitched:processor_condition_type": {
+          "entries": 8.0,
+          "status": "enumerated"
+        },
+        "lithostitched:region": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "lithostitched:surface_rule": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "lithostitched:template_list": {
+          "entries": 26.0,
+          "status": "enumerated"
+        },
+        "lithostitched:worldgen_modifier": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "lodestone:world_event_type": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "malum:geas_types": {
+          "entries": 39.0,
+          "status": "enumerated"
+        },
+        "malum:rite_effect_types": {
+          "entries": 56.0,
+          "status": "enumerated"
+        },
+        "malum:spirit_rite_types": {
+          "entries": 52.0,
+          "status": "enumerated"
+        },
+        "malum:spirit_types": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "minecraft:activity": {
+          "entries": 26.0,
+          "status": "enumerated"
+        },
+        "minecraft:armor_material": {
+          "entries": 209.0,
+          "status": "enumerated"
+        },
+        "minecraft:attribute": {
+          "entries": 378.0,
+          "status": "enumerated"
+        },
+        "minecraft:banner_pattern": {
+          "entries": 109.0,
+          "status": "enumerated"
+        },
+        "minecraft:block": {
+          "entries": 16744.0,
+          "status": "enumerated"
+        },
+        "minecraft:block_entity_type": {
+          "entries": 1383.0,
+          "status": "enumerated"
+        },
+        "minecraft:block_predicate_type": {
+          "entries": 22.0,
+          "status": "enumerated"
+        },
+        "minecraft:block_type": {
+          "entries": 253.0,
+          "status": "enumerated"
+        },
+        "minecraft:cat_variant": {
+          "entries": 11.0,
+          "status": "enumerated"
+        },
+        "minecraft:chat_type": {
+          "entries": 7.0,
+          "status": "enumerated"
+        },
+        "minecraft:chunk_status": {
+          "entries": 12.0,
+          "status": "enumerated"
+        },
+        "minecraft:command_argument_type": {
+          "entries": 104.0,
+          "status": "enumerated"
+        },
+        "minecraft:creative_mode_tab": {
+          "entries": 199.0,
+          "status": "enumerated"
+        },
+        "minecraft:custom_stat": {
+          "entries": 155.0,
+          "status": "enumerated"
+        },
+        "minecraft:damage_type": {
+          "entries": 398.0,
+          "status": "enumerated"
+        },
+        "minecraft:data_component_type": {
+          "entries": 1073.0,
+          "status": "enumerated"
+        },
+        "minecraft:decorated_pot_pattern": {
+          "entries": 34.0,
+          "status": "enumerated"
+        },
+        "minecraft:dimension": {
+          "entries": 19.0,
+          "status": "enumerated"
+        },
+        "minecraft:dimension_type": {
+          "entries": 21.0,
+          "status": "enumerated"
+        },
+        "minecraft:enchantment": {
+          "entries": 273.0,
+          "status": "enumerated"
+        },
+        "minecraft:enchantment_effect_component_type": {
+          "entries": 66.0,
+          "status": "enumerated"
+        },
+        "minecraft:enchantment_entity_effect_type": {
+          "entries": 33.0,
+          "status": "enumerated"
+        },
+        "minecraft:enchantment_level_based_value_type": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "minecraft:enchantment_location_based_effect_type": {
+          "entries": 17.0,
+          "status": "enumerated"
+        },
+        "minecraft:enchantment_provider": {
+          "entries": 7.0,
+          "status": "enumerated"
+        },
+        "minecraft:enchantment_provider_type": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "minecraft:enchantment_value_effect_type": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "minecraft:entity_sub_predicate_type": {
+          "entries": 33.0,
+          "status": "enumerated"
+        },
+        "minecraft:entity_type": {
+          "entries": 2129.0,
+          "status": "enumerated"
+        },
+        "minecraft:float_provider_type": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "minecraft:fluid": {
+          "entries": 230.0,
+          "status": "enumerated"
+        },
+        "minecraft:frog_variant": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "minecraft:game_event": {
+          "entries": 67.0,
+          "status": "enumerated"
+        },
+        "minecraft:height_provider_type": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "minecraft:instrument": {
+          "entries": 8.0,
+          "status": "enumerated"
+        },
+        "minecraft:int_provider_type": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "minecraft:item": {
+          "entries": 27125.0,
+          "status": "enumerated"
+        },
+        "minecraft:item_sub_predicate_type": {
+          "entries": 31.0,
+          "status": "enumerated"
+        },
+        "minecraft:jukebox_song": {
+          "entries": 149.0,
+          "status": "enumerated"
+        },
+        "minecraft:loot_condition_type": {
+          "entries": 80.0,
+          "status": "enumerated"
+        },
+        "minecraft:loot_function_type": {
+          "entries": 110.0,
+          "status": "enumerated"
+        },
+        "minecraft:loot_nbt_provider_type": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "minecraft:loot_number_provider_type": {
+          "entries": 8.0,
+          "status": "enumerated"
+        },
+        "minecraft:loot_pool_entry_type": {
+          "entries": 17.0,
+          "status": "enumerated"
+        },
+        "minecraft:loot_score_provider_type": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "minecraft:map_decoration_type": {
+          "entries": 52.0,
+          "status": "enumerated"
+        },
+        "minecraft:memory_module_type": {
+          "entries": 154.0,
+          "status": "enumerated"
+        },
+        "minecraft:menu": {
+          "entries": 346.0,
+          "status": "enumerated"
+        },
+        "minecraft:mob_effect": {
+          "entries": 718.0,
+          "status": "enumerated"
+        },
+        "minecraft:number_format_type": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "minecraft:painting_variant": {
+          "entries": 144.0,
+          "status": "enumerated"
+        },
+        "minecraft:particle_type": {
+          "entries": 1140.0,
+          "status": "enumerated"
+        },
+        "minecraft:point_of_interest_type": {
+          "entries": 56.0,
+          "status": "enumerated"
+        },
+        "minecraft:pos_rule_test": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "minecraft:position_source_type": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "minecraft:potion": {
+          "entries": 201.0,
+          "status": "enumerated"
+        },
+        "minecraft:recipe_serializer": {
+          "entries": 506.0,
+          "status": "enumerated"
+        },
+        "minecraft:recipe_type": {
+          "entries": 274.0,
+          "status": "enumerated"
+        },
+        "minecraft:rule_block_entity_modifier": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "minecraft:rule_test": {
+          "entries": 12.0,
+          "status": "enumerated"
+        },
+        "minecraft:schedule": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "minecraft:sensor_type": {
+          "entries": 60.0,
+          "status": "enumerated"
+        },
+        "minecraft:sound_event": {
+          "entries": 6038.0,
+          "status": "enumerated"
+        },
+        "minecraft:stat_type": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "minecraft:trigger_type": {
+          "entries": 530.0,
+          "status": "enumerated"
+        },
+        "minecraft:trim_material": {
+          "entries": 60.0,
+          "status": "enumerated"
+        },
+        "minecraft:trim_pattern": {
+          "entries": 24.0,
+          "status": "enumerated"
+        },
+        "minecraft:villager_profession": {
+          "entries": 22.0,
+          "status": "enumerated"
+        },
+        "minecraft:villager_type": {
+          "entries": 7.0,
+          "status": "enumerated"
+        },
+        "minecraft:wolf_variant": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/biome": {
+          "entries": 217.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/biome_source": {
+          "entries": 12.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/block_state_provider_type": {
+          "entries": 11.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/carver": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/chunk_generator": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/configured_carver": {
+          "entries": 15.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/configured_feature": {
+          "entries": 1272.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/density_function": {
+          "entries": 188.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/density_function_type": {
+          "entries": 58.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/feature": {
+          "entries": 413.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/feature_size_type": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/flat_level_generator_preset": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/foliage_placer_type": {
+          "entries": 76.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/material_condition": {
+          "entries": 23.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/material_rule": {
+          "entries": 11.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/multi_noise_biome_source_parameter_list": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/noise": {
+          "entries": 102.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/noise_settings": {
+          "entries": 20.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/placed_feature": {
+          "entries": 1400.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/placement_modifier_type": {
+          "entries": 69.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/pool_alias_binding": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/processor_list": {
+          "entries": 356.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/root_placer_type": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/structure": {
+          "entries": 378.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/structure_piece": {
+          "entries": 320.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/structure_placement": {
+          "entries": 18.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/structure_pool_element": {
+          "entries": 21.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/structure_processor": {
+          "entries": 226.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/structure_set": {
+          "entries": 287.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/structure_type": {
+          "entries": 139.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/template_pool": {
+          "entries": 1208.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/tree_decorator_type": {
+          "entries": 19.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/trunk_placer_type": {
+          "entries": 21.0,
+          "status": "enumerated"
+        },
+        "minecraft:worldgen/world_preset": {
+          "entries": 10.0,
+          "status": "enumerated"
+        },
+        "neoforge:attachment_types": {
+          "entries": 345.0,
+          "status": "enumerated"
+        },
+        "neoforge:biome_modifier": {
+          "entries": 459.0,
+          "status": "enumerated"
+        },
+        "neoforge:biome_modifier_serializers": {
+          "entries": 34.0,
+          "status": "enumerated"
+        },
+        "neoforge:condition_codecs": {
+          "entries": 62.0,
+          "status": "enumerated"
+        },
+        "neoforge:entity_data_serializers": {
+          "entries": 34.0,
+          "status": "enumerated"
+        },
+        "neoforge:fluid_ingredient_type": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "neoforge:fluid_type": {
+          "entries": 124.0,
+          "status": "enumerated"
+        },
+        "neoforge:global_loot_modifier_serializers": {
+          "entries": 83.0,
+          "status": "enumerated"
+        },
+        "neoforge:holder_set_type": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "neoforge:ingredient_serializer": {
+          "entries": 32.0,
+          "status": "enumerated"
+        },
+        "neoforge:structure_modifier": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "neoforge:structure_modifier_serializers": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "neoforge:synced_attachment_types": {
+          "entries": 35.0,
+          "status": "enumerated"
+        },
+        "neovitae:altar_tier": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "neovitae:entity_effect_type": {
+          "entries": 12.0,
+          "status": "enumerated"
+        },
+        "neovitae:imperfect_ritual": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "neovitae:ritual": {
+          "entries": 48.0,
+          "status": "enumerated"
+        },
+        "neovitae:ritual_layout": {
+          "entries": 48.0,
+          "status": "enumerated"
+        },
+        "neovitae:sentient_effect_component": {
+          "entries": 20.0,
+          "status": "enumerated"
+        },
+        "neovitae:sentient_upgrades": {
+          "entries": 54.0,
+          "status": "enumerated"
+        },
+        "neovitae:sigil_effect_type": {
+          "entries": 14.0,
+          "status": "enumerated"
+        },
+        "neovitae:sigil_type": {
+          "entries": 16.0,
+          "status": "enumerated"
+        },
+        "neovitae:value_based_effect_type": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "observerlib:observer_providers": {
+          "entries": 8.0,
+          "status": "enumerated"
+        },
+        "occultism:recipe_result_type": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "occultism:ritual_factories": {
+          "entries": 15.0,
+          "status": "enumerated"
+        },
+        "occultism:spirit_job_factories": {
+          "entries": 26.0,
+          "status": "enumerated"
+        },
+        "pastel:gemstone_color": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "pastel:glass_arrow_variant": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "pastel:ink_color": {
+          "entries": 16.0,
+          "status": "enumerated"
+        },
+        "pastel:kindling_variant": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "pastel:lizard_frill_variant": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "pastel:lizard_horn_variant": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "pastel:pastel_upgrade": {
+          "entries": 14.0,
+          "status": "enumerated"
+        },
+        "pastel:recipe_scaling": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "pastel:resonance_processor": {
+          "entries": 19.0,
+          "status": "enumerated"
+        },
+        "pastel:resonance_processor_type": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "pastel:stamp_data_category": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "pastel:world_effect": {
+          "entries": 17.0,
+          "status": "enumerated"
+        },
+        "primalmagick:book_languages": {
+          "entries": 12.0,
+          "status": "enumerated"
+        },
+        "primalmagick:books": {
+          "entries": 70.0,
+          "status": "enumerated"
+        },
+        "primalmagick:cultures": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "primalmagick:grid_reward_types": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "primalmagick:project_material_types": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "primalmagick:project_reward_types": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "primalmagick:project_templates": {
+          "entries": 38.0,
+          "status": "enumerated"
+        },
+        "primalmagick:project_weight_function_types": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "primalmagick:requirement_types": {
+          "entries": 11.0,
+          "status": "enumerated"
+        },
+        "primalmagick:research_disciplines": {
+          "entries": 8.0,
+          "status": "enumerated"
+        },
+        "primalmagick:research_entries": {
+          "entries": 298.0,
+          "status": "enumerated"
+        },
+        "primalmagick:research_key_types": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "primalmagick:research_topic_types": {
+          "entries": 8.0,
+          "status": "enumerated"
+        },
+        "primalmagick:ritual_step_types": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "primalmagick:rune_enchantment_definitions": {
+          "entries": 62.0,
+          "status": "enumerated"
+        },
+        "primalmagick:spell_mod_types": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "primalmagick:spell_payload_types": {
+          "entries": 24.0,
+          "status": "enumerated"
+        },
+        "primalmagick:spell_properties": {
+          "entries": 11.0,
+          "status": "enumerated"
+        },
+        "primalmagick:spell_vehicle_types": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "primalmagick:tips": {
+          "entries": 36.0,
+          "status": "enumerated"
+        },
+        "projecte:nss_serializer": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "psi:cad_component": {
+          "entries": 36.0,
+          "status": "enumerated"
+        },
+        "psi:spell_piece_group": {
+          "entries": 104.0,
+          "status": "enumerated"
+        },
+        "psi:spell_piece_material_key": {
+          "entries": 371.0,
+          "status": "enumerated"
+        },
+        "psi:spell_piece_registry_type_key": {
+          "entries": 352.0,
+          "status": "enumerated"
+        },
+        "psi:spell_piece_settings": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "relics:relic_containers": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "relics:scaling_models": {
+          "entries": 7.0,
+          "status": "enumerated"
+        },
+        "replication:matter_types": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "rootsclassic:component": {
+          "entries": 22.0,
+          "status": "enumerated"
+        },
+        "rootsclassic:ritual": {
+          "entries": 12.0,
+          "status": "enumerated"
+        },
+        "theurgy:recipe_result_type": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "tombstone:perks": {
+          "entries": 18.0,
+          "status": "enumerated"
+        },
+        "totemic:a_instrument": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "totemic:b_wood_type": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "totemic:c_totem_carving": {
+          "entries": 13.0,
+          "status": "enumerated"
+        },
+        "totemic:d_ceremony": {
+          "entries": 14.0,
+          "status": "enumerated"
+        },
+        "twilight:biome_layer_stack": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "twilight:biome_layer_type": {
+          "entries": 10.0,
+          "status": "enumerated"
+        },
+        "twilight:biome_terrain_data": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "twilight:chunk_blanket_processors": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "twilight:dwarf_rabbit_variant": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "twilight:item_display_type": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "twilight:magic_paintings": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "twilight:restrictions": {
+          "entries": 9.0,
+          "status": "enumerated"
+        },
+        "twilight:structure_speleothem_settings": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "twilight:template_marker_handler": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "twilight:template_marker_handler_list": {
+          "entries": 1.0,
+          "status": "enumerated"
+        },
+        "twilight:tiny_bird_variant": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "twilight:travellers_modifier_type": {
+          "entries": 4.0,
+          "status": "enumerated"
+        },
+        "twilight:travellers_modifiers": {
+          "entries": 24.0,
+          "status": "enumerated"
+        },
+        "twilight:wood_palettes": {
+          "entries": 17.0,
+          "status": "enumerated"
+        },
+        "twilightforest:chunk_blanket_type": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "twilightforest:enforcement": {
+          "entries": 5.0,
+          "status": "enumerated"
+        },
+        "twilightforest:template_marker_handler_type": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "witchery:ability": {
+          "entries": 16.0,
+          "status": "enumerated"
+        },
+        "witchery:brazier_passive": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "witchery:curse": {
+          "entries": 8.0,
+          "status": "enumerated"
+        },
+        "witchery:fetish": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "witchery:infusion": {
+          "entries": 6.0,
+          "status": "enumerated"
+        },
+        "witchery:sigils": {
+          "entries": 3.0,
+          "status": "enumerated"
+        },
+        "witchery:special_potion_effect": {
+          "entries": 34.0,
+          "status": "enumerated"
+        },
+        "witchery:symbology_spell": {
+          "entries": 16.0,
+          "status": "enumerated"
+        },
+        "witchery:tarot_effect": {
+          "entries": 22.0,
+          "status": "enumerated"
+        },
+        "wover:worldgen/biome_data": {
+          "entries": 27.0,
+          "status": "enumerated"
+        },
+        "wover:worldgen/biome_modifications": {
+          "entries": 2.0,
+          "status": "enumerated"
+        },
+        "wover:worldgen/surface_rules": {
+          "entries": 27.0,
+          "status": "enumerated"
+        },
+        "wover:wover/pottable_plant": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "wover:wover/pottable_soil": {
+          "entries": 0.0,
+          "status": "enumerated"
+        },
+        "wover:wover/world_preset_info": {
+          "entries": 9.0,
+          "status": "enumerated"
+        }
+      },
+      "errors": [],
+      "limits": [
+        "Default stacks only; component variants are not an enumerated registry.",
+        "Unknown codec/getter failures remain explicit. Not gameplay acceptance."
+      ],
+      "schema": "tmm-registry-capture/1"
+    }
   },
   "artifacts": [
     {
@@ -4164,8 +5647,323 @@
       "mods": []
     }
   ],
-  "sources": 102029,
+  "sources": 102030,
   "entries_by_registry_evidence": [
+    {
+      "registry": "activity",
+      "evidence": "runtime",
+      "count": 26
+    },
+    {
+      "registry": "aether:advancement_sound_override",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "aether:moa_type",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "apotheosis:loot_category",
+      "evidence": "runtime",
+      "count": 13
+    },
+    {
+      "registry": "apothic_attributes:entity_equipment_slot",
+      "evidence": "runtime",
+      "count": 7
+    },
+    {
+      "registry": "apothic_attributes:entity_slot_group",
+      "evidence": "runtime",
+      "count": 11
+    },
+    {
+      "registry": "apothic_spawners:spawner_stat",
+      "evidence": "runtime",
+      "count": 16
+    },
+    {
+      "registry": "aquamirae:ability_set",
+      "evidence": "runtime",
+      "count": 14
+    },
+    {
+      "registry": "aquamirae:noise",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "aquamirae:path",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "armor_material",
+      "evidence": "runtime",
+      "count": 209
+    },
+    {
+      "registry": "ars_additions:mark_data",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "ars_additions:tag_modifiers",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "ars_nouveau:particle_configs",
+      "evidence": "runtime",
+      "count": 14
+    },
+    {
+      "registry": "ars_nouveau:particle_properties",
+      "evidence": "runtime",
+      "count": 10
+    },
+    {
+      "registry": "ars_nouveau:particle_timelines",
+      "evidence": "runtime",
+      "count": 16
+    },
+    {
+      "registry": "astralsorcery:altar_effects",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "astralsorcery:altar_output_modifier_types",
+      "evidence": "runtime",
+      "count": 14
+    },
+    {
+      "registry": "astralsorcery:artifact_condition_types",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "astralsorcery:artifact_effect_types",
+      "evidence": "runtime",
+      "count": 7
+    },
+    {
+      "registry": "astralsorcery:artifact_types",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "astralsorcery:constellations",
+      "evidence": "runtime",
+      "count": 12
+    },
+    {
+      "registry": "astralsorcery:crystal_properties",
+      "evidence": "runtime",
+      "count": 33
+    },
+    {
+      "registry": "astralsorcery:focal_node_types",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "astralsorcery:liquid_interaction_result_types",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "astralsorcery:liquid_starlight_output_modifier_types",
+      "evidence": "runtime",
+      "count": 8
+    },
+    {
+      "registry": "astralsorcery:lumen",
+      "evidence": "runtime",
+      "count": 15
+    },
+    {
+      "registry": "astralsorcery:lumen_binding_effect_types",
+      "evidence": "runtime",
+      "count": 12
+    },
+    {
+      "registry": "astralsorcery:lumen_binding_usage_types",
+      "evidence": "runtime",
+      "count": 7
+    },
+    {
+      "registry": "astralsorcery:perk_attribute_type_readers",
+      "evidence": "runtime",
+      "count": 32
+    },
+    {
+      "registry": "astralsorcery:perk_attribute_types",
+      "evidence": "runtime",
+      "count": 32
+    },
+    {
+      "registry": "astralsorcery:perk_data_types",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "astralsorcery:perk_modifier_sources",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "astralsorcery:perk_requirement_types",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "astralsorcery:perk_types",
+      "evidence": "runtime",
+      "count": 30
+    },
+    {
+      "registry": "astralsorcery:research_node_condition_types",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "astralsorcery:structure_marker_replacement_types",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "astralsorcery:sync_data_types",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "astralsorcery:tome_page_types",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "astralsorcery:transmission_nodes",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "attribute",
+      "evidence": "runtime",
+      "count": 378
+    },
+    {
+      "registry": "banner_pattern",
+      "evidence": "runtime",
+      "count": 109
+    },
+    {
+      "registry": "block",
+      "evidence": "runtime",
+      "count": 16744
+    },
+    {
+      "registry": "block_entity_type",
+      "evidence": "runtime",
+      "count": 1383
+    },
+    {
+      "registry": "block_predicate_type",
+      "evidence": "runtime",
+      "count": 22
+    },
+    {
+      "registry": "block_type",
+      "evidence": "runtime",
+      "count": 253
+    },
+    {
+      "registry": "blueprint:modded_biome_slices",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "botania:brews",
+      "evidence": "runtime",
+      "count": 27
+    },
+    {
+      "registry": "brandonscore:hud_elements",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "brandonscore:world_entity",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "cat_variant",
+      "evidence": "runtime",
+      "count": 11
+    },
+    {
+      "registry": "chat_type",
+      "evidence": "runtime",
+      "count": 7
+    },
+    {
+      "registry": "chunk_status",
+      "evidence": "runtime",
+      "count": 12
+    },
+    {
+      "registry": "command_argument_type",
+      "evidence": "runtime",
+      "count": 104
+    },
+    {
+      "registry": "computercraft:pocket_upgrade",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "computercraft:pocket_upgrade_type",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "computercraft:recipe_function",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "computercraft:turtle_overlay",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "computercraft:turtle_upgrade",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "computercraft:turtle_upgrade_type",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "creative_mode_tab",
+      "evidence": "runtime",
+      "count": 199
+    },
+    {
+      "registry": "custom_stat",
+      "evidence": "runtime",
+      "count": 155
+    },
+    {
+      "registry": "damage_type",
+      "evidence": "runtime",
+      "count": 398
+    },
     {
       "registry": "damage_type",
       "evidence": "static",
@@ -4962,9 +6760,64 @@
       "count": 160
     },
     {
+      "registry": "data_component_type",
+      "evidence": "runtime",
+      "count": 1073
+    },
+    {
+      "registry": "databank:dialogue_choice_action",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "databank:dialogue_style",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "databank:hidden_conditions",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "databank:hidden_types",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "databank:model_part_type",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "databank:multiblock_predicates",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "databank:music_conditions",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "decorated_pot_pattern",
+      "evidence": "runtime",
+      "count": 34
+    },
+    {
+      "registry": "dimension",
+      "evidence": "runtime",
+      "count": 19
+    },
+    {
       "registry": "dimension",
       "evidence": "static",
       "count": 17
+    },
+    {
+      "registry": "dimension_type",
+      "evidence": "runtime",
+      "count": 21
     },
     {
       "registry": "dimension_type",
@@ -4972,9 +6825,184 @@
       "count": 22
     },
     {
+      "registry": "draconicevolution:modules",
+      "evidence": "runtime",
+      "count": 71
+    },
+    {
+      "registry": "dragonsurvival:ability_block_effect",
+      "evidence": "runtime",
+      "count": 11
+    },
+    {
+      "registry": "dragonsurvival:ability_entity_effect",
+      "evidence": "runtime",
+      "count": 32
+    },
+    {
+      "registry": "dragonsurvival:ability_targeting",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "dragonsurvival:activation",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "dragonsurvival:activation_trigger",
+      "evidence": "runtime",
+      "count": 8
+    },
+    {
+      "registry": "dragonsurvival:dragon_ability",
+      "evidence": "runtime",
+      "count": 61
+    },
+    {
+      "registry": "dragonsurvival:dragon_body",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "dragonsurvival:dragon_emote_set",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "dragonsurvival:dragon_penalty",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "dragonsurvival:dragon_species",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "dragonsurvival:dragon_stage",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "dragonsurvival:penalty_effect",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "dragonsurvival:penalty_trigger",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "dragonsurvival:projectile_block_effect",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "dragonsurvival:projectile_data",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "dragonsurvival:projectile_entity_effect",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "dragonsurvival:projectile_targeting",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "dragonsurvival:projectile_world_effect",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "dragonsurvival:upgrade_type",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "enchanted:altar/block",
+      "evidence": "runtime",
+      "count": 36
+    },
+    {
+      "registry": "enchanted:altar/tag",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "enchanted:altar/upgrade",
+      "evidence": "runtime",
+      "count": 25
+    },
+    {
+      "registry": "enchanted:circle_magic/rite",
+      "evidence": "runtime",
+      "count": 47
+    },
+    {
+      "registry": "enchanted:circle_magic/shape",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "enchanted:mutagens",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "enchantment",
+      "evidence": "runtime",
+      "count": 273
+    },
+    {
       "registry": "enchantment",
       "evidence": "static",
       "count": 275
+    },
+    {
+      "registry": "enchantment_effect_component_type",
+      "evidence": "runtime",
+      "count": 66
+    },
+    {
+      "registry": "enchantment_entity_effect_type",
+      "evidence": "runtime",
+      "count": 33
+    },
+    {
+      "registry": "enchantment_level_based_value_type",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "enchantment_location_based_effect_type",
+      "evidence": "runtime",
+      "count": 17
+    },
+    {
+      "registry": "enchantment_provider",
+      "evidence": "runtime",
+      "count": 7
+    },
+    {
+      "registry": "enchantment_provider_type",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "enchantment_value_effect_type",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "entity_sub_predicate_type",
+      "evidence": "runtime",
+      "count": 33
     },
     {
       "registry": "entity_tag",
@@ -4982,9 +7010,279 @@
       "count": 955
     },
     {
+      "registry": "entity_type",
+      "evidence": "runtime",
+      "count": 2129
+    },
+    {
+      "registry": "eternal_starlight:alloy_furnace_coolant",
+      "evidence": "runtime",
+      "count": 25
+    },
+    {
+      "registry": "eternal_starlight:astral_golem_material",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "eternal_starlight:biome_data",
+      "evidence": "runtime",
+      "count": 25
+    },
+    {
+      "registry": "eternal_starlight:boarwarf_profession",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "eternal_starlight:boarwarf_type",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "eternal_starlight:ent_variant",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "eternal_starlight:painting_variant",
+      "evidence": "runtime",
+      "count": 38
+    },
+    {
+      "registry": "eternal_starlight:post_effect",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "eternal_starlight:seeds_launcher_ammo_type",
+      "evidence": "runtime",
+      "count": 8
+    },
+    {
+      "registry": "eternal_starlight:seeker_variant",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "eternal_starlight:shimmer_lacewing_variant",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "eternal_starlight:vfx",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "eternal_starlight:weather",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "float_provider_type",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "fluid",
+      "evidence": "runtime",
+      "count": 230
+    },
+    {
       "registry": "fluid_tag",
       "evidence": "static",
       "count": 93
+    },
+    {
+      "registry": "forbidden_arcanus:dark_trader_variant",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "forbidden_arcanus:enhancer/definition",
+      "evidence": "runtime",
+      "count": 7
+    },
+    {
+      "registry": "forbidden_arcanus:enhancer/effect",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "forbidden_arcanus:enhancer/effect_condition",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "forbidden_arcanus:hephaestus_forge/input",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "forbidden_arcanus:hephaestus_forge/ritual",
+      "evidence": "runtime",
+      "count": 23
+    },
+    {
+      "registry": "forbidden_arcanus:item_modifier",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "forbidden_arcanus:magic_circle",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "forbidden_arcanus:mundabitur_interaction",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "forbidden_arcanus:pedestal_effect",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "forbidden_arcanus:research/constellation",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "forbidden_arcanus:research/knowledge",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "forbidden_arcanus:residue_type",
+      "evidence": "runtime",
+      "count": 11
+    },
+    {
+      "registry": "forbidden_arcanus:ritual_result",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "frog_variant",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "game_event",
+      "evidence": "runtime",
+      "count": 67
+    },
+    {
+      "registry": "goety:ritual_factory",
+      "evidence": "runtime",
+      "count": 10
+    },
+    {
+      "registry": "hammerlib:glint_providers",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "hammerlib:level_actions",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "hammerlib:obj_sources",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "hammerlib:recipe_replacer",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "height_provider_type",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "hexcasting:action",
+      "evidence": "runtime",
+      "count": 167
+    },
+    {
+      "registry": "hexcasting:arithmetic",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "hexcasting:continuation_type",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "hexcasting:eval_sound",
+      "evidence": "runtime",
+      "count": 7
+    },
+    {
+      "registry": "hexcasting:iota_type",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "hexcasting:special_handler",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "improvableskills:ability",
+      "evidence": "runtime",
+      "count": 7
+    },
+    {
+      "registry": "improvableskills:pagelet",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "improvableskills:skill",
+      "evidence": "runtime",
+      "count": 27
+    },
+    {
+      "registry": "instrument",
+      "evidence": "runtime",
+      "count": 8
+    },
+    {
+      "registry": "int_provider_type",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "irons_spellbooks:schools",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "irons_spellbooks:spells",
+      "evidence": "runtime",
+      "count": 120
+    },
+    {
+      "registry": "irons_spellbooks:upgrade_orb_type",
+      "evidence": "runtime",
+      "count": 14
+    },
+    {
+      "registry": "item",
+      "evidence": "runtime",
+      "count": 27125
+    },
+    {
+      "registry": "item_sub_predicate_type",
+      "evidence": "runtime",
+      "count": 31
     },
     {
       "registry": "item_tag",
@@ -4992,14 +7290,589 @@
       "count": 6742
     },
     {
+      "registry": "jukebox_song",
+      "evidence": "runtime",
+      "count": 149
+    },
+    {
+      "registry": "lithostitched:bandlands_band_type",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "lithostitched:biome_injector_type",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "lithostitched:fast_noise_config",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "lithostitched:fast_noise_config_type",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "lithostitched:holder_target_type",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "lithostitched:load_predicate_type",
+      "evidence": "runtime",
+      "count": 8
+    },
+    {
+      "registry": "lithostitched:modifier_type",
+      "evidence": "runtime",
+      "count": 24
+    },
+    {
+      "registry": "lithostitched:placement_condition_type",
+      "evidence": "runtime",
+      "count": 11
+    },
+    {
+      "registry": "lithostitched:processor_condition_type",
+      "evidence": "runtime",
+      "count": 8
+    },
+    {
+      "registry": "lithostitched:region",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "lithostitched:template_list",
+      "evidence": "runtime",
+      "count": 26
+    },
+    {
+      "registry": "lithostitched:worldgen_modifier",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "lodestone:world_event_type",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "loot_condition_type",
+      "evidence": "runtime",
+      "count": 80
+    },
+    {
+      "registry": "loot_function_type",
+      "evidence": "runtime",
+      "count": 110
+    },
+    {
+      "registry": "loot_nbt_provider_type",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "loot_number_provider_type",
+      "evidence": "runtime",
+      "count": 8
+    },
+    {
+      "registry": "loot_pool_entry_type",
+      "evidence": "runtime",
+      "count": 17
+    },
+    {
+      "registry": "loot_score_provider_type",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "loot_table",
+      "evidence": "runtime",
+      "count": 17564
+    },
+    {
       "registry": "loot_table",
       "evidence": "static",
       "count": 17983
     },
     {
+      "registry": "malum:geas_types",
+      "evidence": "runtime",
+      "count": 39
+    },
+    {
+      "registry": "malum:rite_effect_types",
+      "evidence": "runtime",
+      "count": 56
+    },
+    {
+      "registry": "malum:spirit_rite_types",
+      "evidence": "runtime",
+      "count": 52
+    },
+    {
+      "registry": "malum:spirit_types",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "map_decoration_type",
+      "evidence": "runtime",
+      "count": 52
+    },
+    {
+      "registry": "memory_module_type",
+      "evidence": "runtime",
+      "count": 154
+    },
+    {
+      "registry": "menu",
+      "evidence": "runtime",
+      "count": 346
+    },
+    {
+      "registry": "mob_effect",
+      "evidence": "runtime",
+      "count": 718
+    },
+    {
+      "registry": "neoforge:attachment_types",
+      "evidence": "runtime",
+      "count": 345
+    },
+    {
+      "registry": "neoforge:biome_modifier",
+      "evidence": "runtime",
+      "count": 459
+    },
+    {
+      "registry": "neoforge:biome_modifier_serializers",
+      "evidence": "runtime",
+      "count": 34
+    },
+    {
+      "registry": "neoforge:condition_codecs",
+      "evidence": "runtime",
+      "count": 62
+    },
+    {
+      "registry": "neoforge:entity_data_serializers",
+      "evidence": "runtime",
+      "count": 34
+    },
+    {
+      "registry": "neoforge:fluid_ingredient_type",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "neoforge:fluid_type",
+      "evidence": "runtime",
+      "count": 124
+    },
+    {
+      "registry": "neoforge:global_loot_modifier_serializers",
+      "evidence": "runtime",
+      "count": 83
+    },
+    {
+      "registry": "neoforge:holder_set_type",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "neoforge:ingredient_serializer",
+      "evidence": "runtime",
+      "count": 32
+    },
+    {
+      "registry": "neoforge:structure_modifier",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "neoforge:structure_modifier_serializers",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "neoforge:synced_attachment_types",
+      "evidence": "runtime",
+      "count": 35
+    },
+    {
+      "registry": "neovitae:altar_tier",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "neovitae:entity_effect_type",
+      "evidence": "runtime",
+      "count": 12
+    },
+    {
+      "registry": "neovitae:imperfect_ritual",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "neovitae:ritual",
+      "evidence": "runtime",
+      "count": 48
+    },
+    {
+      "registry": "neovitae:ritual_layout",
+      "evidence": "runtime",
+      "count": 48
+    },
+    {
+      "registry": "neovitae:sentient_effect_component",
+      "evidence": "runtime",
+      "count": 20
+    },
+    {
+      "registry": "neovitae:sentient_upgrades",
+      "evidence": "runtime",
+      "count": 54
+    },
+    {
+      "registry": "neovitae:sigil_effect_type",
+      "evidence": "runtime",
+      "count": 14
+    },
+    {
+      "registry": "neovitae:sigil_type",
+      "evidence": "runtime",
+      "count": 16
+    },
+    {
+      "registry": "neovitae:value_based_effect_type",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "number_format_type",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "observerlib:observer_providers",
+      "evidence": "runtime",
+      "count": 8
+    },
+    {
+      "registry": "occultism:recipe_result_type",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "occultism:ritual_factories",
+      "evidence": "runtime",
+      "count": 15
+    },
+    {
+      "registry": "occultism:spirit_job_factories",
+      "evidence": "runtime",
+      "count": 26
+    },
+    {
+      "registry": "painting_variant",
+      "evidence": "runtime",
+      "count": 144
+    },
+    {
+      "registry": "particle_type",
+      "evidence": "runtime",
+      "count": 1140
+    },
+    {
+      "registry": "pastel:gemstone_color",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "pastel:glass_arrow_variant",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "pastel:ink_color",
+      "evidence": "runtime",
+      "count": 16
+    },
+    {
+      "registry": "pastel:kindling_variant",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "pastel:lizard_frill_variant",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "pastel:lizard_horn_variant",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "pastel:pastel_upgrade",
+      "evidence": "runtime",
+      "count": 14
+    },
+    {
+      "registry": "pastel:recipe_scaling",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "pastel:resonance_processor",
+      "evidence": "runtime",
+      "count": 19
+    },
+    {
+      "registry": "pastel:resonance_processor_type",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "pastel:stamp_data_category",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "pastel:world_effect",
+      "evidence": "runtime",
+      "count": 17
+    },
+    {
+      "registry": "point_of_interest_type",
+      "evidence": "runtime",
+      "count": 56
+    },
+    {
+      "registry": "pos_rule_test",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "position_source_type",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "potion",
+      "evidence": "runtime",
+      "count": 201
+    },
+    {
+      "registry": "primalmagick:book_languages",
+      "evidence": "runtime",
+      "count": 12
+    },
+    {
+      "registry": "primalmagick:books",
+      "evidence": "runtime",
+      "count": 70
+    },
+    {
+      "registry": "primalmagick:cultures",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "primalmagick:grid_reward_types",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "primalmagick:project_material_types",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "primalmagick:project_reward_types",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "primalmagick:project_templates",
+      "evidence": "runtime",
+      "count": 38
+    },
+    {
+      "registry": "primalmagick:project_weight_function_types",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "primalmagick:requirement_types",
+      "evidence": "runtime",
+      "count": 11
+    },
+    {
+      "registry": "primalmagick:research_disciplines",
+      "evidence": "runtime",
+      "count": 8
+    },
+    {
+      "registry": "primalmagick:research_entries",
+      "evidence": "runtime",
+      "count": 298
+    },
+    {
+      "registry": "primalmagick:research_key_types",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "primalmagick:research_topic_types",
+      "evidence": "runtime",
+      "count": 8
+    },
+    {
+      "registry": "primalmagick:ritual_step_types",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "primalmagick:rune_enchantment_definitions",
+      "evidence": "runtime",
+      "count": 62
+    },
+    {
+      "registry": "primalmagick:spell_mod_types",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "primalmagick:spell_payload_types",
+      "evidence": "runtime",
+      "count": 24
+    },
+    {
+      "registry": "primalmagick:spell_properties",
+      "evidence": "runtime",
+      "count": 11
+    },
+    {
+      "registry": "primalmagick:spell_vehicle_types",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "primalmagick:tips",
+      "evidence": "runtime",
+      "count": 36
+    },
+    {
+      "registry": "projecte:nss_serializer",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "psi:cad_component",
+      "evidence": "runtime",
+      "count": 36
+    },
+    {
+      "registry": "psi:spell_piece_group",
+      "evidence": "runtime",
+      "count": 104
+    },
+    {
+      "registry": "psi:spell_piece_material_key",
+      "evidence": "runtime",
+      "count": 371
+    },
+    {
+      "registry": "psi:spell_piece_registry_type_key",
+      "evidence": "runtime",
+      "count": 352
+    },
+    {
+      "registry": "recipe",
+      "evidence": "runtime",
+      "count": 28437
+    },
+    {
       "registry": "recipe",
       "evidence": "static",
       "count": 32549
+    },
+    {
+      "registry": "recipe_serializer",
+      "evidence": "runtime",
+      "count": 506
+    },
+    {
+      "registry": "recipe_type",
+      "evidence": "runtime",
+      "count": 274
+    },
+    {
+      "registry": "relics:relic_containers",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "relics:scaling_models",
+      "evidence": "runtime",
+      "count": 7
+    },
+    {
+      "registry": "replication:matter_types",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "rootsclassic:component",
+      "evidence": "runtime",
+      "count": 22
+    },
+    {
+      "registry": "rootsclassic:ritual",
+      "evidence": "runtime",
+      "count": 12
+    },
+    {
+      "registry": "rule_block_entity_modifier",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "rule_test",
+      "evidence": "runtime",
+      "count": 12
+    },
+    {
+      "registry": "schedule",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "sensor_type",
+      "evidence": "runtime",
+      "count": 60
+    },
+    {
+      "registry": "sound_event",
+      "evidence": "runtime",
+      "count": 6038
+    },
+    {
+      "registry": "stat_type",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "structure",
+      "evidence": "runtime",
+      "count": 378
     },
     {
       "registry": "structure",
@@ -5010,12 +7883,387 @@
       "registry": "structure_set",
       "evidence": "static",
       "count": 345
+    },
+    {
+      "registry": "theurgy:recipe_result_type",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "tombstone:perks",
+      "evidence": "runtime",
+      "count": 18
+    },
+    {
+      "registry": "totemic:a_instrument",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "totemic:b_wood_type",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "totemic:c_totem_carving",
+      "evidence": "runtime",
+      "count": 13
+    },
+    {
+      "registry": "totemic:d_ceremony",
+      "evidence": "runtime",
+      "count": 14
+    },
+    {
+      "registry": "trigger_type",
+      "evidence": "runtime",
+      "count": 530
+    },
+    {
+      "registry": "trim_material",
+      "evidence": "runtime",
+      "count": 60
+    },
+    {
+      "registry": "trim_pattern",
+      "evidence": "runtime",
+      "count": 24
+    },
+    {
+      "registry": "twilight:biome_layer_stack",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "twilight:biome_layer_type",
+      "evidence": "runtime",
+      "count": 10
+    },
+    {
+      "registry": "twilight:biome_terrain_data",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "twilight:chunk_blanket_processors",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "twilight:dwarf_rabbit_variant",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "twilight:item_display_type",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "twilight:magic_paintings",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "twilight:restrictions",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "twilight:structure_speleothem_settings",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "twilight:template_marker_handler_list",
+      "evidence": "runtime",
+      "count": 1
+    },
+    {
+      "registry": "twilight:tiny_bird_variant",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "twilight:travellers_modifier_type",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "twilight:travellers_modifiers",
+      "evidence": "runtime",
+      "count": 24
+    },
+    {
+      "registry": "twilight:wood_palettes",
+      "evidence": "runtime",
+      "count": 17
+    },
+    {
+      "registry": "twilightforest:chunk_blanket_type",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "twilightforest:enforcement",
+      "evidence": "runtime",
+      "count": 5
+    },
+    {
+      "registry": "twilightforest:template_marker_handler_type",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "villager_profession",
+      "evidence": "runtime",
+      "count": 22
+    },
+    {
+      "registry": "villager_type",
+      "evidence": "runtime",
+      "count": 7
+    },
+    {
+      "registry": "witchery:ability",
+      "evidence": "runtime",
+      "count": 16
+    },
+    {
+      "registry": "witchery:brazier_passive",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "witchery:curse",
+      "evidence": "runtime",
+      "count": 8
+    },
+    {
+      "registry": "witchery:fetish",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "witchery:infusion",
+      "evidence": "runtime",
+      "count": 6
+    },
+    {
+      "registry": "witchery:sigils",
+      "evidence": "runtime",
+      "count": 3
+    },
+    {
+      "registry": "witchery:special_potion_effect",
+      "evidence": "runtime",
+      "count": 34
+    },
+    {
+      "registry": "witchery:symbology_spell",
+      "evidence": "runtime",
+      "count": 16
+    },
+    {
+      "registry": "witchery:tarot_effect",
+      "evidence": "runtime",
+      "count": 22
+    },
+    {
+      "registry": "wolf_variant",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "worldgen/biome",
+      "evidence": "runtime",
+      "count": 217
+    },
+    {
+      "registry": "worldgen/biome_source",
+      "evidence": "runtime",
+      "count": 12
+    },
+    {
+      "registry": "worldgen/block_state_provider_type",
+      "evidence": "runtime",
+      "count": 11
+    },
+    {
+      "registry": "worldgen/carver",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "worldgen/chunk_generator",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "worldgen/configured_carver",
+      "evidence": "runtime",
+      "count": 15
+    },
+    {
+      "registry": "worldgen/configured_feature",
+      "evidence": "runtime",
+      "count": 1272
+    },
+    {
+      "registry": "worldgen/density_function",
+      "evidence": "runtime",
+      "count": 188
+    },
+    {
+      "registry": "worldgen/density_function_type",
+      "evidence": "runtime",
+      "count": 58
+    },
+    {
+      "registry": "worldgen/feature",
+      "evidence": "runtime",
+      "count": 413
+    },
+    {
+      "registry": "worldgen/feature_size_type",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "worldgen/flat_level_generator_preset",
+      "evidence": "runtime",
+      "count": 9
+    },
+    {
+      "registry": "worldgen/foliage_placer_type",
+      "evidence": "runtime",
+      "count": 76
+    },
+    {
+      "registry": "worldgen/material_condition",
+      "evidence": "runtime",
+      "count": 23
+    },
+    {
+      "registry": "worldgen/material_rule",
+      "evidence": "runtime",
+      "count": 11
+    },
+    {
+      "registry": "worldgen/multi_noise_biome_source_parameter_list",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "worldgen/noise",
+      "evidence": "runtime",
+      "count": 102
+    },
+    {
+      "registry": "worldgen/noise_settings",
+      "evidence": "runtime",
+      "count": 20
+    },
+    {
+      "registry": "worldgen/placed_feature",
+      "evidence": "runtime",
+      "count": 1400
+    },
+    {
+      "registry": "worldgen/placement_modifier_type",
+      "evidence": "runtime",
+      "count": 69
+    },
+    {
+      "registry": "worldgen/pool_alias_binding",
+      "evidence": "runtime",
+      "count": 4
+    },
+    {
+      "registry": "worldgen/processor_list",
+      "evidence": "runtime",
+      "count": 356
+    },
+    {
+      "registry": "worldgen/root_placer_type",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "worldgen/structure_piece",
+      "evidence": "runtime",
+      "count": 320
+    },
+    {
+      "registry": "worldgen/structure_placement",
+      "evidence": "runtime",
+      "count": 18
+    },
+    {
+      "registry": "worldgen/structure_pool_element",
+      "evidence": "runtime",
+      "count": 21
+    },
+    {
+      "registry": "worldgen/structure_processor",
+      "evidence": "runtime",
+      "count": 226
+    },
+    {
+      "registry": "worldgen/structure_set",
+      "evidence": "runtime",
+      "count": 287
+    },
+    {
+      "registry": "worldgen/structure_type",
+      "evidence": "runtime",
+      "count": 139
+    },
+    {
+      "registry": "worldgen/template_pool",
+      "evidence": "runtime",
+      "count": 1208
+    },
+    {
+      "registry": "worldgen/tree_decorator_type",
+      "evidence": "runtime",
+      "count": 19
+    },
+    {
+      "registry": "worldgen/trunk_placer_type",
+      "evidence": "runtime",
+      "count": 21
+    },
+    {
+      "registry": "worldgen/world_preset",
+      "evidence": "runtime",
+      "count": 10
+    },
+    {
+      "registry": "wover:worldgen/biome_data",
+      "evidence": "runtime",
+      "count": 27
+    },
+    {
+      "registry": "wover:worldgen/biome_modifications",
+      "evidence": "runtime",
+      "count": 2
+    },
+    {
+      "registry": "wover:worldgen/surface_rules",
+      "evidence": "runtime",
+      "count": 27
+    },
+    {
+      "registry": "wover:wover/world_preset_info",
+      "evidence": "runtime",
+      "count": 9
     }
   ],
   "raw_database": {
-    "filename": "survey.sqlite",
-    "sha256": "08837710b62096fd9c4ba9239489f474c89120dfc28346ec06ae203847284a8e",
-    "bytes": 226590720,
+    "filename": "runtime-v1.sqlite",
+    "sha256": "45c0aa96ac062727545042b8868451cd8c4dcec1f5d075821049414fd859e75a",
+    "bytes": 522231808,
     "storage": "Owner-local external evidence directory; raw configs/translations/upstream resources not published in Git",
     "complete_effective_registry": false
   },

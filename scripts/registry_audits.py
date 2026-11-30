@@ -39,8 +39,12 @@ def main():
         'class_witnesses':[],'loot_formula_witnesses':0}
         for name,sha,mods in db.execute('SELECT name,sha256,mods_json FROM artifacts ORDER BY name')}
     formulas=[]
-    for rid,payload,artifact,path in db.execute("SELECT registry_id,payload_json,s.artifact,s.path FROM entries e JOIN sources s ON e.source=s.id WHERE registry='loot_table' ORDER BY registry_id,s.artifact,s.path"):
+    for rid,payload,artifact,path,evidence in db.execute("SELECT registry_id,payload_json,s.artifact,s.path,e.evidence FROM entries e JOIN sources s ON e.source=s.id WHERE registry='loot_table' ORDER BY registry_id,s.artifact,s.path"):
         value=json.loads(payload)
+        if evidence=='runtime':
+            native=value.get('native_value',{})
+            if native.get('status')!='observed':continue
+            value=native['value']
         witnesses=[]
         for loc,v in walk(value):
             if not isinstance(v,dict):continue
@@ -55,8 +59,8 @@ def main():
                     'formula':'rolls.getInt(context) + floor(bonus_rolls.getFloat(context) * context_luck)',
                     'extra_rolls_at_0_5_20':{str(l):int((constant*l)//1) for l in (0,5,20)} if constant is not None else None})
         if witnesses:
-            formulas.append({'id':rid,'artifact':artifact,'path':path,'evidence':'bundled_static_definition',
-                'conditions_or_overrides_may_disable':True,'witnesses':witnesses})
+            formulas.append({'id':rid,'artifact':artifact,'path':path,'evidence':'runtime_observed_serialized_table' if evidence=='runtime' else 'bundled_static_definition',
+                'conditions_or_overrides_may_disable':evidence!='runtime','witnesses':witnesses})
             if artifact in providers:providers[artifact]['loot_formula_witnesses']+=1
     for artifact,cls,signals in db.execute('SELECT * FROM class_witnesses ORDER BY artifact,class'):
         row={'class':cls,'signals':json.loads(signals),'status':'candidate_unreviewed'}
@@ -102,6 +106,28 @@ def main():
     rules=json.loads(a.rules.read_text(encoding='utf-8'))
     stale=[]
     by_id={r['id']:r for r in equipment}
+    runtime_counts=Counter()
+    runtime_damageable=Counter()
+    for rid,payload in db.execute("SELECT registry_id,payload_json FROM entries WHERE registry='item' AND evidence='runtime' ORDER BY registry_id"):
+        value=json.loads(payload);namespace=rid.split(':')[0];runtime_counts[namespace]+=1
+        damage=value.get('durability')
+        if damage and damage>0:runtime_damageable[namespace]+=1
+        material=value.get('armor_material',{})
+        native=material.get('value') if material.get('status')=='observed' else None
+        if rid not in by_id and not (damage and damage>0) and native not in ('minecraft:gold','minecraft:netherite'):continue
+        row=by_id.get(rid)
+        if row is None:
+            row={'id':rid,'classification':'unknown_material_damageable','native_material':None,
+                 'repair_eligible':None,'unbreaking_eligible':None,'fortune_eligible':None,'looting_eligible':None,'diamond_equivalent':None}
+            equipment.append(row);by_id[rid]=row
+        row.update({'runtime_observed':True,'durability':damage,'slot':value.get('equipment_slot'),
+                    'display_name':value.get('display_name',{}),'tags':value.get('tags',[]),
+                    'default_components_status':value.get('default_components',{}).get('status','unknown')})
+        if damage and damage>0 and native in ('minecraft:gold','minecraft:netherite'):
+            row.update({'classification':'native_gold_equipment' if native=='minecraft:gold' else 'native_netherite_equipment',
+                'native_material':native,'proposed_repair_inclusion':True,
+                'material_evidence':'runtime-observed ArmorItem material holder key; not a name/recipe inference'})
+        row['unbreaking_tag_observed']='minecraft:enchantable/durability' in value.get('tags',[])
     for rule in rules['equipment']:
         if providers.get(rule['artifact'],{}).get('sha256')!=rule['sha256']:
             stale.append({'id':rule['id'],'reason':'Exact reviewed binary unavailable or changed'});continue
@@ -120,7 +146,10 @@ def main():
     equip={'case':'EQUIP-A01','status':'PARTIAL: no same-build runtime capture; translation candidates require native verification',
         'candidates':equipment,'candidate_counts_by_namespace':dict(sorted(counts.items())),
         'stale_evidence_rules':stale,
+        'runtime_items_by_namespace':dict(sorted(runtime_counts.items())),
+        'runtime_damageable_by_namespace':dict(sorted(runtime_damageable.items())),
         'limits':'Gold ingredient/color/name is not material proof. No proposed selector approvals inferred.'}
+    if runtime_counts:equip['status']='PARTIAL native-material review; runtime registry and default durability observed, unsupported tiers remain unknown'
     loot={'case':'LUCK-A01','status':'PARTIAL: static definitions and native witness discovery, not all custom implementations reviewed',
         'coverage_denominator':len(providers),'providers':list(providers.values()),'loot_formulas':formulas,
         'limits':['Includes nested containers and vanilla control. Provider != one mod.',

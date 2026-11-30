@@ -71,7 +71,8 @@ class Warehouse:
         return self.db.execute('INSERT INTO sources(artifact,path,sha256,evidence) VALUES(?,?,?,?)',
                                (artifact,path,sha,evidence)).lastrowid
     def entry(self, registry, rid, source, evidence, value):
-        if not re.fullmatch(r'[a-z0-9_.-]+:[a-z0-9_./-]+',rid):
+        # ResourceLocation permits an empty path; custom installed recipes use it.
+        if not re.fullmatch(r'[a-z0-9_.-]+:[a-z0-9_./-]*',rid):
             raise ValueError('Invalid registry ID: '+rid)
         payload = canonical(value)
         eid = self.db.execute('INSERT INTO entries(registry,registry_id,namespace,source,evidence,payload_json,semantic_sha256) VALUES(?,?,?,?,?,?,?)',
@@ -147,12 +148,28 @@ class Warehouse:
     def capture(self,path,build):
         raw=path.read_bytes()
         data=json.loads(gzip.decompress(raw) if path.suffix=='.gz' else raw)
-        if data.get('schema')!='tmm-registry-capture/1' or data.get('build_sha')!=build:
+        if data.get('schema') not in ('tmm-registry-capture/1','tmm-registry-capture/2') or data.get('build_sha')!=build:
             raise ValueError('Capture schema/build mismatch; historical captures need a separate warehouse')
         capture_id=digest(raw)
         sid=self.source('runtime-capture/'+capture_id,path.name,raw,'runtime')
-        for row in data['entries']:
-            self.entry(row['registry'],row['id'],sid,'runtime',row['value'])
+        seen=set()
+        def ingest(rows,source):
+            for row in rows:
+                key=(row['registry'],row['id'])
+                if key in seen:raise ValueError('Duplicate captured registry identity: '+str(key))
+                seen.add(key)
+                self.entry(row['registry'],row['id'],source,'runtime',row['value'])
+        if data['schema']=='tmm-registry-capture/1':ingest(data['entries'],sid)
+        else:
+            base=path.parent.resolve()
+            for shard in data['shards']:
+                part=(base/shard['file']).resolve()
+                if not part.is_relative_to(base):raise ValueError('Capture shard escapes export directory')
+                part_raw=part.read_bytes();rows=json.loads(part_raw)
+                if len(rows)!=shard['entries']:raise ValueError('Capture shard count mismatch')
+                part_id=self.source('runtime-capture/'+capture_id,shard['file'],part_raw,'runtime')
+                ingest(rows,part_id)
+            if len(seen)!=data['total_entries']:raise ValueError('Capture total mismatch')
         self.db.execute('INSERT INTO metadata VALUES(?,?)',('runtime_capture/'+capture_id,canonical({k:v for k,v in data.items() if k!='entries'})))
 
 def import_legacy(args):
@@ -212,7 +229,7 @@ def build(args):
       'runtime_complete':False,'errors':list(w.db.execute('SELECT * FROM errors'))})
     w.db.close()
     args.database.with_suffix('.summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps(summary))
+    print(json.dumps({key:summary[key] for key in ('schema_version','build_sha','artifacts','entries_by_evidence','sources','runtime_complete')}))
 
 def export(args):
     db=sqlite3.connect(f'file:{args.database.as_posix()}?mode=ro',uri=True)

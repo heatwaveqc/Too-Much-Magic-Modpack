@@ -1,6 +1,6 @@
 # Installed-build survey — November 29, 2026
 
-**PARTIAL: offline resource warehouse complete; current runtime registry and pack-wide native-consumer review pending.** The owner will run the staged capture after dinner. No client was launched and no build was triggered. This snapshot does not claim a comprehensive effective item registry or completion of EQUIP-A01/LUCK-A01.
+**Runtime checkpoint recovered and indexed; native-material and whole-provider Luck research remain PARTIAL.** The final command still errored, but a complete valid 120,067-row checkpoint was saved first. No additional capture is requested. The helper and enable files have been removed; owner `/reload` unloads the in-memory command. No client was launched by this chat and no build was triggered. Unsupported fields remain explicit unknowns; this is not clean command completion or completion of every EQUIP-A01/LUCK-A01 research obligation.
 
 Installed BUILD-MANIFEST: `2fb5d1cf11fb7c6e2ccaec5824c36698888ef956`, packaged baseline `a77d300d96a42ab229f41544c9c120e7cc2e0f38`. Research branch ancestry: current integration `a9ccb9783ba0c2677f9b68cff414aebcff5bccec`. Minecraft 1.21.1, installed NeoForge metadata 21.1.265; local inspection with Java 21 and Python 3.12. The installed build is older than current repository HEAD; source inclusion is never inferred from HEAD.
 
@@ -10,34 +10,34 @@ Installed BUILD-MANIFEST: `2fb5d1cf11fb7c6e2ccaec5824c36698888ef956`, packaged b
 | --- | --- |
 | Top-level installed mod JARs | 258 |
 | Archive containers including nested dependencies and vanilla | 400; exact SHA-256 and resolved native mod versions in [inventory.json](inventory.json) |
-| Preserved resource/config/script sources | 102,029 |
+| Preserved resource/config/script sources | 102,030 |
 | Static definition rows, retaining duplicate layers | 98,206 |
 | Recipes / loot tables | 32,549 / 17,983 bundled definition rows; not effective RecipeManager totals |
 | Enchantments / damage types / structures | 275 / 397 / 374 bundled definition rows |
-| Compact namespace/capability shards | 387 plus [manifest](indexes/manifest.json), approximately 9.6 MB total |
-| Gold/Netherite translation-key candidate IDs | 221; three confirmed native-material candidates, one rejected native attachment, 217 unresolved |
-| Loot tables with nonzero standard Luck formula witnesses | 198 |
+| Compact namespace/capability shards | 572 plus [manifest](indexes/manifest.json), approximately 20.3 MB total |
+| Equipment review rows | 1,996, covering all 1,826 observed damageable default stacks plus other material-name leads; 24 confirmed native-material candidates, one rejected native attachment, remaining entries unknown |
+| Loot-table formula witnesses | 670 runtime-observed tables plus 198 bundled definitions; kept distinct |
 | Broad native Luck-related class candidates | 1,926; symbol hits are not consumers |
-| Current runtime capture | NOT YET COLLECTED |
+| Recovered runtime capture | 120,067 rows; 27,125 items, 2,129 entity types, 230 fluids, 273 enchantments, 398 damage types, 378 structures, 28,437 recipes and 17,564 loot tables |
 
-The raw, queryable SQLite database is retained separately at `C:/ChatGPT/Magic Minecraft Modpack/registry-artifacts/2026-11-29-2fb5d1cf/survey.sqlite` (226,590,720 bytes; exact checksum in inventory.json). Full payload shards, original scan snapshots and native disassemblies are alongside it. The raw database includes upstream resources, translations and local configs and is **not publicly uploaded**. Remote agents can use these compact ID indexes and exact artifact hashes, or reproduce a warehouse when they have the matching binaries. See [pipeline and SQL guide](../README.md). No stale historical capture was relabeled as this build.
+The raw, queryable SQLite database is retained separately at `C:/ChatGPT/Magic Minecraft Modpack/registry-artifacts/2026-11-29-2fb5d1cf/runtime-v1.sqlite` (522,231,808 bytes; exact checksum in inventory.json). The 116,368,941-byte original runtime JSON checkpoint, earlier static payload shards, scan snapshots and native disassemblies are alongside it. Runtime raw SHA-256: `920c2ca3d4c80a0724dc6d18afae677e824c6c20932208ed1af0f9e52f9abaae`. [Capture summary and field failures](runtime-capture-summary.json) preserve the actual coverage limits. The raw database includes upstream resources, translations and local configs and is **not publicly uploaded**. Remote agents can use these compact ID indexes and exact artifact hashes, or reproduce a warehouse when they have the matching binaries. See [pipeline and SQL guide](../README.md). No stale historical capture was relabeled as this build.
 
 ## EQUIP-A01 — issue #896
 
-[equipment.json](equipment.json) retains every candidate with unknown fields explicitly null and a 400-container native-review coverage inventory. Native exact-hash rules are reusable in `scripts/registry-audit-rules.json`; changed artifacts invalidate those findings.
+[equipment.json](equipment.json) retains every review row with unknown fields explicitly null and a 400-container native-review coverage inventory. Native exact-hash rules are reusable in `scripts/registry-audit-rules.json`; changed artifacts invalidate those findings.
 
 | Exact ID | Verified native evidence | Proposed repair classification |
 | --- | --- | --- |
 | `aquaculture:gold_fishing_rod` | `AquaItems.lambda$static$1`: `Tiers.GOLD`, explicit durability 55 | Genuine gold equipment; include candidate |
-| `aquaculture:gold_fillet_knife` | `AquaItems.lambda$static$17` and `ItemFilletKnife`: gold tier, `int(uses * .75)` = 24; native SwordItem | Genuine gold equipment; include candidate |
+| `aquaculture:gold_fillet_knife` | `AquaItems.lambda$static$17` and `ItemFilletKnife`: gold tier; constructor requests 24, but native TieredItem resets to tier uses **32**, confirmed at runtime | Genuine gold equipment; include candidate |
 | `lavafishing:netherite_fishing_rod` | ModItems Netherite factory; ItemFishingRod derives AquaFishingRodItem and uses `int(2031 * .64)` = 1,299 | Genuine Netherite equipment; include candidate |
 | `aquaculture:gold_hook` | Native HookItem only sets stack size 16 and holds a hook modifier; no native durability | Reject as independently repairable equipment, subject to runtime component-override check |
 
-These are **static native defaults**, not observed current stack components or approved tags. Repair/Unbreaking inclusion does not confer Fortune, Looting, diamond-equivalent harvesting or offhand repair; those remain separate eligibility questions. The existing 18 vanilla draft IDs are not proof of complete modded coverage. All other providers/items, translated-name aliases, nonstandard IDs and component/material variants remain unreviewed pending the runtime census and native follow-through. No selectors or gameplay code were changed.
+The three positive modded defaults are now also runtime-observed; the hook remains a static native rejection corroborated by its nondamageable default. They are not approved gameplay tags. Runtime armor-material holder keys additionally establish Aether gold/Netherite gloves and Cataclysm Monstrous Helm as native-material candidates, plus the eight vanilla armor pieces. Ten vanilla tools are supported by exact-version native registration and observed defaults. All 24 positive rows, remaining candidates and runtime per-provider item/damageable counts are in equipment.json. Repair/Unbreaking inclusion does not confer Fortune, Looting, diamond-equivalent harvesting or offhand repair; those remain separate eligibility questions. The existing 18 vanilla draft IDs are not proof of complete modded coverage. The registry ID/durability census is available. Material tiers for tools remain unknown because the first probe called an unavailable getClass method; a future-source fix removes that call, but no new live capture was requested. Native follow-through and component/material variants remain unfinished. No selectors or gameplay code were changed.
 
 ## LUCK-A01 — issue #274
 
-[luck.json](luck.json) records every archive provider, native symbol candidates, exact JSON paths and all 198 nonzero formula witnesses with Luck 0/+5/+20 comparisons. Five providers have bounded reviewed positive findings; 395 remain unknown at whole-provider level. There are no asserted pack-wide negatives based on a failed text search. Installed data/loot-modifier/config/script layers are retained in SQLite, but enabled datapack order, script-generated tables and custom function behavior are not resolved by archive scanning.
+[luck.json](luck.json) records every archive provider, native symbol candidates, exact JSON paths and all 868 static/runtime nonzero formula witnesses with Luck 0/+5/+20 comparisons. Six providers have bounded reviewed positive findings; 394 remain unknown at whole-provider level. There are no asserted pack-wide negatives based on a failed text search. Installed data/loot-modifier/config/script layers and runtime-serialized effective tables are retained in SQLite. 17,561 of 17,564 loot tables serialized successfully; three codec failures remain unknown. Runtime recipes have IDs/types/default results; generic recipe internals and selected resource-pack JSON remain uncollected.
 
 Vanilla 1.21.1 control, checked against the local mapped NeoForge source cache and installed client resource definitions:
 
@@ -66,16 +66,24 @@ Other native getLuck call paths were located in Improvable Skills TreasureSandDr
 | Slice | State / owner / next action |
 | --- | --- |
 | Reusable warehouse, lossless source retention, normalized query tables, indexes, semantic build diffs | Source implemented by this QA chat; unit/syntax/static verification recorded below; reviewed PR targets full integration |
-| EQUIP-A01 | Partial technical evidence; this chat collects current runtime defaults next, then native candidate verification; Gilded owner reviews eventual selector proposals |
-| LUCK-A01 | Partial technical evidence; this chat follows remaining native candidates/effective loot data; no balance change authorized |
+| EQUIP-A01 | Runtime defaults collected; 24 native-material positives, one rejection, remaining native verification unknown; Gilded owner reviews eventual selector proposals |
+| LUCK-A01 | Effective tables recovered; parchment dynamic injection and native Luck formulas verified; remaining custom code research unknown; no balance change authorized |
 | Owner design blockers | None for indexing/audits; no new skill design in scope |
-| B capture | Ready for owner action in existing OP world: `/reload`, then `/tmm_registry_capture`; errors/coverage must be inspected |
+| B capture | Checkpoint recovered despite final failure; **do not rerun**. Helper removed; owner only `/reload` to unload |
 | C gameplay | Not required to assert static formulas; actual loot behavior and equipment effects remain untested and are not PASS |
 
-Validation: five offline regression tests pass (raw bytes/layers/tags; wrong-build and unknown handling; nested archive identity; deterministic shard bounds and semantic added/removed/changed diff), Python compilation, Node syntax and exact installed Rhino 85 parser pass. Real installed scan completed with no metadata/resource parse errors. The first live command loaded and reached enumeration but failed before an export was written; the generic command error hid its cause. The observer now reports exact failures and uses explicit JSON serialization. Successful getter/codec and command acceptance remain pending the retry. No full assembly, smoke, launcher package or new process was requested or executed.
+Validation: six offline regression tests pass (raw bytes/layers/tags; wrong-build and unknown handling; nested archive identity; deterministic shard bounds and semantic added/removed/changed diff), Python compilation, Node syntax and exact installed Rhino 85 parser pass. Real installed scan completed with no metadata/resource parse errors. The first live command loaded and reached enumeration but failed before an export was written; the generic command error hid its cause. The observer now reports exact failures and uses explicit JSON serialization. Successful getter/codec and command acceptance remain pending the retry. No full assembly, smoke, launcher package or new process was requested or executed.
 
-Temporary helper is intentionally retained for the owner's pending capture. After collection: ingest into a fresh same-build warehouse; regenerate indexes and compact reports; hash-guarded cleanup via preparer, then owner `/reload`. Retain the review branch while that capture/review is pending; do not merge/retire it as a completed comprehensive survey yet.
+Temporary helper and enable files were removed after recovering the checkpoint. The original raw capture is preserved separately and indexed in a fresh warehouse; full SQLite integrity check passed. The source now writes bounded 128-row capture shards with a small checkpoint manifest, avoids the optional ResourceManager traversal that followed the last saved checkpoint, and removes the unsupported tier getClass call. These future-source changes pass syntax/fixture checks only and were **not installed or rerun**. The current snapshot stays tied to the original monolithic capture. Retain the PR branch for review and remaining research; no merge or retirement requested.
 
-### Live capture follow-up, November 29 evening
+## Recovered dynamic Luck consumer: Improvable Skills
 
-Two attempts loaded successfully and reached the native `Recipe` serialization class, then returned Minecraft's generic command error with no export, outer-catch error report or final serialization marker. This bounds the suspected failure to that stage; it does not establish a specific mod, exception type or codec defect. The next revision saves the registry and reloadable loot sections before recipe work, exports recipe IDs/types/default results through the previously used getter route, and quarantines generic `Recipe.CODEC`. Selected recipe resource JSON is captured separately; generated recipe internals unsupported by that route remain unknown. A progress file records the last completed stage. Node syntax and installed Rhino 85 parser pass; live retry pending. No gameplay fix or game restart was applied.
+`org.zeith.improvableskills.custom.LootTableLoader.inspectLootTables` handles HammerLib `DataPackRegistryLoadEvent`; `loadTable` adds a `parchment_fragment` pool to eligible `chests/` paths when enabled and not blocked. Exact installed bytecode sets an empty entry weight 10 and a parchment entry weight 1, quality 60, with one roll. This injection explains why bundled-only scanning missed most observed Luck consumers.
+
+In the runtime `aether:chests/dungeon/bronze/bronze_dungeon` table, the pool is unconditional, so parchment weights at context Luck 0/+5/+20 are **1 / 301 / 1,201**; the corresponding one-pool selection probabilities are **9.09% / 96.78% / 99.17%**. These are native observations/formula evaluations, not a balance recommendation or unconditional probability for all chest loot. Context origin, native config and excluded tables still matter. The exact-hash rule, resource/pool witness and comparisons are cached for future builds.
+
+## Capture limits and performance correction
+
+Three runs ended with Minecraft's generic command error. The third saved the complete valid checkpoint at `effective_recipe_ids_saved` before the later failure. No specific Java exception is established by the logs; earlier attribution to generic Recipe.CODEC was only a stage-based suspicion, and the later abort occurred after recipe IDs had been saved. Repeated whole-dataset serialization caused excessive load and was inappropriate for this live command. The replacement source streams shards and does not repeat the optional post-checkpoint resource traversal. No further capture was requested.
+
+Current field coverage: all 27,125 item names/tags observed; 27,040 full default-component maps serialized, 85 unknown; 27,123 attribute-component maps observed, two unknown; 27,122 food getters observed, three unknown. All 27,125 tier probes are unknown because getClass was unavailable. Raw fields, failure reasons and per-registry counts are retained; zero top-level checkpoint errors is not a complete-field PASS.
