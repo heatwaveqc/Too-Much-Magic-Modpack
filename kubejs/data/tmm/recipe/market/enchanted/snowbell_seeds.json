@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "enchanted:snowbell_seeds"
+    }
+  ],
+  "type": "farmingforblockheads:market",
+  "category": "farmingforblockheads:seeds",
+  "preset": "tmm:rare_plant_starters",
+  "result": {
+    "item": "enchanted:snowbell_seeds"
+  }
+}

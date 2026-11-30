@@ -49,8 +49,12 @@ def main():
             assert all(r["type"] != "gateways:summon" for r in gate["rewards"])
         expected = {"irons_spellbooks:necromancer": 1, "irons_spellbooks:pyromancer": 1, "irons_spellbooks:cryomancer": 1, "irons_spellbooks:archevoker": 2, "irons_spellbooks:cultist": 1}.get(t["entity"], 0)
         assert t.get("parchment_completion_count", 0) == expected
-        parchment = [r for r in gate["rewards"] if r["type"] == "gateways:stack"]
-        assert parchment == ([{"type": "gateways:stack", "stack": {"id": "improvableskills:parchment_fragment", "count": expected}}] if expected else [])
+        runestone = int(t["entity"] in {"irons_spellbooks:pyromancer", "irons_spellbooks:cryomancer", "irons_spellbooks:archevoker", "irons_spellbooks:necromancer"})
+        assert t.get("runestone_completion_count", 0) == runestone
+        expected_stacks = ([{"type": "gateways:stack", "stack": {"id": "improvableskills:parchment_fragment", "count": expected}}] if expected else [])
+        if runestone:
+            expected_stacks.append({"type": "gateways:stack", "stack": {"id": "irons_spellbooks:blank_rune", "count": 1}})
+        assert [r for r in gate["rewards"] if r["type"] == "gateways:stack"] == expected_stacks
         assert not gate["failures"] and gate["rules"]["remove_mobs_on_failure"]
         assert all(not w.get("rewards") for w in gate["waves"]), "No bonus mob loot from waves"
         for path in (gp, rp):

@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "payment": {
+    "ingredient": {
+      "item": "tmm:coin"
+    },
+    "count": 8
+  }
+}

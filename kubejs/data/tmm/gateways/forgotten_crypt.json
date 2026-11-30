@@ -1,0 +1,114 @@
+{
+  "type": "gateways:normal",
+  "size": "medium",
+  "color": "#675279",
+  "rules": {
+    "spawn_range": 8,
+    "leash_range": 32,
+    "spacing": 48,
+    "remove_mobs_on_failure": true,
+    "requires_nearby_player": true
+  },
+  "waves": [
+    {
+      "entities": [
+        {
+          "entity": "eidolon_repraised:zombie_brute",
+          "count": 2,
+          "finalize_spawn": true
+        }
+      ],
+      "max_wave_time": 1400,
+      "setup_time": 100
+    },
+    {
+      "entities": [
+        {
+          "entity": "eidolon_repraised:zombie_brute",
+          "count": 3,
+          "finalize_spawn": true
+        },
+        {
+          "entity": "eidolon_repraised:giant_skeleton",
+          "count": 2,
+          "finalize_spawn": true
+        }
+      ],
+      "max_wave_time": 1400,
+      "setup_time": 160
+    },
+    {
+      "entities": [
+        {
+          "entity": "eidolon_repraised:giant_skeleton",
+          "count": 3,
+          "finalize_spawn": true
+        },
+        {
+          "entity": "eidolon_repraised:wraith",
+          "count": 3,
+          "finalize_spawn": true
+        }
+      ],
+      "max_wave_time": 1400,
+      "setup_time": 160
+    },
+    {
+      "entities": [
+        {
+          "entity": "eidolon_repraised:zombie_brute",
+          "count": 4,
+          "finalize_spawn": true
+        },
+        {
+          "entity": "eidolon_repraised:giant_skeleton",
+          "count": 3,
+          "finalize_spawn": true
+        },
+        {
+          "entity": "eidolon_repraised:wraith",
+          "count": 4,
+          "finalize_spawn": true
+        }
+      ],
+      "max_wave_time": 1400,
+      "setup_time": 160
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "eidolon_repraised:wraith_heart",
+        "count": 1
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "eidolon_repraised:imbued_bones",
+        "count": 1
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "eidolon_repraised:zombie_heart",
+        "count": 1
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "eidolon_repraised:tattered_cloth",
+        "count": 2
+      }
+    },
+    {
+      "type": "gateways:experience",
+      "experience": 100,
+      "orb_size": 20
+    }
+  ],
+  "failures": []
+}

@@ -52,6 +52,11 @@ def render(manifest: dict) -> dict[str, str]:
         if parchment:
             assert t["family"] == "irons" and not friendly
             rewards.append({"type": "gateways:stack", "stack": {"id": "improvableskills:parchment_fragment", "count": parchment}})
+        runestone = t.get("runestone_completion_count", 0)
+        assert type(runestone) is int and 0 <= runestone <= 1
+        if runestone:
+            assert t["family"] == "irons" and not friendly
+            rewards.append({"type": "gateways:stack", "stack": {"id": "irons_spellbooks:blank_rune", "count": runestone}})
         definition = {
             "type": "gateways:normal",
             "size": "medium" if elite else "small",

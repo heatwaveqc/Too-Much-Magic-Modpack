@@ -1,0 +1,27 @@
+{
+  "type": "gateways:gate_recipe",
+  "group": "tmm_reagent_acquisition",
+  "pattern": [
+    " C ",
+    "SMS",
+    " E "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:bone_block"
+    },
+    "S": {
+      "item": "minecraft:iron_ingot"
+    },
+    "M": {
+      "item": "minecraft:soul_sand"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "result": {
+    "id": "gateways:gate_pearl"
+  },
+  "gateway": "tmm:forgotten_crypt"
+}

@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:poisonous_potato"
+    }
+  ],
+  "type": "farmingforblockheads:market",
+  "category": "farmingforblockheads:seeds",
+  "preset": "tmm:vanilla_special_starters",
+  "result": {
+    "item": "minecraft:poisonous_potato"
+  }
+}

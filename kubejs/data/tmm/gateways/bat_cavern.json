@@ -1,0 +1,67 @@
+{
+  "type": "gateways:normal",
+  "size": "small",
+  "color": "#64536D",
+  "rules": {
+    "spawn_range": 8,
+    "leash_range": 32,
+    "spacing": 48,
+    "remove_mobs_on_failure": true,
+    "requires_nearby_player": true
+  },
+  "waves": [
+    {
+      "entities": [
+        {
+          "entity": "minecraft:spider",
+          "count": 2,
+          "finalize_spawn": true
+        }
+      ],
+      "max_wave_time": 1400,
+      "setup_time": 100
+    },
+    {
+      "entities": [
+        {
+          "entity": "minecraft:cave_spider",
+          "count": 3,
+          "finalize_spawn": true
+        }
+      ],
+      "max_wave_time": 1400,
+      "setup_time": 160
+    },
+    {
+      "entities": [
+        {
+          "entity": "minecraft:cave_spider",
+          "count": 4,
+          "finalize_spawn": true
+        },
+        {
+          "entity": "minecraft:skeleton",
+          "count": 2,
+          "finalize_spawn": true
+        }
+      ],
+      "max_wave_time": 1400,
+      "setup_time": 160
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "reliquary:bat_wing",
+        "count": 1
+      }
+    },
+    {
+      "type": "gateways:experience",
+      "experience": 40,
+      "orb_size": 20
+    }
+  ],
+  "failures": []
+}
