@@ -29,7 +29,7 @@ function harness(count=300, enabled=true) {
   const server={registryAccess:()=>({registries:()=>list([])}),
     reloadableRegistries:()=>({getKeys:()=>list([])}),getRecipeManager:()=>({getRecipes:()=>list([])})};
   const source={getServer:()=>server,hasPermission:()=>permission,
-    sendSuccess:fn=>messages.push(fn()),sendFailure:text=>messages.push(text)};
+    sendSuccess:text=>{assert.notEqual(typeof text,'function');messages.push(text);},sendFailure:text=>messages.push(text)};
   const types={
     'net.minecraft.commands.Commands':{literal:()=>({requires(fn){this.gate=fn;return this;},executes(fn){this.fn=fn;return this;}})},
     'net.minecraft.core.registries.BuiltInRegistries':R,

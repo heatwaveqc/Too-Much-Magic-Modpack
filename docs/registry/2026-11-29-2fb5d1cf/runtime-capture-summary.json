@@ -1,10 +1,13 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "build_sha": "2fb5d1cf11fb7c6e2ccaec5824c36698888ef956",
   "capture_envelopes": [
     {
       "build_sha": "2fb5d1cf11fb7c6e2ccaec5824c36698888ef956",
-      "captured_utc": "2026-11-30T01:12:50.316402100Z",
+      "captured_utc": "2026-11-30T01:42:35.707962300Z",
+      "collector": "tick-stream-v1",
+      "command_completed": true,
+      "completed_phase": "capture_complete_with_declared_limits",
       "coverage": {
         "aether:advancement_sound_override": {
           "entries": 5.0,
@@ -328,6 +331,10 @@
         },
         "dragonsurvival:upgrade_type": {
           "entries": 5.0,
+          "status": "enumerated"
+        },
+        "effective:recipe": {
+          "entries": 28437.0,
           "status": "enumerated"
         },
         "enchanted:altar/block": {
@@ -788,6 +795,10 @@
         },
         "minecraft:loot_score_provider_type": {
           "entries": 2.0,
+          "status": "enumerated"
+        },
+        "minecraft:loot_table": {
+          "entries": 17564.0,
           "status": "enumerated"
         },
         "minecraft:map_decoration_type": {
@@ -1463,23 +1474,91 @@
           "status": "enumerated"
         }
       },
+      "elapsed_ms": 110087.0,
       "errors": [],
       "limits": [
-        "Default stacks only; component variants are not an enumerated registry.",
-        "Unknown codec/getter failures remain explicit. Not gameplay acceptance."
+        "Default stacks only; arbitrary component variants not enumerated.",
+        "Unknown codecs/getters remain explicit; exact native JSON text retained alongside parsed views.",
+        "Generic Recipe.CODEC and optional ResourceManager traversal omitted; recipe IDs/types/results captured.",
+        "Native attribute hooks may initialize caches on detached default stacks."
       ],
-      "schema": "tmm-registry-capture/1"
+      "oversized_records": [],
+      "performance": {
+        "caveat": "A single native getter/codec or disk write can exceed the cooperative budget.",
+        "rows_per_tick_limit": 64.0,
+        "shard_character_target": 262144.0,
+        "shard_rows": 128.0,
+        "tick_budget_ms": 5.0
+      },
+      "running": false,
+      "schema": "tmm-registry-capture/2",
+      "total_entries": 120067.0,
+      "shard_count": 949
     }
   ],
-  "checkpoint_phase": "effective_recipe_ids_saved",
-  "clean_command_success": false,
-  "raw_capture_sources": [
-    {
-      "path": "runtime-capture.json",
-      "sha256": "920c2ca3d4c80a0724dc6d18afae677e824c6c20932208ed1af0f9e52f9abaae",
-      "bytes": 116368941
-    }
-  ],
+  "checkpoint_phase": null,
+  "clean_command_success": true,
+  "raw_capture_sources_index": {
+    "entries": 950,
+    "shards": [
+      {
+        "path": "research/capture-sources/all/0000.json",
+        "entries": 128,
+        "bytes": 18764,
+        "sha256": "4633735f4f16b691d6da40fafdf7f70250a3085c5dd0493feb2e5b53d85f97be",
+        "oversized_single_record": false
+      },
+      {
+        "path": "research/capture-sources/all/0001.json",
+        "entries": 128,
+        "bytes": 18783,
+        "sha256": "de7035afe39915ff2d59e9a8e4f1a567f814d67bf76ba760e98c56f3206ccec1",
+        "oversized_single_record": false
+      },
+      {
+        "path": "research/capture-sources/all/0002.json",
+        "entries": 128,
+        "bytes": 18789,
+        "sha256": "d04bf69a2e65ad222c1f69732d3ebb5dd63d91d982a3e8bf9c5ac9262681c82c",
+        "oversized_single_record": false
+      },
+      {
+        "path": "research/capture-sources/all/0003.json",
+        "entries": 128,
+        "bytes": 18693,
+        "sha256": "24d24562e68a24fbfba26061b6c218413edddfc7183c7db0b7c6dd723d078831",
+        "oversized_single_record": false
+      },
+      {
+        "path": "research/capture-sources/all/0004.json",
+        "entries": 128,
+        "bytes": 18767,
+        "sha256": "56aa1c20848d9844b8c050032b2e90ae487014fa16c54b5ad28356515531db7d",
+        "oversized_single_record": false
+      },
+      {
+        "path": "research/capture-sources/all/0005.json",
+        "entries": 128,
+        "bytes": 18740,
+        "sha256": "15def4a3a6ce1bfa7c597c1fac0379aa158c6bda6b54ff92890c5790a79098bf",
+        "oversized_single_record": false
+      },
+      {
+        "path": "research/capture-sources/all/0006.json",
+        "entries": 128,
+        "bytes": 18676,
+        "sha256": "81c843ca822b93c803d32ceedf88a770a64de8bace6cfcaee518d98022308b04",
+        "oversized_single_record": false
+      },
+      {
+        "path": "research/capture-sources/all/0007.json",
+        "entries": 54,
+        "bytes": 7882,
+        "sha256": "967d49bedb6fe52e8003ba103d5a80f6ec365b8141f8fd51b03831d1727716f4",
+        "oversized_single_record": false
+      }
+    ]
+  },
   "entries_by_registry": {
     "activity": 26,
     "aether:advancement_sound_override": 5,
@@ -1844,15 +1923,16 @@
       "unknown": 85
     },
     "tier": {
-      "unknown": 27125
+      "unknown": 26288,
+      "observed": 837
     },
     "armor_material": {
       "unknown": 26414,
       "observed": 711
     },
     "attributes": {
-      "observed": 27123,
-      "unknown": 2
+      "observed": 27116,
+      "unknown": 9
     },
     "food_observation": {
       "observed": 27122,
@@ -2211,8 +2291,36 @@
         "reason": "SyntaxError: Unexpected token: I"
       },
       {
-        "id": "minecraft:air",
-        "reason": "JavaException: java.lang.NullPointerException: null"
+        "id": "forbidden_arcanus:draco_arcanus_boots",
+        "reason": "JavaException: java.lang.IllegalStateException: Unregistered holder in ResourceKey[minecraft:root / minecraft:attribute]: net.valhelsia.valhelsia_core.api.common.registry.RegistryEntry@8e47ff4"
+      },
+      {
+        "id": "forbidden_arcanus:draco_arcanus_chestplate",
+        "reason": "JavaException: java.lang.IllegalStateException: Unregistered holder in ResourceKey[minecraft:root / minecraft:attribute]: net.valhelsia.valhelsia_core.api.common.registry.RegistryEntry@8e47ff4"
+      },
+      {
+        "id": "forbidden_arcanus:draco_arcanus_helmet",
+        "reason": "JavaException: java.lang.IllegalStateException: Unregistered holder in ResourceKey[minecraft:root / minecraft:attribute]: net.valhelsia.valhelsia_core.api.common.registry.RegistryEntry@8e47ff4"
+      },
+      {
+        "id": "forbidden_arcanus:draco_arcanus_leggings",
+        "reason": "JavaException: java.lang.IllegalStateException: Unregistered holder in ResourceKey[minecraft:root / minecraft:attribute]: net.valhelsia.valhelsia_core.api.common.registry.RegistryEntry@8e47ff4"
+      },
+      {
+        "id": "forbidden_arcanus:tyr_boots",
+        "reason": "JavaException: java.lang.IllegalStateException: Unregistered holder in ResourceKey[minecraft:root / minecraft:attribute]: net.valhelsia.valhelsia_core.api.common.registry.RegistryEntry@8e47ff4"
+      },
+      {
+        "id": "forbidden_arcanus:tyr_chestplate",
+        "reason": "JavaException: java.lang.IllegalStateException: Unregistered holder in ResourceKey[minecraft:root / minecraft:attribute]: net.valhelsia.valhelsia_core.api.common.registry.RegistryEntry@8e47ff4"
+      },
+      {
+        "id": "forbidden_arcanus:tyr_helmet",
+        "reason": "JavaException: java.lang.IllegalStateException: Unregistered holder in ResourceKey[minecraft:root / minecraft:attribute]: net.valhelsia.valhelsia_core.api.common.registry.RegistryEntry@8e47ff4"
+      },
+      {
+        "id": "forbidden_arcanus:tyr_leggings",
+        "reason": "JavaException: java.lang.IllegalStateException: Unregistered holder in ResourceKey[minecraft:root / minecraft:attribute]: net.valhelsia.valhelsia_core.api.common.registry.RegistryEntry@8e47ff4"
       }
     ],
     "food_observation": [

@@ -114,16 +114,18 @@ def main():
         if damage and damage>0:runtime_damageable[namespace]+=1
         material=value.get('armor_material',{})
         native=material.get('value') if material.get('status')=='observed' else None
+        tier_material=None
         material_evidence='runtime-observed ArmorItem material holder key; not a name/recipe inference'
         tier=value.get('tier',{})
         if tier.get('status')=='observed' and isinstance(tier.get('value'),dict):
             for field,material_id in [('vanilla_gold','minecraft:gold'),('vanilla_netherite','minecraft:netherite')]:
                 identity=tier['value'].get(field,{})
                 if identity.get('status')=='observed' and identity.get('value') is True:
+                    tier_material=material_id
                     if native is not None and native!=material_id:
                         material_evidence='Conflicting armor/tier materials; owner/native review required'
                         native=None;break
-                    native=material_id;material_evidence='runtime-observed native Tier.equals vanilla material identity'
+                    if native is None:material_evidence='runtime-observed native Tier.equals identity; tier reuse alone does not prove physical material'
         if rid not in by_id and not (damage and damage>0) and native not in ('minecraft:gold','minecraft:netherite'):continue
         row=by_id.get(rid)
         if row is None:
@@ -133,6 +135,16 @@ def main():
         row.update({'runtime_observed':True,'durability':damage,'slot':value.get('equipment_slot'),
                     'display_name':value.get('display_name',{}),'tags':value.get('tags',[]),
                     'default_components_status':value.get('default_components',{}).get('status','unknown')})
+        if tier.get('status')=='observed':row['tier_observation']=tier
+        attributes=value.get('attributes',{})
+        if attributes.get('status')=='observed':row['effective_attributes']=attributes['value']
+        if isinstance(damage,(int,float)) and damage<=0:
+            row.update({'classification':'rejected_not_damageable_default','repair_eligible':False,
+                'proposed_repair_inclusion':False,'classification_scope':'Observed default stack only; arbitrary component variants unreviewed'})
+        if tier_material and damage and damage>0 and native is None:
+            row.update({'classification':'native_gold_tier_candidate' if tier_material=='minecraft:gold' else 'native_netherite_tier_candidate',
+                'native_tier_material':tier_material,'material_evidence':material_evidence,
+                'proposed_repair_inclusion':None})
         if damage and damage>0 and native in ('minecraft:gold','minecraft:netherite'):
             row.update({'classification':'native_gold_equipment' if native=='minecraft:gold' else 'native_netherite_equipment',
                 'native_material':native,'proposed_repair_inclusion':True,
@@ -144,7 +156,11 @@ def main():
         row=by_id.get(rule['id'])
         if row is None:
             row={'id':rule['id'],'runtime_observed':False};equipment.append(row)
-        if row.get('material_evidence'):
+        if row.get('native_tier_material') is not None and row.get('native_tier_material')==rule.get('native_material'):
+            row['reviewed_static_evidence']=rule
+            row.update({k:v for k,v in rule.items() if k not in ('id','evidence')})
+            row['material_evidence']+='; supplemented by exact-hash reviewed native material evidence'
+        elif row.get('material_evidence'):
             row['reviewed_static_evidence']=rule
             if row.get('native_material')!=rule.get('native_material'):
                 row['static_runtime_material_conflict']=True
@@ -155,6 +171,17 @@ def main():
             provider['classification']=rule['classification'];provider['reviewed_native_evidence']=rule
             provider['reason']='Exact-hash native evidence cache applied; remaining paths still unknown'
         else:stale.append({'artifact':rule['artifact'],'reason':'Luck evidence hash mismatch'})
+    runtime_tables={}
+    for table in formulas:
+        if table['evidence']=='runtime_observed_serialized_table':
+            runtime_tables.setdefault(table['id'].split(':')[0],set()).add(table['id'])
+    for name,provider in providers.items():
+        namespaces={r[0] for r in db.execute('SELECT mod_id FROM mods WHERE artifact=?',(name,))}
+        if name.startswith('minecraft-'):namespaces.add('minecraft')
+        ids=sorted(set().union(*(runtime_tables.get(ns,set()) for ns in namespaces))) if namespaces else []
+        provider['runtime_table_evidence']={'formula_table_count':len(ids),'ids':ids,
+            'meaning':'Nonzero native weight/bonus formula observed when supplied context Luck; separate from custom-code classification',
+            'ownership':'Namespace mapping; a different provider such as Improvable Skills may inject the entry'}
     equipment.sort(key=lambda r:r['id'])
     counts=Counter(r['id'].split(':')[0] for r in equipment)
     equip={'case':'EQUIP-A01','status':'PARTIAL: no same-build runtime capture; translation candidates require native verification',
@@ -171,6 +198,7 @@ def main():
           'No formula witness is not proof of no Luck consumer. Reflection/mappings/inherited code need review.',
           'Formula weights are conditional pool weights, not unconditional drop probabilities.',
           'Raw layers are preserved; enabled pack order, generated tables and KubeJS overrides need live capture.']}
+    if runtime_tables:loot['status']='PARTIAL custom-code review; effective runtime formula tables observed and mapped by provider namespace'
     for name,obj in [('equipment-candidates.json',equip),('luck-witnesses.json',loot)]:
         (a.output/name).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     db.close()

@@ -57,6 +57,28 @@ class RegistryIndexTest(unittest.TestCase):
         self.assertEqual(w.db.execute('SELECT registry_id FROM entries').fetchone()[0],'_magic_scroll:')
         manifest['shards'][0]['file']='../escape.json';path.write_text(json.dumps(manifest))
         with self.assertRaisesRegex(ValueError,'escapes'):w.capture(path,'a'*40)
+    def test_runtime_diff_ignores_shard_locations_and_native_json_key_order(self):
+        for name,source,text in [('old.sqlite','one.json','{"a":1,"b":9223372036854775807}'),
+                                 ('new.sqlite','shards/two.json','{ "b":9223372036854775807, "a":1 }')]:
+            w=self.warehouse(name);sid=w.source('capture',source,b'{}','runtime')
+            w.entry('item','test:a',sid,'runtime',{'native_value':{'status':'observed','value':{'a':1},'raw_json':text}})
+            w.db.commit();w.db.close()
+        idx.compare(argparse.Namespace(before=self.root/'old.sqlite',after=self.root/'new.sqlite',output=self.root/'comparison.json'))
+        d=json.loads((self.root/'comparison.json').read_text())
+        self.assertEqual([d[k] for k in ('added','removed','changed')],[[],[],[]])
+        a={'status':'observed','value':{},'raw_json':'{"n":9223372036854775807}'}
+        b={'status':'observed','value':{},'raw_json':'{"n":9223372036854775806}'}
+        self.assertNotEqual(idx.semantic_hash(a,'runtime'),idx.semantic_hash(b,'runtime'))
+    def test_research_shards_are_bounded_lossless_and_confined(self):
+        rows=[{'id':'test:'+str(i),'value':'text'*20} for i in range(20)]
+        parts=idx.write_json_shards(self.root,'research/test',rows,max_rows=3,max_bytes=400)
+        recovered=[]
+        for part in parts:
+            raw=(self.root/part['path']).read_bytes()
+            self.assertLessEqual(len(raw),400);self.assertLessEqual(part['entries'],3)
+            self.assertEqual(idx.digest(raw),part['sha256']);recovered.extend(json.loads(raw))
+        self.assertEqual(recovered,rows)
+        with self.assertRaisesRegex(ValueError,'escapes'):idx.write_json_shards(self.root,'../escape',[{'id':'test:a'}])
     def test_deterministic_shards_and_semantic_diff(self):
         for file,values in [('a.sqlite',{'same':1,'changed':2,'removed':3}),('b.sqlite',{'same':1,'changed':8,'added':4})]:
             w=self.warehouse(file)

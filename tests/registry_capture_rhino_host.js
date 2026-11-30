@@ -20,7 +20,7 @@ var Java = (function () {
   let server={registryAccess:()=>({registries:()=>list([])}),
     reloadableRegistries:()=>({getKeys:()=>list([])}),getRecipeManager:()=>({getRecipes:()=>list([])})};
   registryFixture.source={getServer:()=>server,hasPermission:()=>true,
-    sendSuccess:fn=>registryFixture.messages.push(fn()),sendFailure:text=>registryFixture.messages.push(String(text))};
+    sendSuccess:text=>{if(typeof text==='function')throw Error('Component bridge received function');registryFixture.messages.push(text);},sendFailure:text=>registryFixture.messages.push(String(text))};
   let types={
     'net.minecraft.commands.Commands':{literal:()=>({requires(fn){return this;},executes(fn){this.fn=fn;return this;}})},
     'net.minecraft.core.registries.BuiltInRegistries':{REGISTRY:{entrySet:()=>list([entry('minecraft:item',registry)])}},

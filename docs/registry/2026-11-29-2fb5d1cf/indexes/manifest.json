@@ -46,9 +46,9 @@
     },
     {
       "path": "capability/equipment/0000.json",
-      "entries": 793,
-      "sha256": "6dd7b9456c2f4397846822654ad02dd18c9fba0bc5fba1978f537370edfc2ddf",
-      "bytes": 39950
+      "entries": 827,
+      "sha256": "3d9bbc3bf0a18dcb8b5ee791c3aea86ef0b5d5da619a5c5bc787f87b128ccf6c",
+      "bytes": 41496
     },
     {
       "path": "capability/fluid/0000.json",
@@ -289,6 +289,30 @@
       "entries": 387,
       "sha256": "729e75764efca66c06a2db9b285674d18c03783fea353b836234a0dc33f60492",
       "bytes": 20728
+    },
+    {
+      "path": "capability/native_gold_armor_material/0000.json",
+      "entries": 6,
+      "sha256": "ccfe87ff4e164e09d1b7dbca4e05ddcef8614a6add97fbc67d149c3d2806097f",
+      "bytes": 327
+    },
+    {
+      "path": "capability/native_gold_tier/0000.json",
+      "entries": 19,
+      "sha256": "2484ecdd2aeb1cd84aadcdd51fde7cd5ed88286eaebfc8979ca06235ce591701",
+      "bytes": 944
+    },
+    {
+      "path": "capability/native_netherite_armor_material/0000.json",
+      "entries": 6,
+      "sha256": "8fca266be2d94d7d9f167530dd7fa8eff1add34b589f784659536b7b43a6bdd5",
+      "bytes": 338
+    },
+    {
+      "path": "capability/native_netherite_tier/0000.json",
+      "entries": 21,
+      "sha256": "144b8f1323c07e436b14cb969be7d0888164a9704476ddfe02b2bb9999bab21e",
+      "bytes": 1127
     },
     {
       "path": "capability/recipe/0000.json",

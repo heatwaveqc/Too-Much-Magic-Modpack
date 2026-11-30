@@ -22,6 +22,38 @@ def canonical(value):
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
+def semantic_value(value):
+    """Normalize observed native JSON text for comparison; raw source bytes stay exact."""
+    if isinstance(value,list):return [semantic_value(v) for v in value]
+    if not isinstance(value,dict):return value
+    result={k:semantic_value(v) for k,v in value.items()}
+    if value.get('status')=='observed' and 'value' in value and isinstance(value.get('raw_json'),str):
+        try:result['raw_json']=json.loads(value['raw_json'])
+        except ValueError:pass
+    return result
+
+def semantic_hash(value,evidence):
+    normalized=semantic_value(value) if evidence=='runtime' else value
+    return digest(canonical(normalized).encode())
+
+def write_json_shards(output,group,rows,max_rows=128,max_bytes=262144):
+    """Deterministic research/index shards; oversized individual records are explicit."""
+    output=output.resolve();parts=[];pending=[];size=2
+    def flush():
+        nonlocal pending,size
+        if not pending:return
+        relative=group+'/'+str(len(parts)).zfill(4)+'.json'
+        path=(output/relative).resolve()
+        if not path.is_relative_to(output):raise ValueError('Shard output escapes directory')
+        raw=(canonical(pending)+'\n').encode('utf-8');path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
+        parts.append({'path':relative,'entries':len(pending),'bytes':len(raw),'sha256':digest(raw),'oversized_single_record':len(raw)>max_bytes})
+        pending=[];size=2
+    for row in rows:
+        length=len(canonical(row).encode('utf-8'))+1
+        if pending and (len(pending)>=max_rows or size+length>max_bytes):flush()
+        pending.append(row);size+=length
+    flush();return parts
+
 DDL = '''
 PRAGMA foreign_keys=ON;
 CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -54,6 +86,19 @@ KINDS = {'recipe':'recipe','recipes':'recipe','loot_table':'loot_table','loot_ta
 SIGNALS = (b'getLuck', b'withLuck', b'generic.luck', b'bonus_rolls', b'getQuality',
            b'LUCK', b'luck', b'luck_of_the_sea')
 
+def native_material_capabilities(value,evidence):
+    if evidence!='runtime' or not isinstance(value,dict):return []
+    caps=[];tier=value.get('tier',{})
+    if tier.get('status')=='observed' and isinstance(tier.get('value'),dict):
+        for field,cap in [('vanilla_gold','native_gold_tier'),('vanilla_netherite','native_netherite_tier')]:
+            fact=tier['value'].get(field,{})
+            if fact.get('status')=='observed' and fact.get('value') is True:caps.append(cap)
+    material=value.get('armor_material',{})
+    if material.get('status')=='observed':
+        if material.get('value')=='minecraft:gold':caps.append('native_gold_armor_material')
+        if material.get('value')=='minecraft:netherite':caps.append('native_netherite_armor_material')
+    return caps
+
 class Warehouse:
     def __init__(self, path):
         if path.exists():
@@ -76,7 +121,7 @@ class Warehouse:
             raise ValueError('Invalid registry ID: '+rid)
         payload = canonical(value)
         eid = self.db.execute('INSERT INTO entries(registry,registry_id,namespace,source,evidence,payload_json,semantic_sha256) VALUES(?,?,?,?,?,?,?)',
-                    (registry,rid,rid.split(':')[0],source,evidence,payload,digest(payload.encode()))).lastrowid
+                    (registry,rid,rid.split(':')[0],source,evidence,payload,semantic_hash(value,evidence))).lastrowid
         if isinstance(value,dict):
             for k,v in value.items():
                 self.db.execute('INSERT INTO facts VALUES(?,?,?)',(eid,k,canonical(v)))
@@ -90,6 +135,7 @@ class Warehouse:
             if registry in ('enchantment','entity_type','fluid','damage_type','structure','recipe','loot_table'):
                 caps.append(registry)
             if registry=='item' and re.search(r'gold|netherite', rid): caps.append('material_review_candidate')
+            if registry=='item':caps.extend(native_material_capabilities(value,evidence))
             for cap in caps:
                 self.db.execute('INSERT INTO capabilities VALUES(?,?,?)',(eid,cap,evidence if cap!='material_review_candidate' else 'lexical_lead_only'))
             if registry.endswith('_tag'):
@@ -197,7 +243,7 @@ def build(args):
     w=Warehouse(args.database)
     w.source('build','BUILD-MANIFEST.json',manifest,'static')
     for k,v in {'schema_version':SCHEMA,'build_sha':sha,'captured_utc':datetime.now(timezone.utc).isoformat(),
-                'python_version':sys.version.split()[0],
+                'python_version':sys.version.split()[0],'semantic_hash_method':'canonical-native-json-v2',
                 'capture_mode':'offline installed resources; runtime only if explicit matched capture supplied',
                 'field_policy':'Absent facts are unknown; static data never establishes effective registry membership'}.items():
         w.db.execute('INSERT INTO metadata VALUES(?,?)',(k,canonical(v)))
@@ -271,16 +317,20 @@ def compare(args):
         db=sqlite3.connect(f'file:{path.as_posix()}?mode=ro',uri=True)
         metadata=dict(db.execute('SELECT * FROM metadata'))
         rows={}
-        for reg,rid,ev,sha,artifact,source in db.execute('SELECT e.registry,e.registry_id,e.evidence,e.semantic_sha256,s.artifact,s.path FROM entries e JOIN sources s ON e.source=s.id'):
+        for reg,rid,ev,payload,artifact,source in db.execute('SELECT e.registry,e.registry_id,e.evidence,e.payload_json,s.artifact,s.path FROM entries e JOIN sources s ON e.source=s.id'):
             # Jar versions change filenames: compare definitions by provider path, preserving variants.
-            key=(ev,reg,rid,source)
-            rows.setdefault(key,[]).append(sha)
+            key=(ev,reg,rid) if ev=='runtime' else (ev,reg,rid,source)
+            rows.setdefault(key,[]).append(semantic_hash(json.loads(payload),ev))
         db.close()
         return metadata,{canonical(k):sorted(v) for k,v in rows.items()}
     am,a=read(args.before);bm,b=read(args.after)
     out={'schema_version':SCHEMA,'before':am,'after':bm,'added':sorted(b.keys()-a.keys()),
          'removed':sorted(a.keys()-b.keys()),'changed':sorted(k for k in a.keys()&b.keys() if a[k]!=b[k]),
          'limits':'Static definition changes are not effective registry changes. Runtime diffs need comparable complete captures.'}
+    before_build=json.loads(am['build_sha']) if 'build_sha' in am else None
+    after_build=json.loads(bm['build_sha']) if 'build_sha' in bm else None
+    out['comparison_type']='same_build_recapture' if before_build and before_build==after_build else 'successive_builds' if before_build and after_build else 'unverified_provenance'
+    out['comparison_hash_method']='canonical-native-json-v2; runtime shard paths ignored'
     args.output.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
 
 def catalog(args):
@@ -303,6 +353,21 @@ def catalog(args):
     (args.output/'manifest.json').write_bytes((json.dumps(manifest,indent=2)+'\n').encode())
     db.close();print(canonical({'catalog_shards':len(manifest['shards'])}))
 
+def refresh_derived(args):
+    """Update derived fingerprints/capability links, preserving all captured bytes/payloads."""
+    db=sqlite3.connect(args.database);count=0
+    for eid,registry,evidence,payload in db.execute('SELECT id,registry,evidence,payload_json FROM entries ORDER BY id'):
+        value=json.loads(payload)
+        db.execute('UPDATE entries SET semantic_sha256=? WHERE id=?',(semantic_hash(value,evidence),eid))
+        if registry=='item':
+            for cap in native_material_capabilities(value,evidence):
+                db.execute('INSERT OR IGNORE INTO capabilities VALUES(?,?,?)',(eid,cap,'runtime'))
+        count+=1
+    db.execute('INSERT OR REPLACE INTO metadata VALUES(?,?)',('semantic_hash_method',canonical('canonical-native-json-v2')))
+    db.commit()
+    if db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('Integrity check failed')
+    db.close();print(canonical({'refreshed_derived_entries':count,'raw_sources_unchanged':True}))
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
     b=sub.add_parser('build');b.add_argument('--minecraft',type=Path,required=True);b.add_argument('--database',type=Path,required=True)
@@ -313,5 +378,6 @@ def main():
     d=sub.add_parser('diff');d.add_argument('--before',type=Path,required=True);d.add_argument('--after',type=Path,required=True);d.add_argument('--output',type=Path,required=True);d.set_defaults(func=compare)
     i=sub.add_parser('import-legacy');i.add_argument('--capture',type=Path,required=True);i.add_argument('--metadata',type=Path,required=True);i.add_argument('--database',type=Path,required=True);i.set_defaults(func=import_legacy)
     c=sub.add_parser('catalog');c.add_argument('--database',type=Path,required=True);c.add_argument('--output',type=Path,required=True);c.add_argument('--max-rows',type=int,default=1024);c.set_defaults(func=catalog)
+    r=sub.add_parser('refresh-derived');r.add_argument('--database',type=Path,required=True);r.set_defaults(func=refresh_derived)
     args=p.parse_args();args.func(args)
 if __name__=='__main__':main()

@@ -12,7 +12,8 @@ var TMMRegistryCapture = (function () {
     catch(e) { return {status:'unknown',reason:String(e)}; }
   }
   function message(source,text) {
-    try { source.sendSuccess(() => cls('net.minecraft.network.chat.Component').literal(text),false); }
+    // KubeJS exposes its Component overload; a function gets rendered as ArrowFunction.
+    try { source.sendSuccess(cls('net.minecraft.network.chat.Component').literal(text),false); }
     catch(e) { console.info(text+' (chat notification unavailable: '+String(e)+')'); }
   }
   function encoded(job,getter) {
@@ -124,7 +125,7 @@ var TMMRegistryCapture = (function () {
             'Generic Recipe.CODEC and optional ResourceManager traversal omitted; recipe IDs/types/results captured.',
             'Native attribute hooks may initialize caches on detached default stacks.']}};
       job.codecs={enchantment:() => cls('net.minecraft.world.item.enchantment.Enchantment').DIRECT_CODEC,
-        damage_type:() => cls('net.minecraft.world.damagesource.DamageType').CODEC,
+        damage_type:() => cls('net.minecraft.world.damagesource.DamageType').DIRECT_CODEC,
         'worldgen/structure':() => cls('net.minecraft.world.level.levelgen.structure.Structure').DIRECT_CODEC};
       let seen={};
       let queue = (name,registry) => {

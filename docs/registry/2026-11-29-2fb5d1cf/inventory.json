@@ -3,7 +3,7 @@
   "metadata": {
     "schema_version": 1,
     "build_sha": "2fb5d1cf11fb7c6e2ccaec5824c36698888ef956",
-    "captured_utc": "2026-11-30T01:15:58.074184+00:00",
+    "captured_utc": "2026-11-30T01:45:37.319674+00:00",
     "python_version": "3.12.10",
     "capture_mode": "offline installed resources; runtime only if explicit matched capture supplied",
     "field_policy": "Absent facts are unknown; static data never establishes effective registry membership",
@@ -21,9 +21,12 @@
         "version": "21.1.265"
       }
     ],
-    "runtime_capture/920c2ca3d4c80a0724dc6d18afae677e824c6c20932208ed1af0f9e52f9abaae": {
+    "runtime_capture/0d296fcbe4a6cdf3420b3cb5c96c9fe6a59d2ef2a4e25224769ed335f1ef68f4": {
       "build_sha": "2fb5d1cf11fb7c6e2ccaec5824c36698888ef956",
-      "captured_utc": "2026-11-30T01:12:50.316402100Z",
+      "captured_utc": "2026-11-30T01:42:35.707962300Z",
+      "collector": "tick-stream-v1",
+      "command_completed": true,
+      "completed_phase": "capture_complete_with_declared_limits",
       "coverage": {
         "aether:advancement_sound_override": {
           "entries": 5.0,
@@ -347,6 +350,10 @@
         },
         "dragonsurvival:upgrade_type": {
           "entries": 5.0,
+          "status": "enumerated"
+        },
+        "effective:recipe": {
+          "entries": 28437.0,
           "status": "enumerated"
         },
         "enchanted:altar/block": {
@@ -807,6 +814,10 @@
         },
         "minecraft:loot_score_provider_type": {
           "entries": 2.0,
+          "status": "enumerated"
+        },
+        "minecraft:loot_table": {
+          "entries": 17564.0,
           "status": "enumerated"
         },
         "minecraft:map_decoration_type": {
@@ -1482,13 +1493,28 @@
           "status": "enumerated"
         }
       },
+      "elapsed_ms": 110087.0,
       "errors": [],
       "limits": [
-        "Default stacks only; component variants are not an enumerated registry.",
-        "Unknown codec/getter failures remain explicit. Not gameplay acceptance."
+        "Default stacks only; arbitrary component variants not enumerated.",
+        "Unknown codecs/getters remain explicit; exact native JSON text retained alongside parsed views.",
+        "Generic Recipe.CODEC and optional ResourceManager traversal omitted; recipe IDs/types/results captured.",
+        "Native attribute hooks may initialize caches on detached default stacks."
       ],
-      "schema": "tmm-registry-capture/1"
-    }
+      "oversized_records": [],
+      "performance": {
+        "caveat": "A single native getter/codec or disk write can exceed the cooperative budget.",
+        "rows_per_tick_limit": 64.0,
+        "shard_character_target": 262144.0,
+        "shard_rows": 128.0,
+        "tick_budget_ms": 5.0
+      },
+      "running": false,
+      "schema": "tmm-registry-capture/2",
+      "total_entries": 120067.0,
+      "shard_count": 949
+    },
+    "semantic_hash_method": "canonical-native-json-v2"
   },
   "artifacts": [
     {
@@ -5647,7 +5673,7 @@
       "mods": []
     }
   ],
-  "sources": 102030,
+  "sources": 102979,
   "entries_by_registry_evidence": [
     {
       "registry": "activity",
@@ -8261,9 +8287,9 @@
     }
   ],
   "raw_database": {
-    "filename": "runtime-v1.sqlite",
-    "sha256": "45c0aa96ac062727545042b8868451cd8c4dcec1f5d075821049414fd859e75a",
-    "bytes": 522231808,
+    "filename": "registry.sqlite",
+    "sha256": "e4567509b4485080d858a6a602334303ec973526b653dab830d6540fe4087798",
+    "bytes": 573648896,
     "storage": "Owner-local external evidence directory; raw configs/translations/upstream resources not published in Git",
     "complete_effective_registry": false
   },
