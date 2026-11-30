@@ -3638,8 +3638,3 @@ file = "mods/yungs-extras.pw.toml"
 hash = "96968019a1f0613cf803481ec97cbe457e6a02e95eea10aff5fb4332deb9fb5d"
 metafile = true
 
-[[files]]
-file = "resourcepacks/cathobb-unified-64.pw.toml"
-hash = "4e414e3b03da6cbd0c30f9562686e461b03790765ef1b733137190e381734f01"
-metafile = true
-
