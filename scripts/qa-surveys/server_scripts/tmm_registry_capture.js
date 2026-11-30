@@ -127,11 +127,11 @@ var TMMRegistryCapture = (function () {
         damage_type:() => cls('net.minecraft.world.damagesource.DamageType').CODEC,
         'worldgen/structure':() => cls('net.minecraft.world.level.levelgen.structure.Structure').DIRECT_CODEC};
       let seen={};
-      function queue(name,registry) {
+      let queue = (name,registry) => {
         if (seen[name]) return;seen[name]=true;
         let kind=name.replace(/^minecraft:/,'');if(kind==='worldgen/structure')kind='structure';
         job.tasks.push({name:name,kind:kind,registry:registry,open:() => registry.entrySet().iterator(),count:0});
-      }
+      };
       R.REGISTRY.entrySet().forEach(e => queue(String(e.getKey().location()),e.getValue()));
       server.registryAccess().registries().forEach(e => queue(String(e.key().location()),e.value()));
       if (!seen['minecraft:loot_table']) job.tasks.push({name:'minecraft:loot_table',kind:'loot_table',count:0,

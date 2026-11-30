@@ -89,4 +89,12 @@ node --check scripts/qa-surveys/server_scripts/tmm_registry_capture.js
 node --test tests/test_registry_capture.cjs
 ```
 
+Execute the collector fixture in the **actual pinned Rhino engine**, not only Node or a syntax parser:
+
+```text
+java -cp <rhino-2101.2.7-build.85.jar> tests/RegistryCaptureRhino.java tests/registry_capture_rhino_host.js scripts/qa-surveys/server_scripts/tmm_registry_capture.js tests/registry_capture_rhino_assert.js
+```
+
+This regression reproduces Rhino's undefined function declaration inside a `try` block and verifies the production collector's explicit function-value fix through startup and tick-batch completion. Minecraft APIs are mocked: this establishes engine execution/scoping, not native game interoperability.
+
 Tests cover lossless bytes, source-layer preservation, nested archive provenance, tag relationships, wrong-build rejection, unknown retention, deterministic bounded shards and semantic build differences. QA A evidence does not claim gameplay acceptance. See [QA hub](../qa/README.md).
