@@ -9036,7 +9036,7 @@
       "title": "Adamantine Palm",
       "lane": "Martial Arts",
       "phase": "unlimited",
-      "description": "Provisional conventional slope through 60 ranks: +6.603058375 native attack damage per rank, approximately 416.1835025 combined with mastered Iron Palm before other effects. Pinned Mahou default consolidation tiers reach 5,000,000; loaded cap and Morgan parity require separate endpoint review before live activation.",
+      "description": "Add 6.603058375 native unarmed attack damage per rank while unarmored, approximately 416.1835025 nominal combined full-charge noncritical damage with mastered Iron Palm before other effects. Morgan is not a required parity benchmark.",
       "max_rank": 60,
       "base_cost": 1,
       "step_cost": 0,
@@ -51678,7 +51678,7 @@
       "title": "Spiritual Aegis",
       "lane": "Magical Cultivation",
       "phase": "unlimited",
-      "description": "Toggle an intrinsic spiritual shield with capacity equal to 12.5% of the selected personal mana pool's MXP-normalized maximum per rank. Restore up to 5% of shield capacity per second after five seconds without damage, consuming real personal mana and earning ordinary MXP from confirmed expenditure. No item or world mana, no fallback pool, and no free charge. Owning this skill excludes all three Draconic Evolution chestpieces in armor and Curios.",
+      "description": "Toggle an intrinsic spiritual shield with capacity equal to 12.5% of the selected personal mana pool's MXP-normalized maximum per rank. Restore up to 5% of shield capacity per second after five seconds without damage, consuming real personal mana and earning ordinary MXP from confirmed expenditure. No item or world mana, no fallback pool, and no free charge. Unlimited graduation excludes all three Draconic Evolution chestpieces in armor and Curios; conflicting equipment suspends this shield until removed.",
       "max_rank": 8,
       "base_cost": 1,
       "step_cost": 0,
@@ -53935,7 +53935,7 @@
       "title": "Grand Master of Flowers",
       "lane": "Spiritual Journey",
       "phase": "unlimited",
-      "description": "Proposed final transcendence after all 1,000 compatible prior paid ranks and genuine Chaos Guardian victory: permanent creative-style flight and a last-resort lethal rescue restoring 25% maximum health once per 60 seconds. Native void, admin kill and mandatory bypass rules remain. Final capstone balance/placement awaits owner review.",
+      "description": "Final transcendence after all 1,000 compatible prior paid ranks and genuine Chaos Guardian victory: permanent creative-style flight and a last-resort lethal rescue restoring 25% maximum health once per 60 seconds. Native void, admin kill and mandatory bypass rules remain.",
       "max_rank": 1,
       "base_cost": 1,
       "step_cost": 0,
@@ -53982,6 +53982,41 @@
           "per_rank": 0.25,
           "params": {
             "cooldown_ticks": 1200
+          }
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/renunciation_of_draconic_armor",
+      "title": "Renunciation of Draconic Armor",
+      "lane": "Spiritual Journey",
+      "phase": "unlimited",
+      "description": "On graduation to Unlimited, you may no longer equip Wyvern, Draconic or Chaotic chestpieces, including Curios. Ownership, crafting and trading remain permitted.",
+      "max_rank": 1,
+      "base_cost": 0,
+      "auto_achievements": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "effects": [
+        {
+          "type": "equipment_exclusion",
+          "target": "draconicevolution:wyvern_chestpiece",
+          "params": {
+            "passive": true
+          }
+        },
+        {
+          "type": "equipment_exclusion",
+          "target": "draconicevolution:draconic_chestpiece",
+          "params": {
+            "passive": true
+          }
+        },
+        {
+          "type": "equipment_exclusion",
+          "target": "draconicevolution:chaotic_chestpiece",
+          "params": {
+            "passive": true
           }
         }
       ]
