@@ -193,6 +193,37 @@ constituent PR disposition and preserve original QA obligations and donor
 reachability in #431. No automatic close, promotion or ref retirement.
 The helper prepares the batch, it does not certify or integrate it.
 
+### Remote candidate publication
+
+Only the owner/designated integrator acting with owner authorization submits an
+exact command to dashboard issue #975:
+
+    /integration-publish dev/progression BASE_SHA 972:HEAD_SHA
+
+Include one to five distinct reviewed member PR/head pairs in dependency order.
+The trusted main workflow accepts only an owner-authored command on that fixed
+issue. It rechecks each live non-draft same-repo ready-labelled handoff and its
+merged dependencies, uses native Git against full repository history without
+checking out or executing feature code, and checks target/member leases before
+and after a create-only push. It refuses changes to workflow files (separate
+reviewed route required). The deterministic candidate branch name includes a
+digest of the target/base/member list. It never updates existing remote refs,
+deletes refs, merges, creates PRs, changes labels, or runs a build. The
+publication receipt records candidate/tree/parents and freshness. If a
+candidate becomes stale, do not open or merge it.
+
+The designated integrator reviews the actual published diff and creates the
+normal candidate PR through the connector or GitHub UI; GitHub-token pushes
+are not assumed to trigger ordinary PR checks. Verify all current candidate
+checks, live member/base leases, and actual merged ancestry. No automatic
+merge or new release authority. Repeated identical requests are create-only
+and fail safely; inspect the existing candidate instead.
+
+Queue event bursts are coalesced at the inventory job, and supplemental
+selection requires a real upstream inventory artifact. Periodic reconciliation
+remains the fallback. Do not treat a skipped workflow as a successful
+inventory or candidate receipt.
+
 ## Pilot operation
 
 Adopt new handoffs incrementally on new/actively reviewed PRs; keep the
