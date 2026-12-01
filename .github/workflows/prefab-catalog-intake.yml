@@ -1,0 +1,66 @@
+name: Exact Prefab catalog intake
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/prefab-catalog-intake.yml'
+      - 'scripts/intake_prefab_catalog_804.py'
+  issue_comment:
+    types: [created]
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+jobs:
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/intake_prefab_catalog_804.py --preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prefab-intake-preview
+          path: ${{ runner.temp }}/prefab-intake.json
+  publish:
+    if: ${{ github.event_name == 'issue_comment' && github.ref == 'refs/heads/main' && github.event.issue.number == 975 && !github.event.issue.pull_request && github.event.comment.user.login == 'heatwaveqc' && github.event.comment.author_association == 'OWNER' && startsWith(github.event.comment.body, '/prefab-intake ') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: prefab-catalog-intake-804
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/intake_prefab_catalog_804.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prefab-intake-receipt
+          path: ${{ runner.temp }}/prefab-intake.json
+      - name: Record actual ref receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"prefab-intake.json").read_text())
+          assert d["published"]
+          subprocess.run(["gh","issue","comment","975","--repo","heatwaveqc/Too-Much-Magic-Modpack","--body","Exact #804 asset intake (not integrated): "+json.dumps(d)],check=True)
+          PY
