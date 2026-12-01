@@ -6,8 +6,7 @@
   "mixins": [
     "MobGoalsAccessor",
     "WanderingTraderSpawnerMixin",
-    "VillagerReputationMixin",
-    "VillagerGolemSpawnMixin"
+    "VillagerReputationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

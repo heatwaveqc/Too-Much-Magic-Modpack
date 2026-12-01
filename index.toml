@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "TrashSlotSaveState.default.json"
+hash = "31b265abd7050635d86e54d59c87bb07d78fd08f5f25aeb3bd49c10d554aae4b"
+
+[[files]]
 file = "config/ProjectE/custom_emc.json"
 hash = "38b5bad25fbf30b225f25453cae0a101ef2fe1973da35c837cab63469b61f59d"
 
