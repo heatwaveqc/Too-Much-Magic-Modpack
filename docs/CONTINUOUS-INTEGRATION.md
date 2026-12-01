@@ -72,6 +72,29 @@ unattended merge is enabled; native GitHub merge queue eligibility and
 enforceable rulesets have not been verified. No assembly, game boot, launcher
 package or publication is performed by these workflows.
 
+## Connector-readable status bridge
+
+[Integration queue status #975](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/975)
+is the automatically maintained, bounded administrative snapshot. Read it first
+when integrating from a connector that cannot list scheduled Actions runs.
+The reporter inspects the exact queue and candidate workflow histories on
+main, latest and latest completed queue runs, the latest successful inventory
+artifact (explicitly stale if superseded), current branch tips, and recent
+candidate receipts. Receipt summaries corroborate the run/attempt, commit
+tree/parents, actual required job-step outcomes and live target/head. Missing,
+invalid, canceled or stale evidence is not current PASS.
+
+It updates after workflow completion, on installation/update and on a separate
+twice-hourly schedule (minutes 5 and 35), plus manual dispatch from main.
+The independent schedule covers missed or suppressed completion events.
+The write-capable job checks out trusted workflow code only, reads artifacts
+as bounded JSON without extraction or execution, and replaces only the
+marker-guarded fixed issue body. The PR preview has read-only permissions.
+No code, ref, label, build, merge or release mutations. A dashboard timestamp
+older than the expected schedule is an observability warning; inspect the
+reporter's own Actions runs. Never interpret dashboard text as merge authority.
+Canonical work and acceptance evidence remain in #431 and linked issues.
+
 ## Packwiz lock reconciliation
 
 Work on the isolated feature branch, not a shared integration ref. Use a
