@@ -19,6 +19,7 @@ Read only applicable routes, in addition to the shared core, profile and applica
 | Progression engine or Path design, implementation, review | [Progression role](docs/roles/progression-designer.md), [domain standards](docs/PROGRESSION-STANDARDS.md) |
 | Atlas / mod comprehension | [Atlas researcher](docs/roles/atlas-researcher.md) |
 | Quest design and implementation | [Quest author](docs/roles/quest-author.md) |
+| Art design and production | [Art producer](docs/roles/art-producer.md) |
 | QA / playtest coordination / regression review | [QA manager](docs/roles/qa-manager.md), [QA policy](docs/QA-POLICY.md) |
 | Sprint, handoff and work management | [Work manager](docs/roles/work-manager.md), [local work-management](docs/WORK-MANAGEMENT.md) |
 | Gravekeeper / branch maintenance | [Lifecycle maintainer](docs/roles/lifecycle-maintainer.md), [branch lifecycle](docs/BRANCH-LIFECYCLE.md) |
