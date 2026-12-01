@@ -9,7 +9,8 @@ class EvidenceTests(unittest.TestCase):
     def setUp(self):
         self.base="a"*40;self.head="b"*40;self.candidate="c"*40;self.tree="d"*40
         self.log=(f"2026-12-01T15:00:00.0Z HEAD is now at {self.candidate[:7]} Merge {self.head} into {self.base}\n"
-                  f"2026-12-01T15:00:00.1Z {self.candidate}\n").encode()
+                  f"2026-12-01T15:00:00.1Z [command]/usr/bin/git log -1 --format=%H\n"
+                  f"2026-12-01T15:00:00.2Z {self.candidate}\n").encode()
         self.pr={"number":42,"state":"open","draft":False,"mergeable":True,
                  "base":{"ref":m.TARGET},"head":{"sha":self.head,"repo":{"full_name":m.status.REPO}},"merge_commit_sha":self.candidate}
     def test_checkout(self):
