@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import quote
@@ -50,6 +51,21 @@ def attempted(key):
     result=api("/actions/artifacts?name="+quote(key,safe="")+"&per_page=100")
     return any(a.get("name")==key and not a.get("expired") for a in result["artifacts"])
 
+def ordinary_covers(s):
+    # Existing ordinary PR CI may already cover the supplemental quick checks.
+    # Only the explicitly pinned Monk configuration policy is eligible; all
+    # other candidates retain the existing supplemental runner.
+    if not s["pr"] or s.get("target")!="dev/progression":
+        return False
+    try:
+        from ordinary_pr_evidence import observe
+        from report_integration_status import api as native_api
+        pr=native_api("/pulls/"+str(s["pr"]))
+        e=observe(pr,{s["target"]:s["base"]},native_api)
+        return e["known_monk_coverage"] and all(e[k]==s[k] for k in ("head","base","candidate","tree"))
+    except (ValueError,KeyError,TypeError,RuntimeError,OSError,subprocess.TimeoutExpired):
+        return False
+
 def pick(data):
     if data.get("schema")!=1 or data.get("read_only") is not True:
         raise ValueError("bad inventory")
@@ -70,7 +86,7 @@ def pick(data):
             print(f"Skip #{n}: {e}"); continue
         if s["base"]!=row["candidate"]["base"] or s["head"]!=row["head"] or s["candidate"]!=row["candidate"]["sha"]:
             continue
-        if not attempted(s["key"]): return s
+        if not attempted(s["key"]) and not ordinary_covers(s): return s
     return None
 
 def main():

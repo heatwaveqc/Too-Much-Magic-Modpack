@@ -128,6 +128,124 @@ The normal validator and Integration Preflight remain mandatory. Module and
 source provenance manifests are semantic inputs, not blindly regenerated
 from directory discovery.
 
+## Throughput improvements (second pilot)
+
+Ordinary PR workflows frequently already check out GitHub's prospective
+merge, not the isolated feature head. The dashboard now collects exact
+ordinary checkout proof from current run/attempt and job logs, verifies
+candidate parents and tree, compares workflow blobs to the baseline, and
+shows which workflows really ran the current combination. In the narrowly
+reviewed Classic Monk mirror-only configuration scope, four known workflow
+blobs and their exact successful jobs cover the supplemental check scope;
+the selector may omit a redundant supplemental run only when this evidence
+is complete and fresh. Other code, changed workflows, missing evidence,
+pending/failing runs, or stale parents retain supplemental testing and
+manual applicable-check review. This is not a branch-protection override,
+owner approval, or a claim that any unobserved required context passed.
+The baseline check remains independent.
+
+The queue refreshes after relevant existing CI/lifecycle completions, main
+PR metadata events, and an exact /integration-refresh comment by an owner,
+member or collaborator on any PR. After a handoff/status-only edit, the
+writer may leave that comment to request an immediate read-only refresh
+without direct Actions dispatch access. The trusted no-checkout
+integration-refresh-signal.yml is prepared for adoption on permanent
+subsystem branches; those branches must actually carry the listener before
+their metadata-only events can automatically signal the main queue. Adopt
+it through reviewed infrastructure PRs without needlessly invalidating
+current code candidates. Existing CI completion and twice-hourly schedule
+are fallback for all targets, including missed chained workflow events.
+The queue allows an active inventory to finish rather than continuously
+canceling it during bursts. No write-capable PR code is executed.
+
+### Native reconciliation and reviewed batch candidates
+
+Fetch the exact remote heads into a normal local Git checkout, inspect
+scope, dependency order, applicable source checks and existing PR ownership.
+Use the trusted helper from main, not an unreviewed feature copy.
+Example (replace SHA placeholders with actual full verified SHAs):
+
+    python3 scripts/prepare_integration_candidate.py reconcile --target dev/progression --base BASE_SHA --branch feature/existing --member 942:HEAD_SHA
+    python3 scripts/prepare_integration_candidate.py batch --target dev/progression --base BASE_SHA --branch integration/candidate/monk-repairs --member 942:HEAD_SHA_1 --member 963:HEAD_SHA_2
+
+Default preview writes no refs or working files (Git may create unreachable
+local objects). The report gives every original head, ordered parents,
+each merge tree, final candidate SHA and changed paths. Native Git
+merge-tree preserves file modes, binaries and renames; a conflict fails
+closed and returns to a feature writer or the Packwiz lock helper.
+The explicit --write-local option updates only an isolated, non-checked-out
+local feature branch with an exact expected-head lease, or creates a new
+integration/candidate branch only if absent. No remote push, shared ref
+write, automatic merge, branch deletion or game build.
+
+For a batch, select two to five independently reviewed compatible PRs, record
+canonical issue/PR provenance and exact heads, and review the combined
+delta, especially overlapping files and semantic dependencies. Preserve
+every member as an ancestor; do not squash or force rewrite them. Recheck
+live target and all member heads before pushing a reviewed integration
+candidate and opening one explicit batch PR to the target. Require all
+applicable ordinary and supplemental combined CI on its actual prospective
+tree; if any member/head/base changes, rebuild or reject. Failure isolates
+members by splitting the batch, not by waiving checks. Merge only through
+the designated integration writer and normal protected PR operation with
+expected head; verify the actual merged tree and member ancestry. Confirm
+constituent PR disposition and preserve original QA obligations and donor
+reachability in #431. No automatic close, promotion or ref retirement.
+The helper prepares the batch, it does not certify or integrate it.
+
+### Remote candidate publication
+
+Only the owner/designated integrator acting with owner authorization submits an
+exact command to dashboard issue #975:
+
+    /integration-publish dev/progression BASE_SHA 972:HEAD_SHA
+
+Include one to five distinct reviewed member PR/head pairs in dependency order.
+The trusted main workflow accepts only an owner-authored command on that fixed
+issue. It rechecks each live non-draft same-repo ready-labelled handoff and its
+merged dependencies, uses native Git against full repository history without
+checking out or executing feature code, and checks target/member leases before
+and after a create-only push. It refuses changes to workflow files (separate
+reviewed route required). The deterministic candidate branch name includes a
+digest of the target/base/member list. It never updates existing remote refs,
+deletes refs, merges, creates PRs, changes labels, or runs a build. The
+publication receipt records candidate/tree/parents and freshness. If a
+candidate becomes stale, do not open or merge it.
+
+The designated integrator reviews the actual published diff and creates the
+normal candidate PR through the connector or GitHub UI; GitHub-token pushes
+are not assumed to trigger ordinary PR checks. Verify all current candidate
+checks, live member/base leases, and actual merged ancestry. No automatic
+merge or new release authority. Repeated identical requests are create-only
+and fail safely; inspect the existing candidate instead.
+
+Queue event bursts are coalesced at the inventory job, and supplemental
+selection requires a real upstream inventory artifact. Periodic reconciliation
+remains the fallback. Do not treat a skipped workflow as a successful
+inventory or candidate receipt.
+
+### Native Packwiz candidate reconciliation
+
+Candidates targeting test/full-integration now reconcile both generated
+locks in Git objects at each merge step, even if Git reports a clean text
+merge. The shared Packwiz membership and pack-intent rules still apply.
+Only ordinary content conflicts confined to index.toml and pack.toml may
+be handled automatically. Other source/rename/delete/mode conflicts,
+ambiguous ancestry, competing non-hash settings, invalid parent hashes
+or missing/nonregular indexed files stop publication. The native adapter
+verifies parent index chains and every indexed blob, combines reviewed
+membership and metadata, recalculates hashes from actual merged Git bytes,
+and verifies the final tree. No member checkout, source execution,
+filter invocation, dependency download, or arbitrary file discovery.
+Only the two lock blobs are replaced in an isolated temporary index.
+The publication receipt includes per-member relock evidence (ancestor,
+conflict paths, membership deltas, index digest, changed locks). Review
+this evidence and the exact candidate diff; ordinary candidate CI and
+preflight remain mandatory. Workflow-file publication restrictions and
+all owner, dependency, lease and merge gates are unchanged. The
+read-only rehearsal may use a stale/draft member for mechanical testing;
+that does not change its eligibility for actual publication.
+
 ## Pilot operation
 
 Adopt new handoffs incrementally on new/actively reviewed PRs; keep the
@@ -140,3 +258,7 @@ into this infrastructure PR. Track time-ready, actionable queue count,
 stale handoffs, failed candidate checks and lock-related conflicts in #431.
 Nightly Integration remains the recovery/lifecycle owner, not an additional
 uncoordinated shared-branch writer.
+
+### API recovery and observation budget
+
+When independent read-only API checks fail with HTTP 403, hold affected merges; do not assume missing permissions or rate exhaustion without response evidence. Use the read-only Integration API health workflow to inspect core rate headers and affected endpoints, then retry only the failed quick jobs after recovery. Never replay a write or an unauthorized build. Dashboard refreshes follow completed successful/failed queue inventories, manual requests and twice-hourly reconciliation; skipped/cancelled queue runs and selection-only candidate completions no longer trigger a full dashboard scan. Candidate receipts remain visible at the next dashboard refresh; the queue and candidate verification gates are unchanged.

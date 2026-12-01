@@ -190,6 +190,11 @@ def collect():
                 lines.append("- No validated candidate receipt (selection-only, canceled, expired, failed before upload, or invalid artifact). No PASS inferred.")
         lines.append("")
     if not c: lines.append("No candidate run found in the recent window.")
+    # Import lazily to keep the existing read-only API helper reusable.
+    from ordinary_pr_evidence import summary as ordinary_summary
+    try: lines+=ordinary_summary(bases,api)
+    except (ValueError,KeyError,TypeError,RuntimeError,OSError,subprocess.TimeoutExpired):
+        lines+=["","Ordinary PR checkout evidence unavailable; do not infer PASS."]
     lines+=["## Evidence limits","The queue artifact is a historical snapshot. Candidate receipts are supplemental quick-check evidence; consult linked Actions jobs and all applicable required checks. Recheck head/base/tree before any merge. No assembly, server boot, package, publication, branch change or auto-merge is performed by this reporter. If this dashboard stops updating, inspect the status reporter workflow itself."]
     if bases!=live_bases(): lines.append("**Branch tips changed during collection; recheck freshness before using this snapshot.**")
     body="\n".join(lines)+"\n"
