@@ -337,6 +337,90 @@ file = "config/twilightforest-common.toml"
 hash = "d49610ac61a0f601a0a4745e5f1a5e0018dc5181522d5057536382ccefe357e6"
 
 [[files]]
+file = "config/tyr_prefab/adventurers_inn.gz"
+hash = "858964a6535ce3b35b9a88e8225599adc065b8e85a65cd216a3defa5ddbbd592"
+
+[[files]]
+file = "config/tyr_prefab/arcane_forge.gz"
+hash = "fb8661953812e509605e72dd3e9b2317db302e3d1342b2f086baf0eb6012df90"
+
+[[files]]
+file = "config/tyr_prefab/arcane_sanctum.gz"
+hash = "02dd5bfd0c0551a8873be63f5f96c00c56d98d2c945af10cbd90d0a615a72cff"
+
+[[files]]
+file = "config/tyr_prefab/castaways_retreat.gz"
+hash = "8c7033bb1ec79758afd115aa39e047fc16239eff080136da03fdd29d7b3ac8b0"
+
+[[files]]
+file = "config/tyr_prefab/celestial_observatory.gz"
+hash = "e9ddfd66c7e38dc5eb3c53cbad80a4177826bef4b68459c57a88f78d8b71a407"
+
+[[files]]
+file = "config/tyr_prefab/chromatic_manor.gz"
+hash = "ec8e467c409db8120ce49a1281666156579505565049a6aa0a17375b47087361"
+
+[[files]]
+file = "config/tyr_prefab/dark_citadel.gz"
+hash = "fdc16f0fcb8d7c6f43b96c6dbdc02ce2334c24f89bd67aad49cd8e369a636cda"
+
+[[files]]
+file = "config/tyr_prefab/dwarven_foundry.gz"
+hash = "6ae9d2ddadd45e0b95e87a45cad55e413aab2a488a911057d0cae4d83c08e6cb"
+
+[[files]]
+file = "config/tyr_prefab/elven_garden.gz"
+hash = "2ae2bd5fe7565791f15fbea53a565528af03ef2cb008199f51ce6fdd68609eb6"
+
+[[files]]
+file = "config/tyr_prefab/farmers_homestead.gz"
+hash = "5e17d1a870c59aefa0999ee75a890ff477123cef9f725fb014b6aefa0c4df0c5"
+
+[[files]]
+file = "config/tyr_prefab/hearthkeeper.gz"
+hash = "fe5aa472c344fb3d40209434957330cddebe7af16fc23d51f063d1a6cb451944"
+
+[[files]]
+file = "config/tyr_prefab/houses.json"
+hash = "e345386791d4b375b14b9d28d9774f36f6e4fea26df0a04fed58f1ad9f254a6e"
+
+[[files]]
+file = "config/tyr_prefab/licenses/arcane-forge-MIT.txt"
+hash = "fdf84e4524fdc8093bfcf74040248b632b4b33afe6b1c3c4ae9abfb8afc5f596"
+
+[[files]]
+file = "config/tyr_prefab/licenses/hearthkeeper-MIT.txt"
+hash = "f7ab41de5cf77e69f784b50ab3625ff2d6fdee43b77fc9568e74c23ff899c0dd"
+
+[[files]]
+file = "config/tyr_prefab/mages_academy.gz"
+hash = "338ab661933de0c1a210986dcb2256f7533c4dc613bc8fb3afa6900c530210bd"
+
+[[files]]
+file = "config/tyr_prefab/sanguine_temple.gz"
+hash = "0348ab5e1df6c07e82d56ac3e64097d39d0ef195caaa9714c0d76d2da5e06dfa"
+
+[[files]]
+file = "config/tyr_prefab/spirit_shrine.gz"
+hash = "e35ac9d10bb4365026313042a0ca978c3d4332f798ece868e14023bb7e5618cd"
+
+[[files]]
+file = "config/tyr_prefab/summoners_lodge.gz"
+hash = "56ef5b5162b0be580490a24b58a1a118bdbe6f98638f461cef50927a773be730"
+
+[[files]]
+file = "config/tyr_prefab/witch_cottage.gz"
+hash = "70a4c0cab5976c3b9fb30e6610d91df6eb8ff21cb7a1361c56505ecd805d1ef8"
+
+[[files]]
+file = "config/tyr_prefab/witchs_manor.gz"
+hash = "4162f4c1952bf5c47c9c65c210423fbbd8034bd2be18cf32206f0bd1b2515d2a"
+
+[[files]]
+file = "config/tyr_prefab/wizards_tower.gz"
+hash = "b09464f4fb6de5d64c0998184e4540d7e79f565e9755e4239ae80aa158222838"
+
+[[files]]
 file = "config/wover/client.json"
 hash = "ab52947f0f8bc795e2e52f3fa874fb3ab7627afb061efb1a7e9d73e1646faf12"
 
