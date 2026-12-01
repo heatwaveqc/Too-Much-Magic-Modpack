@@ -1,0 +1,24 @@
+name: Integration queue
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/integration-queue.yml'
+      - '.github/workflows/integration-candidate.yml'
+      - 'scripts/select_integration_candidate.py'
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+concurrency:
+  group: integration-queue
+  cancel-in-progress: true
+jobs:
+  inventory:
+    if: github.ref == 'refs/heads/main'
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/integration-inventory.yml@a21ae409b7e61e744640e8686ee9e1baf2289473
+    with:
+      targets: 'dev/progression,test/full-integration,main,dev/art'

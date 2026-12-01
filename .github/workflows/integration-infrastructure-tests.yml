@@ -1,0 +1,42 @@
+name: Integration infrastructure tests
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/reconcile_packwiz_locks.py'
+      - 'scripts/select_integration_candidate.py'
+      - 'tests/test_integration_candidate_selection.py'
+      - 'tests/test_packwiz_lock_reconciliation.py'
+      - '.github/workflows/integration-infrastructure-tests.yml'
+      - '.github/workflows/integration-queue.yml'
+      - '.github/workflows/integration-candidate.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/reconcile_packwiz_locks.py'
+      - 'scripts/select_integration_candidate.py'
+      - 'tests/test_integration_candidate_selection.py'
+      - 'tests/test_packwiz_lock_reconciliation.py'
+permissions:
+  contents: read
+jobs:
+  lock-reconciliation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s tests -p test_packwiz_lock_reconciliation.py -v
+      - run: python3 -m unittest discover -s tests -p test_integration_candidate_selection.py -v
+  live-read-only-inventory-pilot:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/integration-inventory.yml@a21ae409b7e61e744640e8686ee9e1baf2289473
+    with:
+      targets: 'dev/progression,test/full-integration,main,dev/art'
