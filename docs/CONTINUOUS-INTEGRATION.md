@@ -258,3 +258,7 @@ into this infrastructure PR. Track time-ready, actionable queue count,
 stale handoffs, failed candidate checks and lock-related conflicts in #431.
 Nightly Integration remains the recovery/lifecycle owner, not an additional
 uncoordinated shared-branch writer.
+
+### API recovery and observation budget
+
+When independent read-only API checks fail with HTTP 403, hold affected merges; do not assume missing permissions or rate exhaustion without response evidence. Use the read-only Integration API health workflow to inspect core rate headers and affected endpoints, then retry only the failed quick jobs after recovery. Never replay a write or an unauthorized build. Dashboard refreshes follow completed successful/failed queue inventories, manual requests and twice-hourly reconciliation; skipped/cancelled queue runs and selection-only candidate completions no longer trigger a full dashboard scan. Candidate receipts remain visible at the next dashboard refresh; the queue and candidate verification gates are unchanged.
