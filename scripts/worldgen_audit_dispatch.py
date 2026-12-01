@@ -35,7 +35,7 @@ def validate(event):
         or not qa.owner(comment.get("user", {})) or not qa.owner(event.get("sender", {}))
         or not isinstance(comment.get("id"), int)):
         raise qa.Refused("Untrusted worldgen command")
-    match = re.fullmatch(r"/tmm worldgen (?:(?:vanilla|density|cave|cave-tectonic|cave-alex|cave-aquifer|cave-c3-pair|cave-router-pair) )?([0-9a-f]{40}) ([0-9a-f]{32})", comment.get("body", "").strip())
+    match = re.fullmatch(r"/tmm worldgen (?:(?:vanilla|density|cave|cave-tectonic|cave-alex|cave-aquifer|cave-c3-pair|cave-router-pair|cave-router-c3) )?([0-9a-f]{40}) ([0-9a-f]{32})", comment.get("body", "").strip())
     if not match or match[1] != TOOLS:
         raise qa.Refused("Expected exact reviewed worldgen tooling SHA and a fresh nonce")
     return match[2]
@@ -90,7 +90,8 @@ def execute(api, event, now, launcher_sha):
     cave_aquifer = event["comment"]["body"].strip().startswith("/tmm worldgen cave-aquifer ")
     cave_c3_pair = event["comment"]["body"].strip().startswith("/tmm worldgen cave-c3-pair ")
     cave_router_pair = event["comment"]["body"].strip().startswith("/tmm worldgen cave-router-pair ")
-    prefix = "worldgen-cave-router-pair-request/" if cave_router_pair else "worldgen-cave-c3-pair-request/" if cave_c3_pair else "worldgen-cave-aquifer-request/" if cave_aquifer else "worldgen-cave-alex-request/" if cave_alex else "worldgen-cave-tectonic-request/" if cave_tectonic else "worldgen-cave-request/" if cave else "worldgen-density-request/" if density else "worldgen-vanilla-request/" if vanilla else "worldgen-request/"
+    cave_router_c3 = event["comment"]["body"].strip().startswith("/tmm worldgen cave-router-c3 ")
+    prefix = "worldgen-cave-router-c3-request/" if cave_router_c3 else "worldgen-cave-router-pair-request/" if cave_router_pair else "worldgen-cave-c3-pair-request/" if cave_c3_pair else "worldgen-cave-aquifer-request/" if cave_aquifer else "worldgen-cave-alex-request/" if cave_alex else "worldgen-cave-tectonic-request/" if cave_tectonic else "worldgen-cave-request/" if cave else "worldgen-density-request/" if density else "worldgen-vanilla-request/" if vanilla else "worldgen-request/"
     if not re.fullmatch(r"[0-9a-f]{40}", launcher_sha):
         raise qa.Refused("Invalid launcher SHA")
     live_comment(api, event, now)
