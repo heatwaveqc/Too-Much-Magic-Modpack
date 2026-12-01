@@ -26,9 +26,12 @@ class PublicationTests(unittest.TestCase):
         self.assertTrue(p.check_live("dev/progression",self.b,self.pairs,self.api))
         self.pr["draft"]=True
         with self.assertRaises(ValueError):p.check_live("dev/progression",self.b,self.pairs,self.api)
+        self.assertTrue(p.check_live("dev/progression",self.b,self.pairs,self.api,rehearsal=True))
         self.pr["draft"]=False
         self.pr["labels"]=[]
         with self.assertRaises(ValueError):p.check_live("dev/progression",self.b,self.pairs,self.api)
+        self.pr["head"]["sha"]="e"*40
+        with self.assertRaises(ValueError):p.check_live("dev/progression",self.b,self.pairs,self.api,rehearsal=True)
     def test_dependency(self):
         def api(path):
             return {"merged":False} if path=="/pulls/1" else self.api(path)
