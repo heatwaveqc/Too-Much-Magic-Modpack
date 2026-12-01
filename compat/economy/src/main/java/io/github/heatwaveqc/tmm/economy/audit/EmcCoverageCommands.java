@@ -52,7 +52,23 @@ public final class EmcCoverageCommands {
                     .executes(ctx -> export(ctx.getSource(),
                         StringArgumentType.getString(ctx, "source_sha")))))
             .then(Commands.literal("inspect_emc")
-                .executes(ctx -> inspect(ctx.getSource()))));
+                .executes(ctx -> inspect(ctx.getSource())))
+            .then(Commands.literal("inspect_apothic_upgrade_emc")
+                .executes(ctx -> inspectApothic(ctx.getSource()))));
+    }
+
+    private static int inspectApothic(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        if (!net.neoforged.fml.ModList.get().isLoaded("apotheosis")) {
+            source.sendFailure(Component.literal("Apotheosis is not loaded."));
+            return 0;
+        }
+        var stack = source.getPlayerOrException().getMainHandItem();
+        var result = io.github.heatwaveqc.tmm.economy.valuation.ApotheosisUpgradeEmc.evaluate(
+            stack, source.getServer().getRecipeManager());
+        source.sendSuccess(() -> Component.literal("Apotheosis economic upgrade premium ONLY: " + result.status()
+            + "; reforge=" + result.reforgeEmc() + "; gems=" + result.gemEmc()
+            + "; premium=" + result.totalPremium() + "; mapping generation=" + result.generation()), false);
+        return result.valued() ? 1 : 0;
     }
 
     private static int inspect(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
