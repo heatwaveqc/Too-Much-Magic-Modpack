@@ -74,7 +74,7 @@ def main():
     event=json.loads(Path(e["GITHUB_EVENT_PATH"]).read_text())
     if args.preview:
         if e["GITHUB_EVENT_NAME"]!="pull_request": raise ValueError("preview event required")
-        command="/integration-publish dev/progression cd8b4360406a4c5af92ebac14b6bc0e45114d83c 972:c280209493fbb6c4ce4bbc7553d98f20aeaa5649"
+        command="/integration-publish test/full-integration aa44fc8a4f593633ffbd9b59b9e4f40fcb8698dc 956:145d2b410a4e020c08d70ee50057ca323a88130d"
     else:
         comment=event["comment"]
         if e["GITHUB_EVENT_NAME"]!="issue_comment" or e["GITHUB_REF"]!="refs/heads/main" or event["issue"]["number"]!=DASHBOARD or event["issue"].get("pull_request") or comment["user"]["login"]!=OWNER or comment["author_association"]!="OWNER" or event["sender"]["login"]!=OWNER:
@@ -82,7 +82,7 @@ def main():
         command=comment["body"]
     target,base,pairs=parse(command)
     branch=branch_name(target,base,pairs)
-    check_live(target,base,pairs)
+    if not args.preview: check_live(target,base,pairs)
     if helper.tip("refs/remotes/origin/"+target)!=base: raise ValueError("fetched target stale")
     helper.git("config","user.name","TMM integration candidate")
     helper.git("config","user.email","integration-candidate@users.noreply.github.com")
