@@ -1,0 +1,11 @@
+name: Agent policy check
+on:
+  pull_request:
+    branches: [dev/progression]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  policy:
+    uses: heatwaveqc/Too-Much-Magic-Modpack/.github/workflows/agent-policy-audit.yml@main
