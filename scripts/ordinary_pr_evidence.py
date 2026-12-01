@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read ordinary PR CI checkout logs; exact evidence, never approval or merge."""
 import re
+import subprocess
 from urllib.parse import quote
 import report_integration_status as status
 
@@ -24,12 +25,16 @@ def checkout_matches(log, candidate, base, head):
     """Require actual checkout line AND full SHA emitted by actions/checkout."""
     if not isinstance(log,bytes) or len(log)>MAX_LOG: return False
     text=log.decode("utf-8",errors="replace")
-    pattern=r"HEAD is now at ([0-9a-f]{7,40}) Merge "+head+r" into "+base+r"\s*$"
-    if not any(candidate.startswith(m.group(1)) for m in re.finditer(pattern,text,re.M)):
+    # The first actual checkout identity must match; never accept a later
+    # test command printing a fabricated checkout message.
+    checkout=re.search(r"HEAD is now at ([0-9a-f]{7,40}) ([^\r\n]*)",text)
+    if not checkout or not candidate.startswith(checkout.group(1)) or checkout.group(2).strip()!="Merge "+head+" into "+base:
         return False
-    # The full commit identity must be a standalone output line, not a mere
-    # occurrence in a cache key or arbitrary log message.
-    return any(re.fullmatch(r"(?:\d{4}-\d\d-\d\dT[0-9:.]+Z\s+)?"+candidate,line.strip()) for line in text.splitlines())
+    lines=text[checkout.end():].splitlines()
+    for i,line in enumerate(lines[:-1]):
+        if "[command]" in line and "git log -1 --format=%H" in line:
+            return bool(re.fullmatch(r"(?:\d{4}-\d\d-\d\dT[0-9:.]+Z\s+)?"+candidate,lines[i+1].strip()))
+    return False
 
 def exact_candidate(pr,bases,api):
     if pr.get("state")!="open" or pr.get("draft") or pr.get("mergeable") is not True:
@@ -88,7 +93,7 @@ def observe(pr,bases,api=status.api):
             if workflow_blob(path,snap["base"],api)!=workflow_blob(path,snap["candidate"],api): continue
             entry=check_run(run,snap,api)
             if entry: observations[path]=entry
-        except (ValueError,KeyError,TypeError,RuntimeError,OSError):
+        except (ValueError,KeyError,TypeError,RuntimeError,OSError,subprocess.TimeoutExpired):
             continue
     # Require exact known jobs and no unknown/missing required workflow.
     covered=scoped and set(MONK_POLICY)<=observations.keys() and all(
@@ -121,7 +126,7 @@ def summary(bases,api=status.api):
             lines.append(f"  - base {e['base']}, head {e['head']}, candidate {e['candidate']}, tree {e['tree']}")
             for path,x in e["observations"].items():
                 lines.append(f"  - {path}: run {x['run']} attempt {x['attempt']}; {len(x['jobs'])} exact successful jobs")
-        except (ValueError,KeyError,TypeError,RuntimeError,OSError):
+        except (ValueError,KeyError,TypeError,RuntimeError,OSError,subprocess.TimeoutExpired):
             lines.append(f"- #{n}: exact current checkout evidence unavailable; review or rerun.")
     if len(ready)>8 or len(pulls)>=100: lines.append("Bounded preview; additional PRs may exist.")
     if not ready: lines.append("No ready-labelled Progression PRs in this live preview.")
