@@ -21,6 +21,7 @@ repositories {
     maven { url = 'https://api.modrinth.com/maven' }
 }
 dependencies {
+    implementation 'io.github.heatwaveqc.tyr:tyr-library:0.1.0-dev'
     compileOnly('maven.modrinth:jade:15.10.6+neoforge') { transitive = false }
     testImplementation 'com.google.code.gson:gson:2.11.0'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
@@ -94,3 +95,16 @@ def keyCatalog = tasks.register('generateSkillKeyCatalog') {
 }
 sourceSets.main.resources.srcDir(keyCatalog)
 neoForge.ideSyncTask keyCatalog
+
+// Separate runtime mod JAR; no shaded duplicate library classes.
+// The integration writer must include this artifact on BOTH sides of the pack.
+tasks.register('stageTyrLibrary', Copy) {
+    dependsOn gradle.includedBuild('tyr-library').task(':jar')
+    from new File(gradle.includedBuild('tyr-library').projectDir, 'build/libs/tyr_library-0.1.0-dev.jar')
+    into layout.buildDirectory.dir('tyr-library')
+    doLast {
+        if (!layout.buildDirectory.file('tyr-library/tyr_library-0.1.0-dev.jar').get().asFile.isFile())
+            throw new GradleException('Missing staged Tyr Library artifact')
+    }
+}
+tasks.named('build') { dependsOn 'stageTyrLibrary' }
