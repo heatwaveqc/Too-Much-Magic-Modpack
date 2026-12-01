@@ -54158,6 +54158,27 @@
       "exclude_tools": [
         "minecraft:netherite_pickaxe"
       ]
+    },
+    {
+      "id": "tyr_progression:unlimited_pickaxes",
+      "item_selector": "#minecraft:pickaxes",
+      "block_selector": "#minecraft:mineable/pickaxe",
+      "count": 5,
+      "after": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "baseline_families": [
+        "tyr_progression:classic_pickaxes"
+      ],
+      "prefer_tools": [
+        "minecraft:netherite_pickaxe",
+        "projecte:dm_pick",
+        "projecte:rm_pick"
+      ],
+      "lane": "Earthly Arts",
+      "hud_group": "harvesting",
+      "unarmored": true,
+      "phase": "unlimited"
     }
   ],
   "mastery_completion": {
