@@ -19,10 +19,10 @@ brandons-core neovitae malum lodestonelib theurgy forbidden-arcanus valhelsia-co
 embers-re-ignited goety primal-magick astral-sorcery pastel irons-spells-n-spellbooks
 irons-lib project-expansion projecte-energy-converters apothic-spawners
 apothic-attributes apothic-enchanting relics artifacts reliquary-reincarnations
-jade titanium replication occultism roots-classic fenns_totemic enchanted-witchcraft hexerei eidolon-repraised modopedia stateobserver just-another-witchery-remake modonomicon observerlib cyclops-core curios geckolib patchouli
+jade titanium replication occultism roots-classic fenns_totemic enchanted-witchcraft hexerei eidolon-repraised modopedia stateobserver just-another-witchery-remake modonomicon feywild observerlib cyclops-core curios geckolib patchouli
 architectury-api resourceful-lib resourceful-config caelus playeranimator
 codechicken-lib-1-8 cloth-config puzzles-lib smartbrainlib bookshelf improvable-skills hammer-lib q-shop
-ftb-quests-forge ftb-library-forge ftb-teams-forge
+ftb-quests-forge ftb-library-forge ftb-teams-forge prefab
 """.split()
 HOSTS = {"cdn.modrinth.com", "edge.forgecdn.net", "mediafilez.forgecdn.net"}
 

@@ -2,7 +2,8 @@
 native|ProjectE VanillaRecipeTypeMapper / SmithingRecipeMapper|minecraft:crafting minecraft:smelting minecraft:blasting minecraft:smoking minecraft:campfire_cooking minecraft:stonecutting minecraft:smithing
 adapter|ArsSourceMapper|ars_nouveau:enchanting_apparatus ars_nouveau:imbuement ars_nouveau:glyph
 adapter|AstralRecipeMapper|astralsorcery:altar_crafting astralsorcery:infusion
-adapter|BotaniaManaMapper|botania:mana_infusion botania:runic_altar
+adapter|BotaniaManaMapper|botania:mana_infusion botania:runic_altar botania:terra_plate
+adapter|BotaniaPetalMapper / BotaniaPureDaisyMapper (strict subset)|botania:petal_apothecary botania:pure_daisy
 adapter|DraconicFusionMapper|draconicevolution:fusion_crafting
 adapter|EmbersMachineMapper|embers:alchemy embers:melting embers:mixing embers:stamping
 adapter|EvilCraftBloodMapper|evilcraft:blood_infuser
@@ -13,13 +14,14 @@ adapter|PastelRecipeMapper|pastel:cinderhearth pastel:crystallarieum_growing pas
 adapter|PrimalMagickRecipeMapper|primalmagick:arcane_crafting primalmagick:concocting primalmagick:dissolution primalmagick:ritual
 adapter|TheurgyMaterialMapper|theurgy:accumulation theurgy:calcination theurgy:catalysation theurgy:digestion theurgy:distillation theurgy:fermentation theurgy:incubation theurgy:liquefaction theurgy:reformation
 adapter|ApotheosisGemMapper (purity/salvage subset)|apotheosis:gem_cutting apotheosis:salvaging
-adapter|OccultismRitualMapper|occultism:ritual
+adapter|OccultismRitualMapper / OccultismSpiritFireMapper|occultism:ritual occultism:spirit_fire
+adapter|FeywildAltarMapper|feywild:fey_altar
 adapter|RootsRitualMapper|rootsclassic:ritual
 adapter|WitcheryRitualMapper|witchery:ritual
 adapter|EnchantedRecipeMapper|enchanted:distilling enchanted:kettle enchanted:wheel
 adapter|HexereiRecipeMapper|hexerei:drying_rack hexerei:mixingcauldron hexerei:pestle_and_mortar
 adapter|EidolonRecipeMapper|eidolon_repraised:crucible eidolon_repraised:worktable
-review|Magic item routes: first priority, verify actual debits and fallback overlap|occultism:spirit_fire feywild:fey_altar botania:petal_apothecary botania:terra_plate botania:pure_daisy goety:pulverize witchery:cauldron_crafting witchery:spinning_wheel primalmagick:runecarving forbidden_arcanus:clibano_combustion extrabotany:pedestal_smash enigmaticlegacyplus:spellstone_crafting
+review|Magic item routes: first priority, verify actual debits and fallback overlap|goety:pulverize witchery:cauldron_crafting witchery:spinning_wheel primalmagick:runecarving forbidden_arcanus:clibano_combustion extrabotany:pedestal_smash enigmaticlegacyplus:spellstone_crafting
 review|Material processing: audit ratio, tools, costs, actual output|aether:enchanting aether:freezing aether:ambrosium_enchanting aether:swet_ball_conversion aether:accessory_freezable aether:icestone_freezable bclib:alloying bclib:smithing beachparty:mini_fridge_freezing arcanearchives:gemcutting ars_nouveau:crush ars_unification:cut astralsorcery:focal_transmutation eternal_starlight:alloy eternal_starlight:drying eternal_starlight:geyser_smoking graveyard:ossuary_carving pastel:anvil_crushing theaurorian:moonlight_forge twilightforest:drying ssedeco:saddlery psi:trick_crafting psi:dimension_trick_crafting malum:soul_binding malum:spirit_focusing malum:unchained_transmutation sons_of_sins:etheric_blood_imbibation
 review|Food processing: shared adapters, containers, tool/remainder checks|bakery:blank_cake_interaction bakery:jam_cooking beachparty:palm_bar_mixing cookingforblockheads:toaster csweetcakes:cake_baking dungeonsdelight:monster_cooking farm_and_charm:crafting_bowl farm_and_charm:cutting_board farm_and_charm:cutting_board_assembly farm_and_charm:drying farm_and_charm:mincer farm_and_charm:pot_cooking farm_and_charm:roaster farm_and_charm:stove farmersdelight:cooking farmersdelight:cutting huaxiadelight:processing
 complex|Fluid, coproduct, probability, yield or variable energy accounting|astralsorcery:lightwell astralsorcery:liquid_interaction astralsorcery:liquid_starlight astralsorcery:lumen_crystallization astralsorcery:lumen_generation botania:brew botania:elven_trade brewery:brewing brewinandchewin:fermenting brewinandchewin:keg_pouring embers:boiling embers:boring embers:catalysis_combustion embers:dawnstone_anvil embers:ember_activation embers:excavation embers:gaseous_fuel embers:metal_coefficient enchanted:byproduct goety:brewing goety:cauldron herbalbrews:cauldron_brewing herbalbrews:kettle_brewing hexerei:cauldron_emptying hexerei:cauldron_filling hexerei:fluid_mixing irons_spellbooks:alchemist_cauldron_brew irons_spellbooks:alchemist_cauldron_empty irons_spellbooks:alchemist_cauldron_fill neovitae:flask occultism:crushing occultism:crystallize occultism:spirit_trade pastel:titration_barrel witchery:distilling witchery:oven witchery:cauldron_brewing witchery:cauldron_infusion

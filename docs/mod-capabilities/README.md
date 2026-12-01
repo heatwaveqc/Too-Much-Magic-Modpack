@@ -16,7 +16,7 @@ This is the **independent, capability-first parallel workstream** tracked by [is
 
 ## Live research intake — new magic mods and remaining families
 
-**[Research intake queue (2026-11-23)](RESEARCH-INTAKE.md)** is the Atlas's **live-work discovery starting point** alongside the 29-axis documentation. The user-approved/Packwiz-indexed **Arcane Archives: Reborn 1.0.2** and **Aura Cascade Reimagined 0.2.1+1.21.1** were missing from the Atlas; they have completed their native surveys. Astral Sorcery, JAWR, Goety and Mahou Tsukai are now complete; Forbidden & Arcanus and Hexerei are complete; Hexcasting is complete; Psi + PsiTweaks are complete; Eidolon: Repraised is complete; Embers Re-Ignited is complete; Enchanted: Witchcraft is complete; Feywild, Pastel, Scriptor Magicae, Totemic, Reliquary Reincarnations, ProjectE and the Apotheosis family are complete; Summoning Rituals is marked for removal (#748). The major standalone queue is surveyed; proposed next focused addon Goety Cataclysm. Aquamirae & Nouveau's initial research is preserved but deferred. The intake also queues older pinned magic modules without standalone Atlas dossiers (including Scriptor Magicae, ProjectE and others) and new encounter-adjacent mods (Mowzie's Mobs, Aquamirae, Sons of Sins, The Graveyard, Born in Chaos). **Source-indexed targets**, separated by scope and expected research depth; **no capability claims or research completion are implied by queueing them**. Doctor Who: Weeping Angels is an approved but not yet indexed case, tracked separately.
+**[Research intake queue (2026-11-23)](RESEARCH-INTAKE.md)** is the Atlas's **live-work discovery starting point** alongside the 29-axis documentation. The user-approved/Packwiz-indexed **Arcane Archives: Reborn 1.0.2** and **Aura Cascade Reimagined 0.2.1+1.21.1** were missing from the Atlas; they have completed their native surveys. Astral Sorcery, JAWR, Goety and Mahou Tsukai are now complete; Forbidden & Arcanus and Hexerei are complete; Hexcasting is complete; Psi + PsiTweaks are complete; Eidolon: Repraised is complete; Embers Re-Ignited is complete; Enchanted: Witchcraft is complete; Feywild, Pastel, Scriptor Magicae, Totemic, Reliquary Reincarnations, ProjectE and the Apotheosis family are complete; Summoning Rituals is marked for removal (#748). The major standalone queue is surveyed; proposed next focused addon Goety Cataclysm. Aquamirae & Nouveau's native family survey is complete (see December 1 entries). The intake also queues older pinned magic modules without standalone Atlas dossiers (including Scriptor Magicae, ProjectE and others) and new encounter-adjacent mods (Mowzie's Mobs, Aquamirae, Sons of Sins, The Graveyard, Born in Chaos). **Source-indexed targets**, separated by scope and expected research depth; **no capability claims or research completion are implied by queueing them**. Doctor Who: Weeping Angels is an approved but not yet indexed case, tracked separately.
 
 This queue lists **what to research**, not **what to install, change or manually test**. Reconcile it against current `manifest/mods.json` and Packwiz before every new dossier and avoid duplicating Ars Nouveau/Occultism/Botania and other already surveyed parent modules. All regular released-mod behavior is presumed functional under the research-only scope above.
 
@@ -28,6 +28,14 @@ This queue lists **what to research**, not **what to install, change or manually
 4. [Machine-readable axis registry](taxonomy.v0.json) for stable axis IDs, descriptions and mandatory record fields.
 5. [Existing quest walkthrough acceptance standard](../QUEST-WALKTHROUGH-STANDARD.md): the eventual chapter must be a runnable guide using quests + JEI + in-game guide.
 
+
+## December 1 — completed adventure surveys (source only)
+
+- [Aquamirae and Aquamirae & Nouveau](mods/aquamirae.md) and [evaluation](mods/aquamirae-evaluation.md): exact 7.2.13 / 0.1.3 family with Ars 5.13.5 and Conflux 0.1.56 evidence; 29 axes, 38 lessons, 18 native advancements. Research PR #869.
+- [The Aether](mods/aether.md) and [evaluation](mods/aether-evaluation.md): exact 1.5.10, 29 axes, 46 instructional rows and 30 native adventure IDs. Research PR #883.
+- [Alex's Caves Continued](mods/alexs-caves-continued.md), [instructional map](mods/alexs-caves-continued-instructional-map.md), [evaluation](mods/alexs-caves-continued-evaluation.md): exact 1.1.2 / CodxLib 1.5.1, 29 axes, 65 instructional nodes and 146 native IDs. Research PR #912.
+
+Native research complete within the stated evidence scope. Pack-specific limitations and precise downstream interactions remain in each dossier; no new quest implementation, balance decision or gameplay acceptance.
 
 ## November 25 — completed evidence and separate capability evaluations
 
