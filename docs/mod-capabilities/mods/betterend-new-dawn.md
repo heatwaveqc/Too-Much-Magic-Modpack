@@ -1,4 +1,4 @@
-# BetterEnd: New Dawn — exact-release Atlas, passes 1–2 (research in progress)
+# BetterEnd: New Dawn — exact-release Atlas, passes 1–3 (research in progress)
 
 Tracks #410. Independent single-mod native research boundary following Twilight Forest family #957; no dependency on that PR's unmerged files. Writer: Atlas continuation, 2026-11-30. Target test/full-integration. Documentation only, no shared-index edits. Scope BetterEnd native progression, with libraries treated as providers, not independent quest chapters. YUNG's Better End Island is installed and relevant to main-island integration, not a BetterEnd addon progression system; Ender's Delight is food-workstream scope.
 
@@ -183,3 +183,80 @@ Swift Sneak I 500t: center book, N eternal crystal, NE/NW sculk vein, E/W sculk 
 
 ### Pass 2 handoff
 Core industry and ritual costs resolved with exact provider; 37 class listings and 21+8+39 data records, infusion fixed output vs input gear transfer, portal delayed activation and travel search documented. Remaining pass3: all material gear/armor and Elytra durability/stats, Resonance and End Veil exact hooks, creature/crop/silk/food loops, biome and world resource/loot routes; pass4 final 29 displayed advancement coverage and separate evaluation. WorldWeaver/WunderLib pins satisfy metadata; actual POI provider ordering and non-core worldgen mechanisms not inspected. No gameplay, quest/config/balance or build changes. Status needs-research.
+
+
+## Pass 3 — equipment, Resonance, ecology and acquisition (2026-11-30)
+
+Evidence: reopened BetterEnd21.0.39 and BCLib21.0.26; SHA512 equal to Pass1/2 pins, ZIP CRC clean. Retrieved and opened [WorldWeaver21.0.25](https://drive.google.com/file/d/1Ft3RyS5qqWK-NxUCm4cwiOvCygnogF0J/view), 2,215,098 bytes, SHA512 23926e6f737f9d73797ea7e5dfac2e6611a6cecdb768f236465c05e5750108100b6dbeb911e5f55b987f81a30f786e30a5910904dec6751e5c56bc8bf78eb2a7 matches Packwiz; CRC clean. 49 nonempty targeted javap -c -p listings in /tmp/be3 (45 BetterEnd,4 WorldWeaver), including material/armor registration, ServerPlayerGameModeMixin, LivingEntityMixin, EnderManMixin, SilkMothHive/Nest/ReturnToHiveGoal, crops and mobs. Selected methods reviewed, not full decompilation. Parsed all 27 biome feature/spawn lists, four ore placed-feature records, six entity and ten chest loot tables, selected crop loot and recipes, all five Crystalite attribute components. Native source values, no loaded TMM measurements. WunderLib pin satisfies metadata but bytes not inspected.
+
+### Gear and equipment
+
+EndToolMaterial exact registered tiers:
+| Material | Uses | Mining speed | Attack damage bonus (tier) | Enchantability | Harvest tier |
+|---|---:|---:|---:|---:|---|
+| Thallasium |320|7|1.5|12|2 / iron incorrect-block tag|
+| Terminite |1230|8.5|3|14|3 / diamond incorrect-block tag|
+| Aeternium |2196|10|4.5|18|5 / native incorrect_for_aeternium_tool tag|
+Tier damage bonus is not total equipped sword/hammer damage; individual tool registrations add modifiers. Repair with respective ingot. Actual weapon-specific modifiers and hammer materials can be inventoried in pass4 where meaningful. Aeternium item registrations fireResistant means item survives fire, not wearer fire immunity.
+
+EndArmorMaterial builder defense argument order boots/legs/chest/head/body verified against exact WorldWeaver CustomArmorMaterial.Builder. ArmorTier uses durability multiplier iron15, diamond33, netherite37 with native offset +0/+0/+1/+3 respectively. Material raw values (player slots only; actual Crystalite components below):
+| Material | H/C/L/B | Raw armor | Toughness per piece | Material KB resistance per piece | Enchantability | Durability multiplier |
+|---|---|---:|---:|---:|---:|---:|
+| Thallasium |2/5/4/1|12|0|0|17|15|
+| Terminite |3/7/6/3|19|1|.05|26|33|
+| Aeternium |4/9/7/4|24|3.5|.2|40|40|
+| Crystalite material |3/8/6/3|20|1.2|.1|30|38|
+Thallasium/Terminite EndArmorItem ordinary settings use material; Aeternium BaseArmorItem registrations use material with fireResistant properties. Crystalite does NOT deliver raw material defense: EndArmorItem.startAttributeBuilder divides defense and toughness by1.25, supplies zero knockback resistance for normal Crystalite pieces. Five infusion JSONs explicitly carry the resulting attribute component, not bonus on top of default. Helmet2.4 armor/.96 toughness/blindness_resistance1; chest6.4/.96; leggings4.8/.96/+4 maxHP; boots2.4/.96. Total16 armor/3.84 toughness and +4 HP (two hearts), zero explicit KB modifier; separate armor-set effect. Do not substitute 20 raw material defense for actual infusion output.
+
+Crystalite individual effects: helmet attribute >0 causes LivingEntityMixin.be_canBeAffected to reject new Blindness; not Darkness or general debuff immunity. Chestplate applies Haste I (80t duration, refreshed in armor effect tick), boots Speed I (80t refreshed every64 entity ticks), leggings +4 HP. CrystaliteArmor.hasFullSet checks every armor slot item instanceof CrystaliteArmor; then refreshes Regeneration I for80t every64 ticks. CrystaliteElytra extends ArmoredElytra instead, so replacing chestplate forfeits full set regeneration and chestplate effect. Gear choice, not all simultaneous benefits. Native effects have no mana debit. End Veil I helmet enchant or native effect causes EnderManMixin.isLookingAtMe return false; not immunity to attack provocation. Actual End Veil potion acquisition route still to check (effect registration alone not proof potion recipe).
+
+Armored Elytra: Aeternium variant registered900 durability, movementFactor .97, defense9/1.15 ~7.826, toughness3.5/1.15 ~3.043, KB modifier .5, repair Phantom Membrane and superclass eligible ingredient, fire-resistant item. Crystalite variant650 durability, movementFactor1, defense8/1.2 ~6.667, toughness1.2/1.25=.96, KB modifier .5, repair Enchanted Membrane and superclass eligible ingredient. Native Crystalite recipe agrees with those values. Movement factor is stored field, not measured flight speed; actual glide provider hook and repair nuances can be narrowed next pass. Neither creative flight; pack flight gate separate. Fixed Crystalite infusion output does not preserve old components (Pass2). Aeternium native smithing path separate.
+
+### Resonance and area mining
+
+ServerPlayerGameModeMixin.be_resonanceDestroyBlock requires mainhand instanceof EndHammerItem, player not sneaking, enchant level >0, original canAttackBlock and be_breakOne success. Uses nearest view direction, each perpendicular axis ranges [-level,+level]; forward axis [0,2*level] or [-2*level,0]. Inclusive loops skip original (already processed); at native level1 attempts 3x3x3=27 blocks including original; level2 attempts 5x5x5=125. NOT planar 3x3/5x5. Additional positions skip air, unbreakable (negative destroy speed), server spawn protection, and item canAttackBlock failure; all check restricted game mode and GameMasterBlock permission. Removes accepted blocks directly, calls destroy and, if noncreative and correct tool, playerDestroy using copy of original stack. Correct-tool predicate controls drops, not all removal. Calls real held stack.mineBlock only ONCE for original after loop in noncreative. No per-extra-block durability debit, no same-block-type requirement seen. Native max2 not forced cap on externally overleveled enchant values; do not promise every block breaks/drops. This is substantial native gathering ability and important Monk benchmark. Extra-block helper does NOT explicitly post NeoForge BlockEvent.BreakEvent or call ordinary game-mode destroyBlock recursively. This is a concrete claims/progression integration concern, not observed bypass or proposed balance nerf. Teach sneak for precise mining, controlled unclaimed area, avoid valuable blocks. No TMM runtime changes.
+
+### Ecology and resource acquisition — verified feature references
+
+All 27 biome JSONs explicitly list Thallasium and Ender Ore features. Ore config target minecraft:end_stone, discard_chance_on_air_exposure0, uniform height from8 above bottom to8 below top. Thallasium size8/count24, Ender size4/count12. Amber Land alone lists Amber Ore size6/count60; Dragon Graveyards alone lists Dragon Bone Ore size8/count24. These are configured vein-size/placement attempt parameters, not guaranteed ores per chunk. Ore is generated in terrain, not renewable ore farm. Ender pearls can be forged into Ender Dust (Pass2) instead of mining Ender Shards. Aurora Crystal block loot has Silk Touch branch or 1–4 crystal shards before applicable modifiers; retain some blocks for obelisk. Exact crystal cave generation associations via WorldWeaver/feature tags to finish next pass (no direct reference to the two *_placed IDs found in the 27 biome feature arrays, so do not equate cave name with proven placement).
+
+| Native biome route | Resources (actual placed feature references) | Player instruction |
+|---|---|---|
+| Blossoming Spires | blossom_berry, silk_moth_nest, tenanea | Collect berry seeds, locate active moth nests, Tenanea for hive recipe. |
+| Amber Land | amber_ore, amber_root | Mine raw amber, four per gem, roots for food. |
+| Dragon Graveyards | dragon_bone_ore | Bone-bearing stone features; no dragon boss or automatic respawn. |
+| Sulphur Springs | hydralux, aquatic mobs | Obtain Hydralux petals/saplings on sulphuric substrate; ingredient for Enchanted Petal. |
+| Foggy Mushroomland, Waterfall Ponds | end_lily | Grow water plant and collect leaf/seed. |
+| Megalake, Megalake Grove | end_lily_rare, end_lotus | Aquatic crops/lotus, fish and Cubozoa. |
+| Shadow Forest | shadow_berry | Harvest on Shadow Grass, beware Shadow Walkers. |
+| Lantern Woods | bolux_mushroom | Collect and cook Bolux mushrooms. |
+| Glowing Grasslands | lumecorn | Grow luminous plant; native seed class. |
+| Chorus Forest | chorus_mushroom | Harvest and cook mushroom. |
+| Umbrella Jungle | umbrella_tree | Collect tree resources and Umbrella Cluster Juice ingredient. |
+
+PottableCropBlock extends BCLib BaseCropBlock with supplied terrain list and potted age3; Shadow Berry terrain SHADOW_GRASS; Blossom Berry and Shadow Berry mature age3 loot 1–2 fruits and seed pool, immature seed. Grow on native compatible soil rather than assume all vanilla farmland. HydraluxSaplingBlock underwater seed, SurvivesOnSulphuricRock; grows root/vine and two-part flower, requires water column; HydraluxBlock.getDrops custom method (native generic JSON is not whole story), actual petal/sapling branches. End Lily seed grows up through water on End Stone tag, plant getDrops native leaf/seed branch; generic block loot JSON may return air, don't conclude unharvestable. Preserve propagation materials. Exact part-specific quantities and plant growth rates remaining minor precision for pass4. No generic universal bonemeal claim.
+
+### Silk farming — full operating cycle
+
+Wild active Silk Moth Nest is two-block structure; active half drops nest item when broken, inactive half no drops in getDrops. Shear active fullness3 with main hand: reset to0, drops1–4 Silk Fiber plus **guaranteed1–3 Silk Moth Matrices**; shears damage+1 outside creative. Craft one matrix with four Tenanea Planks and four Tenanea Leaves into a Hive. Leave entrance unobstructed. Hive randomTick spawns moth if facing-adjacent block air and count in AABB inflated16 <=6; active wild nest same but random half chance before spawn. That is local spawn guard (can spawn seventh), not exact global cap or fixed interval. Moth ReturnToHiveGoal on arrival (sum absolute deltas <1) checks matching hive/nest: if fullness<3, hive increments1–2, nest has 50% chance increment1; clamp3. Moth discarded after return. No need to supply flowers in examined return logic; not tamed pet or inventory storage. Shear mature artificial hive for8–16 fibers,25% chance matrix; wild nests better for starting/expanding matrix stock, artificial hives better for silk. Three Silk Fiber craft six vanilla String. Repeat renewable production; actual random tick intervals/loaded entity caps affect throughput, not deterministic clock.
+
+### Creatures, food and settlement
+
+Six native entity loot JSONs and biome spawn lists:
+| Entity | Actual habitat / behavior / loot |
+|---|---|
+| Cubozoa | Foggy Mushroomland, Megalake/Grove, Sulphur Springs water_ambient; groups3–8. Player contact accepted mob attack .5 HP then 50% Poison I20t; native 0–2 Gelatine; bucket capture item registered. |
+| End Fish | Same four water biomes, groups2–5 or3–8; raw fish drop1 with burning/smelts_loot condition; bucket item registered. |
+| Dragonfly | Foggy Mushroomland, Megalake/Grove ambient; no native loot entries. |
+| End Slime | Amber Land, Chorus Forest, Foggy Mushroomland, Megalake/Grove monster; groups1–2; size-conditioned slime-ball loot, not generic tamed animal. |
+| Shadow Walker | Shadow Forest monster, weight80/groups2–4; successful melee inflicts Blindness60t if absent, empty native loot. Crystalite helmet is appropriate counter. |
+| Silk Moth | Blossoming Spires ambient plus nest/hive spawn; native 0–1 silk plus Looting, capped2. Prefer renewable shearing. |
+No native boss progression or tameable combat companions established. Do not award summoning or broad mob-farm score for ordinary spawns or bucket transport.
+
+EndItems.registerEndFood calls Wover food builder; direct nutrition and saturation modifier parameters (not actual restored saturation units; provider semantics if needed):
+raw Shadow Berry4/.5, cooked6/.7; Sweet Berry Jelly8/.7, Blossom Berry Jelly8/.7, Shadow Berry Jelly6/.8 plus Night Vision I400t (20s); Amber Root2/.8, raw Chorus Mushroom3/.5, Umbrella Cluster Juice5/.7. End Fish uses vanilla salmon/cooked salmon food properties; Blossom Berry apple; cooked Chorus and Bolux mushrooms mushroom stew; Cave Pumpkin Pie pumpkin pie. Berry jelly recipe berry+sugar+water bottle tag+Gelatine (separate normal potion ingredient recipe exists, does not infer effect transfer). Native diets and TMM food policy separate. No independent trade system inferred from village name.
+
+Read all ten chest loot tables: common/biome and five biome-specific tables contain same broad weighted item family (six discs, Thallasium ingots/raw/tools, Ender Pearls/Shards, Terminite and Aeternium ingots, Aurora Crystal, Eye of Ender, obsidian, Runed Flavolite, Amber Gems, End Crystals, Ghast Tears), biome-specific planks. These are alternate acquisition candidates, not guaranteed per chest or proof every biome spawns them. End Village normal table includes food, wrapped stick, shovel head, pearls, Ender Chest and plate template. Template table explicitly all eight templates. Bonus table includes rare Aeternium, Eternal Crystal/Runed Flavolite, Shulker Shell, vanilla Elytra and rockets. **Vanilla Elytra alternative acquisition from village bonus loot is real native data**, not guaranteed, not authenticated dragon kill. Teach actual native loot and TMM separate gates. Need verify exact generated chest/template association and structure placements in pass4; ordinary landform structures not invented as dungeons.
+
+### Handoff
+Pass3 completes core equipment/attributes, exact Resonance volume/debit/restriction, renewable silk, resource-biome and native loot/food mapping. Preliminary expectation Substantial: strong industry, gathering and equipment, no meaningful specialized general logistics/storage, no new death prevention or summoning. Pass4 close actual 29 displayed advancement criteria and instructional DAG, structure/remaining significant acquisition and any meaningful gear/guide/provider questions, independent 11-domain assessment. Remaining specific integration questions: Resonance per-block claims/progression events, Aeternium and 1.5x ore/EMC costs, Elytra gates and End Veil potion availability, portal POI/End island behavior. No gameplay/config/quest/build changes, no runtime defect asserted. Status needs-research.
