@@ -11,23 +11,23 @@ on:
       - 'scripts/select_integration_candidate.py'
       - 'scripts/ordinary_pr_evidence.py'
   workflow_run:
-    workflows: ['Verify bootstrap', 'Standalone progression core', 'Progression JAWR forms plus MXP contract (source/module only)', 'Progression special boss pinned ABI (static only)', 'Branch lifecycle report', 'Full Integration - Quick CI / Manual Assembly / Authorized Smoke', 'Integration refresh signal']
+    workflows: ['Standalone progression core', 'Full Integration - Quick CI / Manual Assembly / Authorized Smoke', 'Integration refresh signal']
     types: [completed]
   pull_request_target:
     branches: [main]
-    types: [opened, reopened, synchronize, edited, labeled, unlabeled, ready_for_review, converted_to_draft, closed]
+    types: [closed, ready_for_review]
   issue_comment:
     types: [created]
 permissions:
   contents: read
   pull-requests: read
   checks: read
-concurrency:
-  group: integration-queue
-  cancel-in-progress: false
 jobs:
   inventory:
     if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'pull_request_target' || (github.event_name == 'issue_comment' && github.event.issue.pull_request && github.event.comment.body == '/integration-refresh' && (github.event.comment.author_association == 'OWNER' || github.event.comment.author_association == 'MEMBER' || github.event.comment.author_association == 'COLLABORATOR')) || (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'pull_request' || github.event.workflow_run.event == 'pull_request_target' || github.event.workflow_run.event == 'push') && (github.event.workflow_run.path == '.github/workflows/verify.yml' || github.event.workflow_run.path == '.github/workflows/progression-core.yml' || github.event.workflow_run.path == '.github/workflows/progression-jawr-mxp-unified.yml' || github.event.workflow_run.path == '.github/workflows/progression-special-boss-abi.yml' || github.event.workflow_run.path == '.github/workflows/branch-lifecycle-report.yml' || github.event.workflow_run.path == '.github/workflows/full-integration.yml' || github.event.workflow_run.path == '.github/workflows/integration-refresh-signal.yml'))) }}
+    concurrency:
+      group: integration-queue
+      cancel-in-progress: false
     uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/integration-inventory.yml@a21ae409b7e61e744640e8686ee9e1baf2289473
     with:
       targets: 'dev/progression,test/full-integration,main,dev/art'
