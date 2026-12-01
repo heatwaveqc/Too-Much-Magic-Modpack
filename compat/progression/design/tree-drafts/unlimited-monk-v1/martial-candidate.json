@@ -703,7 +703,7 @@
       },
       "observed_trial": {
         "kind": "powder_snow",
-        "dimension": "minecraft:overworld",
+        "dimension": "*",
         "ticks": 340
       },
       "xp": 0,
