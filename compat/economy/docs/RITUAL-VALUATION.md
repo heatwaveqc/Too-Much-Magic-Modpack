@@ -48,3 +48,63 @@ unresolved roots, no price on named bound books, and unchanged gates/blacklists.
 Test ordinary Roots crafting with incense and JAWR sized material rituals,
 and that sacrifices, summon effects, free/stateful outputs remain held.
 Reconcile #954/#956 at integration; no full build or smoke authorized here.
+
+## 2026-11-30 second slice — Enchanted, Hexerei, Eidolon
+
+Exact binary pins in Drive (all three verified against Packwiz):
+Enchanted 4.2.7 SHA1 2380cb5a49c7eb86afa6f790a920d1872d5cb85e;
+Hexerei 0.5.0.3 SHA512 6ad9f14ad23e84e693c8a02fa210871f7f9f7abb34acb342d9c72aacaa822dc4d06d203d78803ab40dd5eb334344961586a3f223ae877c362f1788b7be1dad6a;
+Eidolon Repraised 0.5.0.8 SHA1 12a816c11a064a7050e74c5c15cf07fb8269b6d4.
+Read actual javap -p -c consumption and result methods; no game execution.
+Registry.sqlite runtime rows: Enchanted wheel 30, kettle 16, distilling 6,
+byproduct 9, separate circle rite registry 47; Hexerei drying 13,
+pestle 4, mixing cauldron 37, dipper 15, fluid mixing 1,
+cauldron filling/emptying 4 each; Eidolon worktable 29, crucible 33,
+item brazier 2, general brazier 10, summoning 11, location 1,
+chant 18, chant conversion 4, athame foraging 5. Counts describe the
+export snapshot, not final positive EMC coverage.
+
+Candidate source implementation:
+- Enchanted SpinningWheelBlockEntity.spin and DistilleryBlockEntity.distill
+  debit native stack counts; only single distinct output stack distillation,
+  hold duplicate inputs because native first-slot matching is ambiguous.
+  KettleBlockEntity requires full bucket-capacity water, discards ingredients
+  on reset, and takes one glass bottle per bottled output; KettleInvWrapper
+  calls the same extraction guard. Native partial stack matching ignores
+  count so hold ingredient declarations other than one. Component-sensitive
+  potion inputs held. No invented water anchor; use native NSSFluid in mB.
+- Enchanted GoldChalkBlockEntity.tryConsumeItem shrinks required item counts;
+  charged attuned stones are instead replaced with uncharged ones, so held.
+  Registry EData.RITE_TYPES_REGISTRY, exact RiteType codec factory discriminator,
+  only enchanted:create_item, no entities, enabled by server config, single
+  plain output; CreateItemRite.onStart emits copies. No reflection or ritual
+  execution. Config/registry availability during real ProjectE mapping needs QA.
+- Hexerei DryingRackTile.craftTheItem sets output count equal to input
+  stack count, hence 1:1 even if declared result count changes.
+  PestleAndMortarTile clears input slots and outputs decoded result.
+  MixingCauldronTile clears eight inputs and replaces fluid with remaining
+  amount (old minus getFluidLevelsConsumed()); native getter reads output
+  fluid amount or falls back to input. Only same plain fluid identity and
+  deterministic item output; hold fluid changes and random tallow impurity.
+  Dipper modifies/combines item components, and fluid debit/dip semantics need
+  further classification; no mapping in this slice. Filling/emptying and
+  fluid-only conversions need explicit container/co-product accounting.
+- Eidolon WorktableResultSlot.onTake debits core and outer slot counts and
+  returns native remainders; hold remainder-bearing routes. CrucibleRecipe
+  matches one ingredient per consumed stack unit, supports stir-only steps,
+  and CrucibleTileEntity success spawns actual result then drains 1000 mB
+  water. No invented stirring or heating charge. Both native item-brazier
+  recipes in snapshot require 20/40 health and keep reagent components,
+  so deliberately held rather than value a stateful sword/amulet as ordinary
+  item. Chants and other ritual effects require separate review.
+- Hold five multi-product distilling batches: allocating each output the
+  entire batch cost would overvalue combined outputs; require an audited
+  co-product policy/independently priced credits before registering them.
+
+Validation: previous head a256ec2935dbc50cb272ecd8712aac6f7e0f9ad7 all six
+quick workflows success. New exact-head compile and regression CI pending.
+Runtime QA: compare mapper summaries to effective loaded registry, verify
+water/other fluid mapping and bottle counts, disabled rites, charged stone
+remainders, dry rack ratios, held fluid changes/random output, actual worktable
+outer costs and crucible output/batch size. Preserve roots, progression gates,
+existing guards; no full assembly or build authorized.

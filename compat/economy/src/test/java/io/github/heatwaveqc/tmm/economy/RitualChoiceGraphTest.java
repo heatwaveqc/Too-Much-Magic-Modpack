@@ -57,4 +57,15 @@ class RitualChoiceGraphTest {
         graph.add(Set.of("a"),1);
         assertThrows(ArithmeticException.class, () -> graph.edges("out",1,i->"g"));
     }
+    @Test void batchChargesOneBottlePerOutputAndWaterOnlyOnce() {
+        var graph = new RitualChoiceGraph<String>();
+        graph.add(Set.of("ingredient"), 2);
+        graph.add(Set.of("fluid:water"), 1000);
+        graph.add(Set.of("glass_bottle"), 3);
+        var edges = graph.edges("brew", 3, i -> "group"+i);
+        assertEquals(1, edges.size());
+        assertEquals(3, edges.getFirst().count());
+        assertEquals(Map.of("ingredient", 2, "fluid:water", 1000, "glass_bottle", 3),
+                edges.getFirst().inputs());
+    }
 }
