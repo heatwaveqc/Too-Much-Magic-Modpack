@@ -143,8 +143,20 @@ def receipt(run,bases):
     expected="candidate-"+target.replace("/","-")+"-"+data["base"]+"-"+data["head"]
     if matches[0]["name"]!=expected: raise ValueError("receipt name mismatch")
     fresh=current_receipt(data,bases)
+    commit=api("/git/commits/"+data["candidate"])
+    if commit["tree"]["sha"]!=data["tree"]: raise ValueError("candidate tree mismatch")
+    if data["pr"]!="0" and [p["sha"] for p in commit["parents"]]!=[data["base"],data["head"]]:
+        raise ValueError("candidate parent mismatch")
+    if data["pr"]=="0" and not data["base"]==data["head"]==data["candidate"]:
+        raise ValueError("baseline identity mismatch")
+    jobs=api("/actions/runs/"+str(integer(run["id"]))+"/attempts/"+str(integer(run["run_attempt"]))+"/jobs?per_page=100")["jobs"]
+    quick=[j for j in jobs if j.get("name")=="quick"]
+    required_steps={"Verify the exact checkout and prospective parents","Repository metadata and quest checks","Reject stale candidate evidence"}
+    if target=="dev/progression": required_steps.add("Combined Progression source/module checks")
+    else: required_steps.update(("Integration preflight (pack baseline only; no assembly)","Combined pack first-party modules (no assembly or boot)"))
+    step_pass=(len(quick)==1 and quick[0].get("conclusion")=="success" and required_steps<={s["name"] for s in quick[0].get("steps",[]) if s.get("conclusion")=="success"})
     needed=["identity","metadata","freshness"]+(["progression"] if target=="dev/progression" else ["preflight","modules"])
-    green=(run.get("conclusion")=="success" and data.get("result")=="success" and all(data.get(k)=="success" for k in needed))
+    green=(step_pass and run.get("conclusion")=="success" and data.get("result")=="success" and all(data.get(k)=="success" for k in needed))
     status=("PASS" if green else "NOT PASS")+(" / current" if fresh else " / STALE")
     steps=", ".join(k+"="+state(data.get(k)) for k in ("identity","metadata","preflight","progression","modules","freshness"))
     label="baseline" if data["pr"]=="0" else "#"+data["pr"]
