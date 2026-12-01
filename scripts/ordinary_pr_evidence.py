@@ -17,6 +17,7 @@ MONK_POLICY={
     "progression-special-boss-abi.yml":({"pinned"},set()),
     "progression-jawr-mxp-unified.yml":({"JAWR catalog and inert previews","MXP source compile and arithmetic tests","Shared Progression compile and tests"},set()),
 }
+POLICY_BLOBS={"verify.yml":"ae2777e655e0e2c4925fcc0fb2861e19c41f5103","progression-core.yml":"f3f3b5dcbd492bc6b66747b6deb15f685d0dde1e","progression-special-boss-abi.yml":"0d0c3cb1767919267a248a60091e14e793800c56","progression-jawr-mxp-unified.yml":"8fdf773b4751bd9f4f8b2d80f0029fdb1bb34b4a"}
 MAX_LOG=8*1024*1024
 
 def checkout_matches(log, candidate, base, head):
@@ -91,6 +92,8 @@ def observe(pr,bases,api=status.api):
             continue
     # Require exact known jobs and no unknown/missing required workflow.
     covered=scoped and set(MONK_POLICY)<=observations.keys() and all(
+        workflow_blob(p,snap["base"],api)==POLICY_BLOBS[p] for p in MONK_POLICY
+    ) and all(
         set(observations[p]["jobs"])==good and set(observations[p]["skipped"])<=skip
         for p,(good,skip) in MONK_POLICY.items()
     )
