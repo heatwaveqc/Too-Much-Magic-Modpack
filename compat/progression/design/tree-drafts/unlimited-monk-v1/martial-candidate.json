@@ -51678,7 +51678,7 @@
       "title": "Spiritual Aegis",
       "lane": "Magical Cultivation",
       "phase": "unlimited",
-      "description": "Toggle an intrinsic spiritual shield with capacity equal to 12.5% of the selected personal mana pool's MXP-normalized maximum per rank. Restore up to 5% of shield capacity per second after five seconds without damage, consuming real personal mana and earning ordinary MXP from confirmed expenditure. No item or world mana, no fallback pool, and no free charge.",
+      "description": "Toggle an intrinsic spiritual shield with capacity equal to 12.5% of the selected personal mana pool's MXP-normalized maximum per rank. Restore up to 5% of shield capacity per second after five seconds without damage, consuming real personal mana and earning ordinary MXP from confirmed expenditure. No item or world mana, no fallback pool, and no free charge. Owning this skill excludes all three Draconic Evolution chestpieces in armor and Curios.",
       "max_rank": 8,
       "base_cost": 1,
       "step_cost": 0,
@@ -51697,6 +51697,27 @@
             "recharge_fraction": 0.05,
             "after_damage_ticks": 100,
             "payer_priority": "irons_spellbooks:mana,mahoutsukai:personal_mana,psi:personal"
+          }
+        },
+        {
+          "type": "equipment_exclusion",
+          "target": "draconicevolution:wyvern_chestpiece",
+          "params": {
+            "passive": true
+          }
+        },
+        {
+          "type": "equipment_exclusion",
+          "target": "draconicevolution:draconic_chestpiece",
+          "params": {
+            "passive": true
+          }
+        },
+        {
+          "type": "equipment_exclusion",
+          "target": "draconicevolution:chaotic_chestpiece",
+          "params": {
+            "passive": true
           }
         }
       ],
@@ -52140,7 +52161,7 @@
       "title": "Gathering Aura",
       "lane": "Earthly Arts",
       "phase": "unlimited",
-      "description": "Toggle item and experience-orb attraction within one block per rank, up to ten. Respects native item pickup delay, reservation and attraction guards; crouching suspends attraction.",
+      "description": "Toggle item and experience-orb attraction within one block per rank, up to ten. Respects native item pickup delay, reservation and attraction guards; crouching suspends attraction. Owning this skill excludes the Universal Attractor, including the Reliquified Artifacts replacement.",
       "max_rank": 10,
       "base_cost": 1,
       "step_cost": 0,
@@ -52160,6 +52181,13 @@
             "move_xp": true,
             "interval_ticks": 5,
             "max_targets": 16
+          }
+        },
+        {
+          "type": "equipment_exclusion",
+          "target": "artifacts:universal_attractor",
+          "params": {
+            "passive": true
           }
         }
       ],
@@ -53898,6 +53926,62 @@
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/grand_master_of_flowers",
+      "title": "Grand Master of Flowers",
+      "lane": "Spiritual Journey",
+      "phase": "unlimited",
+      "description": "Proposed final transcendence after all 1,000 compatible prior paid ranks and genuine Chaos Guardian victory: permanent creative-style flight and a last-resort lethal rescue restoring 25% maximum health once per 60 seconds. Native void, admin kill and mandatory bypass rules remain. Final capstone balance/placement awaits owner review.",
+      "max_rank": 1,
+      "base_cost": 1,
+      "step_cost": 0,
+      "requires_milestones": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "rank_invested_requirements": [
+        1000
+      ],
+      "rank_purchase_when": [
+        {
+          "label": "Master all prior ranks and defeat the Chaos Guardian",
+          "when": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "advancement",
+                "id": "apotheosis:progression/pinnacle"
+              },
+              {
+                "type": "invested_ranks",
+                "path": "tyr_progression:monk",
+                "minimum": 1000
+              },
+              {
+                "type": "reward_receipt",
+                "system": "tyr_progression:mxp",
+                "source": "tyr_progression:boss",
+                "completion": "boss:draconicevolution:draconic_guardian"
+              }
+            ]
+          }
+        }
+      ],
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "neoforge:creative_flight",
+          "operation": "add_value",
+          "per_rank": 1
+        },
+        {
+          "type": "lethal_rescue",
+          "per_rank": 0.25,
+          "params": {
+            "cooldown_ticks": 1200
           }
         }
       ]
