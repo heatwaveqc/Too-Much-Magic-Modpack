@@ -314,7 +314,7 @@ def main():
     try:
         if a.alex:
             from run_worldgen_alex_target import generate_alex
-            result=generate_alex(pilot,server,evidence,reader,census_blocks)
+            result=generate_alex(pilot,server,evidence,reader,census_blocks,router_candidate=a.router_candidate)
         else:
             result=pilot.generate(server,evidence,900,False)
     finally:

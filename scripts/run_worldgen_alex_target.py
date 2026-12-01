@@ -18,7 +18,7 @@ def bounds_for(x,z):
     cx,cz=x//16,z//16
     return (cx-4,cz-4,cx+4,cz+4)
 
-def generate_alex(pilot,server,evidence,reader,block_census):
+def generate_alex(pilot,server,evidence,reader,block_census,router_candidate=False):
     # Same origin + targeted 8x8 samples, in one authorized fresh server.
     log=evidence/"server.log"; region=server/"world/region"
     state={"ready":False,"clean_exit":False,"samples":{}}
@@ -58,15 +58,30 @@ def generate_alex(pilot,server,evidence,reader,block_census):
             # 16x16 chunk window via explicit block coordinates. No guesses about
             # pregenerator center coordinate units; verify saved full status later.
             for biome in TARGETS:
-                start=log.stat().st_size
-                send(f"execute in minecraft:overworld positioned 0 -32 0 run locate biome {biome}")
-                deadline=time.monotonic()+120;pos=None
-                while time.monotonic()<deadline:
-                    if proc.poll() is not None: raise RuntimeError("server exited locating biome")
-                    content=tail(start);pos=parse_locate(content,biome)
-                    if pos or "Could not find" in content or "Unknown biome" in content: break
-                    time.sleep(2)
-                sample={"located":pos,"bounds":None,"headers":0}
+                # Preserve original search first. If it returns a definite miss,
+                # sample two more fixed, widely separated origins in the same
+                # fresh C3 world, without altering native biome configuration.
+                origins=[(0,-32,0)]
+                if router_candidate and biome=="alexscaves:abyssal_chasm":
+                    origins.extend([(8192,-64,0),(-8192,-64,0)])
+                pos=None; attempts=[]
+                for x,y,z in origins:
+                    start=log.stat().st_size
+                    send(f"execute in minecraft:overworld positioned {x} {y} {z} run locate biome {biome}")
+                    deadline=time.monotonic()+120
+                    outcome="timeout"
+                    while time.monotonic()<deadline:
+                        if proc.poll() is not None: raise RuntimeError("server exited locating biome")
+                        content=tail(start);pos=parse_locate(content,biome)
+                        if pos is not None: outcome="located";break
+                        if "Could not find" in content: outcome="not_found";break
+                        if "Unknown biome" in content: outcome="unknown_biome";break
+                        time.sleep(2)
+                    attempts.append({"origin":[x,y,z],"outcome":outcome,"located":pos})
+                    # A timed-out command might still be running; do not queue
+                    # more searches or accidentally attribute late results.
+                    if outcome!="not_found": break
+                sample={"located":pos,"bounds":None,"headers":0,"locate_attempts":attempts}
                 state["samples"][biome]=sample
                 if pos is None or max(map(abs,pos))>100000: continue
                 inner=bounds_for(*pos);outer=(inner[0]-4,inner[1]-4,inner[2]+4,inner[3]+4)

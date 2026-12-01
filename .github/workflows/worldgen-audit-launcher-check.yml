@@ -60,6 +60,10 @@ jobs:
         run: python scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/c2-pin-check" --alex --pins-only
       - name: Verify combined C3 dependency closure (no game)
         run: python scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/c3-pin-check" --tectonic --alex --aquifer-candidate --pins-only
+      - name: Generate identical router with full exact C3 roster (no game)
+        run: |
+          python scripts/generate_worldgen_router_pack.py --mods "$RUNNER_TEMP/c3-pin-check/server/mods" --output "$RUNNER_TEMP/c3-router-check"
+          echo 'd30134002105ac9f0d80e1fdd6ee6e5bec3bebf8b8c883ee86aa9be0c9d4c6ec  '"$RUNNER_TEMP/c3-router-check/data/infinity_cave/worldgen/noise_settings/overworld.json" | sha256sum -c -
       - name: Verify Tectonic-only dependency closure (no game)
         run: python scripts/run_worldgen_cave_control.py --tools audit-tools --work "$RUNNER_TEMP/tectonic-only-pin-check" --tectonic-only --pins-only
       - name: Verify exact density overlay against frozen baseline (no game)
