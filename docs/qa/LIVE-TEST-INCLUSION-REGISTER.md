@@ -1,5 +1,15 @@
 # Next live-test inclusion register
 
+## Dec 1 Tyr Prefab #804/#852 and personal reward #867
+
+Required next authorized candidate; source-ready intake, B/C NOT RUN. Exact provider 444604278581aea30b2e53fa04eb2bad03bc7a5e, native catalog artifact 15291613746, asset commit b77112820ba2ce86f5a8db8a50d14643c0a2ad27, 18 houses, 568149 authored entries and 2096 block entities; both MIT notices indexed beside catalog, conversion report retained. Native Prefab 1.0.9 pin unchanged. Module tyr_prefab selected on both sides. #867 must integrate and be promoted before the new reward behavior is accepted; do not redesign quest or re-enable free native first-login gifts. A: exact module identity, provider hash, generated catalog/installed bytes and client/server inclusion. C: all custom/enabled stock selectors and previews, placement/rotation/air/terrain/BE contents, Foundry-only shaft/no chest/-43 bottom, claims including empty chunks, TreeChop, failure/retry, ownership, personal graduation/full inventory/legacy exchange/multiplayer. Native partial failures require operator review. No full build authorized.
+
+
+## Dec 1 Safe Spawn and Infinity Cave correction (#851/#850/#864/#891)
+
+**Required next authorized candidate; source-ready, B/C NOT RUN.** Exact donor `97d0184abe3908ec7a3c4cb1449212e7ef7dd5d2`, module `compat/worldgen` / `tmm_safe_spawn` selected in first-party-runtime manifest; no audit JAR or provider pin change. A: manifest-selected module compilation and exact provider registry tests, verified production mixin and license. Preserve optimized frozen-ocean water-surface scan and explicit non-strict NOT CERTIFIED fallback; no universal spawn guarantee. C: fresh worlds/seeds including positive cold-ocean controls, independent dense generated surface-boundary audit and timings, chest on/off, reload, flat/debug/custom/disabled, strict/fallback, border and player scatter; #864/#837 fresh-chunk C3/Tectonic-only comparison, no repair of old flooded chunks. No full build authorized by this record.
+
+
 ## Nov 26 Monk mining and TreeChop hotfix (#805/#808)
 
 Source merged #810 at `34ab79e76852f02be0ff6f878161862eaf999542`; exact reviewed head `28df2b35da8c7d87e2330ddcda824580c04ab0c1` five quick checks passed. Promote 17 module paths; matching client and server JAR required (passive snapshot protocol 4). A: verify exact compiled module and mixins. C: preserve World 1 backup; compare grounded stone/copper/coal/dirt/sand speed and Jade harvest indicators at same ranks; check relog/equipment/leave and two players. With Otherworld Sight, fell Otherwood and verify native drops versus direct mining; no duplicate loot/XP. Exact TreeChop binary ABI and gameplay remain unverified. No claim of runtime acceptance.

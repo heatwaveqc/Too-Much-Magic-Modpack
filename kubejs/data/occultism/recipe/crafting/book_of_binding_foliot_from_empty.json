@@ -5,9 +5,6 @@
     "b": {
       "item": "occultism:book_of_binding_empty"
     },
-    "w": {
-      "tag": "c:dyes/blue"
-    },
     "a": {
       "type": "neoforge:compound",
       "children": [
@@ -22,9 +19,8 @@
     }
   },
   "pattern": [
-    " w ",
-    "wbw",
-    "aw "
+    "b",
+    "a"
   ],
   "result": {
     "count": 1,

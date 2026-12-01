@@ -4,6 +4,33 @@
   "channel": "integration",
   "streams": [
     {
+      "name": "tyr-prefab",
+      "branch": "test/full-integration",
+      "paths": [
+        "compat/tyr-prefab/",
+        "config/tyr_prefab/"
+      ],
+      "mode": "compile-and-load",
+      "source_commit": "444604278581aea30b2e53fa04eb2bad03bc7a5e",
+      "integrated_into_baseline": true,
+      "merged_from": "feature/tyr-prefab-native-catalog",
+      "merged_pr": 852,
+      "note": "Owner-approved #804: exact 18-house artifact 15291613746 (run 46216036517, sha256 6731ebfd07ebbf6c7933ec2eede0d4d21753b4a0da0c37ec46d6708e58df0eb2), asset commit b77112820ba2ce86f5a8db8a50d14643c0a2ad27; all digests/lengths and Packwiz chain validated. Native Prefab 1.0.9 unchanged. #867 separate personal reward engine dependency; all B/C pending."
+    },
+    {
+      "name": "worldgen-safe-spawn",
+      "branch": "test/full-integration",
+      "paths": [
+        "compat/worldgen/"
+      ],
+      "mode": "compile-and-load",
+      "source_commit": "97d0184abe3908ec7a3c4cb1449212e7ef7dd5d2",
+      "integrated_into_baseline": true,
+      "merged_from": "feature/worldgen-safe-spawn",
+      "merged_pr": 851,
+      "note": "Owner-approved #850/#864 source; includes #891 native production Infinity Cave picker correction. tmm_safe_spawn selected in first-party-runtime manifest; test-only provider/audit JARs excluded. Fresh seed/terrain certification, failure mode and C3 paired audit remain pending authorized runtime. No gameplay acceptance."
+    },
+    {
       "name": "ars-complete-quest-pilot",
       "branch": "test/full-integration",
       "paths": [
@@ -912,6 +939,9 @@
     }
   ],
   "covered_by_baseline": {
+    "fix/parchment-config-318": "Reviewed #922 native parser correction and tests integrated through combined candidate; actual chest loot QA pending.",
+    "fix/hud-layout-926": "Reviewed #927 position-only defaults and exact-pin validator; visual and effective-config QA pending.",
+    "feature/worldgen-safe-spawn": "Reviewed #851 source selected on baseline, frozen donor 97d0184abe3908ec7a3c4cb1449212e7ef7dd5d2; runtime acceptance pending.",
     "fix/dragon-seasoned-fish-raw-fish-2026-11-16": "KubeJS Seasoned Fish raw-salmon -> #c:foods/raw_fish targeted replacement and scripts/verify_dragon_seasoned_fish.cjs quick guard are merged into test/full-integration. No Sea Dragon Treat or dragon diet changes. Source-ready for next assembled runtime; user-reported salmon-only failure requires a fresh live crafting retest.",
     "feature/qol-trash-tree-reliquified": "Already in B12 baseline",
     "fix/more-overlays-auto-client-install": "Already in B12 baseline",
