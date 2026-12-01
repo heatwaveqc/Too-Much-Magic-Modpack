@@ -54,7 +54,24 @@ public final class EmcCoverageCommands {
             .then(Commands.literal("inspect_emc")
                 .executes(ctx -> inspect(ctx.getSource())))
             .then(Commands.literal("inspect_apothic_upgrade_emc")
-                .executes(ctx -> inspectApothic(ctx.getSource()))));
+                .executes(ctx -> inspectApothic(ctx.getSource())))
+            .then(Commands.literal("inspect_enchantment_emc")
+                .executes(ctx -> inspectEnchantments(ctx.getSource()))));
+    }
+
+    private static int inspectEnchantments(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var stack = source.getPlayerOrException().getMainHandItem();
+        var result = io.github.heatwaveqc.tmm.economy.valuation.EnchantmentUpgradeEmc.evaluate(stack);
+        source.sendSuccess(() -> Component.literal("Enchantment economic premium ONLY: " + result.status()
+            + "; premium=" + result.premium()), false);
+        for (var line : result.lines()) {
+            source.sendSuccess(() -> Component.literal(line.id() + " " + line.enchantmentLevel()
+                + ": levels=" + line.anvilLevels() + "; raw XP=" + line.xpPoints()
+                + "; EMC=" + line.emc() + "; gold compatible=" + line.goldCompatible()
+                + "; below vanilla cap=" + line.withinVanillaLimit()
+                + "; within definition max=" + line.withinDefinitionMax()), false);
+        }
+        return result.valued() ? 1 : 0;
     }
 
     private static int inspectApothic(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
