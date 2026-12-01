@@ -29,6 +29,8 @@ All agents use the [local work-management supplement](docs/WORK-MANAGEMENT.md) f
 
 ## Continuous integration pilot
 
+After adoption of the non-main CI callers, require the current successful [canonical instruction pointer audit](docs/AGENT-POLICY-GUARD.md) for permanent-branch PRs. Missing, stale or skipped evidence is not PASS; the owner must separately configure actual required status contexts.
+
 For integration and source handoff read the pinned [shared continuous integration contract](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/a21ae409b7e61e744640e8686ee9e1baf2289473/workflows/continuous-integration.md) and [TMM implementation](docs/CONTINUOUS-INTEGRATION.md). New source-ready handoffs include the exact-head structured block plus existing status label and human acceptance evidence. Feature writers reconcile their own branches; the integration writer retains exclusive shared-branch merge responsibility. Use the scheduled inventory and candidate evidence to avoid manual per-PR API calls. Reconcile only deterministic Packwiz lock metadata with the local helper; actual installed-file membership, provider versions, source ownership and semantic conflicts require review. The pilot is read-only with respect to GitHub refs; no automated merge, assembly, full smoke, Prism package, publication, label mutation or retirement authority.
 
 ## Branch lifecycle, integration authority and safe retirement
