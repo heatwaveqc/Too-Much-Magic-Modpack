@@ -77,10 +77,13 @@ def main() -> None:
             "holder.value().createModifiers", "effect.applyEffectTick")
     require("runtime/EffectRuntime.java", "addTransientModifier(")
     # Finite buffs/debuffs remain ordinary potion effects with visible icons.
-    require("runtime/MechanicalEffects.java",
-            "target.addEffect(new MobEffectInstance(holder,duration,amp,true,false,true))",
-            "status_on_hit", "status_on_hurt", "health_threshold_status", "status_pulse",
-            "MobEffects.GLOWING")
+    require("runtime/StatusRuntime.java",
+            "target.addEffect(new MobEffectInstance(holder,policy.duration(),policy.amplifier(),true,false,true))",
+            "holder.value().isInstantenous()")
+    require("runtime/BuiltinCapabilities.java",
+            "status_on_hit", "status_on_hurt", "health_threshold_status", "status_pulse")
+    require("runtime/capabilities/ReactiveNative.java", "StatusRuntime.apply(")
+    require("runtime/capabilities/AreaNative.java", "StatusRuntime.apply(", "MobEffects.GLOWING")
     require("runtime/forms/LichEffects.java",
             "p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE")
     require("runtime/ElixirRuntime.java",
