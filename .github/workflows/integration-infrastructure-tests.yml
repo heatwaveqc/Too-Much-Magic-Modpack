@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths:
       - 'scripts/reconcile_packwiz_locks.py'
+      - 'scripts/prepare_integration_candidate.py'
+      - 'scripts/ordinary_pr_evidence.py'
+      - 'tests/test_prepare_integration_candidate.py'
+      - 'tests/test_ordinary_pr_evidence.py'
+      - '.github/workflows/integration-refresh-signal.yml'
       - 'scripts/select_integration_candidate.py'
       - 'tests/test_integration_candidate_selection.py'
       - 'tests/test_packwiz_lock_reconciliation.py'
@@ -14,6 +19,11 @@ on:
     branches: [main]
     paths:
       - 'scripts/reconcile_packwiz_locks.py'
+      - 'scripts/prepare_integration_candidate.py'
+      - 'scripts/ordinary_pr_evidence.py'
+      - 'tests/test_prepare_integration_candidate.py'
+      - 'tests/test_ordinary_pr_evidence.py'
+      - '.github/workflows/integration-refresh-signal.yml'
       - 'scripts/select_integration_candidate.py'
       - 'tests/test_integration_candidate_selection.py'
       - 'tests/test_packwiz_lock_reconciliation.py'
@@ -31,6 +41,8 @@ jobs:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests -p test_packwiz_lock_reconciliation.py -v
       - run: python3 -m unittest discover -s tests -p test_integration_candidate_selection.py -v
+      - run: python3 -m unittest discover -s tests -p test_prepare_integration_candidate.py -v
+      - run: python3 -m unittest discover -s tests -p test_ordinary_pr_evidence.py -v
   live-read-only-inventory-pilot:
     if: github.event_name == 'pull_request'
     permissions:
