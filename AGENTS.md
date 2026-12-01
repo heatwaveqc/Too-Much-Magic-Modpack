@@ -1,12 +1,16 @@
 # Too Much Magic — agent bootstrap and local contract
 
 Shared repository: heatwaveqc/Tyr-Development-Standards
-Revision: f14624b76b72dcf39b91410c9de51dbf74c50bb9
+Revision: a21ae409b7e61e744640e8686ee9e1baf2289473
 Profile: Minecraft
 
-Before mutations retrieve the [shared core](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/f14624b76b72dcf39b91410c9de51dbf74c50bb9/AGENTS.md), applicable routes, and [Minecraft profile](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/f14624b76b72dcf39b91410c9de51dbf74c50bb9/profiles/minecraft.md) at the same immutable revision via connector or exact local snapshot. If inaccessible, report the blocker and stop affected mutations. Follow shared engineering, work-management, branch lifecycle and QA standards; read only relevant routes. Upgrade the pin through reviewed PRs (issue #633). Universal policy changes belong upstream. TMM-specific or stricter local requirements below remain mandatory; resolve conflicts before writing.
+Before mutations retrieve the [shared core](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/a21ae409b7e61e744640e8686ee9e1baf2289473/AGENTS.md), applicable routes, and [Minecraft profile](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/a21ae409b7e61e744640e8686ee9e1baf2289473/profiles/minecraft.md) at the same immutable revision via connector or exact local snapshot. If inaccessible, report the blocker and stop affected mutations. Follow shared engineering, work-management, branch lifecycle and QA standards; read only relevant routes. Upgrade the pin through reviewed PRs (issue #633). Universal policy changes belong upstream. TMM-specific or stricter local requirements below remain mandatory; resolve conflicts before writing.
 
 This applies to all TMM agents, automated contributors, scheduled tasks and branches. Read [active integration contract](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/test/full-integration/AGENTS.md) and [build channels](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/test/full-integration/docs/BUILD-CHANNELS-AND-TESTING.md) for integration work. The canonical TMM branch lifecycle implementation and authority are in [docs/BRANCH-LIFECYCLE.md](docs/BRANCH-LIFECYCLE.md).
+
+## Continuous integration pilot
+
+For integration and source handoff read the pinned [shared continuous integration contract](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/a21ae409b7e61e744640e8686ee9e1baf2289473/workflows/continuous-integration.md) and [TMM implementation](docs/CONTINUOUS-INTEGRATION.md). New source-ready handoffs include the exact-head structured block plus existing status label and human acceptance evidence. Feature writers reconcile their own branches; the integration writer retains exclusive shared-branch merge responsibility. Use the scheduled inventory and candidate evidence to avoid manual per-PR API calls. Reconcile only deterministic Packwiz lock metadata with the local helper; actual installed-file membership, provider versions, source ownership and semantic conflicts require review. The pilot is read-only with respect to GitHub refs; no automated merge, assembly, full smoke, Prism package, publication, label mutation or retirement authority.
 
 ## TMM work-management and lifecycle supplements
 
