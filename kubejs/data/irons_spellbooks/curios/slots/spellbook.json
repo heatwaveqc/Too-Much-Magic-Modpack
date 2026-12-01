@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "size": 0,
+  "operation": "SET",
+  "order": 500,
+  "icon": "curios:slot/spellbook_slot"
+}
