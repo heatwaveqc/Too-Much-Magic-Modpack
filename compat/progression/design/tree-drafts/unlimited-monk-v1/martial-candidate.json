@@ -646,6 +646,68 @@
       ],
       "xp": 0,
       "points": 0
+    },
+    {
+      "id": "tyr_progression:unlimited/thunder_trial",
+      "title": "Trial of Thunder",
+      "strict_order": true,
+      "notify_progress": true,
+      "criteria": [
+        {
+          "event": "observed_trial",
+          "target": "tyr_progression:unlimited/thunder_trial",
+          "count": 1
+        }
+      ],
+      "after": [
+        "tyr_progression:classic/unlimited_unlocked"
+      ],
+      "hud": {
+        "group": "journey",
+        "objectives": [
+          {
+            "text": "Survive three distinct lightning strikes in one night"
+          }
+        ]
+      },
+      "observed_trial": {
+        "kind": "night_lightning",
+        "dimension": "minecraft:overworld",
+        "strikes": 3
+      },
+      "xp": 0,
+      "points": 0
+    },
+    {
+      "id": "tyr_progression:unlimited/winter_trial",
+      "title": "Trial of Winter",
+      "strict_order": true,
+      "notify_progress": true,
+      "criteria": [
+        {
+          "event": "observed_trial",
+          "target": "tyr_progression:unlimited/winter_trial",
+          "count": 1
+        }
+      ],
+      "after": [
+        "tyr_progression:unlimited/thunder_trial"
+      ],
+      "hud": {
+        "group": "journey",
+        "objectives": [
+          {
+            "text": "Remain in powdered snow while able to freeze for 17 consecutive seconds"
+          }
+        ]
+      },
+      "observed_trial": {
+        "kind": "powder_snow",
+        "dimension": "minecraft:overworld",
+        "ticks": 340
+      },
+      "xp": 0,
+      "points": 0
     }
   ],
   "skills": [
@@ -54018,6 +54080,44 @@
           "params": {
             "passive": true
           }
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/lightning_immunity",
+      "title": "Thunder Discipline",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Become immune to lightning bolt damage.",
+      "max_rank": 1,
+      "base_cost": 0,
+      "auto_achievements": [
+        "tyr_progression:unlimited/thunder_trial"
+      ],
+      "effects": [
+        {
+          "type": "damage_multiplier",
+          "damage_tag": "minecraft:lightning_bolt",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "tyr_progression:unlimited/freezing_immunity",
+      "title": "Winter Discipline",
+      "lane": "Tempering the Body",
+      "phase": "unlimited",
+      "description": "Become immune to freezing damage.",
+      "max_rank": 1,
+      "base_cost": 0,
+      "auto_achievements": [
+        "tyr_progression:unlimited/winter_trial"
+      ],
+      "effects": [
+        {
+          "type": "damage_multiplier",
+          "damage_tag": "minecraft:freeze",
+          "per_rank": 1
         }
       ]
     }
