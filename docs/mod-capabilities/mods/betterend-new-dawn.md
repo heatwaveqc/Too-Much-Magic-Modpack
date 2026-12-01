@@ -1,4 +1,4 @@
-# BetterEnd: New Dawn — exact-release Atlas, pass 1 (research in progress)
+# BetterEnd: New Dawn — exact-release Atlas, passes 1–2 (research in progress)
 
 Tracks #410. Independent single-mod native research boundary following Twilight Forest family #957; no dependency on that PR's unmerged files. Writer: Atlas continuation, 2026-11-30. Target test/full-integration. Documentation only, no shared-index edits. Scope BetterEnd native progression, with libraries treated as providers, not independent quest chapters. YUNG's Better End Island is installed and relevant to main-island integration, not a BetterEnd addon progression system; Ender's Delight is food-workstream scope.
 
@@ -99,3 +99,87 @@ root, enter_end, hammer, thallasium_anvil, thallasium_plate, thallasium_tool_hea
 
 ## Handoff
 Status needs-research. Pass 1 exact binary census, native advancement inventory, first resource and tier graph, infusion geometry and 48 recipe IDs, actual paid obelisk and renewable silk. Pass 2 inspect BCLib exact smithing/alloy provider defaults and material economics, actual Eternal Ritual/frame/activation/linking and infusion matching/consumption/recipe components, guide availability. Pass 3 gear/armor/enchant/Resonance, creatures, crops and biome-resource/world loot, remaining significant mechanics; pass4 all29 displayed IDs and instructional DAG, separate eleven-domain evaluation (no premature classification). Native integration caveats: ore/EMC and smithing templates, End island compatibility already tracked, flight and death policy, optional library recipe behavior. No full game boot, gameplay modifications, or new owner design decisions.
+
+
+## Pass 2 — exact provider recipe economics, infusion and Eternal Portal operation (2026-11-30)
+
+Evidence: reopened mounted BetterEnd21.0.39 and [BCLib21.0.26](https://drive.google.com/file/d/1VD13lyywx1yiz2FDoq7xfoYWCJBDKPS1/view), 2,159,176 bytes. SHA512 for BE matches pass1; BCLib SHA512 0724010228a724c77b021676310e96e6d428a5df1f66890ee11b74ea1c2592bdaf9be250bcdbd0eb8bf4a1d4d0c5bddde06fca5ab5d6d700be19d0c86fe67bf2 matches mods/bclib-new-dawn.pw.toml. Both zipfile.testzip returned None. 37 successful nonempty javap -c -p listings under /tmp/be2 (33 initial plus PortalBuilder, AnvilBlockMixin, AeterniumAnvil, AnvilMenuMixin). Selected relevant methods reviewed. Actual 21 anvil, 8 alloy and 39 book JSON records read; recipe levels/times/costs resolved using exact provider codecs, not legacy Fabric wiki. Patchouli93 and EMI1.1.24 pinned on integration, no JEI pin at guessed mods/jei.pw.toml; native guide available as packaged assets plus EMI integration, do not claim observed client book UI. config/betterend/portals.json missing at exact integration path; default code below, not proof loaded server config.
+
+### Smelter: operation, timing, fuel and output
+
+* BCLib AlloyingRecipe.Serializer uses smelttime optional default350 ticks, experience default0. AlloyingRecipe.matches checks either ordering of the two input slots. EndStoneSmelterBlockEntity.findRecipe prioritizes valid alloying first; if none, exactly one occupied input (either slot) permits BLASTING first, SMELTING second. Both occupied with no alloy recipe -> no normal smelt; teach empty second slot for ordinary cooking. getSmeltTime uses exact alloy time; ordinary blasting time divided by1.5 and truncated, ordinary smelting time unchanged. Thus 100t blast nominal66t, not multiplied alloy yield for arbitrary recipes. Successful alloy output calls shrinkBoth, one of each input; ordinary cooking shrinks single input. Normal fuel and output capacity apply.
+* All eight recipes: iron/gold/copper/thallasium 350t (17.5s), ancient debris1000t (50s), both Terminite450t (22.5s), Aeternium850t (42.5s). First five yield 3 from 2; latter three one from one of each. XP per recipe remains pass1 ledger, collected via output experience handler. No FE. 
+* canUseAsFuel accepts explicitly registered fuel OR NeoForge ItemStack.getBurnTime(BLASTING)>=2000 ticks; getFuelTime uses registered override or BLASTING burn time. Native AVAILABLE_FUELS initialized empty, registerFuel API exists, no other BetterEnd class references that method found in class constant search. Recommend a high-burn-time fuel (coal block or other eligible item), not promise individual coal/charcoal qualifies. Fuel with low burn time is a real restriction. Actual loaded modded burn times/explicit external registrations are separate. Sided inputs top0,1; fuel side2; bottom2,3 subject to extraction checks; not a routing network.
+* Ore/EMC implication: 1.5x native ore yield includes Ancient Debris and iron/gold/copper tags, not hypothetical auto-generated ore. TMM canonical ore gates/EMC valuations must preserve approved intent; no balance change authorized.
+
+### Anvil and templates: exact recipe economics
+
+BCLib AnvilRecipe.Serializer inputCount defaults1, damage defaults1, anvilLevel defaults1; allowedTools optional. AnvilMenuMixin filters matching recipes by actual anvil level >= required, chooses current/first, provides previous/next recipe buttons; ordinary anvil fallback remains if no special recipe. Put metal/ingredient and eligible hammer into the two anvil slots; pick desired matching output via arrows if multiple. Taking result shrinks input by exact inputCount and calls AnvilRecipe.craft, which debits hammer damage with hurtAndBreak unless creative. checkHammerDurability rejects current damage + required damage > max; exact equality allowed (may break). No XP debit in special onTake path (cancels ordinary onTake). Native anvil wear also applies: bcl_onTakeAnvilOutput lambda for BaseAnvilBlock has .1 chance branch; ordinary afterOnTake custom-anvil path .12 chance; no assumption two apply to same operation. BaseAnvilBlock max durability5 per destruction stage, AeterniumAnvil override12, stage0–2 then breaks; actual wear not deterministic fixed uses.
+
+| Component | Thallasium input count | Terminite input count | Aeternium input count |
+|---|---:|---:|---:|
+| axe_head |3|3|1|
+| pickaxe_head |3|3|1|
+| hoe_head |2|2|1|
+| shovel_head |1|1|1|
+| sword_blade |1|1|1|
+| forged_plate |1|1|1|
+| hammer_head |none|none|1|
+Thallasium six recipes level2/#iron/damage2 each; Terminite six level3/#diamond/damage3; Aeternium seven level5/#netherite/damage6 except sword_blade allowed #diamond. Every Aeternium forging output consumes exactly one ingot, not an omitted unknown or 3 ingots; higher material/tier requirements compensate. 19 component recipes plus ender_shard_to_dust and ender_pearl_to_dust =21. Both dust recipes level2/#iron, one input ->one dust, shard costs3 hammer durability, pearl costs5. Pearl is genuine alternate renewable input, not requirement to mine all Ender Ore. Special forging distinct from 29 vanilla smithing_transform recipes used for template assemblies and upgrades; no XP charge claim for ordinary repair/anvil actions. Teach actual forge UI and select desired output then use template/smithing table for gear; see pass1 eight template copy recipes. Ordinary recipe viewer suffices for full assembly shapes. No pack recipe modification.
+
+### Infusion: matching, consumption, persistence and precise enchantments
+
+InfusionRitual.isValid requires valid input entity and all eight catalyst entities; unused sockets need pedestal but empty item. PedestalBlockEntity.setItem splits exactly one item from supplied stack (not entire stack). InfusionRecipe.matches tests center ingredient and all eight catalysts independently in fixed array order, no rotation/permutation matching; unused slots use empty ingredient. checkRecipe each tick and resets if valid recipe no longer found; recipe/time/progress serialized, active holder recovered from live recipe manager. On completion clearContent clears center and catalysts, then assemble returns **copy of fixed recipe output**, setItem at center; not a smithing-style input component transfer. Do not promise preservation of existing enchantments, names or damage on Terminite gear/Elytra through Crystalite infusion. For valuable enchanted equipment teach use unenchanted base, enchant after infusion. Same-duration replacement edge in checkRecipe compares time (not recipe ID) while active; do not encourage swapping mid-ritual; no observed defect. Credit players <16 blocks at completion per earlier pass, not personal cast/kill receipt.
+
+All 39 book definitions have fixed level I except Resonance II recipe. No Wind Burst. Common frame: all 38 book recipes other than swift_sneak share center ordinary book, north enchanted petal, four diagonal lapis; east/south/west additions below, '-' empty. Swift Sneak entire layout differs. Values are exact source recipe data, all catalyst items consumed. Output levels verified stored_enchantments components, no inferred max-level enchanting.
+| Book recipe (suffix _book) | East | South | West | ticks |
+|---|---|---|---|---:|
+| aqua_affinity |prismarine crystals|prismarine crystals|prismarine crystals|300|
+| bane_of_arthropods |fermented spider eye|iron ingot|fermented spider eye|300|
+| blast_protection |obsidian|obsidian|obsidian|300|
+| channeling |chain|heart of sea|chain|375|
+| depth_strider |lily pad|End Lily seed|lily pad|300|
+| efficiency |amber gem|amber gem|amber gem|300|
+| feather_falling |feather|feather|feather|300|
+| fire_aspect |blaze powder|magma cream|blaze powder|300|
+| fire_protection |blaze rod|blaze rod|blaze rod|300|
+| flame |blaze powder|spectral arrow|blaze powder|300|
+| fortune |emerald|rabbit foot|emerald|300|
+| frost_walker |-|ancient emerald ice|-|300|
+| impaling |prismarine shard|iron sword|prismarine shard|300|
+| infinity |spectral arrow|eternal crystal|spectral arrow|375|
+| knockback |redstone|piston|redstone|300|
+| looting |emerald|gold ingot|emerald|300|
+| loyalty |eye of ender|heart of sea|eye of ender|375|
+| luck_of_sea |emerald|fishing rod|emerald|300|
+| lure |gold nugget|fishing rod|gold nugget|300|
+| mending |XP bottle|anvil|XP bottle|375|
+| multishot |arrow|spectral arrow|arrow|300|
+| piercing |glowstone dust|spectral arrow|glowstone dust|300|
+| power |amber gem|diamond sword|amber gem|300|
+| projectile_protection |turtle scute|shield|turtle scute|300|
+| protection |-|turtle helmet|-|300|
+| punch |popped chorus fruit|spectral arrow|popped chorus fruit|300|
+| quick_charge |quartz|glowstone dust|quartz|300|
+| resonance_1 |echo shard|echo shard|echo shard|300|
+| resonance_2 |echo shard|eternal crystal|echo shard|450|
+| respiration |nautilus shell|nautilus shell|nautilus shell|300|
+| riptide |lead|heart of sea|lead|375|
+| sharpness |-|netherite scrap|-|300|
+| silk_touch |cobweb|eternal crystal|cobweb|375|
+| smite |sunflower|gold ingot|sunflower|300|
+| soul_speed |soul sand or soil|soul sand or soil|soul sand or soil|300|
+| sweeping |golden sword|iron sword|golden sword|300|
+| thorns |cactus|cactus|cactus|300|
+| unbreaking |diamond|diamond|diamond|300|
+Swift Sneak I 500t: center book, N eternal crystal, NE/NW sculk vein, E/W sculk sensor, S sculk catalyst, SE/SW enchanted petal. No lapis in this recipe. These recipes are fixed named enchantments, not a generic selectable enchantment registry, so no inferred access to external enchantments or higher tiers. Mending/Soul Speed/Swift Sneak are real alternative treasure routes; check existing pack gating and EMC, not unauthorized blacklist. Nine nonbook recipes already in pass1, 48 total.
+
+### Eternal Ritual: activation, travel and limits
+
+* EternalRitual.PEDESTAL_POSITIONS in local frame axes: (-4,-5),(-4,+5),(-6,0),(+4,-5),(+4,+5),(+6,0); same elevation relative to configured center. This is a different six-pedestal shape from nine-pedestal infusion. Frame check uses PortalBuilder.FRAME_POSITIONS and Runed Flavolite. Repair generated ruin to actual shape; all six Eternal Pedestals must hold same valid key item, default Eternal Crystal. EndPortals.loadPortals config betterend/portals.json defaults one entry dimension minecraft:overworld, key betterend:eternal_crystal, color white. No evidence TMM adds extra entries. Six key crystals remain in pedestal inventories as active keys; unlike infusion no clearContent/debit in finishActivation. Removing a key/deactivating structure removes portal blocks via disablePortal on both ends. Remote pedestal client-item representation is not a second set of free collectible crystals.
+* activatePortal records pending key and starting position derived from initiating entity's dimension scale/world border; schedules activation pedestal tick60 (3s at20TPS). finishActivation revalidates current key and full structure, cancels pending on mismatch; initializes destination, generates missing counterpart if needed, activates both ends, marks active, persists target/exit and pending state fields. Error branch logs creation error and removes affected portals. Native portal_on criterion fired in checkStructure after activation request, **before delayed completion**; not proof successful travel. Teach wait for visible active portal and actual travel criterion.
+* **Important code boundary:** EndPortalBlock.getPortalDestination chooses End->Overworld, any other source->End in exact version, rather than reading arbitrary configured dimension from ritual. It computes coordinate-scaled world-border-clamped destination, invokes PortalBuilder.findPortalAround using Wover POI, native SPIRAL_SEARCH_RADIUS128. Portal generation search radius16; actual terrain suitability checks. Travel uses nearby active exit search, not guaranteed stored exclusive pair. If no exit found, returns null and logs error; no free emergency portal created by this travel method. Generation via activation separate. Configurable registry is not proof arbitrary destination travel works in this version. Multiple close portals may resolve via nearby search; exact Wover POI ordering not inspected. Do not promise nearest Euclidean choice, one-to-one routing or arbitrary dimension access.
+* validate rejects passenger/vehicle entities and checks canUsePortal(false), so dismount before travel. Do not claim universal mob/vehicle transit. Existing Newbie gate, End island/respawn and claims interactions remain pack-owned. Potential source concern initPortal only assigns exit via createPortal Optional consumer when no nearby portal found; existing nearby POI branch warrants targeted source follow-up if reactivation fails, not established runtime error. No game boot.
+
+### Pass 2 handoff
+Core industry and ritual costs resolved with exact provider; 37 class listings and 21+8+39 data records, infusion fixed output vs input gear transfer, portal delayed activation and travel search documented. Remaining pass3: all material gear/armor and Elytra durability/stats, Resonance and End Veil exact hooks, creature/crop/silk/food loops, biome and world resource/loot routes; pass4 final 29 displayed advancement coverage and separate evaluation. WorldWeaver/WunderLib pins satisfy metadata; actual POI provider ordering and non-core worldgen mechanisms not inspected. No gameplay, quest/config/balance or build changes. Status needs-research.
