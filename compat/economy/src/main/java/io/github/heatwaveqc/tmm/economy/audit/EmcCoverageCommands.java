@@ -50,7 +50,18 @@ public final class EmcCoverageCommands {
             .then(Commands.literal("audit_emc")
                 .then(Commands.argument("source_sha", StringArgumentType.word())
                     .executes(ctx -> export(ctx.getSource(),
-                        StringArgumentType.getString(ctx, "source_sha"))))));
+                        StringArgumentType.getString(ctx, "source_sha")))))
+            .then(Commands.literal("inspect_emc")
+                .executes(ctx -> inspect(ctx.getSource()))));
+    }
+
+    private static int inspect(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var stack = source.getPlayerOrException().getMainHandItem();
+        var result = io.github.heatwaveqc.tmm.economy.valuation.EffectiveStackEmc.evaluate(stack);
+        source.sendSuccess(() -> Component.literal("Effective EMC: " + result.status()
+            + "; unit=" + result.unitEmc() + "; total=" + result.totalEmc()
+            + "; mapping generation=" + result.mappingGeneration()), false);
+        return result.valued() ? 1 : 0;
     }
 
     private static int export(CommandSourceStack source, String sha) {
