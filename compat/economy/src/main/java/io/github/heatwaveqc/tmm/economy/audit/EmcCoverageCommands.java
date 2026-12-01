@@ -56,7 +56,22 @@ public final class EmcCoverageCommands {
             .then(Commands.literal("inspect_apothic_upgrade_emc")
                 .executes(ctx -> inspectApothic(ctx.getSource())))
             .then(Commands.literal("inspect_enchantment_emc")
-                .executes(ctx -> inspectEnchantments(ctx.getSource()))));
+                .executes(ctx -> inspectEnchantments(ctx.getSource())))
+            .then(Commands.literal("inspect_economic_emc")
+                .executes(ctx -> inspectEconomic(ctx.getSource()))));
+    }
+
+    private static int inspectEconomic(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var stack = source.getPlayerOrException().getMainHandItem();
+        var result = io.github.heatwaveqc.tmm.economy.valuation.EconomicStackEmc.evaluate(stack,
+            source.getServer().getRecipeManager());
+        var q = result.breakdown();
+        long conversion = moze_intel.projecte.api.proxy.IEMCProxy.INSTANCE.getValue(stack);
+        source.sendSuccess(() -> Component.literal("Economic EMC: " + result.status()
+            + "; " + (q == null ? result.detail() : "base=" + q.base() + "; enchantments=" + q.enchantments()
+                + "; reforge=" + q.reforge() + "; gems=" + q.gems() + "; unit=" + q.unit() + "; total=" + q.total())
+            + "; native conversion unit EMC (before covalence loss)=" + conversion), false);
+        return result.settleable() ? 1 : 0;
     }
 
     private static int inspectEnchantments(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
