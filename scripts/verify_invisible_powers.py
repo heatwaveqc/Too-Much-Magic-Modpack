@@ -75,7 +75,9 @@ def main() -> None:
     require("runtime/MutationPowers.java",
             "return new MobEffectInstance(effect,240,amp,true,false,false)",
             "holder.value().createModifiers", "effect.applyEffectTick")
-    require("runtime/EffectRuntime.java", "addTransientModifier(")
+    require("runtime/AttributeRuntime.java", "addTransientModifier(",
+            "addOrReplacePermanentModifier(", "HealthModifierPolicy.owns(",
+            "HealthModifierPolicy.clamp(")
     # Finite buffs/debuffs remain ordinary potion effects with visible icons.
     require("runtime/StatusRuntime.java",
             "target.addEffect(new MobEffectInstance(holder,policy.duration(),policy.amplifier(),true,false,true))",
