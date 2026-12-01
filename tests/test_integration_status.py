@@ -51,7 +51,7 @@ class StatusTests(unittest.TestCase):
             self.assertIn("NOT PASS / current","\n".join(m.receipt(self.run,self.bases)))
     def test_older_queue_not_hidden(self):
         q=[dict(self.run,id=14,conclusion="failure"),self.run]
-        with patch.object(m,"live_bases",return_value=self.bases),patch.object(m,"runs",side_effect=[q,[]]),patch.object(m,"queue_report",return_value=["snapshot"]):
+        with patch.object(m,"live_bases",return_value=self.bases),patch.object(m,"runs",side_effect=[q,[]]),patch.object(m,"queue_report",return_value=["snapshot"]),patch("ordinary_pr_evidence.summary",return_value=[]):
             out=m.collect()
             self.assertIn("Older successful inventory",out)
             self.assertIn("completed/failure",out)
