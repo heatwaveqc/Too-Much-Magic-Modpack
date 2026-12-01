@@ -31,3 +31,12 @@ jobs:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests -p test_packwiz_lock_reconciliation.py -v
       - run: python3 -m unittest discover -s tests -p test_integration_candidate_selection.py -v
+  live-read-only-inventory-pilot:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/integration-inventory.yml@a21ae409b7e61e744640e8686ee9e1baf2289473
+    with:
+      targets: 'dev/progression,test/full-integration,main,dev/art'
