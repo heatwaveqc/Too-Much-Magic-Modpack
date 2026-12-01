@@ -4,6 +4,20 @@
   "channel": "integration",
   "streams": [
     {
+      "name": "tyr-prefab",
+      "branch": "test/full-integration",
+      "paths": [
+        "compat/tyr-prefab/",
+        "config/tyr_prefab/"
+      ],
+      "mode": "compile-and-load",
+      "source_commit": "444604278581aea30b2e53fa04eb2bad03bc7a5e",
+      "integrated_into_baseline": true,
+      "merged_from": "feature/tyr-prefab-native-catalog",
+      "merged_pr": 852,
+      "note": "Owner-approved #804: exact 18-house artifact 15291613746 (run 46216036517, sha256 6731ebfd07ebbf6c7933ec2eede0d4d21753b4a0da0c37ec46d6708e58df0eb2), asset commit b77112820ba2ce86f5a8db8a50d14643c0a2ad27; all digests/lengths and Packwiz chain validated. Native Prefab 1.0.9 unchanged. #867 separate personal reward engine dependency; all B/C pending."
+    },
+    {
       "name": "worldgen-safe-spawn",
       "branch": "test/full-integration",
       "paths": [

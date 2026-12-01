@@ -20,6 +20,10 @@
     {
       "directory": "compat/worldgen",
       "mod_id": "tmm_safe_spawn"
+    },
+    {
+      "directory": "compat/tyr-prefab",
+      "mod_id": "tyr_prefab"
     }
   ]
 }

@@ -1,5 +1,10 @@
 # Next live-test inclusion register
 
+## Dec 1 Tyr Prefab #804/#852 and personal reward #867
+
+Required next authorized candidate; source-ready intake, B/C NOT RUN. Exact provider 444604278581aea30b2e53fa04eb2bad03bc7a5e, native catalog artifact 15291613746, asset commit b77112820ba2ce86f5a8db8a50d14643c0a2ad27, 18 houses, 568149 authored entries and 2096 block entities; both MIT notices indexed beside catalog, conversion report retained. Native Prefab 1.0.9 pin unchanged. Module tyr_prefab selected on both sides. #867 must integrate and be promoted before the new reward behavior is accepted; do not redesign quest or re-enable free native first-login gifts. A: exact module identity, provider hash, generated catalog/installed bytes and client/server inclusion. C: all custom/enabled stock selectors and previews, placement/rotation/air/terrain/BE contents, Foundry-only shaft/no chest/-43 bottom, claims including empty chunks, TreeChop, failure/retry, ownership, personal graduation/full inventory/legacy exchange/multiplayer. Native partial failures require operator review. No full build authorized.
+
+
 ## Dec 1 Safe Spawn and Infinity Cave correction (#851/#850/#864/#891)
 
 **Required next authorized candidate; source-ready, B/C NOT RUN.** Exact donor `97d0184abe3908ec7a3c4cb1449212e7ef7dd5d2`, module `compat/worldgen` / `tmm_safe_spawn` selected in first-party-runtime manifest; no audit JAR or provider pin change. A: manifest-selected module compilation and exact provider registry tests, verified production mixin and license. Preserve optimized frozen-ocean water-surface scan and explicit non-strict NOT CERTIFIED fallback; no universal spawn guarantee. C: fresh worlds/seeds including positive cold-ocean controls, independent dense generated surface-boundary audit and timings, chest on/off, reload, flat/debug/custom/disabled, strict/fallback, border and player scatter; #864/#837 fresh-chunk C3/Tectonic-only comparison, no repair of old flooded chunks. No full build authorized by this record.
