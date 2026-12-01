@@ -224,6 +224,28 @@ selection requires a real upstream inventory artifact. Periodic reconciliation
 remains the fallback. Do not treat a skipped workflow as a successful
 inventory or candidate receipt.
 
+### Native Packwiz candidate reconciliation
+
+Candidates targeting test/full-integration now reconcile both generated
+locks in Git objects at each merge step, even if Git reports a clean text
+merge. The shared Packwiz membership and pack-intent rules still apply.
+Only ordinary content conflicts confined to index.toml and pack.toml may
+be handled automatically. Other source/rename/delete/mode conflicts,
+ambiguous ancestry, competing non-hash settings, invalid parent hashes
+or missing/nonregular indexed files stop publication. The native adapter
+verifies parent index chains and every indexed blob, combines reviewed
+membership and metadata, recalculates hashes from actual merged Git bytes,
+and verifies the final tree. No member checkout, source execution,
+filter invocation, dependency download, or arbitrary file discovery.
+Only the two lock blobs are replaced in an isolated temporary index.
+The publication receipt includes per-member relock evidence (ancestor,
+conflict paths, membership deltas, index digest, changed locks). Review
+this evidence and the exact candidate diff; ordinary candidate CI and
+preflight remain mandatory. Workflow-file publication restrictions and
+all owner, dependency, lease and merge gates are unchanged. The
+read-only rehearsal may use a stale/draft member for mechanical testing;
+that does not change its eligibility for actual publication.
+
 ## Pilot operation
 
 Adopt new handoffs incrementally on new/actively reviewed PRs; keep the

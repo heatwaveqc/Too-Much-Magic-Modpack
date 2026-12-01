@@ -8,6 +8,10 @@ on:
       - '.github/workflows/integration-publication.yml'
       - 'scripts/publish_integration_candidate.py'
       - 'tests/test_publish_integration_candidate.py'
+      - 'scripts/native_packwiz_merge.py'
+      - 'scripts/reconcile_packwiz_locks.py'
+      - 'scripts/prepare_integration_candidate.py'
+      - 'tests/test_native_packwiz_merge.py'
 permissions:
   contents: read
   pull-requests: read
@@ -22,6 +26,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: python3 -B -m unittest discover -s tests -p test_publish_integration_candidate.py -v
+      - run: python3 -B -m unittest discover -s tests -p test_native_packwiz_merge.py -v
       - name: Preview native candidate on real repository
         env:
           GH_TOKEN: ${{ github.token }}
