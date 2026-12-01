@@ -1009,30 +1009,6 @@ file = "kubejs/data/neovitae/tags/fluid/essentia_vitae.json"
 hash = "7ac5ee77a38bd4ff3602e7770bffd3905eeb414f7b82e79e2d27b77aaf3c8677"
 
 [[files]]
-file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/craft_ancient_miner.json"
-hash = "9b2b527e0831e79d2bc8e6108a8cb0953f998bbe19c4ab1ae56670fcbb082552"
-
-[[files]]
-file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/equivalent_exchange.json"
-hash = "8d16d07da8a5001990ad16d06b9d5c0f352128bb842cb8981173482f31957e66"
-
-[[files]]
-file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/tmm_ink_rituals.json"
-hash = "2c99d359f9106203a3843e6a097573e79c90b44de751bdd40188ee03332da891"
-
-[[files]]
-file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/tmm_perpetual_life.json"
-hash = "877f6a501b9fb9034b9c16720ec23048beafb32747e5d4dfcfdbf06ab02768fd"
-
-[[files]]
-file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/getting_started/books_of_binding.json"
-hash = "d534cdbe45fad72892995311d36bd2b1c120c14a355a5f93bd4c555dd2275d21"
-
-[[files]]
-file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/getting_started/spirit_fire.json"
-hash = "73b5ccae96cf3134e75ea9dd4daea08a38795888775daa54119fb758dba83ec9"
-
-[[files]]
 file = "kubejs/data/oaksdelight/recipe/crafting/black_stained_display_case.json"
 hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
@@ -1099,6 +1075,30 @@ hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 [[files]]
 file = "kubejs/data/oaksdelight/recipe/crafting/yellow_stained_display_case.json"
 hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/craft_ancient_miner.json"
+hash = "9b2b527e0831e79d2bc8e6108a8cb0953f998bbe19c4ab1ae56670fcbb082552"
+
+[[files]]
+file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/equivalent_exchange.json"
+hash = "8d16d07da8a5001990ad16d06b9d5c0f352128bb842cb8981173482f31957e66"
+
+[[files]]
+file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/tmm_ink_rituals.json"
+hash = "2c99d359f9106203a3843e6a097573e79c90b44de751bdd40188ee03332da891"
+
+[[files]]
+file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/tmm_perpetual_life.json"
+hash = "877f6a501b9fb9034b9c16720ec23048beafb32747e5d4dfcfdbf06ab02768fd"
+
+[[files]]
+file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/getting_started/books_of_binding.json"
+hash = "d534cdbe45fad72892995311d36bd2b1c120c14a355a5f93bd4c555dd2275d21"
+
+[[files]]
+file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/getting_started/spirit_fire.json"
+hash = "73b5ccae96cf3134e75ea9dd4daea08a38795888775daa54119fb758dba83ec9"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_afrit.json"
@@ -2330,7 +2330,7 @@ hash = "c7e9558cad133a6aca85da4d3bb6520a3ffba17bec4590ae2f5ad8eb05c6de32"
 
 [[files]]
 file = "kubejs/server_scripts/tmm_wandering_trader_magic_stock.js"
-hash = "e0d23af9003e0d11a225aa33ad3e49dd92e6b495bbcc41d52d4fde460f367770"
+hash = "98be585f3f2260b5d96c895b3afa8b4dd7501d480a328113bc49d46ebb694c06"
 
 [[files]]
 file = "kubejs/server_scripts/zz_reactive_loot_books.js"
@@ -3636,10 +3636,5 @@ metafile = true
 [[files]]
 file = "mods/yungs-extras.pw.toml"
 hash = "96968019a1f0613cf803481ec97cbe457e6a02e95eea10aff5fb4332deb9fb5d"
-metafile = true
-
-[[files]]
-file = "resourcepacks/cathobb-unified-64.pw.toml"
-hash = "4e414e3b03da6cbd0c30f9562686e461b03790765ef1b733137190e381734f01"
 metafile = true
 
