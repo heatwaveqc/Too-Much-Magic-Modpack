@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "TrashSlotSaveState.default.json"
+hash = "31b265abd7050635d86e54d59c87bb07d78fd08f5f25aeb3bd49c10d554aae4b"
+
+[[files]]
 file = "config/ProjectE/custom_emc.json"
 hash = "38b5bad25fbf30b225f25453cae0a101ef2fe1973da35c837cab63469b61f59d"
 
@@ -294,11 +298,19 @@ hash = "eae0377a7bf2e90f01048612a150606a544870e809984c46066f1d4e6241b35a"
 
 [[files]]
 file = "config/improvableskills.cfg"
-hash = "65c28f667cdd221e4bc3ba3cdc169b45ac6bd4bf2ba8010e0545de4dab0ba31b"
+hash = "639445db5ce4050c3205927f07d49c684c49c1841a671c16cb6bc3691987f249"
+
+[[files]]
+file = "config/mahoutsukai-client.toml"
+hash = "2d79aa3f46168c5f1511226ab780c1a157ac3fe475ad7d0d5b0b08331f336504"
 
 [[files]]
 file = "config/neovitae/materials.json"
 hash = "b3b7fb874426febf36e261c0f22f5f9b4380805bec42b8dcbe843b8be7b538b4"
+
+[[files]]
+file = "config/projectexpansion/client.toml"
+hash = "b732b71993412ccd36e0353a64bb3387147010dd607f1b92685bfd798819fd02"
 
 [[files]]
 file = "config/qshop/currencies.json"
@@ -323,6 +335,90 @@ hash = "1a506c651bb81a5cc3edf0bf5f59bc91203af4a95f4027b3a38548c2d583b574"
 [[files]]
 file = "config/twilightforest-common.toml"
 hash = "d49610ac61a0f601a0a4745e5f1a5e0018dc5181522d5057536382ccefe357e6"
+
+[[files]]
+file = "config/tyr_prefab/adventurers_inn.gz"
+hash = "858964a6535ce3b35b9a88e8225599adc065b8e85a65cd216a3defa5ddbbd592"
+
+[[files]]
+file = "config/tyr_prefab/arcane_forge.gz"
+hash = "fb8661953812e509605e72dd3e9b2317db302e3d1342b2f086baf0eb6012df90"
+
+[[files]]
+file = "config/tyr_prefab/arcane_sanctum.gz"
+hash = "02dd5bfd0c0551a8873be63f5f96c00c56d98d2c945af10cbd90d0a615a72cff"
+
+[[files]]
+file = "config/tyr_prefab/castaways_retreat.gz"
+hash = "8c7033bb1ec79758afd115aa39e047fc16239eff080136da03fdd29d7b3ac8b0"
+
+[[files]]
+file = "config/tyr_prefab/celestial_observatory.gz"
+hash = "e9ddfd66c7e38dc5eb3c53cbad80a4177826bef4b68459c57a88f78d8b71a407"
+
+[[files]]
+file = "config/tyr_prefab/chromatic_manor.gz"
+hash = "ec8e467c409db8120ce49a1281666156579505565049a6aa0a17375b47087361"
+
+[[files]]
+file = "config/tyr_prefab/dark_citadel.gz"
+hash = "fdc16f0fcb8d7c6f43b96c6dbdc02ce2334c24f89bd67aad49cd8e369a636cda"
+
+[[files]]
+file = "config/tyr_prefab/dwarven_foundry.gz"
+hash = "6ae9d2ddadd45e0b95e87a45cad55e413aab2a488a911057d0cae4d83c08e6cb"
+
+[[files]]
+file = "config/tyr_prefab/elven_garden.gz"
+hash = "2ae2bd5fe7565791f15fbea53a565528af03ef2cb008199f51ce6fdd68609eb6"
+
+[[files]]
+file = "config/tyr_prefab/farmers_homestead.gz"
+hash = "5e17d1a870c59aefa0999ee75a890ff477123cef9f725fb014b6aefa0c4df0c5"
+
+[[files]]
+file = "config/tyr_prefab/hearthkeeper.gz"
+hash = "fe5aa472c344fb3d40209434957330cddebe7af16fc23d51f063d1a6cb451944"
+
+[[files]]
+file = "config/tyr_prefab/houses.json"
+hash = "e345386791d4b375b14b9d28d9774f36f6e4fea26df0a04fed58f1ad9f254a6e"
+
+[[files]]
+file = "config/tyr_prefab/licenses/arcane-forge-MIT.txt"
+hash = "fdf84e4524fdc8093bfcf74040248b632b4b33afe6b1c3c4ae9abfb8afc5f596"
+
+[[files]]
+file = "config/tyr_prefab/licenses/hearthkeeper-MIT.txt"
+hash = "f7ab41de5cf77e69f784b50ab3625ff2d6fdee43b77fc9568e74c23ff899c0dd"
+
+[[files]]
+file = "config/tyr_prefab/mages_academy.gz"
+hash = "338ab661933de0c1a210986dcb2256f7533c4dc613bc8fb3afa6900c530210bd"
+
+[[files]]
+file = "config/tyr_prefab/sanguine_temple.gz"
+hash = "0348ab5e1df6c07e82d56ac3e64097d39d0ef195caaa9714c0d76d2da5e06dfa"
+
+[[files]]
+file = "config/tyr_prefab/spirit_shrine.gz"
+hash = "e35ac9d10bb4365026313042a0ca978c3d4332f798ece868e14023bb7e5618cd"
+
+[[files]]
+file = "config/tyr_prefab/summoners_lodge.gz"
+hash = "56ef5b5162b0be580490a24b58a1a118bdbe6f98638f461cef50927a773be730"
+
+[[files]]
+file = "config/tyr_prefab/witch_cottage.gz"
+hash = "70a4c0cab5976c3b9fb30e6610d91df6eb8ff21cb7a1361c56505ecd805d1ef8"
+
+[[files]]
+file = "config/tyr_prefab/witchs_manor.gz"
+hash = "4162f4c1952bf5c47c9c65c210423fbbd8034bd2be18cf32206f0bd1b2515d2a"
+
+[[files]]
+file = "config/tyr_prefab/wizards_tower.gz"
+hash = "b09464f4fb6de5d64c0998184e4540d7e79f565e9755e4239ae80aa158222838"
 
 [[files]]
 file = "config/wover/client.json"
@@ -370,7 +466,7 @@ hash = "2ee49d93fe81c76bc0743548b464618332d3b82b67d4fd7556bad1ea54250c0a"
 
 [[files]]
 file = "kubejs/assets/tmm/lang/en_us.json"
-hash = "a7b21c3200122e4c08666eafd17aa842cf54df73fbb5519b64e973d3f4dc6c31"
+hash = "9a3c5190a474f48dd1f8283f6223675718518a5a034425e38c5e78577403b92e"
 
 [[files]]
 file = "kubejs/assets/tmm/textures/item/replica_nugget.png"
@@ -721,6 +817,10 @@ file = "kubejs/data/c/tags/item/pasta.json"
 hash = "24bc87e3296c74599fc7c56eefed06c170e1e1e4890960ae46ac0c260244a08e"
 
 [[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/ruined_citadel_biomes.json"
+hash = "ec107e55f6a81c22e5f7df1056c73707bf6fd10dd214ab31a8b9cda6a247cb6a"
+
+[[files]]
 file = "kubejs/data/cocktailsdelight/recipe/pouring/soymilk_bottle.json"
 hash = "818760174753c306115d03434ae5ec5c6eef54394a99d14d4dba35814674e1ef"
 
@@ -777,6 +877,10 @@ file = "kubejs/data/dragonsurvival/data_maps/dragonsurvival/dragon_species/diet_
 hash = "b5c04d49f1dbd4811a4cff824e103004487c538839c7ab1f735efea2201a9115"
 
 [[files]]
+file = "kubejs/data/dragonsurvival/tags/worldgen/biome/is_treasure_end_spawn.json"
+hash = "ec107e55f6a81c22e5f7df1056c73707bf6fd10dd214ab31a8b9cda6a247cb6a"
+
+[[files]]
 file = "kubejs/data/dungeonsdelight/recipe/integration/aether/smoker/ae_cooked_marbled_meat_from_smoking.json"
 hash = "2eaff7bba5db25f8504d5795fd4be7adec08beecc784891a6eb76f0995c44d28"
 
@@ -795,6 +899,10 @@ hash = "12a0d9fa3ce6a3d6e8d908734f55573ec6a85b857e280d5def6e0d0f84b700e8"
 [[files]]
 file = "kubejs/data/forbidden_arcanus/neoforge/biome_modifier/add_lost_soul_overworld.json"
 hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/goety/tags/worldgen/biome/has_structure/final_terminal.json"
+hash = "ec107e55f6a81c22e5f7df1056c73707bf6fd10dd214ab31a8b9cda6a247cb6a"
 
 [[files]]
 file = "kubejs/data/goety/worldgen/structure_set/blighted_shack.json"
@@ -1009,12 +1117,80 @@ file = "kubejs/data/neovitae/tags/fluid/essentia_vitae.json"
 hash = "7ac5ee77a38bd4ff3602e7770bffd3905eeb414f7b82e79e2d27b77aaf3c8677"
 
 [[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/black_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/blue_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/brown_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/cyan_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/gray_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/green_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/light_blue_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/light_gray_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/lime_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/magenta_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/orange_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/pink_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/purple_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/red_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/white_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/oaksdelight/recipe/crafting/yellow_stained_display_case.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
 file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/craft_ancient_miner.json"
 hash = "9b2b527e0831e79d2bc8e6108a8cb0953f998bbe19c4ab1ae56670fcbb082552"
 
 [[files]]
 file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/equivalent_exchange.json"
-hash = "612a3423492b90fe67ace897145a0093ea1c5edc4bc74aaa9e52d58a6a81c160"
+hash = "8d16d07da8a5001990ad16d06b9d5c0f352128bb842cb8981173482f31957e66"
 
 [[files]]
 file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/tmm_ink_rituals.json"
@@ -1022,7 +1198,7 @@ hash = "2c99d359f9106203a3843e6a097573e79c90b44de751bdd40188ee03332da891"
 
 [[files]]
 file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/tmm_perpetual_life.json"
-hash = "efd8351d1db6be16143ecec7b9492da8a7b6bed2c6bad9a54d7e97095fefe365"
+hash = "877f6a501b9fb9034b9c16720ec23048beafb32747e5d4dfcfdbf06ab02768fd"
 
 [[files]]
 file = "kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/getting_started/books_of_binding.json"
@@ -1034,35 +1210,35 @@ hash = "73b5ccae96cf3134e75ea9dd4daea08a38795888775daa54119fb758dba83ec9"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_afrit.json"
-hash = "2a2ce22249e43661ed1dc22c141d98bc7ae034abb34195a0b946a4fc878503f6"
+hash = "794c3bcb41b24728035c5c1753a41be6feb8355fb5b44a90266b99a33c6d7e6e"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_afrit_from_empty.json"
-hash = "5bea3050da70c781645e222435ab38a20d8d241b2cb07372ade30a8b55b95e7e"
+hash = "9737602e69a91ed11882c392fa14421edb66f4fe5f885eb32396493799e91cad"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_djinni.json"
-hash = "8d66ba1f054e000e37fe2d48698a8362fab1dad5c452439a13ee993fe3bb0b32"
+hash = "ea9e86494f9ef119bf0432bd16c22a3d78d8438aac41201a3f2f3df670a9f342"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_djinni_from_empty.json"
-hash = "45c9c16557a037ffa36c280313ac669e47222b48b851e8ac564011cd2f8bff51"
+hash = "fa37e4f4fef6bcf6087f816f1355f15b9b497dac3afb8f7f310466848aebe159"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_foliot.json"
-hash = "564eb1519217282aa4e1afa34a11961c9ddfd5b71e67b55d6d4cd1827761aae8"
+hash = "cd32fa83cf8ce6955f6fb8a2f6074dbbb52400b81aa38c8779fe702aad437a74"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_foliot_from_empty.json"
-hash = "839ee4b4cdb259a5ef74644b6895147789414188cba831105bef344c77435b0d"
+hash = "55c4a3da27e2ec28655bfab0dc77555682be4319011fb9a581399a619a01764a"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_marid.json"
-hash = "3232d819e168bfe0014b50d497b2e96f4ce9d6c2d1adb5b5876b405279dcdd9b"
+hash = "d1887958f5bb0ceb6ced4a4bf33e84c2534254d482ac75e770d72a362b7ec3b4"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/crafting/book_of_binding_marid_from_empty.json"
-hash = "e9195ea42f49e126302411062821fdaf28984f88ee88e6c86c0c122db4d7cb75"
+hash = "0e0fe04ddebb8de9337cb79a08d4f9ee340bf6b493c20830e4757d4ad7c2caf7"
 
 [[files]]
 file = "kubejs/data/occultism/recipe/miner/ores/draconium_ore.json"
@@ -1638,7 +1814,7 @@ hash = "e1c85330897787edeb6d7cc9ecc61bbd1a56cce886898bcb153b4203c34251fa"
 
 [[files]]
 file = "kubejs/data/tmm/pe_custom_conversions/covalence_dust_virtual.json"
-hash = "bb9b496f32f688fd2e41601ef83c02b3da6bce32244eab30ff5535ae1101eec1"
+hash = "98d9d5b11c94d58ab62e0029f561838bf6124c02f04c2b8b7f18bf81e71e4076"
 
 [[files]]
 file = "kubejs/data/tmm/pe_custom_conversions/draconium.json"
@@ -2262,11 +2438,11 @@ hash = "c7e9558cad133a6aca85da4d3bb6520a3ffba17bec4590ae2f5ad8eb05c6de32"
 
 [[files]]
 file = "kubejs/server_scripts/tmm_wandering_trader_magic_stock.js"
-hash = "e0d23af9003e0d11a225aa33ad3e49dd92e6b495bbcc41d52d4fde460f367770"
+hash = "98be585f3f2260b5d96c895b3afa8b4dd7501d480a328113bc49d46ebb694c06"
 
 [[files]]
 file = "kubejs/server_scripts/zz_reactive_loot_books.js"
-hash = "df749a86bfe793dfa711c179e73872e8a37f217e150c271ec48ab3888734911a"
+hash = "0dc626dfc7c73a1b6b9f9eedd384d3dbba8543a7a523bf8a19befcdecfbd9083"
 
 [[files]]
 file = "kubejs/startup_scripts/adventurer_coin.js"
@@ -3568,10 +3744,5 @@ metafile = true
 [[files]]
 file = "mods/yungs-extras.pw.toml"
 hash = "96968019a1f0613cf803481ec97cbe457e6a02e95eea10aff5fb4332deb9fb5d"
-metafile = true
-
-[[files]]
-file = "resourcepacks/cathobb-unified-64.pw.toml"
-hash = "4e414e3b03da6cbd0c30f9562686e461b03790765ef1b733137190e381734f01"
 metafile = true
 

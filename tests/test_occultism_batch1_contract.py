@@ -29,7 +29,21 @@ class Batch1Contract(unittest.TestCase):
                 self.assertEqual(recipe["key"]["a"], {"type": "neoforge:compound", "children": [
                     {"item": f"apotheosis:{material}"}, {"type": "apotheosis:gem", "purity": purity}]})
                 self.assertEqual("".join(recipe["pattern"]).count("a"), 1)
+                self.assertEqual(set(recipe["key"]), {"a", "b"} if suffix else {"a", "b", "c", "f"})
+                self.assertEqual(recipe["pattern"], ["b", "a"] if suffix else ["caf", " b "])
+                self.assertEqual(recipe["key"]["b"]["item"], "occultism:book_of_binding_empty" if suffix else "occultism:taboo_book")
+                if not suffix:
+                    self.assertEqual(recipe["key"]["c"], {"item": "occultism:purified_ink"})
+                    self.assertEqual(recipe["key"]["f"], {"item": "occultism:awakened_feather"})
                 self.assertIn(f"occultism:crafting/{name}", ids)
+    def test_custom_ritual_layout(self):
+        # Native 1.227.0 BindingRitualsCategory map (990303e) ends at y=-9
+        # on the top edge; Marid (0,-8), Ancient (2,-8) are direct parents.
+        for name, x, parent in (("equivalent_exchange", 0, "craft_marid_miner"),
+                                ("tmm_perpetual_life", 2, "craft_ancient_miner")):
+            entry = load(ENTRIES / f"crafting_rituals/{name}.json")
+            self.assertEqual((entry["x"], entry["y"]), (x, -10))
+            self.assertEqual(entry["parents"][0]["entry"], f"crafting_rituals/{parent}")
     def test_spirit_fire(self):
         book = load(ENTRIES / "getting_started/spirit_fire.json")
         ids = {p.get("recipe_id_1") for p in book["pages"]}
@@ -95,7 +109,7 @@ class Batch1Contract(unittest.TestCase):
         pack = tomllib.loads((ROOT / "pack.toml").read_text())
         self.assertEqual(pack["index"]["hash"], hashlib.sha256(raw).hexdigest())
         records = {x["file"]: x for x in tomllib.loads(raw.decode())["files"]}
-        for path in ["kubejs/assets/tmm/lang/en_us.json","kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/craft_ancient_miner.json","kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/tmm_perpetual_life.json","kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/getting_started/books_of_binding.json","kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/getting_started/spirit_fire.json","kubejs/data/occultism/recipe/crafting/book_of_binding_afrit.json","kubejs/data/occultism/recipe/crafting/book_of_binding_afrit_from_empty.json","kubejs/data/occultism/recipe/crafting/book_of_binding_djinni.json","kubejs/data/occultism/recipe/crafting/book_of_binding_djinni_from_empty.json","kubejs/data/occultism/recipe/crafting/book_of_binding_foliot.json","kubejs/data/occultism/recipe/crafting/book_of_binding_foliot_from_empty.json","kubejs/data/occultism/recipe/crafting/book_of_binding_marid.json","kubejs/data/occultism/recipe/crafting/book_of_binding_marid_from_empty.json","kubejs/data/occultism/recipe/ritual/misc_miner_ancient_eldritch.json","kubejs/data/tmm/recipe/ritual/perpetual_life.json","kubejs/data/tmm/recipe/spirit_fire/apotheosis_gem_chipped.json","kubejs/data/tmm/recipe/spirit_fire/apotheosis_gem_cracked.json","kubejs/data/tmm/recipe/spirit_fire/apotheosis_gem_flawed.json","kubejs/data/tmm/recipe/spirit_fire/apotheosis_gem_flawless.json","kubejs/data/tmm/recipe/spirit_fire/apotheosis_gem_normal.json","kubejs/data/tmm/recipe/spirit_fire/apotheosis_gem_perfect.json"]:
+        for path in ["kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/equivalent_exchange.json","kubejs/assets/tmm/lang/en_us.json","kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/craft_ancient_miner.json","kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/crafting_rituals/tmm_perpetual_life.json","kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/getting_started/books_of_binding.json","kubejs/data/occultism/modonomicon/books/dictionary_of_spirits/entries/getting_started/spirit_fire.json","kubejs/data/occultism/recipe/crafting/book_of_binding_afrit.json","kubejs/data/occultism/recipe/crafting/book_of_binding_afrit_from_empty.json","kubejs/data/occultism/recipe/crafting/book_of_binding_djinni.json","kubejs/data/occultism/recipe/crafting/book_of_binding_djinni_from_empty.json","kubejs/data/occultism/recipe/crafting/book_of_binding_foliot.json","kubejs/data/occultism/recipe/crafting/book_of_binding_foliot_from_empty.json","kubejs/data/occultism/recipe/crafting/book_of_binding_marid.json","kubejs/data/occultism/recipe/crafting/book_of_binding_marid_from_empty.json","kubejs/data/occultism/recipe/ritual/misc_miner_ancient_eldritch.json","kubejs/data/tmm/recipe/ritual/perpetual_life.json","kubejs/data/tmm/recipe/spirit_fire/apotheosis_gem_chipped.json","kubejs/data/tmm/recipe/spirit_fire/apotheosis_gem_cracked.json","kubejs/data/tmm/recipe/spirit_fire/apotheosis_gem_flawed.json","kubejs/data/tmm/recipe/spirit_fire/apotheosis_gem_flawless.json","kubejs/data/tmm/recipe/spirit_fire/apotheosis_gem_normal.json","kubejs/data/tmm/recipe/spirit_fire/apotheosis_gem_perfect.json"]:
             with self.subTest(path=path):
                 self.assertEqual(records[path]["hash"], hashlib.sha256((ROOT / path).read_bytes()).hexdigest())
 

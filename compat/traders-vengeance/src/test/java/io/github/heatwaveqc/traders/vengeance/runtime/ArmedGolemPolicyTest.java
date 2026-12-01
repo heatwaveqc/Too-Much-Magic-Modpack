@@ -9,11 +9,10 @@ class ArmedGolemPolicyTest {
         assertEquals(6F, MinigunBalance.DAMAGE);
         assertEquals(1, MinigunBalance.SHOT_INTERVAL);
     }
-    @Test void onlyRecordedVillagerSpawnIsArmed() {
-        assertTrue(ArmedGolemPolicy.shouldArm(true, false));
-        assertFalse(ArmedGolemPolicy.shouldArm(true, true));
-        assertFalse(ArmedGolemPolicy.shouldArm(false, false));
-        assertFalse(ArmedGolemPolicy.shouldArm(false, true));
+    @Test void everyNonPlayerCreatedGolemIsArmed() {
+        // No village marker, structure, spawn reason or save age is required.
+        assertTrue(ArmedGolemPolicy.shouldArm(false));
+        assertFalse(ArmedGolemPolicy.shouldArm(true));
     }
     @Test void spinRampsAndStopsWithoutOutOfRangeSpeed() {
         var spin = new MinigunSpin();

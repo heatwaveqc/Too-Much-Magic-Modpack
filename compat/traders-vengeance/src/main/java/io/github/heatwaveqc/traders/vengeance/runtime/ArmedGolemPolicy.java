@@ -1,9 +1,9 @@
 package io.github.heatwaveqc.traders.vengeance.runtime;
 
-/** Fail closed: only golems observed emerging from vanilla villager summoning. */
+/** All iron golems qualify except those flagged as player-created by Minecraft. */
 public final class ArmedGolemPolicy {
     private ArmedGolemPolicy() {}
-    public static boolean shouldArm(boolean villagerSpawn, boolean playerCreated) {
-        return villagerSpawn && !playerCreated;
+    public static boolean shouldArm(boolean playerCreated) {
+        return !playerCreated;
     }
 }

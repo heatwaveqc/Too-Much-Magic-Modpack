@@ -1,5 +1,9 @@
 # Current test status — active QA handoff
 
+## Next authorized QA — Aurorian native port checks (2026-11-28)
+
+Owner-requested [#854](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/854), [comprehensive tracker #274](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/274#issuecomment-7244136071), Atlas [#849](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/849). Exact source pin 1.0.6 SHA512/CRC checked in Atlas, not yet installed-candidate verification. AUR-A01: read back exact candidate JAR/config/tags. AUR-C01 Forge component transfer; C02 Crystalline Pickaxe autosmelt/treasure; C03 chimney fuel vs speed; C04 worn salvage; C05 claim-protected secondary break; optional C06 boss scaling/trophy; C07 chestplate Thorns mutation. All pending next authorized candidate, NOT RUN; no runtime failure or new build implied. Detailed setups/observations in #854; carry into next per-build checklist and results, preserve prior results below.
+
 ## November 25 evening — next candidate handoff
 
 Input `cc8bb188f0e0498dbc5007f6c4068bafe1481279`; [worksheet](NEXT-UNSTABLE-QA-2026-11-25.md) and [results](NEXT-UNSTABLE-QA-RESULTS-2026-11-25.md). Prism bridge accepted [receipt](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/291#issuecomment-7182113824); no downstream artifact or gameplay verified in this handoff. Classic Monk #792, Friendship #789, density/pastries/MXP #783 and Thanksgiving repair retests prioritized. Separate new ledger, prior results below untouched.

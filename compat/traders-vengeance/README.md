@@ -34,11 +34,10 @@ Isolated NeoForge 1.21.1 / Java 21 source module, selectively reconciled from dr
   proactively hunt unrelated monsters. Normal hurt cooldown/armor applies.
   Caliber Arms model, texture and CC0 pistol/reload audio are bundled with full
   original notices. No player weapon item, ammo item, recipe, loot or donor mod.
-- Confirmed villager-summoned iron golems carry the PneumaticCraft minigun
+- All iron golems except native player-created golems carry the PneumaticCraft minigun
   model/texture with 50-block range, 6 HP per tick attempted after spin-up.
-  Normal vanilla hurt resistance applies. Player-built/unknown golems remain
-  melee defenders. Llamas retain their vanilla spit. Original PneumaticCraft positional firing loop and wind-down audio are bundled; spin-up uses a credited 1.19-second CC0 excerpt by SamsterBirdies (the donor HUD clip's redistribution license remains unverified).
-- Villager-summoned iron golems also have a cosmetic **left-shoulder rocket pod**
+  Normal vanilla hurt resistance applies. Player-built golems remain melee defenders; unmarked natural and saved golems qualify. Llamas retain their vanilla spit. Original PneumaticCraft positional firing loop and wind-down audio are bundled; spin-up uses a credited 1.19-second CC0 excerpt by SamsterBirdies (the donor HUD clip's redistribution license remains unverified).
+- Eligible non-player-created iron golems also have a cosmetic **left-shoulder rocket pod**
   (current source candidate #648). The projectile subclasses vanilla Ghast
   `LargeFireball` with standard motion/collision, but renders as a black sprite
   with smoke and detonates at AE2 Tiny TNT scale: 6 HP nearby and the native

@@ -38,7 +38,7 @@
   "tmm.mob_irons_magehunter_vindicator": "Magehunter Vindicator Encounter",
   "tmm.mob_irons_necromancer": "Necromancer Encounter",
   "tmm.mob_irons_pyromancer": "Pyromancer Encounter",
-  "book.tmm.occultism_batch1.binding_intro": "In Too Much Magic, each tier also needs an Apotheosis salvage material or an unsocketed gem of the exact listed purity. Both the direct recipe and the empty-book recipe consume that additional offering. Binding and recycling otherwise work as usual.",
+  "book.tmm.occultism_batch1.binding_intro": "In Too Much Magic, each tier uses one Apotheosis salvage material or an unsocketed gem of the exact listed purity instead of dyes. Both the direct recipe and the empty-book recipe consume that single offering. Binding and recycling otherwise work as usual.",
   "book.tmm.occultism_batch1.foliot": "Foliot: Mysterious Scrap Metal or a Cracked gem.",
   "book.tmm.occultism_batch1.djinni": "Djinni: Timeworn Fabric or a Chipped gem.",
   "book.tmm.occultism_batch1.afrit": "Afrit: Luminous Crystal Shard or a Flawed gem.",
