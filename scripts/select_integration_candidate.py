@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import quote
@@ -62,7 +63,7 @@ def ordinary_covers(s):
         pr=native_api("/pulls/"+str(s["pr"]))
         e=observe(pr,{s["target"]:s["base"]},native_api)
         return e["known_monk_coverage"] and all(e[k]==s[k] for k in ("head","base","candidate","tree"))
-    except (ValueError,KeyError,TypeError,RuntimeError,OSError):
+    except (ValueError,KeyError,TypeError,RuntimeError,OSError,subprocess.TimeoutExpired):
         return False
 
 def pick(data):
