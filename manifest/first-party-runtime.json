@@ -15,7 +15,15 @@
     },
     {
       "directory": "compat/friendship-garden",
-      "mod_id": "tmm_friendship_garden"
+      "mod_id": "tmm_friendship_garden",
+      "release": {
+        "repository": "heatwaveqc/Garden-of-Friendship",
+        "tag": "v0.1.0-dev",
+        "source_commit": "b7d0c665abcd57fa0cf55939b7e15097674e706f",
+        "filename": "tmm_friendship_garden-0.1.0-dev.jar",
+        "sha256": "1ef42bd56c4ae1999d410fe179c743ec907dcef7c035fd3393195bdbcddf83fa",
+        "size": 51145
+      }
     },
     {
       "directory": "compat/worldgen",
