@@ -50,7 +50,7 @@ def main() -> None:
     require("ProgressionMod.java", "VirtualElytra.register(modBus)",
             "PassivePowerNetwork::register")
     require("runtime/NewbieMode.java", "VirtualElytra.reconcile(player,true)")
-    require("runtime/ClassAbilities.java", "if (changed) VirtualElytra.reconcile(p,true)")
+    require("runtime/BuiltinModes.java", "afterToggle(ServerPlayer p", "VirtualElytra.reconcile(p,true)")
     require("runtime/ProgressionEvents.java", "PassivePowers.forget(player)")
     require("network/ProgressionMenuNetwork.java", "VirtualElytra.reconcile(player,true)")
     require("mixin/VirtualElytraItemExtensionMixin.java",
@@ -85,8 +85,8 @@ def main() -> None:
             "p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE")
     require("runtime/ElixirRuntime.java",
             "p.addEffect(new MobEffectInstance(holder,buff.ticks(),buff.amplifier()))")
-    require("runtime/ClassAbilities.java",
-            "new MobEffectInstance(MobEffects.BLINDNESS", "new MobEffectInstance(MobEffects.WITHER")
+    require("runtime/OrdealRuntime.java", "new MobEffectInstance(MobEffects.BLINDNESS")
+    require("runtime/capabilities/WitheringStareNative.java", "new MobEffectInstance(MobEffects.WITHER")
     require("data/HunterMutationPolicy.java",
             "moddedEffectWhitelist.contains(effectId)", "!effectBlacklist.contains(effectId)")
     print("PASS #532: permanent powers stay out of the effect map; finite status effects remain native")
