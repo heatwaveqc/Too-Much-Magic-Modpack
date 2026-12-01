@@ -42,10 +42,12 @@ class CandidateTests(unittest.TestCase):
         data={"schema":1,"read_only":True,"rows":[row]}
         def snapshot(target,n):
             return proposal if n else baseline
-        with patch.object(c,"snapshot",side_effect=snapshot),patch.object(c,"attempted",side_effect=lambda key:key=="baseline"):
+        with patch.object(c,"snapshot",side_effect=snapshot),patch.object(c,"attempted",side_effect=lambda key:key=="baseline"),patch.object(c,"ordinary_covers",return_value=False):
             self.assertIsNone(c.pick(data))
             row["handoff"]={"schema":1}
             self.assertEqual(c.pick(data),proposal)
+            with patch.object(c,"ordinary_covers",return_value=True):
+                self.assertIsNone(c.pick(data))
             row["reasons"]=["dependency not merged"]
             self.assertIsNone(c.pick(data))
             row["reasons"]=["shared paths require semantic review"]
