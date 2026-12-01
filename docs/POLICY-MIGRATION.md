@@ -1,0 +1,11 @@
+# Canonical instruction migration (#633)
+
+Main is the only normative TMM policy branch; all three other permanent branches adopt the same exact [pointer](BRANCH-AGENT-POINTER.md). Existing feature branches inherit it when synchronizing normally; old historical files do not confer authority. Do not rewrite feature history or bulk reset active branches. Normative changes go through main. Branch technical docs, manifests, historical decision records and QA logs remain implementation/evidence, not alternate agent policy. If a current normative requirement is found only on a branch, migrate it with review before removing the source; do not silently discard it.
+
+| Source (immutable prior root) | Disposition |
+|---|---|
+| [Integration](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/354c612e11a706def43da05fb01bc5908407a551/AGENTS.md) | Ownership and lifecycle -> BRANCH-LIFECYCLE / CONTINUOUS-INTEGRATION / PROGRESSION-STANDARDS; next-test and mandatory readiness inclusion -> QA-POLICY; research -> Atlas role; hard baseline, exclusions, build and acquisition constraints -> PACK-CONSTRAINTS; dispatch and smoke -> main/QA-DISPATCH-BRIDGE; historical B3–B8 version/test evidence retained at this exact source, not current pins. |
+| [Progression](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/317181636e72c64c1cb43c423116015a71e321a5/AGENTS.md) | Pre-stable compatibility and Nov18 player-only/engine target -> PROGRESSION-STANDARDS (later decisions precedence); shared sections covered by integration migration; older generic backpack wording superseded by Nov23 exception in integration. |
+| [Art](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/9629e8d0e2ba30a4b2da5147fe17bd8e3091e324/AGENTS.md) | Designated writer/art scope retained by main and lifecycle; all detailed sections already covered by main consolidation, Progression standards, CI, retirement and build authorization. |
+
+Centralizing policy does not promote a mod or donor, update the installed pack, change designs, modify workflows, authorize builds or retire refs. Main has one shared pin; no shared revision update in this migration. Existing branch docs cited for actual technical steps/behavior and historical evidence remain available; audit any remaining standalone normative manuals and nested AGENTS separately.

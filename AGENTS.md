@@ -6,11 +6,11 @@ Profile: Minecraft
 
 Before mutations retrieve the [shared core](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/a21ae409b7e61e744640e8686ee9e1baf2289473/AGENTS.md), applicable routes, and [Minecraft profile](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/a21ae409b7e61e744640e8686ee9e1baf2289473/profiles/minecraft.md) at the same immutable revision via connector or exact local snapshot. If inaccessible, report the blocker and stop affected mutations. Follow shared engineering, work-management, branch lifecycle and QA standards; read only relevant routes. Upgrade the pin through reviewed PRs (issue #633). Universal policy changes belong upstream. TMM-specific or stricter local requirements below remain mandatory; resolve conflicts before writing.
 
-This applies to all TMM agents, automated contributors, scheduled tasks and branches. Read [active integration contract](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/test/full-integration/AGENTS.md) and [build channels](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/test/full-integration/docs/BUILD-CHANNELS-AND-TESTING.md) for integration work. The canonical TMM branch lifecycle implementation and authority are in [docs/BRANCH-LIFECYCLE.md](docs/BRANCH-LIFECYCLE.md).
+This applies to all TMM agents, automated contributors, scheduled tasks and branches. Main is the sole TMM development-policy authority. Retrieve current main AGENTS.md and its normative routes at session startup, record the resolved main commit SHA, and reload on policy revision or material scope change. Other branches carry the [canonical pointer](docs/BRANCH-AGENT-POINTER.md), not independent policy or pins. Inspect target branches for actual source, technical procedures, dependencies, and test evidence. If canonical policy is inaccessible, stop affected mutations. Read [build channels](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/test/full-integration/docs/BUILD-CHANNELS-AND-TESTING.md) for integration implementation and QA. The canonical TMM branch lifecycle implementation and authority are in [docs/BRANCH-LIFECYCLE.md](docs/BRANCH-LIFECYCLE.md).
 
 ## Mandatory task and role routing
 
-Read only applicable routes, in addition to the shared core, profile and target branch contract. At startup, takeover or material scope change identify your role, owned workstream and next bounded action. Role instructions govern execution; domain standards govern affected behavior; neither grants authority. Reviewers must read the relevant domain rules for the changes reviewed.
+Read only applicable routes, in addition to the shared core, profile and applicable technical implementation documents. At startup, takeover or material scope change identify your role, owned workstream and next bounded action. Role instructions govern execution; domain standards govern affected behavior; neither grants authority. Reviewers must read the relevant domain rules for the changes reviewed.
 
 | Role or task | Required local route |
 |---|---|
@@ -24,7 +24,7 @@ Read only applicable routes, in addition to the shared core, profile and target 
 | Gravekeeper / branch maintenance | [Lifecycle maintainer](docs/roles/lifecycle-maintainer.md), [branch lifecycle](docs/BRANCH-LIFECYCLE.md) |
 | Full build, dispatch or release | [Mod-update QA](docs/MOD-UPDATE-QA-PROCESS.md), [dispatch bridge](docs/QA-DISPATCH-BRIDGE.md), [unstable publication](docs/UNSTABLE-QA-DOWNLOAD.md) |
 
-All agents use the [local work-management supplement](docs/WORK-MANAGEMENT.md) for work tracking and [regression QA policy](docs/QA-POLICY.md) for source handoff/review of affected acceptance. The current canonical ledger is #431.
+All agents use the [local work-management supplement](docs/WORK-MANAGEMENT.md) for work tracking and [regression QA policy](docs/QA-POLICY.md) for source handoff/review of affected acceptance. The current canonical ledger is #431. For pack design, roster changes and runtime review use [pack constraints](docs/PACK-CONSTRAINTS.md). [Branch-policy migration](docs/POLICY-MIGRATION.md) records superseded branch sources and dispositions.
 
 ## Continuous integration pilot
 
