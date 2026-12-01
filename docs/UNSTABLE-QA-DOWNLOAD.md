@@ -13,3 +13,5 @@ Run 44147742082 passed assembly, server smoke and Prism packaging, but the rolli
 ## 2026-11-25 explicit publication continuation
 
 The owner-authorized launcher now requests the publication-only workflow explicitly after its successful Prism job, supplying the exact launcher run ID. Because the dispatch job is still inside that source run, the publisher waits a bounded five minutes for terminal success before performing the unchanged six-step, tag, digest and ZIP checks. Smoke-only, failed, wrong-branch and noncanonical runs cannot publish. Completion-event and twice-hourly recovery remain fallbacks. The publisher has no build dispatch or game boot capability. The dispatch receipt and even a successful Prism launcher are NOT a playtest-ready link: verify the fixed asset's label, digest and frozen snapshot against the requested run. The seed recovers already-successful run 45751755305 (snapshot 20729a369e6f811730cea04cadfd12f265c96424), not a new build.
+
+Do not include actual saved options/keybinds or worlds; personal QA preference hooks are unstable-only. Publication cannot confer client launch or gameplay acceptance.
