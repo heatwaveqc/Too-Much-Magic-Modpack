@@ -52,6 +52,7 @@ jobs:
         id: snapshot
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           TARGET: ${{ inputs.target }}
           PR: ${{ inputs.pr }}

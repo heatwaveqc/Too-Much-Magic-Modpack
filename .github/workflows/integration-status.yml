@@ -12,11 +12,15 @@ on:
     paths:
       - '.github/workflows/integration-status.yml'
       - 'scripts/report_integration_status.py'
+      - 'scripts/ordinary_pr_evidence.py'
+      - 'tests/test_ordinary_pr_evidence.py'
   pull_request:
     branches: [main]
     paths:
       - '.github/workflows/integration-status.yml'
       - 'scripts/report_integration_status.py'
+      - 'scripts/ordinary_pr_evidence.py'
+      - 'tests/test_ordinary_pr_evidence.py'
       - 'tests/test_integration_status.py'
 permissions:
   contents: read
@@ -32,6 +36,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -p test_integration_status.py -v
+      - run: python3 -m unittest discover -s tests -p test_ordinary_pr_evidence.py -v
       - name: Preview current actual workflow status without writes
         env:
           GH_TOKEN: ${{ github.token }}
