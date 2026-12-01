@@ -4,7 +4,7 @@
 
 ## Start here
 
-- **[Reusable registry warehouse and agent indexes](../registry/README.md)**; [November 29 installed-build checkpoint](../registry/2026-11-29-2fb5d1cf/README.md) on `2fb5d1cf`, including EQUIP-A01/LUCK-A01 evidence and explicit unknowns. The command failed after saving valid data; no further capture requested.
+- **[Reusable registry warehouse and agent indexes](../registry/README.md)**; [November 29 installed-build checkpoint](../registry/2026-11-29-2fb5d1cf/README.md) on `2fb5d1cf`, including EQUIP-A01/LUCK-A01 evidence and explicit unknowns. The full tick-stream follow-up completed (120,067 entries, 949 verified shards); the earlier failed-command checkpoint is preserved separately. No further capture requested.
 
 - **[Active Thanksgiving unstable QA checklist — run 45550879036](THANKSGIVING-QA-2026-11-24.md)** and [per-build results](THANKSGIVING-QA-RESULTS-2026-11-24.md); frozen installed SHA `721ea058`, published November 24, 2026. Prior November 17 checklist below is historical. Client and gameplay acceptance pending.
 

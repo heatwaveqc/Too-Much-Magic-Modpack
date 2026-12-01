@@ -43,6 +43,7 @@ PROVIDERS = {
     "projecte_energy": "projecte-energy-converters",
     "jade": "jade",
     "titanium": "titanium",
+    "prefab": "prefab",
 }
 VALID_VERSION = re.compile(r"^[0-9A-Za-z][0-9A-Za-z.+_-]*$")
 ID = re.compile(r"^[a-z][a-z0-9_]*$")

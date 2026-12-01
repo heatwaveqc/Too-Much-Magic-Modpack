@@ -132,7 +132,7 @@ public final class VendettaEvents {
             return;
         }
 
-        // Persisted vanilla-villager provenance is independent from vendetta targeting.
+        // Native player-created eligibility is independent from vendetta targeting.
         if (mob instanceof IronGolem golem) GolemMinigunEvents.attach(golem);
         MobGoalsAccessor access = (MobGoalsAccessor) mob;
         // The same entity instance can re-enter on chunk changes/portals.
@@ -158,6 +158,6 @@ public final class VendettaEvents {
             access.tradersVengeance$goalSelector().addGoal(2,
                 new WantedRangedAttackGoal(ranged, 1.0, 50, 12.0F));
         }
-        // Existing melee goals remain; confirmed villager-spawned golems also receive the minigun goal.
+        // Existing melee goals remain; non-player-created golems also receive the minigun goal.
     }
 }
