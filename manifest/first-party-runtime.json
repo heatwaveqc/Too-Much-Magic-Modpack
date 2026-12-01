@@ -16,6 +16,10 @@
     {
       "directory": "compat/friendship-garden",
       "mod_id": "tmm_friendship_garden"
+    },
+    {
+      "directory": "compat/worldgen",
+      "mod_id": "tmm_safe_spawn"
     }
   ]
 }
