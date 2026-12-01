@@ -44,8 +44,10 @@ public final class MechanicalSpec {
         switch(type){
             case "charm_range_bonus" -> bounded(a,0,8);
             case "charm_cooldown_reduction" -> bounded(a,0,40);
-            case "companion_damage","companion_health","companion_speed" -> {bounded(a,0,1);scoped(fx);}
-            case "companion_armor","companion_regeneration" -> {bounded(a,0,20);scoped(fx);}
+            case "companion_damage","companion_health","companion_speed" -> {
+                bounded(a,0,1);scoped(fx);companionScope(fx);
+            }
+            case "companion_armor","companion_regeneration" -> {bounded(a,0,20);scoped(fx);companionScope(fx);}
             case "charm" -> io.github.heatwaveqc.tyr.progression.runtime.charm.CharmPolicy.validate(fx);
             case "tame" -> io.github.heatwaveqc.tyr.progression.runtime.taming.TamePolicy.validate(fx);
             case "lich_soul_recovery","lich_soul_capacity","lich_servant_damage" -> bounded(a,0,1);
@@ -129,7 +131,12 @@ public final class MechanicalSpec {
                 if(!fx.selector().matches("[a-z0-9_.-]+:[a-z0-9_./-]+")||fx.selector().equals("tyr_progression:mxp"))
                     throw new IllegalArgumentException("Native XP bonus requires explicit non-MXP system");
             }
-            case "breeding_cooldown","baby_growth" -> {bounded(a,0,4); scoped(fx);}
+            case "breeding_cooldown","baby_growth" -> {
+                bounded(a,0,4);
+                if(bool(p,"all_animals",false)){
+                    if(!fx.selector().equals("*"))throw new IllegalArgumentException("All-animals breeding requires explicit wildcard");
+                }else scoped(fx);
+            }
             case "bonemeal_growth" -> {bounded(a,0,1); scoped(fx); integer(p,"extra_stages",1,1,3);}
             case "projectile_deflection" -> {bounded(a,0,1);proc(p);number(p,"min_front_cosine",0.5,0,1);}
             case "hit_streak" -> {bounded(a,0,2);scoped(fx);integer(p,"max_stacks",5,1,20);integer(p,"expiry_ticks",100,1,1200);bool(p,"same_target",true);delivery(p);}
@@ -247,6 +254,13 @@ public final class MechanicalSpec {
             case "lava_vision" -> {bounded(a,0.1,128);bool(p,"default_enabled",true);}
             default -> throw new IllegalArgumentException("Unhandled mechanical effect");
         }
+    }
+    private static void companionScope(Definition.Effect fx){
+        if(!Set.of("progression","native_or_progression").contains(fx.params().getOrDefault("ownership","progression")))
+            throw new IllegalArgumentException("Invalid companion ownership scope");
+        if(fx.params().containsKey("basis")&&(!fx.type().equals("companion_damage")||
+            !Set.of("hit","native_base").contains(fx.params().get("basis"))))
+            throw new IllegalArgumentException("Invalid companion damage basis");
     }
     private static void scoped(Definition.Effect fx){
         if(fx.selector().isEmpty()||fx.selector().equals("*"))throw new IllegalArgumentException("Effect requires explicit target");
