@@ -86,6 +86,68 @@ def run_line(run):
     n=integer(run["id"]); attempt=integer(run["run_attempt"])
     return f"[Run {n}](https://github.com/{REPO}/actions/runs/{n}/attempts/{attempt}) · attempt {attempt} · **{state(run.get('status'))}/{state(run.get('conclusion'))}** · updated {timestamp(run.get('updated_at'))}"
 
+def queue_next_action(reasons):
+    """Use fixed, validated reason codes; never render handoff prose."""
+    reasons=set(reasons)
+    if reasons & {"inventory base stale","base snapshot stale","PR changed during inventory"}:
+        return "REFRESH — reconcile current target/head, then refresh inventory"
+    if reasons & {"changed path inventory truncated","unrecognized evidence; review"}:
+        return "HOLD — resolve incomplete inventory evidence"
+    if reasons & {"dependency not merged"}:
+        return "WAIT — resolve recorded dependencies"
+    if reasons & {"mergeability false or pending","no verified current prospective merge"}:
+        return "HOLD — obtain current prospective parents; writer resolves confirmed conflicts"
+    if reasons & {"no head checks returned","head checks pending/failed"}:
+        return "WAIT — inspect applicable checks; writer resolves failure or missing evidence"
+    if reasons & {"draft","not ready-labelled","missing/stale handoff","stacked or outside configured target"}:
+        return "RETURN TO WRITER — reconcile readiness or target"
+    return "REVIEW — obtain exact candidate receipt or approved ordinary coverage; semantic review and live merge gates remain"
+
+
+class ReceiptUnavailable(ValueError):
+    pass
+
+
+def receipt_absence(run):
+    """Classify missing artifact using the exact run attempt's job metadata.
+    A successful selection alone never proves a quick-check PASS.
+    """
+    rid=integer(run["id"]); attempt=integer(run["run_attempt"])
+    jobs=api(f"/actions/runs/{rid}/attempts/{attempt}/jobs?per_page=100")["jobs"]
+    if not jobs or len(jobs)>=100:
+        return "UNKNOWN — incomplete job inventory; no PASS"
+    by_name={}
+    for job in jobs:
+        name=job.get("name")
+        if name in by_name:
+            return "UNKNOWN — ambiguous job inventory; no PASS"
+        by_name[name]=job
+    select=by_name.get("select",{})
+    quick=by_name.get("quick",{})
+    sc=select.get("conclusion"); qc=quick.get("conclusion")
+    if sc=="skipped" and qc=="skipped":
+        return "NOT SELECTED — workflow selection guard skipped; no receipt expected"
+    if sc=="success" and qc=="skipped" and run.get("conclusion")=="success":
+        steps={s.get("name"):s.get("conclusion") for s in select.get("steps",[])}
+        selected=steps.get("Select one current exact snapshot")
+        if selected=="success":
+            return "NO CANDIDATE SELECTED — selection completed; no quick job or receipt expected (already attempted, covered, or ineligible)"
+        if selected=="skipped":
+            return "NO INVENTORY — selection step skipped; check upstream inventory artifact; no quick receipt expected"
+        return "UNKNOWN — successful selection job lacks step proof; no PASS"
+    if sc in {"failure","timed_out","cancelled","action_required"} and qc in {None,"skipped","cancelled"}:
+        return "SELECTION NOT COMPLETED — inspect select job; no successful quick receipt"
+    if qc=="success":
+        return "EVIDENCE DEFECT — quick job succeeded but current attempt receipt missing/expired/ambiguous; inspect artifact and upload"
+    if qc in {"failure","cancelled","timed_out","action_required","startup_failure"}:
+        steps={s.get("name"):s.get("conclusion") for s in quick.get("steps",[])}
+        upload=steps.get("Run actions/upload-artifact@v4")
+        if upload=="success":
+            return "ATTEMPT NOT PASS — quick job "+state(qc)+"; receipt unavailable despite successful upload; inspect artifact"
+        return "ATTEMPT NOT PASS — quick job "+state(qc)+"; receipt unavailable; inspect failed stage/upload"
+    return "UNKNOWN — no verified quick receipt or decisive job evidence; inspect exact attempt"
+
+
 def queue_report(run, bases):
     matches=[a for a in artifacts(run) if a.get("name")=="integration-queue" and not a.get("expired")]
     if len(matches)!=1: raise ValueError("missing or ambiguous queue artifact")
@@ -111,7 +173,7 @@ def queue_report(run, bases):
             if snap[t]!=bases[t]: reasons.append("inventory base stale")
             checks=r.get("head_checks",[])
             ok=sum(c.get("status")=="completed" and c.get("conclusion")=="success" for c in checks)
-            actionable.append(f"- #{n} ({t}, {h}): {ok}/{len(checks)} successful head checks; "+("; ".join(reasons) or "review required"))
+            actionable.append(f"- #{n} ({t}, {h}): {ok}/{len(checks)} successful head checks; "+("; ".join(reasons) or "review required")+"\n  - Next: "+queue_next_action(reasons))
     lines+=["",f"Other or stacked targets: {sum(r.get('target') not in TARGETS for r in rows)}.", "", "### Handoff-ready entries (snapshot, not merge authorization)"]
     lines+=actionable[:80] or ["None in this snapshot."]
     if len(actionable)>80: lines.append(f"{len(actionable)-80} additional entries in the queue artifact.")
@@ -133,7 +195,7 @@ def current_receipt(data,bases):
 
 def receipt(run,bases):
     matches=[a for a in artifacts(run) if isinstance(a.get("name"),str) and re.fullmatch(r"candidate-(dev-progression|test-full-integration)-[0-9a-f]{40}-[0-9a-f]{40}",a["name"]) and not a.get("expired")]
-    if len(matches)!=1: raise ValueError("missing/ambiguous candidate receipt")
+    if len(matches)!=1: raise ReceiptUnavailable("missing/expired/ambiguous candidate receipt")
     data=artifact_json(matches[0],"candidate.json")
     if data.get("schema")!=1 or data.get("run_id")!=str(integer(run["id"])) or data.get("run_attempt")!=str(integer(run["run_attempt"])):
         raise ValueError("receipt run/attempt mismatch")
@@ -163,7 +225,8 @@ def receipt(run,bases):
     return [f"- {label} · {target} · **{status}** · artifact {integer(matches[0]['id'])}",
             f"  - base {data['base']}, head {data['head']}",
             f"  - candidate {data['candidate']}, tree {data['tree']}",
-            f"  - {steps}"]
+            f"  - {steps}",
+            "  - Next: "+("review applicable required checks, semantic scope and live leases" if green and fresh and data["pr"]!="0" else "baseline evidence only; select a PR" if green and fresh else "refresh exact candidate" if not fresh else "inspect failed/missing quick-check evidence; do not merge")]
 
 def collect():
     bases=live_bases(); q=runs(QUEUE); c=runs(CANDIDATE)
@@ -186,8 +249,12 @@ def collect():
         lines.append(run_line(r))
         if r.get("status")=="completed":
             try: lines+=receipt(r,bases)
+            except ReceiptUnavailable:
+                try: lines.append("- "+receipt_absence(r))
+                except (ValueError,KeyError,TypeError,RuntimeError,OSError,subprocess.TimeoutExpired):
+                    lines.append("- UNKNOWN — receipt unavailable and job evidence inaccessible; no PASS")
             except (ValueError,KeyError,TypeError,RuntimeError,OSError,zipfile.BadZipFile,subprocess.TimeoutExpired):
-                lines.append("- No validated candidate receipt (selection-only, canceled, expired, failed before upload, or invalid artifact). No PASS inferred.")
+                lines.append("- INVALID OR INACCESSIBLE RECEIPT — inspect run/attempt, artifact, tree/parents and job evidence; no PASS")
         lines.append("")
     if not c: lines.append("No candidate run found in the recent window.")
     # Import lazily to keep the existing read-only API helper reusable.

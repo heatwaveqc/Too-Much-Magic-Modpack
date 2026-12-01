@@ -63,4 +63,30 @@ class StatusTests(unittest.TestCase):
             self.assertIn("unrecognized evidence",text)
             self.assertIn("#3",text)
 
+    def test_skipped_selection_and_no_candidate(self):
+        with patch.object(m,"api",return_value={"jobs":[{"name":"select","conclusion":"skipped"},{"name":"quick","conclusion":"skipped"}]}):
+            self.assertIn("NOT SELECTED",m.receipt_absence(self.run))
+        for step,label in (("success","NO CANDIDATE SELECTED"),("skipped","NO INVENTORY")):
+            jobs=[{"name":"select","conclusion":"success","steps":[{"name":"Select one current exact snapshot","conclusion":step}]},{"name":"quick","conclusion":"skipped"}]
+            with patch.object(m,"api",return_value={"jobs":jobs}):
+                self.assertIn(label,m.receipt_absence(self.run))
+    def test_missing_receipt_after_real_attempt(self):
+        for outcome,label in (("success","EVIDENCE DEFECT"),("failure","ATTEMPT NOT PASS"),("cancelled","ATTEMPT NOT PASS")):
+            with patch.object(m,"api",return_value={"jobs":[{"name":"select","conclusion":"success"},{"name":"quick","conclusion":outcome}]}):
+                self.assertIn(label,m.receipt_absence(self.run))
+        with patch.object(m,"artifacts",return_value=[]):
+            with self.assertRaises(m.ReceiptUnavailable):m.receipt(self.run,self.bases)
+    def test_invalid_parent_and_missing_job_proof(self):
+        def bad(path):
+            if path.startswith("/git/commits/"):
+                return {"tree":{"sha":self.tree},"parents":[{"sha":"f"*40},{"sha":self.head}]}
+            return self.mock_api(path)
+        with patch.object(m,"api",side_effect=bad),patch.object(m,"artifacts",return_value=[self.artifact]),patch.object(m,"artifact_json",return_value=self.data):
+            with self.assertRaisesRegex(ValueError,"parent mismatch"):m.receipt(self.run,self.bases)
+        with patch.object(m,"api",return_value={"jobs":[]}):
+            self.assertIn("UNKNOWN",m.receipt_absence(self.run))
+    def test_next_actions_are_fixed_and_bounded(self):
+        for reasons,action in ((["base snapshot stale"],"REFRESH"),(["dependency not merged"],"WAIT"),(["no verified current prospective merge"],"HOLD"),(["unrecognized evidence; review"],"HOLD"),(["shared paths require semantic review"],"REVIEW")):
+            self.assertTrue(m.queue_next_action(reasons).startswith(action))
+
 if __name__=="__main__":unittest.main()
