@@ -36,13 +36,14 @@ def branch_name(target,base,pairs):
 def api(path):
     return json.loads(subprocess.check_output(["gh","api","repos/"+REPO+path],timeout=60))
 
-def check_live(target,base,pairs,read=api):
+def check_live(target,base,pairs,read=api,rehearsal=False):
     if read("/git/ref/heads/"+target)["object"]["sha"]!=base:
         raise ValueError("target advanced")
     for n,h in pairs:
         p=read("/pulls/"+str(n))
-        if p["state"]!="open" or p["draft"] or p["base"]["ref"]!=target or p["head"]["sha"]!=h or (p["head"].get("repo") or {}).get("full_name")!=REPO:
+        if p["state"]!="open" or (p["draft"] and not rehearsal) or p["base"]["ref"]!=target or p["head"]["sha"]!=h or (p["head"].get("repo") or {}).get("full_name")!=REPO:
             raise ValueError("member not current/open/same-repo: "+str(n))
+        if rehearsal: continue  # identity leases only; no publication authority
         if READY not in {l["name"] for l in p.get("labels",[])}:
             raise ValueError("member lacks ready label: "+str(n))
         blocks=BLOCK.findall(p.get("body") or "")
@@ -82,7 +83,7 @@ def main():
         command=comment["body"]
     target,base,pairs=parse(command)
     branch=branch_name(target,base,pairs)
-    if not args.preview: check_live(target,base,pairs)
+    check_live(target,base,pairs,rehearsal=args.preview)
     if helper.tip("refs/remotes/origin/"+target)!=base: raise ValueError("fetched target stale")
     helper.git("config","user.name","TMM integration candidate")
     helper.git("config","user.email","integration-candidate@users.noreply.github.com")
@@ -100,7 +101,7 @@ def main():
     candidate=result["candidate"]
     reject_workflows(base,candidate)
     if helper.tip("HEAD")!=before or helper.git("status","--porcelain").stdout.strip(): raise ValueError("unexpected checkout change")
-    check_live(target,base,pairs)
+    check_live(target,base,pairs,rehearsal=args.preview)
     result.update(run_id=e["GITHUB_RUN_ID"],run_attempt=e["GITHUB_RUN_ATTEMPT"],published=False)
     out=Path(e["RUNNER_TEMP"])/"publication.json"
     if not args.preview:
