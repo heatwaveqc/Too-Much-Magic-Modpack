@@ -1,4 +1,4 @@
-# The Bumblezone — exact-release Atlas, passes 1–3 (research in progress)
+# The Bumblezone — exact-release Atlas, passes 1–4 (native research complete)
 Tracks #410; successor to the independent Alex's Caves survey #912, not a dependency on its unmerged files. Writer: Atlas continuation (2026-11-30). Target test/full-integration. No changes to runtime, quest definitions, balance, worldgen, or builds.
 
 ## Provenance and census
@@ -146,3 +146,59 @@ Evidence: mounted exact Drive JAR SHA512 reverified against Packwiz; 75 successf
 
 ### Pass 3 handoff
 Source-backed core equipment, pet, enchantment and candle operations, resource loops and ability charging mapped. Remaining pass 4: exact 133-ID coverage with acyclic instructional map, remaining world structures/loot, complete named enchant/candle/gear eligibility where material, effective pack compatibility intersections as needed; final separate 11-domain evaluation. Specific follow-ups: shield max-level repair increment; book/EMC/APothic treasure access; potion effect level convention and exclusions; Queen reset mismatch; native death/flight and dimension policy intersections. None authorizes gameplay changes. No full assembly/build/gameplay. Status needs-research.
+
+
+## Pass 4 — world-content closure, material eligibility and instructional coverage (2026-11-30)
+
+Exact 7.17.3 JAR reopened; SHA512 reverified equal to pin; zipfile.testzip returned None. Parsed all 133 advancement JSONs with native English descriptions and actual trigger/requirements, 33 worldgen structure JSONs and their biome tag files, 157 loot table census, 850 structure NBT templates (gzip-decompressed and searched for native structure/archaeology loot-table references), enchantment definitions and item/enchantment tags; re-disassembled HoneyCrystalShield.bz$setDamage. Named loot examples below are actual weighted-table entries, not guaranteed loot or proof of every room's placement. Template string associations establish referenced tables, not a complete map of every generated room. Native third-party functionality assumed normal as Atlas standard.
+
+### World exploration and acquisition routes
+
+Nine registered biomes: Hive Pillar, Hive Wall, Pollinated Fields, Pollinated Pillar, Sugar Water Floor, Crystal Canyon, Floral Meadow, Bumbling Beepartments, Howling Constructs. Native `biomes/discover_all_biomes` has eight separate AND location criteria, excluding Howling Constructs. Native `structures/enter_all_structures` has 32 separate AND criteria excluding Bumbling Beepartments. Both omissions are real data facts; exploration lessons may invite all nine/33 without claiming native achievement checks all.
+
+All 33 structure registry IDs and biome selectors, grouped by player purpose. Names below omit BZ namespace and biome tag prefix `has_structure/`; the selectors are the native biome IDs or nested tags, not spawn probabilities.
+
+| Structures (all 33, grouped) | Biome selector evidence | Discovery / loot / interaction |
+|---|---|---|
+| ancient_hoops | #the_bumblezone | template references ancient_hoops table: wax nodes/channels, raw gold, diamond, chestplate, soup, sanctum compass candidate. |
+| ancient_shrine | #sugar_water, #crystal_canyon, pollinated_fields, floral_meadow, howling_constructs | suspicious pollen archaeology table: raw metals, gems, sherds/trims, sniffer egg, banners; brush. |
+| battle_cubes | #sugar_water, #pollinated, #regular, howling_constructs | crystal cannon, spear, stingers, diamond, compass; archaeology alternative with briefcase and trim. |
+| bee_house | #sugar_water, #crystal_canyon, #rare_blob_biomes, pollinated_fields | flower/bee loot, briefcase, compass. |
+| bumbling_beepartments | bumbling_beepartments | housing and shop_cash_drawer tables; honey crystal, flowers, compass, soup. Library enchant tag includes vanilla utility enchants, Comb Cutter, Potent Poison, Hive Lifeline. |
+| candle_parkour | #sugar_water, #crystal_canyon, #rare_blob_biomes | wax and candle route; top table includes chestplate, compass. |
+| cannon_range | #sugar_water, pollinated_fields, floral_meadow, howling_constructs | sugar-infused stones, shards, stingers; cannon crafting practice. |
+| cell_maze | #regular, #pollinated | common/rare/throne loot table family: brood, honey, spear, shield, compasses, archaeological loot. Enter with protection/headwear; throne-bound compass via dedicated table, not every chest. |
+| cherry_veteran_tree | floral_meadow | explore native tree landmark; no unique required loot inferred. |
+| dance_floor | #sugar_water, #regular, #pollinated, howling_constructs | explore optional landmark; disc collection separately via loot/fishing. |
+| gazebuzz_cluster | #sugar_water, #crystal_canyon, pollinated_fields, floral_meadow, howling_constructs | flower pots, gem pots, gold plates, potions and target reward tables: plants/seeds, gems and diamonds. Follow in-world puzzle cues; no claim every target room mandatory. |
+| goliath_honey_fountain | #the_bumblezone | honey landmark; source collection, no unique mandatory loot identified. |
+| hanging_garden | #sugar_water, #crystal_canyon, pollinated_fields, floral_meadow, howling_constructs | native flower route; collect crystalline flower, enchanting branch. |
+| hive_temple | #the_bumblezone | stinger, Bee Bread, brood, wax, pollen, spear and compasses. |
+| honey_cave_room | #pillars | honey/crystal/brood supplies, shield, spear, compass. |
+| honey_fountain, honitel | #sugar_water, pollinated_fields, floral_meadow, howling_constructs | fountain resource landmark; Honitel loot includes briefcase, candles, banners, soup, compass. |
+| honey_slime_ranch | #sugar_water, #crystal_canyon, #rare_blob_biomes, pollinated_fields | slime encounter and honey husbandry branch; no guaranteed item reward asserted. |
+| ice_monolith | #the_bumblezone | optional landmark; exploration. |
+| mite_fortress | #sugar_water, #regular, howling_constructs | ender_rift_center pool, barrel table Bee Bread and Bee Soup; mites combat branch. |
+| overgrown_flower | #crystal_canyon, floral_meadow | flower landmark; explore. |
+| phantasm_aviary | #sugar_water, #crystal_canyon, pollinated_fields, floral_meadow, howling_constructs | tips table: raw gold, diamonds, chestplate, bee soup, banners/compasses. |
+| pirate_ship | #sugar_water | captain/storage/storage_compass tables: honey supplies, raw gold/block, armor, compasses. |
+| pollinated_stream | #pollinated | archaeological pollen, sherds, fishing rod, briefcase and wayfinder trim. |
+| sempiternal_sanctum_blue, _green, _purple, _red, _white, _yellow | #sugar_water, #crystal_canyon, floral_meadow, howling_constructs | each color has generic and suspicious-pollen loot tables (unique banner, ordinary gems/raw ores, spear, shield, armor, jelly, netherite scrap); puzzle_treasure/sentry_puzzle_treasure/sudoku_success give scrap, sudoku_failed splash potion. Separate arena victory essence tables, do not confuse exploration loot with gated powers. |
+| stinger_spear_shrine | #sugar_water, #crystal_canyon, #rare_blob_biomes, pollinated_fields | dedicated spear landmark (guide/acquisition); spear also loot/barter in multiple verified tables. |
+| subway | #sugar_water, #crystal_canyon, pollinated_fields, floral_meadow, howling_constructs | tunnel/end tables give supplies, briefcase, compass, end diamond; archaeology echo shards, rails and trims. |
+| throne_pillar | #sugar_water, #crystal_canyon, floral_meadow, howling_constructs | Queen chamber, all armor variants, spear, shield, honey materials and compass loot; direct Queen barter/deeds are separate. |
+
+Other templates/loot (bee dungeon, spider-infested bee dungeon, tree dungeon, floaters, hive voyager, ore balloon) are world features/rooms, not extra registered structure IDs. Bee/tree dungeons and floaters supply pollen/honey/stingers/wax/brood, dungeons also spear/shield; hive voyager table references guarantee_compasses. Native sanctum guaranteed compass table rolls one of six locked destination variants, search_radius=50, skip_existing_chunks=false. Other generic compass tables are weighted candidates; do not imply guaranteed same-color route. Native fishing table weights junk 75 (quality -4) and treasure 5 (quality +2, in_open_water condition); treasure includes briefcase, both cannons, saddle, books, discs, sentry egg, honey/sanctum compass, crystalline flower. Do not label fishing a guaranteed progression gate. Archaeology offers raw metals, diamonds, trim templates and sometimes equipment; not renewable ore generation or general industrial processing. The structure and loot source data are the primary native evidence; no need to generate all structures in game for research.
+
+### Enchantment and material boundaries
+
+* Exact enchantment JSONs: Comb Cutter II min costs 1/56, max 24/79, main/offhand; supported swords, shears, optional Farmer's Delight knives. Teach hive extra drops and faster wax carving. Potent Poison III min 8/13/18 max 50, mainhand; tridents, spear, optional c:tools/spear. Neurotoxins II min 14/17 max 50, mainhand; supported Stinger Spear only. Hive Lifeline I min/max 50, armor; native bee armor tag plus optional bee-themed helmets/armor, not general all-armor rescue. Forced allowed in flower despite native restrictions. All four enchantments represented in lesson groups; add Hive Lifeline application to BZ-16/34 as explicit side lesson even though no individual native advancement.
+* Flower disallowed enchantment tag explicitly names vanilla soul_speed, swift_sneak, wind_burst, nine optional apotheosis IDs (infusion, chainsaw, crescendo, scavenger, life_mending, berserkers_fury, knowledge, earths_boon, endless_quiver), optional Ars Nouveau reactive, Ars Elemental mirror_shield, plus other optional IDs including Zenith aliases. TMM versions may use renamed IDs; do not claim the loaded exclusions necessarily match every installed enchantment. Tier 7 enables eligible treasure enchantments, not all. Exact tag is evidence, loaded registry/EMC exploitation remains specific downstream interaction. Native shield Mending forced disallowed; cannon Quick Charge forced allowed; Stinger Spear Smite extra allowed, Channeling/Riptide forced disallowed. 
+* Shield max-level arithmetic rechecked: bz$setDamage offsets 92–159 have no current-level stop: repair strictly > maxDamage/5 clamps level to defined max then adds getDurabilityForLevel(old level). Method setDamage delegates directly. This establishes the anomaly in the native method, not proof any given anvil operation reaches it at max level. Teach level ten (native inventory predicate) and usual repair, not an unverified infinite durability exploit.
+* Native brewing advancements explicitly name Bee Soup -> Neurotoxin, Bee Stinger -> Long Poison, Glistering Honey Crystal Block -> Luck, and Bee Soup consumption. Consult JEI/EMI brewing recipe for base input; no invented potion base. Pollen hiding/fall, honey web signal and removal, dirt pellet return/phantom kill, wax carving, string curtain bee barrier, rare fishing all have explicit native actions. Candle one-effect selection corrected over pass 1 wording; effect exclusions and displayed amplifier conventions remain minor numerical/UI precision, not a missing progression route.
+
+### Coverage and teaching handoff
+
+[59-lesson instructional source map](the-bumblezone-quest-map.md) covers all 133 native advancement paths once, with native trigger evidence or explicit honest proxy, suggested acyclic prerequisites, alternative entry and six independently accessible endgame branches. Native screen/JEI onboarding included, sixteen deeds retained without merging their counters, claim and infusion explicitly taught. Optional branches should be browsable without artificial progression gates. 29 factual axes already covered in navigation and detailed passes; no separate generic storage/transport/ore industry falsely inferred. Separate [eleven-domain evaluation](the-bumblezone-evaluation.md): 32/55, eight independent domains, **Substantial**, owner storage/logistics distinction honored. Research completion applies to the native pinned release and instructional mapping, not quest implementation or pack runtime acceptance.
+
+Research COMPLETE at scoped Atlas depth. Remaining nonblocking follow-ups are named and downstream: loaded ProjectE EMC/flower and Apotheosis tag intersection, Queen reset guide vs actual direct-trade handler, max shield level repair behavior via actual anvil, destination-policy/Ars alternate routes, flight and competing rescue systems, arena claim protection and optional trade inputs. Minor precise coefficients, all individual room layouts/puzzles and actual loaded config not exhaustively reverified; no required progression step depends on pretending they are. No builds, gameplay, quest/config or balance modifications. Integration writer to reconcile shared index when merging, avoid competing Atlas index writes.
