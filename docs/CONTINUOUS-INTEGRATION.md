@@ -128,6 +128,71 @@ The normal validator and Integration Preflight remain mandatory. Module and
 source provenance manifests are semantic inputs, not blindly regenerated
 from directory discovery.
 
+## Throughput improvements (second pilot)
+
+Ordinary PR workflows frequently already check out GitHub's prospective
+merge, not the isolated feature head. The dashboard now collects exact
+ordinary checkout proof from current run/attempt and job logs, verifies
+candidate parents and tree, compares workflow blobs to the baseline, and
+shows which workflows really ran the current combination. In the narrowly
+reviewed Classic Monk mirror-only configuration scope, four known workflow
+blobs and their exact successful jobs cover the supplemental check scope;
+the selector may omit a redundant supplemental run only when this evidence
+is complete and fresh. Other code, changed workflows, missing evidence,
+pending/failing runs, or stale parents retain supplemental testing and
+manual applicable-check review. This is not a branch-protection override,
+owner approval, or a claim that any unobserved required context passed.
+The baseline check remains independent.
+
+The queue refreshes after relevant existing CI/lifecycle completions, main
+PR metadata events, and an exact /integration-refresh comment by an owner,
+member or collaborator on any PR. After a handoff/status-only edit, the
+writer may leave that comment to request an immediate read-only refresh
+without direct Actions dispatch access. The trusted no-checkout
+integration-refresh-signal.yml is prepared for adoption on permanent
+subsystem branches; those branches must actually carry the listener before
+their metadata-only events can automatically signal the main queue. Adopt
+it through reviewed infrastructure PRs without needlessly invalidating
+current code candidates. Existing CI completion and twice-hourly schedule
+are fallback for all targets, including missed chained workflow events.
+The queue allows an active inventory to finish rather than continuously
+canceling it during bursts. No write-capable PR code is executed.
+
+### Native reconciliation and reviewed batch candidates
+
+Fetch the exact remote heads into a normal local Git checkout, inspect
+scope, dependency order, applicable source checks and existing PR ownership.
+Use the trusted helper from main, not an unreviewed feature copy.
+Example (replace SHA placeholders with actual full verified SHAs):
+
+    python3 scripts/prepare_integration_candidate.py reconcile --target dev/progression --base BASE_SHA --branch feature/existing --member 942:HEAD_SHA
+    python3 scripts/prepare_integration_candidate.py batch --target dev/progression --base BASE_SHA --branch integration/candidate/monk-repairs --member 942:HEAD_SHA_1 --member 963:HEAD_SHA_2
+
+Default preview writes no refs or working files (Git may create unreachable
+local objects). The report gives every original head, ordered parents,
+each merge tree, final candidate SHA and changed paths. Native Git
+merge-tree preserves file modes, binaries and renames; a conflict fails
+closed and returns to a feature writer or the Packwiz lock helper.
+The explicit --write-local option updates only an isolated, non-checked-out
+local feature branch with an exact expected-head lease, or creates a new
+integration/candidate branch only if absent. No remote push, shared ref
+write, automatic merge, branch deletion or game build.
+
+For a batch, select two to five independently reviewed compatible PRs, record
+canonical issue/PR provenance and exact heads, and review the combined
+delta, especially overlapping files and semantic dependencies. Preserve
+every member as an ancestor; do not squash or force rewrite them. Recheck
+live target and all member heads before pushing a reviewed integration
+candidate and opening one explicit batch PR to the target. Require all
+applicable ordinary and supplemental combined CI on its actual prospective
+tree; if any member/head/base changes, rebuild or reject. Failure isolates
+members by splitting the batch, not by waiving checks. Merge only through
+the designated integration writer and normal protected PR operation with
+expected head; verify the actual merged tree and member ancestry. Confirm
+constituent PR disposition and preserve original QA obligations and donor
+reachability in #431. No automatic close, promotion or ref retirement.
+The helper prepares the batch, it does not certify or integrate it.
+
 ## Pilot operation
 
 Adopt new handoffs incrementally on new/actively reviewed PRs; keep the
