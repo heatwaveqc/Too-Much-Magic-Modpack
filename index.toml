@@ -1706,7 +1706,7 @@ hash = "e1c85330897787edeb6d7cc9ecc61bbd1a56cce886898bcb153b4203c34251fa"
 
 [[files]]
 file = "kubejs/data/tmm/pe_custom_conversions/covalence_dust_virtual.json"
-hash = "bb9b496f32f688fd2e41601ef83c02b3da6bce32244eab30ff5535ae1101eec1"
+hash = "98d9d5b11c94d58ab62e0029f561838bf6124c02f04c2b8b7f18bf81e71e4076"
 
 [[files]]
 file = "kubejs/data/tmm/pe_custom_conversions/draconium.json"
