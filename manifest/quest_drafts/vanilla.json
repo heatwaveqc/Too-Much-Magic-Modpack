@@ -24,7 +24,6 @@
       "logs",
       "crafting",
       "wood-tools",
-      "stone",
       "stone-tools",
       "iron",
       "iron-tools",
@@ -118,18 +117,23 @@
     },
     {
       "key": "wood-tools",
-      "title": "Make a Wooden Pickaxe",
+      "title": "Wooden Materials",
       "section": "first-days",
-      "icon": "minecraft:wooden_pickaxe",
-      "description": "Use planks and sticks; wooden pickaxe mines stone. Explain axes and shovels as optional conveniences, not required tool collection.",
+      "icon": "minecraft:oak_planks",
+      "description": "Obtain any plank accepted by the wooden tool recipe. Teach planks/sticks and optional wooden pickaxe, axe, shovel recipes; no crafting, holding, wielding or using any tool required. Logs may be processed by any legitimate method.",
       "after": [
-        "crafting"
+        "logs"
       ],
       "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
       "criterion": {
-        "type": "item",
-        "id": "minecraft:wooden_pickaxe",
-        "count": 1
+        "type": "candidate_item_tag",
+        "id": "minecraft:planks",
+        "count": 1,
+        "examples": [
+          "oak planks",
+          "other valid planks"
+        ],
+        "verification": "verify exact pinned vanilla recipe ingredient tag, effective modded tag membership and FTB filter before rendering; no unrelated material"
       },
       "existing": {
         "quest_id": "544D501000400000",
@@ -153,14 +157,63 @@
         "xp": 10,
         "item": "minecraft:stick",
         "count": 2
-      }
+      },
+      "material_tier": true,
+      "after_is_advisory": true
+    },
+    {
+      "key": "stone-tools",
+      "title": "Stone Materials",
+      "section": "first-days",
+      "icon": "minecraft:cobblestone",
+      "description": "Obtain one material accepted by the stone tool recipe (e.g. cobblestone, blackstone or cobbled deepslate). Verify exact effective recipe tag. Explain conventional stone tool harvest capability as optional instruction, not a task. Any legitimate acquisition qualifies.",
+      "after": [
+        "wood-tools"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate_item_tag",
+        "id": "minecraft:stone_tool_materials",
+        "count": 1,
+        "examples": [
+          "cobblestone",
+          "blackstone",
+          "cobbled deepslate"
+        ],
+        "verification": "verify exact pinned vanilla recipe ingredient tag, effective modded tag membership and FTB filter before rendering; no unrelated material"
+      },
+      "existing": {
+        "quest_id": "544D501000600000",
+        "task_id": "544D801000600000",
+        "xp_reward_id": "544D601000600001",
+        "item_reward_id": "544D701000600002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:stone_pickaxe",
+          "count": 1
+        },
+        "reward": {
+          "xp": 15,
+          "item": "minecraft:cooked_porkchop",
+          "count": 2
+        },
+        "title": "Upgrade to Stone",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:cooked_porkchop",
+        "count": 2
+      },
+      "material_tier": true,
+      "after_is_advisory": true
     },
     {
       "key": "stone",
-      "title": "Gather Stone",
+      "title": "Build a Stone Reserve",
       "section": "first-days",
       "icon": "minecraft:cobblestone",
-      "description": "Mine stone for cobblestone; distinguish the required item from decorative stone, use JEI for alternate recipes.",
+      "description": "Optional stockpile of 16 cobblestone for building and ordinary recipes. This existing bulk acquisition quest is distinct from first stone-tier material access; not a gate or a required crafting action.",
       "after": [
         "wood-tools"
       ],
@@ -192,46 +245,8 @@
         "xp": 15,
         "item": "minecraft:torch",
         "count": 8
-      }
-    },
-    {
-      "key": "stone-tools",
-      "title": "Upgrade to Stone",
-      "section": "first-days",
-      "icon": "minecraft:stone_pickaxe",
-      "description": "Stone pickaxe can harvest ordinary iron ore. Show tool durability and correct mining tool.",
-      "after": [
-        "stone"
-      ],
-      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
-      "criterion": {
-        "type": "item",
-        "id": "minecraft:stone_pickaxe",
-        "count": 1
       },
-      "existing": {
-        "quest_id": "544D501000600000",
-        "task_id": "544D801000600000",
-        "xp_reward_id": "544D601000600001",
-        "item_reward_id": "544D701000600002",
-        "criterion": {
-          "type": "item",
-          "id": "minecraft:stone_pickaxe",
-          "count": 1
-        },
-        "reward": {
-          "xp": 15,
-          "item": "minecraft:cooked_porkchop",
-          "count": 2
-        },
-        "title": "Upgrade to Stone",
-        "chapter": "Getting Started"
-      },
-      "reward": {
-        "xp": 15,
-        "item": "minecraft:cooked_porkchop",
-        "count": 2
-      }
+      "optional": true
     },
     {
       "key": "storage",
@@ -279,7 +294,7 @@
       "icon": "minecraft:furnace",
       "description": "Eight cobblestone around the edge; fuel and input/output slots, smelt logs to charcoal for torches. Link magical smelting directory.",
       "after": [
-        "stone"
+        "stone-tools"
       ],
       "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
       "criterion": {
@@ -361,7 +376,7 @@
       "title": "Find Your First Iron",
       "section": "overworld",
       "icon": "minecraft:raw_iron",
-      "description": "Mine raw iron with stone-tier pickaxe or better; smelt to ingots. Teach ore location generally and use JEI/JER for actual Tectonic/modded distribution.",
+      "description": "Mine raw iron with stone-tier pickaxe or better; smelt to ingots. Teach ore location generally and use JEI/JER for actual Tectonic/modded distribution. Raw-ore possession is an optional acquisition lesson, not required for the iron material milestone.",
       "after": [
         "stone-tools",
         "furnace"
@@ -394,22 +409,24 @@
         "xp": 25,
         "item": "minecraft:coal",
         "count": 3
-      }
+      },
+      "optional": true
     },
     {
       "key": "iron-tools",
-      "title": "Iron Pickaxe",
+      "title": "Iron Materials",
       "section": "overworld",
-      "icon": "minecraft:iron_pickaxe",
-      "description": "Three iron ingots and sticks. Use iron tier or better to harvest diamond ore; ordinary survival tools are not mandatory for magic.",
+      "icon": "minecraft:iron_ingot",
+      "description": "Obtain an iron ingot, by smelting, magic, loot, trading or another legitimate route. Raw ore quest remains optional guidance; explain iron tools and harvest tiers without requiring crafting or equipping one.",
       "after": [
-        "iron"
+        "stone-tools"
       ],
       "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
       "criterion": {
         "type": "item",
-        "id": "minecraft:iron_pickaxe",
-        "count": 1
+        "id": "minecraft:iron_ingot",
+        "count": 1,
+        "verification": "verify effective recipe and actual task adapter before rendering"
       },
       "existing": {
         "quest_id": "544D501000A00000",
@@ -433,7 +450,9 @@
         "xp": 30,
         "item": "minecraft:baked_potato",
         "count": 2
-      }
+      },
+      "material_tier": true,
+      "after_is_advisory": true
     },
     {
       "key": "armor",
@@ -596,7 +615,7 @@
       "title": "Prospect for Gold",
       "section": "overworld",
       "icon": "minecraft:raw_gold",
-      "description": "Iron tier or better for ordinary gold ore, smelt, keep gold useful for Nether bartering/equipment.",
+      "description": "Iron tier or better for ordinary gold ore, smelt, keep gold useful for Nether bartering/equipment. Gold is an optional material branch, not a required harvest-tier step; no gold tool needed.",
       "after": [
         "iron-tools"
       ],
@@ -728,34 +747,20 @@
       "title": "Diamonds!",
       "section": "overworld",
       "icon": "minecraft:diamond",
-      "description": "Acquire a diamond via any legitimate route; use iron or better to mine diamond ore, beware lava. Proposed personal native minecraft:story/mine_diamond advancement receipt (acquisition, not mining); eligibility must not depend on team completion or actually crafting a pickaxe. Diamond milestone qualifies for Information Graduation, never grants house, mode or tool itself.",
+      "description": "Obtain one diamond by any legitimate method. Explain how diamond tools may be crafted and what they can harvest, but require no tool or prior tier completion. This personal acquisition is the Diamond graduation eligibility milestone, not actual graduation or house/tool award. Reuse the existing diamond-mining quest identity with claim-aware migration; do not grant a second diamond-tier quest reward.",
       "after": [
         "iron-tools"
       ],
       "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
       "criterion": {
-        "type": "candidate_personal_native_advancement",
-        "id": "minecraft:story/mine_diamond",
-        "verification": "exact 1.21.1 trigger and Progression actor receipt before implementation; owner review diamond acquisition vs tool threshold"
+        "type": "candidate_personal_acquisition",
+        "item": "minecraft:diamond",
+        "count": 1,
+        "receipt": "minecraft:story/mine_diamond (candidate native advancement; verify exact trigger)",
+        "verification": "personal first diamond receipt, not team task; verify pinned advancement/engine"
       },
       "graduation_eligibility": true,
-      "after_is_advisory": true
-    },
-    {
-      "key": "diamond-tools",
-      "title": "Upgrade to Diamond Mining",
-      "section": "overworld",
-      "icon": "minecraft:diamond_pickaxe",
-      "description": "Craft diamond pickaxe with three diamonds and sticks. Obsidian and ancient debris can be harvested with suitable tools. This is optional after first diamond, not a second graduation requirement.",
-      "after": [
-        "diamond"
-      ],
-      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
-      "criterion": {
-        "type": "item",
-        "id": "minecraft:diamond_pickaxe",
-        "count": 1
-      },
+      "after_is_advisory": true,
       "existing": {
         "quest_id": "544D504001400000",
         "task_id": "544D804001400000",
@@ -778,7 +783,8 @@
         "xp": 35,
         "item": "minecraft:golden_carrot",
         "count": 2
-      }
+      },
+      "material_tier": true
     },
     {
       "key": "library",
@@ -865,7 +871,7 @@
       "icon": "minecraft:obsidian",
       "description": "Water contacting lava source makes obsidian; diamond-tier pickaxe or a legitimate alternate acquisition. Ten frame blocks minimum without corners; teach lava-cast frame alternative. No need to mine obsidian to build all portals.",
       "after": [
-        "diamond-tools",
+        "diamond",
         "bucket"
       ],
       "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
@@ -1196,7 +1202,7 @@
       "description": "Find ancient debris in Nether; mine with diamond tier or better, smelt to scrap. Avoid unsafe bed explosions and teach ordinary careful excavation.",
       "after": [
         "nether-portal",
-        "diamond-tools"
+        "diamond"
       ],
       "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
       "criterion": {
@@ -1256,24 +1262,27 @@
       "criterion": {
         "type": "candidate",
         "verification": "exact pinned item/advancement/task and reward audit pending"
-      }
+      },
+      "optional": true
     },
     {
       "key": "netherite",
-      "title": "Netherite Upgrade",
+      "title": "Netherite Materials",
       "section": "netherite",
-      "icon": "minecraft:netherite_pickaxe",
-      "description": "Smithing table plus upgrade template, diamond equipment and netherite ingot. Teach upgrading one piece, not full armor requirement. Optional independent path; never required for End entry.",
+      "icon": "minecraft:netherite_ingot",
+      "description": "Obtain one netherite ingot via any legitimate route. Ancient debris/scrap, gold and upgrade-template lessons explain ordinary acquisition and smithing; no template, diamond tool, equipment upgrade or tool possession is necessary for this material milestone.",
       "after": [
-        "scrap",
-        "template",
-        "diamond-tools"
+        "scrap"
       ],
       "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
       "criterion": {
-        "type": "candidate",
-        "verification": "exact pinned item/advancement/task and reward audit pending"
-      }
+        "type": "item",
+        "id": "minecraft:netherite_ingot",
+        "count": 1,
+        "verification": "verify effective recipe and actual task adapter before rendering"
+      },
+      "material_tier": true,
+      "after_is_advisory": true
     },
     {
       "key": "lodestone",
@@ -1645,7 +1654,7 @@
       },
       "title": "Make a Wooden Pickaxe",
       "chapter": "Getting Started",
-      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+      "rule": "preserve existing quest/task/reward IDs and claim history; replace tool criterion with material access, no reward replay"
     },
     {
       "target": "stone",
@@ -1685,7 +1694,7 @@
       },
       "title": "Upgrade to Stone",
       "chapter": "Getting Started",
-      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+      "rule": "preserve existing quest/task/reward IDs and claim history; replace tool criterion with material access, no reward replay"
     },
     {
       "target": "storage",
@@ -1765,7 +1774,7 @@
       },
       "title": "Iron Pickaxe",
       "chapter": "Getting Started",
-      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+      "rule": "preserve existing quest/task/reward IDs and claim history; replace tool criterion with material access, no reward replay"
     },
     {
       "target": "armor",
@@ -1908,7 +1917,7 @@
       "rule": "preserve identity and claims; reconcile reward/task changes with writer"
     },
     {
-      "target": "diamond-tools",
+      "target": "diamond",
       "quest_id": "544D504001400000",
       "task_id": "544D804001400000",
       "xp_reward_id": "544D604001400001",
@@ -1925,7 +1934,7 @@
       },
       "title": "Upgrade to Diamond Mining",
       "chapter": "Basic Progression",
-      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+      "rule": "reuse existing diamond quest/task/reward identities for personal diamond material milestone; preserve prior claims, verify prior actual acquisition separately for eligibility; no duplicate diamond tier reward"
     },
     {
       "target": "library",
@@ -2295,7 +2304,7 @@
     }
   ],
   "policy": {
-    "graduation": "proposal first legitimate diamond acquisition via personal vanilla advancement, not diamond pickaxe; owner approval exact milestone; independent Information fast route; only actual actor graduation gates Nether and End; no tutorial completion or house grant by skipping",
+    "graduation": "First legitimate personal diamond acquisition, no crafted pickaxe or prerequisite tier; current personal receipt implementation pending. Independent Information fast route and actual graduation rule unchanged.",
     "newbie_whitelist": [
       "minecraft:overworld",
       "aether:the_aether",
@@ -2308,7 +2317,19 @@
     "whitelist_status": "#928/#929 source-ready, integration/client not verified; supersedes earlier Overworld-only wording, companion #742 retained",
     "graph": "after = instructional recommendation not automatically FTB required dependency. Do not force mundane equipment on magic users, optional armor, Netherite, Wither, dragon kill, etc. Real restrictions separate.",
     "reward": "positive XP and thematic fixed rewards for actual quests per design rules; existing IDs/rewards preserve pending conflict audit, no navigation reward, no starter kit duplicate, no exact new reward amounts assigned, no reward matching another item task unless approved exception; identify collisions and migration prior to runtime",
-    "dragon": "actual effective encounter, loot, egg, portal, gateways, nonkill return and 1.21.1 advancements not yet verified; do not invent nonkill travel or new boss mechanics; End dimension chapter owns local exploration/modded instruction; Challenges owns completionist boss collection referencing same actual achievement."
+    "dragon": "actual effective encounter, loot, egg, portal, gateways, nonkill return and 1.21.1 advancements not yet verified; do not invent nonkill travel or new boss mechanics; End dimension chapter owns local exploration/modded instruction; Challenges owns completionist boss collection referencing same actual achievement.",
+    "material_tiers": {
+      "status": "owner approved material-only rule; proposed one-unit threshold",
+      "milestones": [
+        "wood-tools",
+        "stone-tools",
+        "iron-tools",
+        "diamond",
+        "netherite"
+      ],
+      "rule": "One valid tool-crafting material, never tool possession, crafting, equip, harvest or mining action. Native equivalent material tag where verified; no forced acquisition method, no prior tier/processing/tool prerequisites. Separate optional resource stockpiles/recipes. Use current recipe data rather than inferred tiers; modded equivalents qualify only if actual relevant tier recipe accepts them.",
+      "migration": "diamond acquisition and prior diamond pickaxe lesson consolidated under existing ID; preserve all receipts, do not automatically infer actual personal graduation eligibility from an old shared completion. Legacy historical criteria remain metadata only."
+    }
   },
   "runtime_changed": false
 }
