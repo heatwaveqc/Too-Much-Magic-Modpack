@@ -1,0 +1,1939 @@
+{
+  "schema_version": "0.1-draft-only",
+  "chapter": "Ars Nouveau",
+  "group": "Major Magic Mods",
+  "status": "first coverage allocation and horizontal layout; not complete walkthrough",
+  "source": {
+    "pilot": "9fb2bb36e7bedba3276236e2490ff55def19fec0",
+    "resolved": "e0a90e865627b88d44f9dd96d0f9c3a128dd6c17",
+    "atlas_map": "45736c4605272b59d5fb3503c1c0b59dc54bbe49",
+    "current_research": "#265 exact head 61d945b79d0a6c031195e0ba5f13b6bcdf0e6f45"
+  },
+  "presentation": {
+    "archetype": "left-to-right branching",
+    "theme": "archwood spellbook and Source workshop",
+    "lanes": {
+      "casting": [
+        "orientation",
+        "novice",
+        "scribe",
+        "spell-utilities",
+        "mage",
+        "chimera",
+        "advanced-spells",
+        "archmage"
+      ],
+      "source": [
+        "chamber",
+        "jar",
+        "agro",
+        "source-alternatives",
+        "relay",
+        "apparatus",
+        "xp-jar",
+        "bulk-scribing",
+        "add_ender"
+      ],
+      "equipment": [
+        "magebloom",
+        "robes",
+        "alteration",
+        "element_focus",
+        "element_hat",
+        "elemancy_essence",
+        "elemancy_hat",
+        "elemental-mastery",
+        "elemancy-capstone"
+      ],
+      "ritual": [
+        "brazier",
+        "ritual-operations",
+        "summon",
+        "flight",
+        "elemental-rituals",
+        "control_brazier"
+      ],
+      "workers": [
+        "starby",
+        "whirl",
+        "drygmy",
+        "wixie",
+        "golem",
+        "source-spawner",
+        "familiar",
+        "turret",
+        "siren"
+      ],
+      "logistics": [
+        "lectern",
+        "repository",
+        "add_wand",
+        "add_index",
+        "haversack",
+        "control_remote",
+        "linkage",
+        "control_sensor"
+      ],
+      "travel": [
+        "warp",
+        "mirror",
+        "flask",
+        "warp-portal",
+        "element_urn",
+        "wayfinder",
+        "scroll-prism"
+      ],
+      "occultism": [
+        "ocultas_gem",
+        "silver-gold",
+        "ocultas_jar",
+        "ocultas_altar"
+      ],
+      "cross-casting": [
+        "ans_loom",
+        "ans_transcribe",
+        "ans_bind",
+        "transcription",
+        "ans_cast",
+        "conflux"
+      ],
+      "processing": [
+        "unify_pumpkin",
+        "unify_cabbage",
+        "crush-bridge"
+      ]
+    },
+    "spine": [
+      "orientation",
+      "novice",
+      "scribe",
+      "spell-utilities",
+      "mage",
+      "chimera",
+      "advanced-spells",
+      "archmage"
+    ],
+    "positions": "conceptual; measured bounds and actual FTB rendering pending",
+    "art": "original header, workshop, worker garden, ritual and elemental panels pending",
+    "dependency_rule": "real native book/recipe gates only; unrelated Source/worker/gear lessons optional. Chimera kill distinct from Tribute possession."
+  },
+  "existing": [
+    {
+      "key": "orientation",
+      "lane": "casting",
+      "position": [
+        0,
+        0
+      ],
+      "quest_id": "544D303000100001",
+      "task_id": "544D403000100001",
+      "xp_reward_id": "544D903000100001",
+      "item_reward_id": null,
+      "icon": "ars_nouveau:worn_notebook",
+      "criterion": {
+        "type": "checkmark"
+      },
+      "reward": {
+        "xp": 5
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "novice",
+      "lane": "casting",
+      "position": [
+        4,
+        0
+      ],
+      "quest_id": "544DB13000010000",
+      "task_id": "544DB23000010000",
+      "xp_reward_id": "544DB33000010000",
+      "item_reward_id": "544DB43000010000",
+      "icon": "ars_nouveau:novice_spell_book",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_nouveau:novice_spell_book"
+      },
+      "reward": {
+        "xp": 20,
+        "item": "ars_nouveau:source_berry_roll",
+        "count": 2
+      },
+      "old_dependency": "orientation"
+    },
+    {
+      "key": "chamber",
+      "lane": "source",
+      "position": [
+        4,
+        -4
+      ],
+      "quest_id": "544DB13000020000",
+      "task_id": "544DB23000020000",
+      "xp_reward_id": "544DB33000020000",
+      "item_reward_id": "544DB43000020000",
+      "icon": "ars_nouveau:imbuement_chamber",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:imbuement_chamber",
+        "count": 1
+      },
+      "reward": {
+        "xp": 25,
+        "item": "ars_nouveau:source_gem",
+        "count": 4
+      },
+      "old_dependency": "novice"
+    },
+    {
+      "key": "scribe",
+      "lane": "casting",
+      "position": [
+        8,
+        0
+      ],
+      "quest_id": "544DB13000030000",
+      "task_id": "544DB23000030000",
+      "xp_reward_id": "544DB33000030000",
+      "item_reward_id": "544DB43000030000",
+      "icon": "ars_nouveau:scribes_table",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:scribes_table",
+        "count": 1
+      },
+      "reward": {
+        "xp": 25,
+        "item": "minecraft:lapis_lazuli",
+        "count": 6
+      },
+      "old_dependency": "novice"
+    },
+    {
+      "key": "jar",
+      "lane": "source",
+      "position": [
+        8,
+        -4
+      ],
+      "quest_id": "544DB13000040000",
+      "task_id": "544DB23000040000",
+      "xp_reward_id": "544DB33000040000",
+      "item_reward_id": "544DB43000040000",
+      "icon": "ars_nouveau:source_jar",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:source_jar",
+        "count": 1
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:blue_stained_glass",
+        "count": 8
+      },
+      "old_dependency": "chamber"
+    },
+    {
+      "key": "agro",
+      "lane": "source",
+      "position": [
+        12,
+        -4
+      ],
+      "quest_id": "544DB13000050000",
+      "task_id": "544DB23000050000",
+      "xp_reward_id": "544DB33000050000",
+      "item_reward_id": "544DB43000050000",
+      "icon": "ars_nouveau:agronomic_sourcelink",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:agronomic_sourcelink",
+        "count": 1
+      },
+      "reward": {
+        "xp": 35,
+        "item": "minecraft:bone_meal",
+        "count": 12
+      },
+      "old_dependency": "jar"
+    },
+    {
+      "key": "relay",
+      "lane": "source",
+      "position": [
+        20,
+        -4
+      ],
+      "quest_id": "544DB13000060000",
+      "task_id": "544DB23000060000",
+      "xp_reward_id": "544DB33000060000",
+      "item_reward_id": "544DB43000060000",
+      "icon": "ars_nouveau:relay",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:relay",
+        "count": 1
+      },
+      "reward": {
+        "xp": 30,
+        "item": "minecraft:lever",
+        "count": 2
+      },
+      "old_dependency": "jar"
+    },
+    {
+      "key": "apparatus",
+      "lane": "source",
+      "position": [
+        24,
+        -4
+      ],
+      "quest_id": "544DB13000070000",
+      "task_id": "544DB23000070000",
+      "xp_reward_id": "544DB33000070000",
+      "item_reward_id": "544DB43000070000",
+      "icon": "ars_nouveau:enchanting_apparatus",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:enchanting_apparatus",
+        "count": 1
+      },
+      "reward": {
+        "xp": 50,
+        "item": "ars_nouveau:arcane_pedestal",
+        "count": 8
+      },
+      "old_dependency": "chamber"
+    },
+    {
+      "key": "magebloom",
+      "lane": "equipment",
+      "position": [
+        4,
+        -8
+      ],
+      "quest_id": "544DB13000080000",
+      "task_id": "544DB23000080000",
+      "xp_reward_id": "544DB33000080000",
+      "item_reward_id": "544DB43000080000",
+      "icon": "ars_nouveau:magebloom_crop",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:magebloom_crop",
+        "count": 1
+      },
+      "reward": {
+        "xp": 30,
+        "item": "minecraft:string",
+        "count": 12
+      },
+      "old_dependency": "apparatus"
+    },
+    {
+      "key": "mage",
+      "lane": "casting",
+      "position": [
+        16,
+        0
+      ],
+      "quest_id": "544DB13000090000",
+      "task_id": "544DB23000090000",
+      "xp_reward_id": "544DB33000090000",
+      "item_reward_id": "544DB43000090000",
+      "icon": "ars_nouveau:apprentice_spell_book",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_nouveau:apprentice_spell_book"
+      },
+      "reward": {
+        "xp": 75,
+        "item": "ars_nouveau:air_essence",
+        "count": 2
+      },
+      "old_dependency": "apparatus"
+    },
+    {
+      "key": "brazier",
+      "lane": "ritual",
+      "position": [
+        4,
+        4
+      ],
+      "quest_id": "544DB130000A0000",
+      "task_id": "544DB230000A0000",
+      "xp_reward_id": "544DB330000A0000",
+      "item_reward_id": "544DB430000A0000",
+      "icon": "ars_nouveau:ritual_brazier",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:ritual_brazier",
+        "count": 1
+      },
+      "reward": {
+        "xp": 40,
+        "item": "minecraft:soul_lantern",
+        "count": 4
+      },
+      "old_dependency": "apparatus"
+    },
+    {
+      "key": "summon",
+      "lane": "ritual",
+      "position": [
+        12,
+        4
+      ],
+      "quest_id": "544DB130000B0000",
+      "task_id": "544DB230000B0000",
+      "xp_reward_id": "544DB330000B0000",
+      "item_reward_id": "544DB430000B0000",
+      "icon": "ars_nouveau:ritual_wilden_summon",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:ritual_wilden_summon",
+        "count": 1
+      },
+      "reward": {
+        "xp": 60,
+        "item": "minecraft:cooked_beef",
+        "count": 8
+      },
+      "old_dependency": "brazier"
+    },
+    {
+      "key": "chimera",
+      "lane": "casting",
+      "position": [
+        20,
+        0
+      ],
+      "quest_id": "544DB130000C0000",
+      "task_id": "544DB230000C0000",
+      "xp_reward_id": "544DB330000C0000",
+      "item_reward_id": "544DB430000C0000",
+      "icon": "ars_nouveau:wilden_tribute",
+      "criterion": {
+        "type": "advancement",
+        "id": "tmm:ars_pilot/chimera"
+      },
+      "reward": {
+        "xp": 200,
+        "item": "ars_nouveau:music_disc_firel_the_wild_hunt",
+        "count": 1
+      },
+      "old_dependency": "summon"
+    },
+    {
+      "key": "archmage",
+      "lane": "casting",
+      "position": [
+        28,
+        0
+      ],
+      "quest_id": "544DB130000D0000",
+      "task_id": "544DB230000D0000",
+      "xp_reward_id": "544DB330000D0000",
+      "item_reward_id": "544DB430000D0000",
+      "icon": "ars_nouveau:archmage_spell_book",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_nouveau:archmage_spell_book"
+      },
+      "reward": {
+        "xp": 250,
+        "item": "ars_nouveau:thread_spellpower",
+        "count": 1
+      },
+      "old_dependency": "chimera"
+    },
+    {
+      "key": "robes",
+      "lane": "equipment",
+      "position": [
+        8,
+        -8
+      ],
+      "quest_id": "544DB130000E0000",
+      "task_id": "544DB230000E0000",
+      "xp_reward_id": "544DB330000E0000",
+      "item_reward_id": "544DB430000E0000",
+      "icon": "ars_nouveau:arcanist_robes",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:arcanist_robes",
+        "count": 1
+      },
+      "reward": {
+        "xp": 35,
+        "item": "minecraft:purple_dye",
+        "count": 4
+      },
+      "old_dependency": "magebloom"
+    },
+    {
+      "key": "alteration",
+      "lane": "equipment",
+      "position": [
+        12,
+        -8
+      ],
+      "quest_id": "544DB130000F0000",
+      "task_id": "544DB230000F0000",
+      "xp_reward_id": "544DB330000F0000",
+      "item_reward_id": "544DB430000F0000",
+      "icon": "ars_nouveau:alteration_table",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:alteration_table",
+        "count": 1
+      },
+      "reward": {
+        "xp": 40,
+        "item": "ars_nouveau:blank_thread",
+        "count": 2
+      },
+      "old_dependency": "robes"
+    },
+    {
+      "key": "starby",
+      "lane": "workers",
+      "position": [
+        4,
+        8
+      ],
+      "quest_id": "544DB13000100000",
+      "task_id": "544DB23000100000",
+      "xp_reward_id": "544DB33000100000",
+      "item_reward_id": "544DB43000100000",
+      "icon": "ars_nouveau:starbuncle_charm",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_nouveau:starby_charm"
+      },
+      "reward": {
+        "xp": 35,
+        "item": "ars_nouveau:starbuncle_shades",
+        "count": 1
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "whirl",
+      "lane": "workers",
+      "position": [
+        8,
+        8
+      ],
+      "quest_id": "544DB13000110000",
+      "task_id": "544DB23000110000",
+      "xp_reward_id": "544DB33000110000",
+      "item_reward_id": "544DB43000110000",
+      "icon": "ars_nouveau:whirlisprig_charm",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_nouveau:whirlisprig_charm"
+      },
+      "reward": {
+        "xp": 40,
+        "item": "minecraft:flowering_azalea",
+        "count": 4
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "drygmy",
+      "lane": "workers",
+      "position": [
+        12,
+        8
+      ],
+      "quest_id": "544DB13000120000",
+      "task_id": "544DB23000120000",
+      "xp_reward_id": "544DB33000120000",
+      "item_reward_id": "544DB43000120000",
+      "icon": "ars_nouveau:drygmy_charm",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_nouveau:drygmy_charm"
+      },
+      "reward": {
+        "xp": 50,
+        "item": "minecraft:mossy_cobblestone",
+        "count": 8
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "wixie",
+      "lane": "workers",
+      "position": [
+        16,
+        8
+      ],
+      "quest_id": "544DB13000130000",
+      "task_id": "544DB23000130000",
+      "xp_reward_id": "544DB33000130000",
+      "item_reward_id": "544DB43000130000",
+      "icon": "ars_nouveau:wixie_charm",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_nouveau:wixie_charm"
+      },
+      "reward": {
+        "xp": 40,
+        "item": "minecraft:nether_wart",
+        "count": 8
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "familiar",
+      "lane": "workers",
+      "position": [
+        28,
+        8
+      ],
+      "quest_id": "544DB13000140000",
+      "task_id": "544DB23000140000",
+      "xp_reward_id": "544DB33000140000",
+      "item_reward_id": "544DB43000140000",
+      "icon": "ars_nouveau:ritual_binding",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_nouveau:familiar"
+      },
+      "reward": {
+        "xp": 75,
+        "item": "ars_nouveau:source_berry_pie",
+        "count": 3
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "turret",
+      "lane": "workers",
+      "position": [
+        32,
+        8
+      ],
+      "quest_id": "544DB13000150000",
+      "task_id": "544DB23000150000",
+      "xp_reward_id": "544DB33000150000",
+      "item_reward_id": "544DB43000150000",
+      "icon": "ars_nouveau:basic_spell_turret",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_nouveau:basic_spell_turret"
+      },
+      "reward": {
+        "xp": 45,
+        "item": "minecraft:daylight_detector",
+        "count": 1
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "lectern",
+      "lane": "logistics",
+      "position": [
+        4,
+        12
+      ],
+      "quest_id": "544DB13000160000",
+      "task_id": "544DB23000160000",
+      "xp_reward_id": "544DB33000160000",
+      "item_reward_id": "544DB43000160000",
+      "icon": "ars_nouveau:storage_lectern",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:storage_lectern",
+        "count": 1
+      },
+      "reward": {
+        "xp": 45,
+        "item": "ars_nouveau:archwood_sign",
+        "count": 4
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "repository",
+      "lane": "logistics",
+      "position": [
+        8,
+        12
+      ],
+      "quest_id": "544DB13000170000",
+      "task_id": "544DB23000170000",
+      "xp_reward_id": "544DB33000170000",
+      "item_reward_id": "544DB43000170000",
+      "icon": "ars_nouveau:repository",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:repository",
+        "count": 1
+      },
+      "reward": {
+        "xp": 35,
+        "item": "minecraft:name_tag",
+        "count": 2
+      },
+      "old_dependency": "lectern"
+    },
+    {
+      "key": "warp",
+      "lane": "travel",
+      "position": [
+        4,
+        16
+      ],
+      "quest_id": "544DB13000180000",
+      "task_id": "544DB23000180000",
+      "xp_reward_id": "544DB33000180000",
+      "item_reward_id": "544DB43000180000",
+      "icon": "ars_nouveau:warp_scroll",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_nouveau:warp_scroll"
+      },
+      "reward": {
+        "xp": 35,
+        "item": "minecraft:glow_item_frame",
+        "count": 2
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "flight",
+      "lane": "ritual",
+      "position": [
+        16,
+        4
+      ],
+      "quest_id": "544DB13000190000",
+      "task_id": "544DB23000190000",
+      "xp_reward_id": "544DB33000190000",
+      "item_reward_id": "544DB43000190000",
+      "icon": "ars_nouveau:ritual_flight",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:ritual_flight",
+        "count": 1
+      },
+      "reward": {
+        "xp": 70,
+        "item": "minecraft:hay_block",
+        "count": 8
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "mirror",
+      "lane": "travel",
+      "position": [
+        8,
+        16
+      ],
+      "quest_id": "544DB130001A0000",
+      "task_id": "544DB230001A0000",
+      "xp_reward_id": "544DB330001A0000",
+      "item_reward_id": "544DB430001A0000",
+      "icon": "ars_nouveau:enchanters_mirror",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:enchanters_mirror",
+        "count": 1
+      },
+      "reward": {
+        "xp": 45,
+        "item": "minecraft:feather",
+        "count": 12
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "flask",
+      "lane": "travel",
+      "position": [
+        12,
+        16
+      ],
+      "quest_id": "544DB130001B0000",
+      "task_id": "544DB230001B0000",
+      "xp_reward_id": "544DB330001B0000",
+      "item_reward_id": "544DB430001B0000",
+      "icon": "ars_nouveau:potion_flask",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_nouveau:potion_flask"
+      },
+      "reward": {
+        "xp": 40,
+        "item": "minecraft:glistering_melon_slice",
+        "count": 4
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "golem",
+      "lane": "workers",
+      "position": [
+        20,
+        8
+      ],
+      "quest_id": "544DB130001C0000",
+      "task_id": "544DB230001C0000",
+      "xp_reward_id": "544DB330001C0000",
+      "item_reward_id": "544DB430001C0000",
+      "icon": "ars_nouveau:amethyst_golem_charm",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_nouveau:amethyst_golem_charm"
+      },
+      "reward": {
+        "xp": 45,
+        "item": "minecraft:calcite",
+        "count": 16
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "add_wand",
+      "lane": "logistics",
+      "position": [
+        12,
+        12
+      ],
+      "quest_id": "544DB130001D0000",
+      "task_id": "544DB230001D0000",
+      "xp_reward_id": "544DB330001D0000",
+      "item_reward_id": "544DB430001D0000",
+      "icon": "ars_additions:advanced_dominion_wand",
+      "criterion": {
+        "type": "item",
+        "id": "ars_additions:advanced_dominion_wand",
+        "count": 1
+      },
+      "reward": {
+        "xp": 45,
+        "item": "minecraft:glow_ink_sac",
+        "count": 4
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "add_index",
+      "lane": "logistics",
+      "position": [
+        16,
+        12
+      ],
+      "quest_id": "544DB130001E0000",
+      "task_id": "544DB230001E0000",
+      "xp_reward_id": "544DB330001E0000",
+      "item_reward_id": "544DB430001E0000",
+      "icon": "ars_additions:warp_index",
+      "criterion": {
+        "type": "item",
+        "id": "ars_additions:warp_index",
+        "count": 1
+      },
+      "reward": {
+        "xp": 60,
+        "item": "ars_nouveau:archwood_hanging_sign",
+        "count": 2
+      },
+      "old_dependency": "add_wand"
+    },
+    {
+      "key": "add_ender",
+      "lane": "source",
+      "position": [
+        36,
+        -4
+      ],
+      "quest_id": "544DB130001F0000",
+      "task_id": "544DB230001F0000",
+      "xp_reward_id": "544DB330001F0000",
+      "item_reward_id": "544DB430001F0000",
+      "icon": "ars_additions:ender_source_jar",
+      "criterion": {
+        "type": "item",
+        "id": "ars_additions:ender_source_jar",
+        "count": 1
+      },
+      "reward": {
+        "xp": 75,
+        "item": "minecraft:ender_eye",
+        "count": 2
+      },
+      "old_dependency": "add_index"
+    },
+    {
+      "key": "control_remote",
+      "lane": "logistics",
+      "position": [
+        24,
+        12
+      ],
+      "quest_id": "544DB13000200000",
+      "task_id": "544DB23000200000",
+      "xp_reward_id": "544DB33000200000",
+      "item_reward_id": "544DB43000200000",
+      "icon": "ars_controle:remote",
+      "criterion": {
+        "type": "item",
+        "id": "ars_controle:remote",
+        "count": 1
+      },
+      "reward": {
+        "xp": 40,
+        "item": "minecraft:redstone_torch",
+        "count": 4
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "control_sensor",
+      "lane": "logistics",
+      "position": [
+        32,
+        12
+      ],
+      "quest_id": "544DB13000210000",
+      "task_id": "544DB23000210000",
+      "xp_reward_id": "544DB33000210000",
+      "item_reward_id": "544DB43000210000",
+      "icon": "ars_controle:temporal_stability_sensor",
+      "criterion": {
+        "type": "item",
+        "id": "ars_controle:temporal_stability_sensor",
+        "count": 1
+      },
+      "reward": {
+        "xp": 50,
+        "item": "minecraft:repeater",
+        "count": 4
+      },
+      "old_dependency": "control_remote"
+    },
+    {
+      "key": "control_brazier",
+      "lane": "ritual",
+      "position": [
+        24,
+        4
+      ],
+      "quest_id": "544DB13000220000",
+      "task_id": "544DB23000220000",
+      "xp_reward_id": "544DB33000220000",
+      "item_reward_id": "544DB43000220000",
+      "icon": "ars_controle:portable_brazier_relay",
+      "criterion": {
+        "type": "item",
+        "id": "ars_controle:portable_brazier_relay",
+        "count": 1
+      },
+      "reward": {
+        "xp": 65,
+        "item": "minecraft:firework_rocket",
+        "count": 8
+      },
+      "old_dependency": "control_remote"
+    },
+    {
+      "key": "element_focus",
+      "lane": "equipment",
+      "position": [
+        16,
+        -8
+      ],
+      "quest_id": "544DB13000230000",
+      "task_id": "544DB23000230000",
+      "xp_reward_id": "544DB33000230000",
+      "item_reward_id": "544DB43000230000",
+      "icon": "ars_elemental:lesser_fire_focus",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemental:lesser_fire_focus",
+        "count": 1
+      },
+      "reward": {
+        "xp": 45,
+        "item": "minecraft:magma_cream",
+        "count": 4
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "element_urn",
+      "lane": "travel",
+      "position": [
+        20,
+        16
+      ],
+      "quest_id": "544DB13000240000",
+      "task_id": "544DB23000240000",
+      "xp_reward_id": "544DB33000240000",
+      "item_reward_id": "544DB43000240000",
+      "icon": "ars_elemental:everfull_urn",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemental:everfull_urn",
+        "count": 1
+      },
+      "reward": {
+        "xp": 55,
+        "item": "minecraft:cauldron",
+        "count": 1
+      },
+      "old_dependency": "element_focus"
+    },
+    {
+      "key": "element_hat",
+      "lane": "equipment",
+      "position": [
+        20,
+        -8
+      ],
+      "quest_id": "544DB13000250000",
+      "task_id": "544DB23000250000",
+      "xp_reward_id": "544DB33000250000",
+      "item_reward_id": "544DB43000250000",
+      "icon": "ars_elemental:fire_hat",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemental:fire_hat",
+        "count": 1
+      },
+      "reward": {
+        "xp": 60,
+        "item": "minecraft:orange_dye",
+        "count": 4
+      },
+      "old_dependency": "element_focus"
+    },
+    {
+      "key": "elemancy_essence",
+      "lane": "equipment",
+      "position": [
+        24,
+        -8
+      ],
+      "quest_id": "544DB13000260000",
+      "task_id": "544DB23000260000",
+      "xp_reward_id": "544DB33000260000",
+      "item_reward_id": "544DB43000260000",
+      "icon": "ars_elemancy:cinder_essence",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemancy:cinder_essence",
+        "count": 1
+      },
+      "reward": {
+        "xp": 60,
+        "item": "ars_nouveau:manipulation_essence",
+        "count": 2
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "elemancy_hat",
+      "lane": "equipment",
+      "position": [
+        28,
+        -8
+      ],
+      "quest_id": "544DB13000270000",
+      "task_id": "544DB23000270000",
+      "xp_reward_id": "544DB33000270000",
+      "item_reward_id": "544DB43000270000",
+      "icon": "ars_elemancy:cinder_hat",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemancy:cinder_hat",
+        "count": 1
+      },
+      "reward": {
+        "xp": 100,
+        "item": "minecraft:fire_charge",
+        "count": 8
+      },
+      "old_dependency": "elemancy_essence"
+    },
+    {
+      "key": "ocultas_gem",
+      "lane": "occultism",
+      "position": [
+        4,
+        20
+      ],
+      "quest_id": "544DB13000280000",
+      "task_id": "544DB23000280000",
+      "xp_reward_id": "544DB33000280000",
+      "item_reward_id": "544DB43000280000",
+      "icon": "occultism:spirit_attuned_gem",
+      "criterion": {
+        "type": "item",
+        "id": "occultism:spirit_attuned_gem",
+        "count": 1
+      },
+      "reward": {
+        "xp": 40,
+        "item": "minecraft:purple_candle",
+        "count": 4
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "ocultas_jar",
+      "lane": "occultism",
+      "position": [
+        12,
+        20
+      ],
+      "quest_id": "544DB13000290000",
+      "task_id": "544DB23000290000",
+      "xp_reward_id": "544DB33000290000",
+      "item_reward_id": "544DB43000290000",
+      "icon": "ars_nouveau:mob_jar",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:mob_jar",
+        "count": 1
+      },
+      "reward": {
+        "xp": 55,
+        "item": "minecraft:hopper",
+        "count": 2
+      },
+      "old_dependency": "ocultas_gem"
+    },
+    {
+      "key": "ocultas_altar",
+      "lane": "occultism",
+      "position": [
+        16,
+        20
+      ],
+      "quest_id": "544DB130002A0000",
+      "task_id": "544DB230002A0000",
+      "xp_reward_id": "544DB330002A0000",
+      "item_reward_id": "544DB430002A0000",
+      "icon": "ars_ocultas:altar",
+      "criterion": {
+        "type": "item",
+        "id": "ars_ocultas:altar",
+        "count": 1
+      },
+      "reward": {
+        "xp": 80,
+        "item": "minecraft:crying_obsidian",
+        "count": 4
+      },
+      "old_dependency": "ocultas_jar"
+    },
+    {
+      "key": "ans_loom",
+      "lane": "cross-casting",
+      "position": [
+        4,
+        24
+      ],
+      "quest_id": "544DB130002B0000",
+      "task_id": "544DB230002B0000",
+      "xp_reward_id": "544DB330002B0000",
+      "item_reward_id": "544DB430002B0000",
+      "icon": "ars_n_spells:spell_loom",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_n_spells:craft_spell_loom"
+      },
+      "reward": {
+        "xp": 45,
+        "item": "ars_n_spells:blank_scroll",
+        "count": 3
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "ans_transcribe",
+      "lane": "cross-casting",
+      "position": [
+        8,
+        24
+      ],
+      "quest_id": "544DB130002C0000",
+      "task_id": "544DB230002C0000",
+      "xp_reward_id": "544DB330002C0000",
+      "item_reward_id": "544DB430002C0000",
+      "icon": "ars_n_spells:blank_scroll",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_n_spells:transcribe_spell"
+      },
+      "reward": {
+        "xp": 60,
+        "item": "irons_spellbooks:arcane_essence",
+        "count": 8
+      },
+      "old_dependency": "ans_loom"
+    },
+    {
+      "key": "ans_bind",
+      "lane": "cross-casting",
+      "position": [
+        12,
+        24
+      ],
+      "quest_id": "544DB130002D0000",
+      "task_id": "544DB230002D0000",
+      "xp_reward_id": "544DB330002D0000",
+      "item_reward_id": "544DB430002D0000",
+      "icon": "ars_nouveau:spell_parchment",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_n_spells:bind_spell"
+      },
+      "reward": {
+        "xp": 75,
+        "item": "ars_nouveau:source_berry_roll",
+        "count": 4
+      },
+      "old_dependency": "ans_transcribe"
+    },
+    {
+      "key": "ans_cast",
+      "lane": "cross-casting",
+      "position": [
+        20,
+        24
+      ],
+      "quest_id": "544DB130002E0000",
+      "task_id": "544DB230002E0000",
+      "xp_reward_id": "544DB330002E0000",
+      "item_reward_id": "544DB430002E0000",
+      "icon": "ars_nouveau:archmage_spell_book",
+      "criterion": {
+        "type": "advancement",
+        "id": "ars_n_spells:first_cross_cast"
+      },
+      "reward": {
+        "xp": 125,
+        "item": "minecraft:enchanted_golden_apple",
+        "count": 1
+      },
+      "old_dependency": "ans_bind"
+    },
+    {
+      "key": "unify_pumpkin",
+      "lane": "processing",
+      "position": [
+        4,
+        28
+      ],
+      "quest_id": "544DB130002F0000",
+      "task_id": "544DB230002F0000",
+      "xp_reward_id": "544DB330002F0000",
+      "item_reward_id": "544DB430002F0000",
+      "icon": "farmersdelight:pumpkin_slice",
+      "criterion": {
+        "type": "item",
+        "id": "farmersdelight:pumpkin_slice",
+        "count": 4
+      },
+      "reward": {
+        "xp": 35,
+        "item": "farmersdelight:pumpkin_soup",
+        "count": 2
+      },
+      "old_dependency": null
+    },
+    {
+      "key": "unify_cabbage",
+      "lane": "processing",
+      "position": [
+        8,
+        28
+      ],
+      "quest_id": "544DB13000300000",
+      "task_id": "544DB23000300000",
+      "xp_reward_id": "544DB33000300000",
+      "item_reward_id": "544DB43000300000",
+      "icon": "farmersdelight:cabbage_leaf",
+      "criterion": {
+        "type": "item",
+        "id": "farmersdelight:cabbage_leaf",
+        "count": 8
+      },
+      "reward": {
+        "xp": 40,
+        "item": "farmersdelight:cabbage_rolls",
+        "count": 2
+      },
+      "old_dependency": "unify_pumpkin"
+    }
+  ],
+  "additional_lesson_slots": [
+    {
+      "key": "spell-utilities",
+      "lane": "casting",
+      "position": [
+        12,
+        0
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-08"
+      ]
+    },
+    {
+      "key": "advanced-spells",
+      "lane": "casting",
+      "position": [
+        24,
+        0
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-19",
+        "AR-22",
+        "AR-42",
+        "AR-49"
+      ]
+    },
+    {
+      "key": "source-alternatives",
+      "lane": "source",
+      "position": [
+        16,
+        -4
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-05"
+      ]
+    },
+    {
+      "key": "xp-jar",
+      "lane": "source",
+      "position": [
+        28,
+        -4
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-37"
+      ]
+    },
+    {
+      "key": "bulk-scribing",
+      "lane": "source",
+      "position": [
+        32,
+        -4
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-39"
+      ]
+    },
+    {
+      "key": "elemental-mastery",
+      "lane": "equipment",
+      "position": [
+        32,
+        -8
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-24",
+        "AR-26",
+        "AR-50"
+      ]
+    },
+    {
+      "key": "elemancy-capstone",
+      "lane": "equipment",
+      "position": [
+        36,
+        -8
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-27",
+        "AR-51"
+      ]
+    },
+    {
+      "key": "ritual-operations",
+      "lane": "ritual",
+      "position": [
+        8,
+        4
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-09",
+        "AR-15"
+      ]
+    },
+    {
+      "key": "elemental-rituals",
+      "lane": "ritual",
+      "position": [
+        20,
+        4
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-43",
+        "AR-44",
+        "AR-45",
+        "AR-46"
+      ]
+    },
+    {
+      "key": "source-spawner",
+      "lane": "workers",
+      "position": [
+        24,
+        8
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-35",
+        "AR-36"
+      ]
+    },
+    {
+      "key": "siren",
+      "lane": "workers",
+      "position": [
+        36,
+        8
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-25",
+        "AR-47"
+      ]
+    },
+    {
+      "key": "haversack",
+      "lane": "logistics",
+      "position": [
+        20,
+        12
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-38"
+      ]
+    },
+    {
+      "key": "linkage",
+      "lane": "logistics",
+      "position": [
+        28,
+        12
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-21"
+      ]
+    },
+    {
+      "key": "warp-portal",
+      "lane": "travel",
+      "position": [
+        16,
+        16
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-18"
+      ]
+    },
+    {
+      "key": "wayfinder",
+      "lane": "travel",
+      "position": [
+        24,
+        16
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-40"
+      ]
+    },
+    {
+      "key": "scroll-prism",
+      "lane": "travel",
+      "position": [
+        28,
+        16
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-23"
+      ]
+    },
+    {
+      "key": "silver-gold",
+      "lane": "occultism",
+      "position": [
+        8,
+        20
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-30"
+      ]
+    },
+    {
+      "key": "transcription",
+      "lane": "cross-casting",
+      "position": [
+        16,
+        24
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-31",
+        "AR-32"
+      ]
+    },
+    {
+      "key": "conflux",
+      "lane": "cross-casting",
+      "position": [
+        24,
+        24
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": []
+    },
+    {
+      "key": "crush-bridge",
+      "lane": "processing",
+      "position": [
+        12,
+        28
+      ],
+      "status": "candidate teaching slot, not automatically a separate quest",
+      "atlas_labels": [
+        "AR-33"
+      ]
+    }
+  ],
+  "atlas_coverage": {
+    "AR-01": {
+      "targets": [
+        "orientation"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-02": {
+      "targets": [
+        "novice"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-03": {
+      "targets": [
+        "scribe"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-04": {
+      "targets": [
+        "jar",
+        "agro"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-05": {
+      "targets": [
+        "source-alternatives"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-06": {
+      "targets": [
+        "relay"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-07": {
+      "targets": [
+        "apparatus"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-08": {
+      "targets": [
+        "spell-utilities",
+        "mage"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-09": {
+      "targets": [
+        "ritual-operations"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-10": {
+      "targets": [
+        "summon",
+        "chimera"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-11": {
+      "targets": [
+        "starby"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-12": {
+      "targets": [
+        "whirl"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-13": {
+      "targets": [
+        "drygmy"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-14": {
+      "targets": [
+        "wixie"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-15": {
+      "targets": [
+        "ritual-operations",
+        "flight"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-16": {
+      "targets": [
+        "alteration",
+        "robes"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-17": {
+      "targets": [
+        "familiar",
+        "turret"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-18": {
+      "targets": [
+        "warp-portal",
+        "lectern"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-19": {
+      "targets": [
+        "advanced-spells"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-20": {
+      "targets": [
+        "add_index"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-21": {
+      "targets": [
+        "linkage"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-22": {
+      "targets": [
+        "control_sensor",
+        "advanced-spells"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-23": {
+      "targets": [
+        "scroll-prism"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-24": {
+      "targets": [
+        "elemental-mastery"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-25": {
+      "targets": [
+        "siren"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-26": {
+      "targets": [
+        "elemental-mastery"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-27": {
+      "targets": [
+        "elemancy-capstone"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-28": {
+      "targets": [
+        "ocultas_jar"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-29": {
+      "targets": [
+        "ocultas_altar"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-30": {
+      "targets": [
+        "silver-gold"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-31": {
+      "targets": [
+        "transcription"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-32": {
+      "targets": [
+        "transcription",
+        "ans_loom"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-33": {
+      "targets": [
+        "crush-bridge"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-34": {
+      "targets": [
+        "drygmy",
+        "ocultas_jar"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-35": {
+      "targets": [
+        "source-spawner"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-36": {
+      "targets": [
+        "drygmy",
+        "source-spawner"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-37": {
+      "targets": [
+        "xp-jar"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-38": {
+      "targets": [
+        "haversack"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-39": {
+      "targets": [
+        "bulk-scribing"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-40": {
+      "targets": [
+        "wayfinder"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-41": {
+      "targets": [],
+      "disposition": "disabled Arcane Permanence; no player task"
+    },
+    "AR-42": {
+      "targets": [
+        "advanced-spells"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-43": {
+      "targets": [
+        "elemental-rituals"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-44": {
+      "targets": [
+        "elemental-rituals"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-45": {
+      "targets": [
+        "elemental-rituals"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-46": {
+      "targets": [
+        "elemental-rituals"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-47": {
+      "targets": [
+        "siren"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-48": {
+      "targets": [
+        "element_urn"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-49": {
+      "targets": [
+        "advanced-spells"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-50": {
+      "targets": [
+        "elemental-mastery"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-51": {
+      "targets": [
+        "elemancy-capstone"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-52": {
+      "targets": [
+        "alteration",
+        "chamber"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    }
+  },
+  "priority_rewrites": {
+    "orientation": "Teach Worn Notebook from starter Tome or book + lapis-tag recipe; Getting Started / Spell Books / Glyphs / Spellcrafting / Learning Glyphs / Source. Separate player mana, block Source, vanilla XP, MXP.",
+    "novice": "Actual Novice Book JEI recipe including iron tools, not a free starter book; default C editor, Touch + Break, native 15 mana before modifiers. Acquisition is not cast credit.",
+    "scribe": "Select glyph, supply displayed ingredients and vanilla XP, use output glyph to learn; possession of table is not learning.",
+    "mage": "Teach exact native Apprentice Book input recipe and tier II; Touch Break vs AoE 15 vs 50 native mana, not connected-vein mining.",
+    "archmage": "Teach exact native three pearls, two emeralds, totem, Nether Star, Wilden Tribute plus Apprentice Book recipe; verify current JEI; no free gated rewards.",
+    "warp": "Distinguish bound location, actual spawn recall and local Blink; verify ordinary consumption and spell/automation reuse contexts before teaching.",
+    "ocultas_altar": "Approved Source-for-sacrifice alternative at 5000 Source per fulfilled flag; confirm effective adapter and native requirements."
+  },
+  "conflux": "Current ninth family pin (0.1.56). No synthetic progression tier, SDK craft or mandatory disabled mechanic; current research #265 still incomplete for combined family. Teach only actual enabled player actions.",
+  "utility_crosslink_candidates": {
+    "mining-gathering/area-mining": [
+      "spell-utilities",
+      "mage"
+    ],
+    "travel/bound-travel": [
+      "warp",
+      "warp-portal"
+    ],
+    "travel/local-teleport": [
+      "advanced-spells"
+    ],
+    "travel/flight": [
+      "flight"
+    ],
+    "storage-logistics/warehouses": [
+      "lectern",
+      "repository",
+      "add_index"
+    ],
+    "storage-logistics/portable-storage": [
+      "haversack"
+    ],
+    "storage-logistics/item-logistics": [
+      "starby",
+      "linkage"
+    ],
+    "storage-logistics/fluid-logistics": [
+      "linkage",
+      "element_urn"
+    ],
+    "monster-farming/mob-drops": [
+      "drygmy",
+      "siren"
+    ],
+    "monster-farming/spawners": [
+      "source-spawner"
+    ],
+    "resource-processing/ore-processing": [
+      "crush-bridge"
+    ],
+    "automation/automatic-crafting": [
+      "wixie",
+      "bulk-scribing"
+    ],
+    "automation/machine-control": [
+      "turret",
+      "control_sensor"
+    ]
+  },
+  "general_progression_candidates": {
+    "basic": [
+      "novice",
+      "scribe",
+      "jar",
+      "agro",
+      "apparatus",
+      "lectern"
+    ],
+    "advanced": [
+      "mage",
+      "archmage",
+      "drygmy",
+      "warp-portal",
+      "source-spawner",
+      "elemental-mastery",
+      "elemancy-capstone",
+      "ans_cast"
+    ],
+    "challenges": [
+      "chimera"
+    ]
+  },
+  "remaining": "Full precise guide/JEI references, operations, exact current nine-family pin/delta, unique detectors, positive XP + useful fixed rewards, reward conflicts, final utility cost/reuse, icons, original artwork, generator and client QA. No runtime edits or new hard gates.",
+  "runtime_changed": false
+}
