@@ -81,7 +81,7 @@
       "title": "Being a Newbie",
       "section": "rules",
       "icon": "minecraft:feather",
-      "description": "You begin as Newbie. Learn the actual protections, permitted home/back/rtp, inventory and XP retention, and how to glide. Ordinary dimension access is Overworld only; companion-specific exceptions remain. Newbie cannot earn normal MXP or enroll in restricted forms. Verify final controls and restrictions against Progression; no promise of immunity.",
+      "description": "You begin as Newbie. Learn the actual protections, permitted home/back/rtp, inventory and XP retention, and how to glide. Newbie travel is restricted to the seven approved dimensions: Overworld, Aether, Bumblezone, Twilight Forest, Aurorian, Eternal Starlight and Unicorn Island. Nether and End require personal graduation. This is the latest #928/#929 owner policy; verify the integrated build before claiming enforcement. Companion-specific access remains supported. Newbie cannot earn normal MXP or enroll in restricted forms. Verify final controls and restrictions against Progression; no promise of immunity.",
       "required_for_experienced_route": true,
       "position": [
         -8,
@@ -536,7 +536,8 @@
     "#881/#882/#523 bundle price and personal reward integration",
     "#418/#804 housing implementation, #416/#545 templates",
     "#742 exceptions, personal graduation engine",
-    "FTB personal confirmations, OR gate and reward safety; user approval of proposed exact reading subset and no skip auto-credit"
+    "FTB personal confirmations, OR gate and reward safety; user approval of proposed exact reading subset and no skip auto-credit",
+    "#928/#929 controlling seven-dimension whitelist; supersedes historical Overworld-only wording"
   ],
   "pending_acceptance": [
     "Empty physical first login; each reward once before graduation, color choice one item, separate receipts and prior claims migration",
