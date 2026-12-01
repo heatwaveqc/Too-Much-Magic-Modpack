@@ -1,0 +1,119 @@
+# Continuous integration — TMM pilot
+
+This is the operational supplement to the pinned Tyr continuous integration
+contract. It does not change subsystem ownership, local branch protection,
+mandatory live-test inclusion, or per-run owner authorization for assembly,
+server boot, Prism packaging, publication or ref retirement.
+
+## Developer handoff
+
+Before coding, review the existing branch lifecycle collision report and the
+latest Integration queue artifact for the target/paths. Reuse the existing PR.
+Prefer small independently reviewable, additive capabilities with stable
+interfaces. Synchronize the feature branch with the current target via a
+normal reviewed merge; resolve your own semantic conflicts and rerun source
+checks. Do not force-push shared branches or silently restore old files.
+
+At source-ready handoff, put one block in the PR body (replace the placeholders
+with actual values):
+
+```text
+<!-- tyr-integration
+{"schema":1,"head":"<40 lowercase hex current feature commit>","target":"dev/progression","writer":"Monk engine workstream","depends_on":[],"acceptance":"#721","scope":"approved specific reusable engine capability"}
+-->
+```
+
+Use the existing `status: ready-for-integration` label and mark the PR
+non-draft only once the scoped source work and its checks are complete.
+Keep actual design approval, test cases, source checks, remaining B/C QA
+and implementation notes in the human-readable handoff and #431. Replace the
+block whenever the head or target changes. Legacy missing blocks do not
+disappear from inventory and are not automatically approved. No blanket
+retagging, draft conversion, conflict resolution or merging.
+
+## Automated inventory and candidate evidence
+
+On main, **Integration queue** runs every 30 minutes and on manual dispatch.
+It calls the immutable Tyr workflow, with read-only token permissions. Its
+summary and `integration-queue` JSON artifact contain live open PRs (including
+legacy and stacked work), statuses, exact head checks, same-target changed
+path collisions, and structured dependencies and prospective merge evidence
+where available. Cross-target ownership and truncated data require manual
+review. GitHub mergeability can be pending/stale; never treat false alone as
+a confirmed conflict. Look at the actual current target and candidate parents.
+
+**Integration candidate quick checks** runs after a successful main queue
+inventory, selecting at most one exact snapshot. It verifies each new
+Progression/pack baseline first, then handoff-ready same-repo PRs with
+satisfied recorded prerequisites. Existing attempt artifacts avoid repeated
+automatic retry of the same pair for their retention period. An integrator can
+manually dispatch from main with target and PR number (0 = current baseline),
+including legacy non-draft PRs requiring independent review. If GitHub has
+not computed a current prospective merge, wait for recomputation rather than
+guess. A new head or target invalidates earlier evidence.
+
+The runner is isolated, same-repository only for PR code, read-only token,
+no persisted Git credentials, no provider secrets or shared Gradle caches.
+It checks the exact GitHub prospective merge parents/tree (or exact baseline),
+metadata/quests and Gradle Progression tests or pack preflight/selected module
+tests. It rechecks live base and PR head after the tests. Artifacts named
+`candidate-<target>-<base>-<head>` contain attempted exact SHAs, individual
+step outcomes, run ID and result, including failures. A receipt is **not**
+approval. Inspect the trusted workflow, job and artifact; only current
+successful evidence counts. All existing applicable required checks and
+semantic review still apply; this runner is supplementary, not an assertion
+that every provider-specific workflow passed. Report failures to the feature
+writer or baseline maintainer; do not repeatedly retry stale or failed pairs.
+
+A merge still requires the designated writer, exact current target/head,
+scope approval, semantic review, dependencies/provenance and required
+checks. Only that writer may merge through normal PR operations. No
+unattended merge is enabled; native GitHub merge queue eligibility and
+enforceable rulesets have not been verified. No assembly, game boot, launcher
+package or publication is performed by these workflows.
+
+## Packwiz lock reconciliation
+
+Work on the isolated feature branch, not a shared integration ref. Use a
+canonical-LF checkout. Bring the trusted helper from the reviewed main
+revision into a temporary location outside the checkout (or use an exact
+reviewed copy):
+
+```sh
+git show origin/main:scripts/reconcile_packwiz_locks.py > /tmp/tmm-relock.py
+git merge --no-commit --no-ff origin/test/full-integration
+# Resolve actual source/manifest/mod-pin conflicts and stage reviewed source.
+python3 /tmp/tmm-relock.py --merge
+python3 /tmp/tmm-relock.py --merge --apply
+git add index.toml pack.toml
+python3 scripts/validate.py
+# Run applicable source/metadata/ownership checks, review diff, commit merge.
+```
+
+The tool performs a three-way merge of installed-file membership and
+non-hash metadata using the actual merge parents/ancestor. It regenerates
+hashes from exact reviewed staged bytes, refuses ambiguous merge bases,
+unresolved source conflicts, untracked or linked indexed files, conflicting
+semantic index/pack settings, and unsupported index formats. It never
+adds all files from a directory or changes provider pins, manifests, or
+source selections. Review intended additions/removals. In a non-conflicted
+checkout, `--refresh` recomputes hashes from an explicitly reviewed current
+index; it cannot infer intended additions/removals. Default is dry run;
+`--apply` writes only the two lockfiles, does not stage them or commit. A
+partially interrupted write is recoverable from Git; rerun after review.
+The normal validator and Integration Preflight remain mandatory. Module and
+source provenance manifests are semantic inputs, not blindly regenerated
+from directory discovery.
+
+## Pilot operation
+
+Adopt new handoffs incrementally on new/actively reviewed PRs; keep the
+legacy queue visible. Review the automated report instead of repeatedly
+enumerating PRs by connector. Review same-target hot-file overlaps and
+coordinate named writers before coding. Incrementally modularize shared
+Progression registration/schema/runtime extension points under the one
+engine, with scoped regression tests; do not batch a speculative refactor
+into this infrastructure PR. Track time-ready, actionable queue count,
+stale handoffs, failed candidate checks and lock-related conflicts in #431.
+Nightly Integration remains the recovery/lifecycle owner, not an additional
+uncoordinated shared-branch writer.
