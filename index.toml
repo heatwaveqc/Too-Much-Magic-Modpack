@@ -298,11 +298,19 @@ hash = "eae0377a7bf2e90f01048612a150606a544870e809984c46066f1d4e6241b35a"
 
 [[files]]
 file = "config/improvableskills.cfg"
-hash = "65c28f667cdd221e4bc3ba3cdc169b45ac6bd4bf2ba8010e0545de4dab0ba31b"
+hash = "639445db5ce4050c3205927f07d49c684c49c1841a671c16cb6bc3691987f249"
+
+[[files]]
+file = "config/mahoutsukai-client.toml"
+hash = "2d79aa3f46168c5f1511226ab780c1a157ac3fe475ad7d0d5b0b08331f336504"
 
 [[files]]
 file = "config/neovitae/materials.json"
 hash = "b3b7fb874426febf36e261c0f22f5f9b4380805bec42b8dcbe843b8be7b538b4"
+
+[[files]]
+file = "config/projectexpansion/client.toml"
+hash = "b732b71993412ccd36e0353a64bb3387147010dd607f1b92685bfd798819fd02"
 
 [[files]]
 file = "config/qshop/currencies.json"
