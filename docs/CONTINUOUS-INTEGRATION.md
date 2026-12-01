@@ -5,6 +5,57 @@ contract. It does not change subsystem ownership, local branch protection,
 mandatory live-test inclusion, or per-run owner authorization for assembly,
 server boot, Prism packaging, publication or ref retirement.
 
+## Execution environments and branch reuse
+
+- **Connector-based ChatGPT is a supported execution environment.** Use the
+  GitHub connector for repository reads, exact-SHA inspection, reviewed
+  file/tree/commit writes, PRs and CI evidence. Do not assume that the chat
+  container can clone/fetch/push from GitHub or has a persistent checkout.
+  A local DNS/network failure is a capability limit, not evidence that the
+  repository, connector or GitHub Actions is down. Do not require Codex or
+  ask the owner to repair GitHub settings merely for this limitation.
+- **Native Git runs in GitHub Actions** when a connector-only agent needs
+  the repository's remote Git machinery. Start with #975, the read-only
+  Integration queue and Integration candidate quick checks; use the supported
+  `/integration-refresh` signal when appropriate. The Native integration
+  helper rehearsal is a read-only manual batch rehearsal (2–5 members);
+  it is not a generic remote shell or feature-branch update service.
+  The separately authorized publication workflow below uses native Git
+  and creates only a new reviewed integration candidate ref. Direct local
+  Git is an alternative when a normal authenticated checkout is actually
+  available, not a prerequisite for connector-only work.
+- **Ordinary feature reconciliation stays on the existing PR branch.**
+  The accountable feature writer reviews the actual changed paths and exact
+  current target/head. If GitHub supplies a clean prospective merge, a
+  connector-only writer may reuse its verified tree (check actual parents,
+  complete scoped delta and relevant blob/mode preservation), create a
+  normal merge commit with the feature head as first parent and target as
+  second parent, and update only that feature ref with an expected-head
+  lease, without force. Recheck the live target/head and verify the resulting
+  tree, ancestry and fresh CI. If semantic conflicts exist, explicitly
+  reconcile affected paths against the common ancestor and both parents;
+  use native Git where available, or a bounded reviewed connector tree
+  operation only when preservation of all other paths, modes, binaries and
+  ancestry is provable. Fail closed on ambiguous or incomplete evidence.
+  Never reconstruct a whole large tree from a truncated API diff or manually
+  resolve Packwiz hashes. Return unsupported reconciliation to the responsible
+  writer or scoped infrastructure repair. Do not create a substitute PR just
+  because the original is stale, conflicts, or needs a current handoff.
+- **Candidate verification is branchless from the contributor's perspective.**
+  The ordinary prospective merge / exact candidate quick-check workflow
+  needs no additional remote feature or candidate ref. A fresh handoff or
+  regression retest also does not justify one.
+- **Published candidate branches are an exception**, for a justified
+  independent integration boundary, ordinarily a reviewed compatible batch
+  of 2–5 members. The publication tool also accepts one member; that
+  capability is not a reason to create a second branch for routine single-PR
+  work. Use it only with established owner authorization and a documented
+  need beyond ordinary PR verification. Keep original PRs and source
+  ancestry, require current checks on the actual combined candidate and
+  record member disposition and safe cleanup. No force rewrites, ref
+  retirement, merge, full build or release authority follows from using
+  remote Git.
+
 ## Developer handoff
 
 Before coding, review the existing branch lifecycle collision report and the
@@ -160,7 +211,7 @@ canceling it during bursts. No write-capable PR code is executed.
 
 ### Native reconciliation and reviewed batch candidates
 
-Fetch the exact remote heads into a normal local Git checkout, inspect
+When a normal authenticated local Git checkout is available, fetch the exact remote heads and inspect
 scope, dependency order, applicable source checks and existing PR ownership.
 Use the trusted helper from main, not an unreviewed feature copy.
 Example (replace SHA placeholders with actual full verified SHAs):
