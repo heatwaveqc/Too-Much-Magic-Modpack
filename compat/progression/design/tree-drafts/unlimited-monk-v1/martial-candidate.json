@@ -54178,7 +54178,36 @@
       "lane": "Earthly Arts",
       "hud_group": "harvesting",
       "unarmored": true,
-      "phase": "unlimited"
+      "phase": "unlimited",
+      "training_blocks": {
+        "projecte:dm_pick": [
+          "projecte:dark_matter_block"
+        ],
+        "projecte:rm_pick": [
+          "projecte:red_matter_block"
+        ]
+      },
+      "exclusive_blocks": {
+        "#projecte:needs_dark_matter_tool": [
+          "projecte:dm_pick",
+          "projecte:rm_pick"
+        ],
+        "#projecte:needs_red_matter_tool": [
+          "projecte:rm_pick"
+        ]
+      },
+      "speed_exceptions": {
+        "projecte:dm_pick": {
+          "floor": 1200000,
+          "target": "#projecte:needs_dark_matter_tool",
+          "title": "Dark Matter Palm"
+        },
+        "projecte:rm_pick": {
+          "floor": 1200000,
+          "target": "#projecte:needs_red_matter_tool",
+          "title": "Red Matter Palm"
+        }
+      }
     }
   ],
   "mastery_completion": {
