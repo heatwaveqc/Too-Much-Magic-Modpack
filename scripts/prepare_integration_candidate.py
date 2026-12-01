@@ -81,11 +81,17 @@ def prepare(target,base,entries,mode,branch):
             left,right=h,base
         else:
             left,right=current,h
-        tree=clean_tree(left,right)
+        relock=None
+        if target=="test/full-integration":
+            from native_packwiz_merge import relock as merge_locks
+            tree,relock=merge_locks(left,right)
+        else:
+            tree=clean_tree(left,right)
         # A local object is necessary to feed each next native merge; no ref
         # is moved during preview. Unreferenced preview objects are ordinary Git GC candidates.
         successor=commit(tree,left,right,f"integration: {mode} PR #{n}\n\nTarget {target}\nBase {base}\nFeature {h}")
         steps.append({"pr":n,"head":h,"parents":[left,right],"tree":tree,"commit":successor})
+        if relock is not None: steps[-1]["packwiz"]=relock
         current=successor
     if not ancestor(base,current) or any(not ancestor(h,current) for n,h in entries):
         raise ValueError("candidate lost ancestry")
