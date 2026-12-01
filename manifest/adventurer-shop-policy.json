@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "coin_emc": 64,
+  "target_efficiency_pct": 80,
+  "min_efficiency_pct": 75,
+  "max_efficiency_pct": 85,
+  "max_price": 2147483647,
+  "category_order": {
+    "BUY": [
+      "ores",
+      "raw_materials",
+      "food",
+      "artifacts",
+      "relics",
+      "iron_gear"
+    ],
+    "SELL": [
+      "ingots",
+      "gems",
+      "apotheosis_gems",
+      "animal_products",
+      "plant_products"
+    ]
+  },
+  "dimensions": {
+    "overworld": null,
+    "nether": "tmm_shop_nether",
+    "end": "tmm_shop_end",
+    "otherside": "tmm_shop_otherside"
+  },
+  "component_sensitive_namespaces": [
+    "apotheosis",
+    "relics",
+    "artifacts",
+    "reliquified_artifacts"
+  ],
+  "notes": "Eligibility tags are reviewed acquisition evidence. Only one ore block per resource, earliest eligible dimension then Deepslate, no raw metal. Source-confirmed relic/artifact mimic stock uses canonical fresh-template EMC policy. Exact provider and gameplay acceptance pending. Thematic relic/artifact merchant gates override alternate natural loot access. Canonical Apotheosis gem sale variants use same-census effective component EMC and verified compressed stack lots, not bare gem items.",
+  "dimension_labels": {
+    "nether": "Visit the Nether",
+    "end": "Visit the End",
+    "otherside": "Visit the Otherside"
+  },
+  "buy_protected_material_tokens": {
+    "occultism": [
+      "iesnium"
+    ],
+    "draconicevolution": [
+      "draconium",
+      "chaos_shard",
+      "chaos_crystal"
+    ],
+    "replication": [
+      "replica"
+    ]
+  },
+  "ore_family_overrides": {
+    "primalmagick:quartz_ore": "quartz",
+    "minecraft:nether_quartz_ore": "quartz",
+    "minecraft:nether_gold_ore": "gold",
+    "occultism:silver_ore": "silver",
+    "occultism:silver_ore_deepslate": "silver",
+    "embers:lead_ore": "lead",
+    "embers:deepslate_lead_ore": "lead",
+    "minecraft:coal_ore": "coal",
+    "minecraft:deepslate_coal_ore": "coal",
+    "deeperdarker:gloomslate_coal_ore": "coal",
+    "deeperdarker:sculk_stone_coal_ore": "coal",
+    "minecraft:copper_ore": "copper",
+    "minecraft:deepslate_copper_ore": "copper",
+    "deeperdarker:gloomslate_copper_ore": "copper",
+    "deeperdarker:sculk_stone_copper_ore": "copper",
+    "minecraft:iron_ore": "iron",
+    "minecraft:deepslate_iron_ore": "iron",
+    "deeperdarker:gloomslate_iron_ore": "iron",
+    "deeperdarker:sculk_stone_iron_ore": "iron",
+    "minecraft:gold_ore": "gold",
+    "minecraft:deepslate_gold_ore": "gold",
+    "deeperdarker:gloomslate_gold_ore": "gold",
+    "deeperdarker:sculk_stone_gold_ore": "gold",
+    "minecraft:redstone_ore": "redstone",
+    "minecraft:deepslate_redstone_ore": "redstone",
+    "deeperdarker:gloomslate_redstone_ore": "redstone",
+    "deeperdarker:sculk_stone_redstone_ore": "redstone",
+    "minecraft:lapis_ore": "lapis",
+    "minecraft:deepslate_lapis_ore": "lapis",
+    "deeperdarker:gloomslate_lapis_ore": "lapis",
+    "deeperdarker:sculk_stone_lapis_ore": "lapis",
+    "minecraft:diamond_ore": "diamond",
+    "minecraft:deepslate_diamond_ore": "diamond",
+    "deeperdarker:gloomslate_diamond_ore": "diamond",
+    "deeperdarker:sculk_stone_diamond_ore": "diamond",
+    "minecraft:emerald_ore": "emerald",
+    "minecraft:deepslate_emerald_ore": "emerald",
+    "deeperdarker:gloomslate_emerald_ore": "emerald",
+    "deeperdarker:sculk_stone_emerald_ore": "emerald",
+    "forbidden_arcanus:arcane_crystal_ore": "arcane_crystal",
+    "forbidden_arcanus:deepslate_arcane_crystal_ore": "arcane_crystal"
+  },
+  "raw_metal_ids": [
+    "minecraft:raw_copper",
+    "minecraft:raw_iron",
+    "minecraft:raw_gold",
+    "occultism:raw_silver",
+    "embers:raw_lead"
+  ],
+  "relic_theme_gates": {
+    "relics:ghostly_mantle": "nether",
+    "relics:shield_of_retaliation": "nether",
+    "relics:reflective_necklace": "nether",
+    "relics:piglin_mask": "nether",
+    "relics:sphere_of_self_sacrifice": "nether",
+    "artifacts:withered_bracelet": "nether",
+    "artifacts:obsidian_skull": "nether",
+    "artifacts:strider_shoes": "nether",
+    "artifacts:feral_claws": "nether",
+    "artifacts:fire_gauntlet": "nether",
+    "artifacts:flame_pendant": "nether",
+    "relics:chorus_staff": "end",
+    "relics:clot_of_time": "end",
+    "relics:glitchy_mantle": "end",
+    "relics:midnight_mantle": "end",
+    "relics:kinetic_belt": "end",
+    "artifacts:chorus_totem": "end",
+    "artifacts:warp_drive": "end",
+    "artifacts:charm_of_shrinking": "end"
+  },
+  "diamond_stock": {
+    "tab_uuid": "tmm-generated-buy-enchanted_diamond",
+    "items": [
+      "minecraft:diamond_sword",
+      "minecraft:diamond_axe",
+      "minecraft:diamond_pickaxe",
+      "minecraft:diamond_helmet",
+      "minecraft:diamond_chestplate",
+      "minecraft:diamond_leggings",
+      "minecraft:diamond_boots"
+    ],
+    "multipliers": [
+      2,
+      4
+    ],
+    "refresh_game_days": 7,
+    "refresh_when_empty": true,
+    "allowed_enchant_namespace": "minecraft",
+    "price_basis": "appraised EMC, ordinary 80% BUY efficiency"
+  }
+}
