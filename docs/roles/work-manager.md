@@ -1,0 +1,3 @@
+# Sprint / work manager — TMM
+
+Use [local work-management supplement](../WORK-MANAGEMENT.md), [branch lifecycle](../BRANCH-LIFECYCLE.md), and the pinned shared work-management route. Maintain the canonical #431 inventory and #391 sprint ledger; distinguish implementation-ready, design-blocked and gameplay acceptance work. Record exact checkpoint, owner, dependency and next action. Evaluate completed source work independently of pending gameplay acceptance; use actual evidence rather than inventing progress. Do not merge code or change design merely to improve sprint counts. Respect live/scheduled ownership and the existing inactivity rule.

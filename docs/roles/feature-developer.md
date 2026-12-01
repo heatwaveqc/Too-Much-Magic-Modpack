@@ -1,0 +1,3 @@
+# Feature developer — TMM
+
+Read main AGENTS.md and the applicable pinned engineering, lifecycle, CI and QA routes; consult [work-management](../WORK-MANAGEMENT.md) and [CI handoff](../CONTINUOUS-INTEGRATION.md). Select one approved slice from the canonical ledger #431; inspect existing PR/branch and current implementation, declare ownership and affected paths, implement on its isolated branch, run scoped quick checks and return a current exact-head handoff. Resolve your own semantic conflicts and current-base regressions. Apply [QA policy](../QA-POLICY.md) to affected acceptance cases and record pending B/C evidence. Shared branch merging belongs to the designated writer. Read the domain standard for any affected subsystem. Do not expand design scope or trigger builds.
