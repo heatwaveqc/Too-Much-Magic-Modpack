@@ -13,7 +13,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from audit_emc_coverage import analyze, emc_values, items, ROOT
+from audit_emc_coverage import analyze, emc_values, items, policy_exclusions, ROOT
 
 
 def validate(snapshot: Path, expected_sha: str | None = None) -> dict:
@@ -54,8 +54,7 @@ def validate(snapshot: Path, expected_sha: str | None = None) -> dict:
         raise ValueError("EMC map contains registry IDs missing from this export")
 
     policy = json.loads((ROOT / "manifest/emc-coverage-policy.json").read_text(encoding="utf-8"))
-    exclusions = set(policy["explicitly_tiny_exceptions"])
-    exclusions.update(policy.get("non_transmutable_document_exceptions", []))
+    exclusions = policy_exclusions(policy)
     report = analyze(registry, mapped, exclusions)
     report["source_sha_label"] = source_sha
     report["source_sha_verified"] = False

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "goal": "Every registered item in the actual 1.21.1 NeoForge pack has a positive EMC value, except a short, explicit approved low-value exception list.",
   "status": "AUDIT_NOT_YET_RUN_AGAINST_FULL_GAME_REGISTRY",
-  "coverage_target": "100% of actual item registry, less approved cheap-glass exceptions and untransmutable task/decree documents",
+  "coverage_target": "100% of actual item registry, less approved cheap-glass exceptions and untransmutable task/decree documents and explicit nontransmutable trophies",
   "valuation_sources": [
     "ProjectE native recipe/conversion mappers",
     "ProjectE native custom_emc.json file (not unverified KubeJS ProjectE addons)",
@@ -28,7 +28,7 @@
     "minecraft:red_stained_glass_pane",
     "minecraft:black_stained_glass_pane"
   ],
-  "exception_policy": "Owner-approved zero-EMC exceptions: original glass panes plus Bountiful's two task/document item types (bountiful:bounty and bountiful:decree). Bountyboard is not excluded. All other missing values remain reportable errors.",
+  "exception_policy": "Owner-approved exceptions: original glass panes, Bountiful task/document items, and apotheosis:sigil_of_supremacy (earned combat trophy, 2026-11-30). All other missing values remain reportable errors.",
   "balancing_and_hazards": [
     "Compute value of every acquired/craftable item at its least-cost reproducible route; resolve cycles and refund exploits.",
     "Boss trophies and high-tier materials should have positive EMC under universal coverage; after learning they can be transmuted, so boss-as-ingredient gates are one-time unlocks per community, NOT kill checks.",
@@ -43,5 +43,8 @@
   "non_transmutable_document_exceptions": [
     "bountiful:decree",
     "bountiful:bounty"
+  ],
+  "non_transmutable_trophy_exceptions": [
+    "apotheosis:sigil_of_supremacy"
   ]
 }

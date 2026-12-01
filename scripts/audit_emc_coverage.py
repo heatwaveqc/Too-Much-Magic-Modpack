@@ -60,9 +60,16 @@ def emc_values(path: Path) -> dict[str, int]:
         result[key] = value
     return result
 
+def policy_exclusions(policy: dict) -> set[str]:
+    ids = policy["explicitly_tiny_exceptions"] + policy.get("non_transmutable_document_exceptions", []) + policy.get("non_transmutable_trophy_exceptions", [])
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate EMC coverage exception ID")
+    return set(ids)
+
 def analyze(registry: set[str], emc: dict[str, int], exclusions: set[str]) -> dict:
     pending = sorted(id for id in registry - exclusions if emc.get(id, 0) == 0)
     tiny = sorted(registry & exclusions)
+    priced_trophies = sorted(id for id in tiny if id == 'apotheosis:sigil_of_supremacy' and emc.get(id, 0) > 0)
     by_mod: dict[str, dict] = {}
     for id in sorted(registry):
         mod = id.split(":")[0]
@@ -82,7 +89,8 @@ def analyze(registry: set[str], emc: dict[str, int], exclusions: set[str]) -> di
         "registry_items": len(registry), "approved_exceptions_in_registry": len(tiny),
         "applicable_items": valid, "positive_items": valid - len(pending),
         "missing_count": len(pending),
-        "complete": len(pending) == 0,
+        "complete": len(pending) == 0 and not priced_trophies,
+        "positive_trophy_exception_ids": priced_trophies,
         "missing_ids": pending, "approved_exception_ids": tiny,
         "per_mod": by_mod,
         "unregistered_emc_keys": sorted(set(emc) - registry),
@@ -99,11 +107,7 @@ def main() -> int:
     policy=json.loads(POLICY.read_text(encoding="utf-8"))
     if policy.get("schema_version") != 1 or "explicitly_tiny_exceptions" not in policy:
         raise ValueError("Unknown EMC coverage policy")
-    tiny=policy["explicitly_tiny_exceptions"]
-    documents=policy.get("non_transmutable_document_exceptions", [])
-    if len(set(tiny)) != len(tiny) or len(set(documents)) != len(documents):
-        raise ValueError("Duplicate EMC coverage exception ID")
-    exceptions=set(tiny) | set(documents)
+    exceptions=policy_exclusions(policy)
     report=analyze(items(a.items),emc_values(a.emc),exceptions)
     if a.output:
         a.output.parent.mkdir(parents=True,exist_ok=True)

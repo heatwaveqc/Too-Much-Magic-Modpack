@@ -15,7 +15,7 @@ mod=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
 policy=json.loads((ROOT/"manifest/emc-coverage-policy.json").read_text(encoding="utf-8"))
-exceptions=set(policy["explicitly_tiny_exceptions"])
+exceptions=mod.policy_exclusions(policy)
 assert "minecraft:glass_pane" in exceptions
 registry={"minecraft:glass_pane","minecraft:stick","ars_nouveau:wilden_tribute","neovitae:mine_key"}
 data={"item|minecraft:stick":{"emc":4},
@@ -43,4 +43,11 @@ with tempfile.TemporaryDirectory(prefix="emc-audit-fixture-") as temp:
     assert zeros["missing_ids"]==["neovitae:mine_key"]
     assert not zeros["complete"]
     assert policy["coverage_target"].startswith("100%")
+trophy="apotheosis:sigil_of_supremacy"
+malice="apotheosis:sigil_of_malice"
+assert trophy in exceptions and malice not in exceptions
+assert mod.analyze({trophy,malice},{malice:1179648},exceptions)["complete"]
+bad=mod.analyze({trophy,malice},{trophy:1,malice:1179648},exceptions)
+assert not bad["complete"] and bad["positive_trophy_exception_ids"]==[trophy]
+assert mod.analyze({trophy,malice},{},exceptions)["missing_ids"]==[malice]
 print("PASS: 100% EMC requires real positive EMC for each exported item except explicitly approved cheap glass panes")
