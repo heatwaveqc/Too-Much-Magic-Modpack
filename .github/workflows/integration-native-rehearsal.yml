@@ -1,0 +1,119 @@
+name: Native integration helper rehearsal
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/integration-native-rehearsal.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: ['dev/progression', 'test/full-integration', 'dev/art']
+        default: 'dev/progression'
+      base:
+        description: 'Exact reviewed current target SHA'
+        required: true
+        type: string
+      members:
+        description: 'Ordered PR:SHA pairs separated by spaces (2–5)'
+        required: true
+        type: string
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  rehearse:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout trusted helper and full repository history
+        uses: actions/checkout@v4
+        with:
+          ref: 4c0ae6f36a7a8c8568a23abef097411141535451
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate live PR leases and prepare a local batch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          INPUT_TARGET: ${{ inputs.target }}
+          INPUT_BASE: ${{ inputs.base }}
+          INPUT_MEMBERS: ${{ inputs.members }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native-rehearsal"
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"native-rehearsal"
+          e=os.environ
+          repo=e["GITHUB_REPOSITORY"]
+          assert repo=="heatwaveqc/Too-Much-Magic-Modpack"
+          if e["EVENT"]=="pull_request":
+              target="dev/progression"
+              base="cd8b4360406a4c5af92ebac14b6bc0e45114d83c"
+              raw="972:c280209493fbb6c4ce4bbc7553d98f20aeaa5649 867:d39179735bdbfa35217e9be6ed42ea227661645f"
+          else:
+              target,base,raw=e["INPUT_TARGET"],e["INPUT_BASE"],e["INPUT_MEMBERS"]
+          assert target in ("dev/progression","test/full-integration","dev/art")
+          assert re.fullmatch(r"[0-9a-f]{40}",base)
+          entries=raw.split()
+          assert 2<=len(entries)<=5 and all(re.fullmatch(r"[1-9][0-9]{0,9}:[0-9a-f]{40}",x) for x in entries)
+          pairs=[(int(x.split(":")[0]),x.split(":")[1]) for x in entries]
+          assert len({n for n,h in pairs})==len(pairs) and len({h for n,h in pairs})==len(pairs)
+          def api(path):
+              return json.loads(subprocess.check_output(["gh","api","repos/"+repo+path]))
+          def git(*args):
+              return subprocess.check_output(["git",*args],text=True).strip()
+          def live():
+              assert api("/git/ref/heads/"+target)["object"]["sha"]==base, "target moved"
+              for n,h in pairs:
+                  p=api("/pulls/"+str(n))
+                  assert p["state"]=="open" and not p["draft"] and p["base"]["ref"]==target
+                  assert p["head"]["sha"]==h and p["head"]["repo"]["full_name"]==repo, "member moved"
+          live()
+          assert git("rev-parse","refs/remotes/origin/"+target)==base
+          for n,h in pairs:
+              assert git("cat-file","-t",h)=="commit"
+          git("config","user.name","TMM integration rehearsal")
+          git("config","user.email","integration-rehearsal@users.noreply.github.com")
+          before=git("rev-parse","HEAD")
+          assert not git("status","--porcelain")
+          args=["python3","scripts/prepare_integration_candidate.py","batch","--target",target,"--base",base,"--branch","integration/candidate/native-rehearsal"]
+          for n,h in pairs: args+=["--member",str(n)+":"+h]
+          # Do not pass the Actions token into Git/helper subprocesses.
+          safe={k:v for k,v in e.items() if k not in ("GH_TOKEN","GITHUB_TOKEN")}
+          p=subprocess.run(args,text=True,capture_output=True,env=safe)
+          (out/"preview.log").write_text(p.stdout+p.stderr)
+          if p.returncode:
+              print(p.stderr)
+              raise SystemExit("Native preview refused; see artifact. No remote writes.")
+          preview=json.loads(p.stdout)
+          assert preview["local_ref_written"] is False
+          assert subprocess.run(["git","show-ref","--verify","--quiet","refs/heads/integration/candidate/native-rehearsal"]).returncode==1
+          q=subprocess.run(args+["--write-local"],text=True,capture_output=True,env=safe)
+          (out/"write-local.log").write_text(q.stdout+q.stderr)
+          if q.returncode: raise SystemExit("Local lease test failed")
+          result=json.loads(q.stdout)
+          assert result["local_ref_written"] and result["tree"]==preview["tree"]
+          assert git("rev-parse","refs/heads/integration/candidate/native-rehearsal")==result["candidate"]
+          assert git("rev-parse",result["candidate"]+"^{tree}")==result["tree"]
+          for h in [base]+[h for n,h in pairs]:
+              subprocess.run(["git","merge-base","--is-ancestor",h,result["candidate"]],check=True)
+          assert git("rev-parse","HEAD")==before and not git("status","--porcelain")
+          # Reusing the destination must fail the create-only local lease.
+          repeat=subprocess.run(args+["--write-local"],text=True,capture_output=True,env=safe)
+          assert repeat.returncode!=0 and git("rev-parse","refs/heads/integration/candidate/native-rehearsal")==result["candidate"]
+          live()
+          result.update(run_id=e["GITHUB_RUN_ID"],run_attempt=e["GITHUB_RUN_ATTEMPT"],helper_revision=before,remote_writes=False,approval="rehearsal only; unresolved dependencies and semantic review remain")
+          (out/"result.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-rehearsal
+          path: ${{ runner.temp }}/native-rehearsal
+          retention-days: 14
+          if-no-files-found: warn
