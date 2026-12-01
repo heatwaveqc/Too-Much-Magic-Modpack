@@ -4,6 +4,7 @@ Observed recipe type and matching static ID are evidence, not proof of valuation
 No static recipe is executed or converted automatically.
 """
 import argparse
+from collections import Counter
 import json
 import sqlite3
 from pathlib import Path
@@ -11,21 +12,18 @@ from pathlib import Path
 def report(path):
     with sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True) as db:
         db.execute("PRAGMA query_only=ON")
-        rows = db.execute("""
-            WITH runtime AS (
-                SELECT registry_id, COALESCE(json_extract(payload_json,'$.type.value'),
-                       '<unknown>') AS recipe_type
-                FROM entries WHERE registry='recipe' AND evidence='runtime'
-            ), static AS (
-                SELECT DISTINCT registry_id FROM entries
-                WHERE registry='recipe' AND evidence='static'
-            )
-            SELECT recipe_type, COUNT(*), COUNT(static.registry_id)
-            FROM runtime LEFT JOIN static USING(registry_id)
-            GROUP BY recipe_type ORDER BY recipe_type
-        """).fetchall()
-        return [{"type": kind, "runtime_rows": count, "matching_static_id_rows": matched}
-                for kind, count, matched in rows]
+        # Two linear scans avoid an expensive unindexed join on large exports.
+        static_ids = {row[0] for row in db.execute(
+            "SELECT registry_id FROM entries WHERE registry='recipe' AND evidence='static'")}
+        counts, matches = Counter(), Counter()
+        for recipe_id, kind in db.execute("""
+            SELECT registry_id, COALESCE(json_extract(payload_json,'$.type.value'),'<unknown>')
+            FROM entries WHERE registry='recipe' AND evidence='runtime'
+        """):
+            counts[kind] += 1
+            matches[kind] += recipe_id in static_ids
+        return [{"type": kind, "runtime_rows": counts[kind], "matching_static_id_rows": matches[kind]}
+                for kind in sorted(counts)]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
