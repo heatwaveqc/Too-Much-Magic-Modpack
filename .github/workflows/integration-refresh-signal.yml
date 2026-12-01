@@ -1,0 +1,15 @@
+name: Integration refresh signal
+on:
+  pull_request_target:
+    branches: ['dev/progression', 'test/full-integration', 'dev/art']
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled, ready_for_review, converted_to_draft, closed]
+  push:
+    branches: ['dev/progression', 'test/full-integration', 'dev/art']
+permissions:
+  contents: read
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "Request inventory reconciliation; no PR checkout, credentials, or mutations."
