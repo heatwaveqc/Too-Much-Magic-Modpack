@@ -5,7 +5,9 @@ Uses dummy first-party JARs and bootstrap only; never distributes them.
 Actual downloader/server/client testing remains in the full workflow.
 """
 from __future__ import annotations
+import hashlib
 import json
+from unittest.mock import patch
 import pathlib
 import subprocess
 import sys
@@ -21,7 +23,7 @@ def main() -> None:
     for name in ("options.txt", "tmm-qa-preferences.ps1", "IMPORT-OLD-TMM-PREFERENCES.cmd"):
         assert name not in index, "Personal QA preferences must not be packwiz indexed"
     sys.path.insert(0, str(ROOT / 'scripts'))
-    from first_party_runtime import selected, verify_packaging_inputs, verify_trader_irons_pin, validate_jar_license, expected_license, caliberarms_asset_paths, MINIGUN_AUDIO_BLOBS
+    from first_party_runtime import selected, release_pins, verify_packaging_inputs, verify_trader_irons_pin, validate_jar_license, expected_license, caliberarms_asset_paths, MINIGUN_AUDIO_BLOBS
     def add_donor_fixture(z, directory, case="valid"):
         if directory.name != "traders-vengeance":
             return
@@ -59,7 +61,26 @@ def main() -> None:
                         z.writestr(prefix + name, (directory / name).read_bytes())
                 add_donor_fixture(z, directory)
             addons.append(jar)
-        verify_packaging_inputs(addons)
+        # Synthetic fixtures must satisfy the same pin gate without networking
+        # or changing the production manifest. Only in-process test data changes.
+        fixture_pins = release_pins()
+        by_name = {p.name: p for p in addons}
+        for pin in fixture_pins.values():
+            fixture = by_name[pin["filename"]]
+            pin["sha256"] = hashlib.sha256(fixture.read_bytes()).hexdigest()
+            pin["size"] = fixture.stat().st_size
+        with patch("first_party_runtime.release_pins", return_value=fixture_pins):
+            verify_packaging_inputs(addons)
+        for pin in fixture_pins.values():
+            bad = dict(pin, sha256="0" * 64)
+            with patch("first_party_runtime.release_pins", return_value={
+                    mod: bad if value is pin else value for mod, value in fixture_pins.items()}):
+                try:
+                    verify_packaging_inputs(addons)
+                except ValueError as exc:
+                    assert "Pinned upstream release JAR identity mismatch" in str(exc)
+                else:
+                    raise AssertionError("Wrong external release bytes accepted")
         # Release license regression: accept exact bundled module license files, reject
         # incorrect metadata, omitted files and mismatched notices.
         for directory, mod, expected_path in selected():
@@ -117,10 +138,12 @@ def main() -> None:
                 "workstreams": [], "pending_runtime_work": [],
             }), encoding="utf-8")
             commit = "a" * 40
-            subprocess.run([
-                sys.executable, str(BUILDER), str(bootstrap), str(folder),
-                commit, *(str(jar) for jar in addons),
-            ], check=True)
+            # Execute the production builder in-process so the synthetic pin
+            # fixture remains local to this test, never a CLI or environment bypass.
+            import build_full_integration_prism
+            with patch("first_party_runtime.release_pins", return_value=fixture_pins):
+                build_full_integration_prism.main(
+                    str(bootstrap), str(folder), commit, *(str(jar) for jar in addons))
             # The builder intentionally stages a DIRECTORY at this .zip-named
             # upload path. GitHub Actions wraps its contents in one ZIP. Previous
             # tests tried opening the staging directory as a ZIP and incorrectly
@@ -176,6 +199,7 @@ def main() -> None:
                 assert "Windows QA pre-launch checks" not in guide
                 meta = json.loads(z.read("BUILD-MANIFEST.json"))
                 assert meta["personal_settings"]["public_release"] is False
+                assert meta["first_party_releases"] == fixture_pins
                 assert meta["dev_only_preferences"] if "dev_only_preferences" in meta else True
                 assert sum(x.endswith(".jar") for x in z.namelist()) == len(addons) + 1
                 assert not any(p.startswith("minecraft/saves/") for p in z.namelist())

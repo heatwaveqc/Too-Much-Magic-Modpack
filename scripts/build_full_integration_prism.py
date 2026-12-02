@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+import first_party_runtime
 from first_party_runtime import verify_packaging_inputs
 from verify_qa_inventory import inventory, for_side
 
@@ -91,6 +92,7 @@ def main(bootstrap: str, output_dir: str, commit: str, *runtime_jars: str) -> No
     meta["expected_client_mod_count"] = len(expected["mods"])
     meta["integration_commit"] = commit
     meta["custom_jar_sha256"] = addons_sha
+    meta["first_party_releases"] = first_party_runtime.release_pins(root)
     meta["qa_only_prefab_houses"] = {path: hashlib.sha256(content).hexdigest()
                                      for path, content in sorted(housing.items())}
     meta["housing_grants_changed"] = False
