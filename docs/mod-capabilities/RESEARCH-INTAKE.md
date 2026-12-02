@@ -19,7 +19,7 @@
 
 | Manifest ID | Mod | Manifest version | Release designation | Atlas research scope |
 | --- | --- | --- | --- | --- |
-| `aquamirae-nouveau` | Aquamirae & Nouveau | `0.1.3` | Verified release pin | **DEFERRED** — [initial publisher/source checkpoint](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/410#issuecomment-7137136469). Exact Ars Nouveau–Aquamirae bridge: new effects/glyphs, materials/recipes, source-to-source I/O and native gates; reuse existing Ars research. |
+| `aquamirae-nouveau` | Aquamirae & Nouveau | `0.1.3` | Exact JAR verified | **COMPLETE** — [family dossier](mods/aquamirae.md), [evaluation](mods/aquamirae-evaluation.md), #869. Native bridge and practical steps; downstream TMM interactions separate. |
 | `unicorn-academy-bonded-magic-unofficial` | Unicorn Academy: Bonded Magic (unofficial) | `1.21.1-1.0.0` | Experimental | Source-grounded bonding, magic abilities/flight, gates and world content. Experimental release; do not infer whole-game behavior from inclusion metadata. |
 | `occult-cooking` | Occult Cooking | `1.0.1` | Verified release pin | Native Occultism cooking recipe/effect interface. Treat as focused addon unless its source has a substantial independent progression. |
 
@@ -53,8 +53,8 @@
 | --- | --- | --- | --- | --- |
 | `goety-cataclysm` | Goety Cataclysm | `goety_cataclysm-1.21.1-1.8.4` | Verified release pin | Exact addon-specific abilities, rituals/mobs, recipes and parent/child distinction. |
 | `psi-tweaks` | Psi: Tweaks and Additions | `psitweaks-1.21.1-0.10.10-hotfix` | Research COMPLETE — [family dossier](mods/psi.md) (experimental release) | Added/changed Psi mechanics including non-Mek fallback research, storage, casting and time. |
-| `ars-conflux` | Ars Conflux | `0.1.56` | Verified release pin | Library/interface evidence for Aquamirae & Nouveau; do not invent player-facing progression. |
-| `aquamirae` | Aquamirae | `7.2.13` | Verified release pin | Source/loot/encounter inputs needed for the linked Ars addon, plus native adventure scope. |
+| `ars-conflux` | Ars Conflux | `0.1.56` | Exact JAR verified | Library/interface evidence in [Aquamirae family dossier](mods/aquamirae.md), #869; no independent player progression invented. |
+| `aquamirae` | Aquamirae | `7.2.13` | Exact JAR verified | **COMPLETE** — [family dossier](mods/aquamirae.md), #869. Native adventure research, not runtime QA. |
 | `mowzies-mobs` | Mowzie's Mobs | `1.8.2` | Verified release pin | Native bosses/mobs/abilities, items, encounters and magic-like drops; adjacent, not assumed full magic school. |
 | `sons-of-sins` | Sons of Sins | `2.2.1d` | Verified release pin | Source-based encounters and magic-relevant native loot/abilities; no hypothetical ritual content. |
 | `the-graveyard` | The Graveyard | `4.0.1` | Verified release pin | Native encounters, world content and any genuine necromancy/magic items. |
@@ -75,3 +75,8 @@ For the new storage mod, preserve the owner-approved **Arcane Archives early sto
 
 Entries are **queued, research-in-progress, or completed with direct source/JAR evidence**, never complete just because they have a manifest entry and never blocked because nobody ran gameplay. **Arcane Archives, Aura Cascade, Astral Sorcery, JAWR, Goety, Mahou Tsukai, Forbidden & Arcanus, Hexerei, Hexcasting, Psi + PsiTweaks, Eidolon: Repraised, Embers Re-Ignited, Enchanted: Witchcraft, Feywild, Pastel, Scriptor Magicae, Totemic, Reliquary Reincarnations, ProjectE and Apotheosis family have completed their native surveys**; proposed next **Goety Cataclysm** (focused addon). Owner priority: standalone magic systems with substantial quest lines first; focused addons/bridges/libraries and encounter-adjacent research deferred, regardless of earlier section order. Evaluate independent systems such as Unicorn Academy on actual chapter scope. Ordinary JEI recipes and nonessential numerical details do not block completion; research progression gates and meaningful operating conditions. No ordinary native gameplay-validation prerequisite remains for completed modules. Section 3 major systems surveyed; proceed to focused addons and encounter-adjacent sections without duplicating active equestrian work. When a profile is complete, link it from [Atlas README](README.md) and record its exact pinned version, research conclusions, source confidence and any truly unresolved mechanics here. Reconcile after every roster promotion/change; do not quietly drop newer modules.
 
+## December 1 integration checkpoint
+
+Aquamirae family #869, Aether #883 and Alex's Caves Continued #912 completed native research; exact versions, evidence and scope limitations in the [Atlas README](README.md) and linked dossiers. These are research-complete, not gameplay-tested. No repeat survey unless pin or material evidence changes.
+
+Bumblezone #937, Twilight Forest family #957 and BetterEnd: New Dawn #958 also completed native research; see the [December 1 Atlas entries](README.md#december-1--completed-adventure-surveys-source-only) for exact versions, linked source dossiers and bounded limitations. All six adventure survey entries are now accounted for; no implied gameplay acceptance or new implementation scope.
