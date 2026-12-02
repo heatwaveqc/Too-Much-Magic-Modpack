@@ -12,14 +12,59 @@ import tomllib
 import tempfile
 import sys
 import zipfile
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "manifest/first-party-runtime.json"
+
+def release_pins(root=ROOT):
+    """Immutable approved upstream release inputs, keyed by native mod ID."""
+    rows = json.loads((root / "manifest/first-party-runtime.json").read_text())["modules"]
+    pins = {}
+    for row in rows:
+        if "release" not in row:
+            continue
+        pin = row["release"]
+        mod = row["mod_id"]
+        if (not isinstance(pin, dict)
+                or set(pin) != {"repository", "tag", "source_commit", "filename", "sha256", "size"}
+                or not all(isinstance(pin[k], str) for k in ("repository", "tag", "source_commit", "filename", "sha256"))
+                or not re.fullmatch(r"heatwaveqc/[A-Za-z0-9][A-Za-z0-9._-]*", pin["repository"])
+                or not re.fullmatch(r"v[A-Za-z0-9][A-Za-z0-9._-]*", pin["tag"])
+                or not re.fullmatch(r"[0-9a-f]{40}", pin["source_commit"])
+                or not re.fullmatch(r"[0-9a-f]{64}", pin["sha256"])
+                or type(pin["size"]) is not int or not 0 < pin["size"] <= 128 * 1024 * 1024
+                or mod in pins):
+            raise ValueError("Invalid or duplicate first-party release pin: " + mod)
+        pins[mod] = pin
+    return pins
+
+def verify_release_jar(jar, pin):
+    if (jar.name != pin["filename"] or not jar.is_file()
+            or jar.stat().st_size != pin["size"]
+            or hashlib.sha256(jar.read_bytes()).hexdigest() != pin["sha256"]):
+        raise ValueError("Pinned upstream release JAR identity mismatch: " + str(jar))
+
+def fetch_release_jar(directory, mod, jar, pin):
+    """Fetch only one reviewed first-party release; never build retired sources."""
+    url = ("https://github.com/" + pin["repository"] + "/releases/download/"
+           + pin["tag"] + "/" + pin["filename"])
+    jar.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="pinned-release-", dir=jar.parent) as temp:
+        staged = Path(temp) / jar.name
+        with urlopen(Request(url, headers={"User-Agent": "TMM-first-party-runtime"}), timeout=90) as response:
+            staged.write_bytes(response.read(pin["size"] + 1))
+        verify_release_jar(staged, pin)
+        validate_jar(staged, mod)
+        validate_jar_license(directory, staged)
+        os.replace(staged, jar)
+    print("Verified upstream release: " + pin["repository"] + "@" + pin["tag"] + " " + pin["sha256"])
 
 def selected(root=ROOT):
     data = json.loads((root / "manifest/first-party-runtime.json").read_text())
     if data.get("schema") != 1 or not data.get("modules"):
         raise ValueError("Missing runtime module selection")
+    pins = release_pins(root)
     ids, dirs, result = set(), set(), []
     for row in data["modules"]:
         d, mod = row["directory"], row["mod_id"]
@@ -34,6 +79,11 @@ def selected(root=ROOT):
         if props.get("mod_id") != mod or not re.fullmatch(r"[a-zA-Z0-9._-]+", props.get("mod_version", "")):
             raise ValueError("Unexpected module metadata: " + d)
         jar = directory / "build/libs" / (mod + "-" + props["mod_version"] + ".jar")
+        if mod in pins:
+            if pins[mod]["filename"] != jar.name or pins[mod]["tag"] != "v" + props["mod_version"]:
+                raise ValueError("Release pin diverges from module metadata: " + mod)
+            if (directory / "src").exists() or (directory / "build.gradle").exists():
+                raise ValueError("External release still has local build sources: " + mod)
         result.append((directory, mod, jar))
     return result
 
@@ -158,12 +208,15 @@ def verify_trader_irons_pin(jar, root=ROOT):
 
 def verify_packaging_inputs(addons, root=ROOT):
     expected = {jar.name: (directory, mod) for directory, mod, jar in selected(root)}
+    pins = release_pins(root)
     if len(addons) != len(expected) or {p.name for p in addons} != set(expected):
         raise ValueError("Missing, extra or duplicate first-party runtime JAR selection")
     for jar in addons:
         directory, mod = expected[jar.name]
         validate_jar(jar, mod)
         validate_jar_license(directory, jar)
+        if mod in pins:
+            verify_release_jar(jar, pins[mod])
 
 def main():
     p = argparse.ArgumentParser()
@@ -171,6 +224,7 @@ def main():
     p.add_argument("--mods-dir", type=Path)
     args = p.parse_args()
     rows = selected()
+    pins = release_pins()
     if args.action == "build":
         # All provider archives are first verified against their selected
         # Packwiz hashes. Keep them until *all* first-party JARs are built, so
@@ -178,7 +232,9 @@ def main():
         with tempfile.TemporaryDirectory(prefix="tmm-firstparty-closure-") as temp:
             mods = Path(temp) / "verified-mods"
             for directory, mod, jar in rows:
-                if mod == "tmm_economy":
+                if mod in pins:
+                    fetch_release_jar(directory, mod, jar, pins[mod])
+                elif mod == "tmm_economy":
                     subprocess.run([sys.executable, "-m", "unittest", "discover",
                                     "-s", str(directory / "tools"),
                                     "-p", "test_verify_client_dependency_closure.py", "-v"],
@@ -236,6 +292,9 @@ def main():
             dest = args.mods_dir / jar.name
             validate_jar(dest, mod)
             validate_jar_license(directory, dest)
+            if mod in pins:
+                verify_release_jar(jar, pins[mod])
+                verify_release_jar(dest, pins[mod])
             if hashlib.sha256(jar.read_bytes()).digest() != hashlib.sha256(dest.read_bytes()).digest():
                 raise ValueError("Smoke JAR bytes differ: " + jar.name)
         print("Verified exact selected runtime JARs: " + ", ".join(sorted(expected)))
