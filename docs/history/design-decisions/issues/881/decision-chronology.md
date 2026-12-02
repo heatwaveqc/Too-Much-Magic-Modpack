@@ -24,6 +24,6 @@ The owner explicitly approved all 21 registered Curious Scroll variants as shop-
 
 ## Still active after these decisions
 
-- Source PRs [#882](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/882) and [#978](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/978) are now merged into `dev/progression` (successor commits `75712def93f7463c2ead76aeca3b5de99aa94e289` and `cb83c09c6b12b6ef4c9dd247d0e50425b471b69e` respectively). This is subsystem source integration only; it is not test/full-integration incorporation or gameplay QA.
+- Source PRs [#882](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/882) and [#978](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/978) are now merged into `dev/progression` (successor commits `75712def93f7463c2ead76aeca5bde99aa94e289` and `cb83c09c6b12b6ef4c9dd247d0e50425b471b69e` respectively). This is subsystem source integration only; it is not test/full-integration incorporation or gameplay QA.
 - The 13 A/C cases in [QA checklist #274](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/274) remain NOT BUILT / NOT RUN. Pack activation dependencies recorded in #881/#431 remain with their named owners. Do not infer approval to build, boot, package, or publish.
 - This chronology does not close the issue or remove active requirements, blockers, source pointers, assignments, or B/C obligations.
