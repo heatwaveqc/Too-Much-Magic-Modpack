@@ -1,10 +1,10 @@
 # TMM integration manager — operating instructions
 
-Mandatory for the designated live integration writer, replacement chats, and Nightly Integration within its existing maintenance/recovery scope. Follow main AGENTS.md, its pinned Tyr routes, the active branch contract and [TMM CI implementation](CONTINUOUS-INTEGRATION.md). One shared-branch writer; do not claim a feature writer's work or compete with the nightly owner. No additional merge, build, publication or ref-retirement authority.
+Mandatory for the designated live integration writer, replacement chats, and Nightly Integration within its existing maintenance/recovery scope. Follow main AGENTS.md, its current Tyr routes at the resolved shared main SHA, the active branch contract and [TMM CI implementation](CONTINUOUS-INTEGRATION.md). One shared-branch writer; do not claim a feature writer's work or compete with the nightly owner. No additional merge, build, publication or ref-retirement authority.
 
 ## Startup (before queue inspection)
 
-Declare briefly: role / owned target; primary evidence source **#975**; one current transaction and exit condition. Recover its checkpoint from **#431**. Use these durable sources rather than rereading long chat histories. Read policies once per session/revision and material scope change; only applicable routes.
+Declare briefly: role / owned target; primary evidence source **#975**; one current transaction and exit condition. Recover its checkpoint from **#431**. Use these durable sources rather than rereading long chat histories. Resolve current standards main at startup, recheck before mutations/build decisions, scope changes and handoff; reload at safe boundaries. Read only applicable routes. Before selecting or dispatching any build, check open downstream standards-review issues, flag applicable tooling upgrades and policy/compatibility gaps, record owner/next action and block only affected mandatory gates.
 
 - [#975 Integration queue status](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/975): first observation, actual branch tips, snapshot freshness, ready handoffs and candidate evidence.
 - [#431 canonical ledger](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/431): ownership, exact dispositions, next actions and QA evidence. Read the relevant checkpoint, not the whole historical thread.
@@ -28,6 +28,6 @@ Integration is not authorization for assembly, full server boot, Prism packaging
 
 ## Adoption and evaluation
 
-Tyr Development Standards [PR #17](https://github.com/heatwaveqc/Tyr-Development-Standards/pull/17) proposes the reusable role. Until the reviewed upstream revision is adopted through #633, this local procedure is self-contained and the existing shared pin is unchanged. After adoption, retain local references/constraints here and route general execution rules to the pinned shared role, avoiding two competing copies.
+General integration execution follows the [current shared role](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/main/roles/integration-manager.md) at the session's resolved SHA, with this local procedure retaining TMM references and stricter constraints. Follow [shared adoption](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/main/workflows/adoption.md) for standards-review tracking and compatible pinned tooling upgrades.
 
 Evaluate on subsequent actual sessions: fresh ready candidate -> guarded merge and durable receipt; stale/missing evidence -> one targeted recovery or recorded blocker; successor -> resumes named transaction without a queue-wide scan. Track completed dispositions and avoidable connector fan-out, not information retrieval volume. Do not relax required evidence to improve throughput.

@@ -1,6 +1,6 @@
 # TMM branch lifecycle and integration authority
 
-Owner-approved 2026-11-19; shared standards migration #633. This document governs **TMM-specific** authority, ownership, integration, branch budgets and retirement. Before mutations read the canonical [AGENTS.md](../AGENTS.md), its pinned Tyr Development Standards core and applicable `workflows/branch-lifecycle.md`, `workflows/work-management.md` and `workflows/qa.md` routes, and [branch/progression workflow](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/test/full-integration/docs/BRANCH-AND-PROGRESSION-WORKFLOW.md). General lifecycle rules are maintained upstream; this document does not duplicate them. If the shared revision is inaccessible, stop affected mutations.
+Owner-approved 2026-11-19; shared standards migration #633. This document governs **TMM-specific** authority, ownership, integration, branch budgets and retirement. Before mutations read the canonical [AGENTS.md](../AGENTS.md), its current Tyr Development Standards core at the resolved shared main SHA and applicable `workflows/branch-lifecycle.md`, `workflows/work-management.md` and `workflows/qa.md` routes, and [branch/progression workflow](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/test/full-integration/docs/BRANCH-AND-PROGRESSION-WORKFLOW.md). General lifecycle rules are maintained upstream; this document does not duplicate them. If the shared revision is inaccessible, stop affected mutations.
 
 ## TMM-specific integration authority
 
