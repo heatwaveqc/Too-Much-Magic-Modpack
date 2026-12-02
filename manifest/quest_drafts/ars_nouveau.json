@@ -7,7 +7,7 @@
   "source_files": [
     {
       "path": "manifest/quest_drafts/ars_nouveau_walkthrough_core.json",
-      "blob": "dedd3c22cedb183cebcb457f47ffd01869b8e954",
+      "blob": "754b747d98c09d1a1133ef6257bd16d1cc945818",
       "count": 50
     },
     {
@@ -2241,7 +2241,8 @@
       "known_external_incoming_reward_collisions": 0,
       "scope": "compared actual item IDs in authored Ars, resolved other chapters, and Vanilla explicit criteria; tag membership/other pending drafts/actual registry and migration still require review",
       "positive_xp": 82,
-      "owner_approved_xp_only": 4
+      "owner_approved_xp_only": 4,
+      "elemental_armor_filter_count": 40
     },
     "pending": [
       "Current nine-family exact pin/delta especially Elemental 0.7.11.3, Elemancy and Additions/Conflux effective config; no full claim of current research coverage",
