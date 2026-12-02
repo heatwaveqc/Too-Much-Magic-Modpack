@@ -7,12 +7,12 @@
   "source_files": [
     {
       "path": "manifest/quest_drafts/ars_nouveau_walkthrough_core.json",
-      "blob": "5776ba99ebea011ec0b07d4f32850ae7645ddd17",
+      "blob": "dedd3c22cedb183cebcb457f47ffd01869b8e954",
       "count": 50
     },
     {
       "path": "manifest/quest_drafts/ars_nouveau_walkthrough_extensions.json",
-      "blob": "380f6fa2cce25182414b3179bdfd1861e33b926c",
+      "blob": "c3b6aede2a1eac8899557b3eee33d68b9fc21cc2",
       "count": 32
     }
   ],
@@ -2231,7 +2231,7 @@
       "new_lessons": 33,
       "manual_acknowledgements": 11,
       "choice_task_candidates": 10,
-      "positive_xp_fixed_reward": 82,
+      "positive_xp_fixed_reward": 78,
       "connected_nodes": 82,
       "forward_edges": 156,
       "min_center_distance": 2.8,
@@ -2239,39 +2239,42 @@
       "known_item_reward_task_collisions": 0,
       "known_item_criterion_collisions": 0,
       "known_external_incoming_reward_collisions": 0,
-      "scope": "compared actual item IDs in authored Ars, resolved other chapters, and Vanilla explicit criteria; tag membership/other pending drafts/actual registry and migration still require review"
+      "scope": "compared actual item IDs in authored Ars, resolved other chapters, and Vanilla explicit criteria; tag membership/other pending drafts/actual registry and migration still require review",
+      "positive_xp": 82,
+      "owner_approved_xp_only": 4
     },
     "pending": [
       "Current nine-family exact pin/delta especially Elemental 0.7.11.3, Elemancy and Additions/Conflux effective config; no full claim of current research coverage",
       "Choice item task, exact advancement, guide/localization, all tags and reward audit across final chapter roster; no reward replay on changed legacy claims",
       "Native Source Spawner tag parity, actual dimension policy, cross-mana, all TMM recipes/overrides",
       "Original SVG raster export/package, actual FTB navigation and presentation generator, serialized SNBT, exact head CI, client walkthrough/claim acceptance",
-      "Reward revision: five weak matches remain provisional; validate actual current addon pins (notably older Elemental/Elemancy evidence), exact reward registry/advancement/tag and future Occultism Bowl milestone overlap; glyph starter overrides, already-known glyphs, personal/team claim and no replay. Direct-use categorization is proposed fit, not runtime verified; supporting inputs sometimes require additional optional station/book tiers."
+      "Owner-approved XP-only interim exceptions on element_focus, greater-focus, elemancy-capstone, utility-jars. Preserve reserved old receipt IDs; Volcanic gift excluded from alternative Source producer criterion. Verify actual filters/registry/claims before integration."
     ],
     "runtime_changed": false,
     "reward_review": {
       "reviewed": 82,
-      "changed": 66,
+      "changed": 67,
       "xp": 4490,
       "by_fit": {
         "character/trophy": 6,
-        "direct-use": 34,
+        "direct-use": 35,
         "supporting-synergy": 20,
-        "needs-better-match": 5,
-        "operating-input": 17
+        "needs-better-match": 0,
+        "operating-input": 17,
+        "owner-deferred-item": 4
       },
-      "vanilla": 16,
-      "modded": 66,
+      "vanilla": 13,
+      "modded": 65,
       "ars_addon": 15,
-      "weak": [
-        "jar",
-        "element_focus",
-        "elemancy-capstone",
-        "utility-jars",
-        "greater-focus"
-      ],
+      "weak": [],
       "known_explicit_item_task_collisions": 0,
-      "source_scope": "Actual authored item IDs and candidate item-any IDs plus integrated other chapters and explicit Vanilla draft; tag expansion, native advancement triggers, later chapters, actual loaded recipe restrictions and per-player receipts still outstanding."
+      "source_scope": "Actual authored item IDs and candidate item-any IDs plus integrated other chapters and explicit Vanilla draft; tag expansion, native advancement triggers, later chapters, actual loaded recipe restrictions and per-player receipts still outstanding.",
+      "owner_deferred_item": [
+        "element_focus",
+        "greater-focus",
+        "elemancy-capstone",
+        "utility-jars"
+      ]
     }
   }
 }
