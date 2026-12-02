@@ -122,7 +122,7 @@ hash = "c9bbff2c864c6fdb80334c157523f8ae377408c9aab665064f385ebf9b9e007f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ars_nouveau.snbt"
-hash = "7fc0c0c2a4235d5b5addb22389bd5412ae8493a1b6ef1a1345e8a8daeaebeb2c"
+hash = "e540ccd37a31e509501eb78e24cc9c9602a04f79654d9efb6ed8f691b28c9993"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/artifacts.snbt"
@@ -290,7 +290,7 @@ hash = "33d8c6b1f48c0df711adf6fb53e7fa39ccaaa4c0f0218eb0fb31cdf58bfeded9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "c5e0ae75aa6ec09aeda22856c5bf188717bae016469fcb2748fee313ad7065cc"
+hash = "6d546ecb036faa6658f43e1275c3ef66ea725643ac67b624a76fb97543d8e849"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/starter_homes.snbt"
