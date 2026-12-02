@@ -78,3 +78,5 @@ Entries are **queued, research-in-progress, or completed with direct source/JAR 
 ## December 1 integration checkpoint
 
 Aquamirae family #869, Aether #883 and Alex's Caves Continued #912 completed native research; exact versions, evidence and scope limitations in the [Atlas README](README.md) and linked dossiers. These are research-complete, not gameplay-tested. No repeat survey unless pin or material evidence changes.
+
+Bumblezone #937, Twilight Forest family #957 and BetterEnd: New Dawn #958 also completed native research; see the [December 1 Atlas entries](README.md#december-1--completed-adventure-surveys-source-only) for exact versions, linked source dossiers and bounded limitations. All six adventure survey entries are now accounted for; no implied gameplay acceptance or new implementation scope.

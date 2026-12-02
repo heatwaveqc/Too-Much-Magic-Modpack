@@ -35,6 +35,10 @@ This queue lists **what to research**, not **what to install, change or manually
 - [The Aether](mods/aether.md) and [evaluation](mods/aether-evaluation.md): exact 1.5.10, 29 axes, 46 instructional rows and 30 native adventure IDs. Research PR #883.
 - [Alex's Caves Continued](mods/alexs-caves-continued.md), [instructional map](mods/alexs-caves-continued-instructional-map.md), [evaluation](mods/alexs-caves-continued-evaluation.md): exact 1.1.2 / CodxLib 1.5.1, 29 axes, 65 instructional nodes and 146 native IDs. Research PR #912.
 
+- [The Bumblezone](mods/the-bumblezone.md), [instructional map](mods/the-bumblezone-quest-map.md), [evaluation](mods/the-bumblezone-evaluation.md): exact 7.17.3, 29 axes, 59 instructional groups and 133 native advancement paths. Research PR #937.
+- [Twilight Forest family](mods/twilight-forest.md), [instructional map](mods/twilight-forest-quest-map.md), [evaluation](mods/twilight-forest-evaluation.md): exact Twilight Forest 4.8.3345, Final Boss Remake 2.1.2 and Twilight Lootr 0.0.0.1, 29 axes, 44 lessons and 48 displayed advancement IDs. Two inner structure templates could not be decompressed; no runtime defect inferred. Research PR #957.
+- [BetterEnd: New Dawn](mods/betterend-new-dawn.md), [instructional map](mods/betterend-new-dawn-quest-map.md), [evaluation](mods/betterend-new-dawn-evaluation.md): exact BetterEnd 21.0.39, BCLib 21.0.26 and WorldWeaver 21.0.25; WunderLib 21.0.10 pin recorded, not separately binary audited. 29 axes, 36 lessons and 29 displayed advancement IDs. Research PR #958.
+
 Native research complete within the stated evidence scope. Pack-specific limitations and precise downstream interactions remain in each dossier; no new quest implementation, balance decision or gameplay acceptance.
 
 ## November 25 — completed evidence and separate capability evaluations
