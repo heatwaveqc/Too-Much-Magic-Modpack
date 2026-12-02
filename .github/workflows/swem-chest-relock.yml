@@ -1,0 +1,68 @@
+name: SWEM chest-only scoped Packwiz lock evidence (NO GAME BOOT)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/swem-chest-relock.yml'
+      - 'kubejs/data/swem/loot_modifiers/**'
+      - 'kubejs/data/tmm/loot_table/chests/swem/**'
+      - 'kubejs/data/tmm/loot_table/chests/wild_hunt.json'
+permissions:
+  contents: read
+jobs:
+  relock:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Generate exact approved chest-only locks using trusted helper
+        shell: bash
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git show ae8454a13962565145448d3b229f27bdb7c434ba:scripts/reconcile_packwiz_locks.py > "$RUNNER_TEMP/reconcile_packwiz_locks.py"
+          git show ae8454a13962565145448d3b229f27bdb7c434ba:scripts/native_packwiz_merge.py > "$RUNNER_TEMP/native_packwiz_merge.py"
+          PYTHONPATH="$RUNNER_TEMP" python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, subprocess, tomllib
+          import reconcile_packwiz_locks as locks
+          import native_packwiz_merge as native
+          root=pathlib.Path.cwd().resolve()
+          base="8eb36228cc57c76e8c99be1286d2eb3e02a5a43f"
+          expected=json.loads('{"kubejs/data/swem/loot_modifiers/bastion.json":"a1cca546f568af5615d2c0ad1d003714dff0f9bd","kubejs/data/swem/loot_modifiers/bastion_treasure.json":"a5db13490170cd6f5e927822eddce61430b55cb6","kubejs/data/swem/loot_modifiers/dungeon.json":"0b51d702494b9da44c069bab4804c7eceb5069db","kubejs/data/swem/loot_modifiers/end_city_treasure.json":"57f93f80ecbd3b134902520e1ad29c8a24c8d2fa","kubejs/data/swem/loot_modifiers/nether_bridge.json":"b004579b8b00a5d72822e59ec111df36706167fa","kubejs/data/swem/loot_modifiers/pillager_outpost.json":"6921cb950d729a2172130ad12ff8a1a845caefe9","kubejs/data/swem/loot_modifiers/ruined_portal.json":"41fdb69a805f3a6ef07acce85f4b4aeddb2566f6","kubejs/data/swem/loot_modifiers/stronghold.json":"c2c9b9640f4a75aff9b5417478b4fc19d4d63f5a","kubejs/data/swem/loot_modifiers/treasure.json":"cc51a43beb413e2262e97871b58c9b878bcbe4d8","kubejs/data/swem/loot_modifiers/woodland_mansion.json":"d7492cc0528f3b31b6e354dfcb22f858f4139958","kubejs/data/tmm/loot_table/chests/swem/bastion.json":"db83fa0873ff3d6f142adddfb7d1e52efc57120d","kubejs/data/tmm/loot_table/chests/swem/bastion_treasure.json":"62a3e64e588e6e8cab46306cf76af4f4eee24f56","kubejs/data/tmm/loot_table/chests/swem/end_city_treasure.json":"190555b654d4c8813b0aa5ba62a36fab67272341","kubejs/data/tmm/loot_table/chests/swem/nether_bridge.json":"db7534e3762e2e81bfc17d6ef95773cf12371cbb","kubejs/data/tmm/loot_table/chests/swem/pillager_outpost.json":"f5769603d6ad2d8f4a8f70c35f30674391b527f2","kubejs/data/tmm/loot_table/chests/swem/ruined_portal.json":"06fcd62aeb49a708be52a47042b4b9a72ec558ea","kubejs/data/tmm/loot_table/chests/swem/stronghold.json":"e38114a01878da6e13e6a6e155c3e571d63a5885","kubejs/data/tmm/loot_table/chests/swem/treasure.json":"57330083a6f027fd9efd10cf497bab74b67e66b0","kubejs/data/tmm/loot_table/chests/swem/woodland_mansion.json":"0e50ebbef8831ee84d84f570b84038bd031d1479","kubejs/data/tmm/loot_table/chests/wild_hunt.json":"862b918301f89688c780ea892a2509d6403645b4"}')
+          assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==os.environ["SOURCE_HEAD"]
+          assert subprocess.check_output(["git","merge-base","HEAD",base],text=True).strip()==base
+          changed=set(subprocess.check_output(["git","diff","--name-only",base,"HEAD"],text=True).splitlines())
+          assert changed==set(expected)|{".github/workflows/swem-chest-relock.yml"}
+          entries,pack=native.snapshot(base,{})
+          staged=locks.staged_files(root)
+          for path,oid in expected.items():
+              assert path not in entries and staged[path]==("100644",oid)
+              json.loads(locks.indexed_bytes(root,path,staged))
+          base_rows=native.tree_entries(base)
+          for path in entries:
+              assert staged[path][1]==native.regular(base_rows,path).decode()
+          entries.update({path:{} for path in expected})
+          index=locks.render_index(entries,lambda path:locks.indexed_bytes(root,path,staged))
+          newpack=locks.render_pack(pack,index)
+          assert locks.read_index(index)==entries
+          assert locks.read_pack(newpack)["index"]["hash"]==locks.digest(index)
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"swem-lock-evidence"
+          out.mkdir()
+          for name,data in (("index.toml",index),("pack.toml",newpack)):
+              (out/name).write_bytes(data)
+              encoded=base64.b64encode(data).decode()
+              print("TMM_LOCK_HEADER",name,len(data),hashlib.sha256(data).hexdigest(),hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest(),len(encoded))
+              for i in range(0,len(encoded),4000):
+                  print("TMM_LOCK_CHUNK",name,i//4000,encoded[i:i+4000])
+          print("TMM_LOCK_VERIFIED",len(expected),len(entries))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: swem-chest-lock-evidence
+          path: ${{ runner.temp }}/swem-lock-evidence/
+          retention-days: 7
