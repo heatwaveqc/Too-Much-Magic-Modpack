@@ -12,3 +12,7 @@ Owner-approved #748/#812/#830, reconciliation of #828. Current base `8eb36228cc5
 ## Remaining acceptance
 
 Review exact active indexed text and first-party source references on reconciled candidate; current ordinary + exact combined checks. Fresh disposable world only: boot/no missing providers, ordinary spawner texture/activation (including Stray), Occultism Perpetual Life and Apothic Spawners, Lootr personal loot. Existing-world save migration not approved. No runtime PASS inferred.
+
+## Reconciled source verification
+
+[Run 46809664920](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/actions/runs/46809664920), job 143216396002 PASS on exact draft 321c31c83cd4b4720c27ba99495434f341f358ab. Trusted pinned helper verified ancestor, donor and base complete lock chains; three approved pins added, two old pins and one old config removed, 873 final index entries. Text scan of all indexed files and selected first-party source/build metadata returned zero matches for removed IDs/spelling variants. Garden exact release source template separately reviewed above. This does not prove optional reflection or save migration; disposable-world acceptance still required. Generated index SHA256 4baff72f845438041c2a1942a751da210b23c02f7e4815319c10671ed7529588, pack SHA256 c5a457caa2e974eaa8f055d7a155557aeb44c157d1ee62d5a74e234836357850. Exact Git blobs matched native report. No full build.
