@@ -2,7 +2,7 @@
   "schema_version": "authoring-v2",
   "chapter": "Ars Nouveau",
   "group": "Major Magic Mods",
-  "status": "authored source for review; not runtime/accepted",
+  "status": "Ars runtime source projection staged on reconciled feature branch; CI/live registry/client acceptance pending",
   "story": "The guardian goddess speaks to summoned champions to help stop the Invasion. She encourages practical magic, allies and refuge-building as well as combat; no invented lore, deity name or boss allegiance. #900.",
   "source_files": [
     {
@@ -2249,9 +2249,10 @@
       "Choice item task, exact advancement, guide/localization, all tags and reward audit across final chapter roster; no reward replay on changed legacy claims",
       "Native Source Spawner tag parity, actual dimension policy, cross-mana, all TMM recipes/overrides",
       "Original SVG raster export/package, actual FTB navigation and presentation generator, serialized SNBT, exact head CI, client walkthrough/claim acceptance",
-      "Owner-approved XP-only interim exceptions on element_focus, greater-focus, elemancy-capstone, utility-jars. Preserve reserved old receipt IDs; Volcanic gift excluded from alternative Source producer criterion. Verify actual filters/registry/claims before integration."
+      "Owner-approved XP-only interim exceptions on element_focus, greater-focus, elemancy-capstone, utility-jars. Preserve reserved old receipt IDs; Volcanic gift excluded from alternative Source producer criterion. Verify actual filters/registry/claims before integration.",
+      "2026-12-02: actual runtime source projection, generator, validators and scoped lock digest updates prepared on feature branch; CI unavailable, full source/preflight tests and review pending."
     ],
-    "runtime_changed": false,
+    "runtime_changed": true,
     "reward_review": {
       "reviewed": 82,
       "changed": 67,
