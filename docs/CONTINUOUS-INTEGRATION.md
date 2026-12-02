@@ -1,6 +1,6 @@
 # Continuous integration — TMM pilot
 
-This is the operational supplement to the pinned Tyr continuous integration
+This is the operational supplement to the current Tyr continuous integration
 contract. It does not change subsystem ownership, local branch protection,
 mandatory live-test inclusion, or per-run owner authorization for assembly,
 server boot, Prism packaging, publication or ref retirement.
