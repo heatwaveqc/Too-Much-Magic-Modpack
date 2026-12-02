@@ -7,12 +7,12 @@
   "source_files": [
     {
       "path": "manifest/quest_drafts/ars_nouveau_walkthrough_core.json",
-      "blob": "1fc92e6119c9ea184a858b9242aa8901043a36f3",
+      "blob": "5776ba99ebea011ec0b07d4f32850ae7645ddd17",
       "count": 50
     },
     {
       "path": "manifest/quest_drafts/ars_nouveau_walkthrough_extensions.json",
-      "blob": "5876ac168c98032959ff34ebf10ffc165a6ff950",
+      "blob": "380f6fa2cce25182414b3179bdfd1861e33b926c",
       "count": 32
     }
   ],
@@ -2245,8 +2245,33 @@
       "Current nine-family exact pin/delta especially Elemental 0.7.11.3, Elemancy and Additions/Conflux effective config; no full claim of current research coverage",
       "Choice item task, exact advancement, guide/localization, all tags and reward audit across final chapter roster; no reward replay on changed legacy claims",
       "Native Source Spawner tag parity, actual dimension policy, cross-mana, all TMM recipes/overrides",
-      "Original SVG raster export/package, actual FTB navigation and presentation generator, serialized SNBT, exact head CI, client walkthrough/claim acceptance"
+      "Original SVG raster export/package, actual FTB navigation and presentation generator, serialized SNBT, exact head CI, client walkthrough/claim acceptance",
+      "Reward revision: five weak matches remain provisional; validate actual current addon pins (notably older Elemental/Elemancy evidence), exact reward registry/advancement/tag and future Occultism Bowl milestone overlap; glyph starter overrides, already-known glyphs, personal/team claim and no replay. Direct-use categorization is proposed fit, not runtime verified; supporting inputs sometimes require additional optional station/book tiers."
     ],
-    "runtime_changed": false
+    "runtime_changed": false,
+    "reward_review": {
+      "reviewed": 82,
+      "changed": 66,
+      "xp": 4490,
+      "by_fit": {
+        "character/trophy": 6,
+        "direct-use": 34,
+        "supporting-synergy": 20,
+        "needs-better-match": 5,
+        "operating-input": 17
+      },
+      "vanilla": 16,
+      "modded": 66,
+      "ars_addon": 15,
+      "weak": [
+        "jar",
+        "element_focus",
+        "elemancy-capstone",
+        "utility-jars",
+        "greater-focus"
+      ],
+      "known_explicit_item_task_collisions": 0,
+      "source_scope": "Actual authored item IDs and candidate item-any IDs plus integrated other chapters and explicit Vanilla draft; tag expansion, native advancement triggers, later chapters, actual loaded recipe restrictions and per-player receipts still outstanding."
+    }
   }
 }
