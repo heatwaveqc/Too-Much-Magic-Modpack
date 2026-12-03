@@ -90,6 +90,12 @@
       "base_emc": 256,
       "expected_runtime_emc": 25600,
       "decision": "existing exotic_material_roots.json"
+    },
+    {
+      "id": "goety:grave_dust",
+      "base_emc": 1024,
+      "expected_runtime_emc": 102400,
+      "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7364186616"
     }
   ],
   "relative_anchors": [
