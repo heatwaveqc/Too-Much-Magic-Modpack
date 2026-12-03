@@ -39,7 +39,15 @@
     },
     {
       "directory": "compat/tyr-prefab",
-      "mod_id": "tyr_prefab"
+      "mod_id": "tyr_prefab",
+      "release": {
+        "repository": "heatwaveqc/Tyr-Prefab",
+        "tag": "v0.1.0-dev",
+        "source_commit": "691767f7a407fd32ca72c986c017e4a5d42d9959",
+        "filename": "tyr_prefab-0.1.0-dev.jar",
+        "sha256": "dca47c3f59cbfbd54d9d5c35b8dd0e7e3a5c25d9c23441bbafe9ff068feaad7e",
+        "size": 35972
+      }
     }
   ]
 }
