@@ -1,0 +1,33 @@
+# Reviewed Standards #42; TMM #1019. Default-branch PR comments only.
+name: Feature branch reconciliation
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  preview:
+    if: ${{ github.ref == 'refs/heads/main' && github.event.issue.pull_request && github.event.comment.author_association == 'OWNER' && github.event.comment.user.login == 'heatwaveqc' && startsWith(github.event.comment.body, '/feature-reconcile preview ') }}
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/feature-reconciliation.yml@1fa2c0e756e576d2174eeee1fd137c96734be93f
+    with:
+      tooling_ref: 1fa2c0e756e576d2174eeee1fd137c96734be93f
+      targets: '["test/full-integration"]'
+      packwiz_targets: '["test/full-integration"]'
+      writers: '["heatwaveqc"]'
+      phase: preview
+  apply:
+    if: ${{ github.ref == 'refs/heads/main' && github.event.issue.pull_request && github.event.comment.author_association == 'OWNER' && github.event.comment.user.login == 'heatwaveqc' && startsWith(github.event.comment.body, '/feature-reconcile apply ') }}
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/feature-reconciliation.yml@1fa2c0e756e576d2174eeee1fd137c96734be93f
+    with:
+      tooling_ref: 1fa2c0e756e576d2174eeee1fd137c96734be93f
+      targets: '["test/full-integration"]'
+      packwiz_targets: '["test/full-integration"]'
+      writers: '["heatwaveqc"]'
+      phase: apply
