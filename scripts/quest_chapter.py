@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import math
 import re
 from pathlib import Path
 
@@ -101,6 +103,38 @@ def source(spec):
     return data, positions
 
 
+def render_images(spec, positions):
+    """Render only explicitly packaged, source-owned decorative panels."""
+    design = read(SOURCE.parent / (spec["slug"] + ".json"))
+    panels = design["presentation"].get("art", {}).get("panels", [])
+    records, bounds, seen = [], [], set()
+    for panel in panels:
+        if "resource" not in panel:
+            continue
+        resource = panel["resource"]
+        require(re.fullmatch(r"tmm:textures/questpics/[a-z0-9_]+/[a-z0-9_.-]+\.png", resource)
+                and resource not in seen, "Invalid or duplicate chapter image")
+        seen.add(resource)
+        path = ROOT / "kubejs/assets/tmm" / resource.removeprefix("tmm:")
+        raw = path.read_bytes()
+        require(raw.startswith(b"\x89PNG\r\n\x1a\n") and hashlib.sha256(raw).hexdigest() == panel["sha256"],
+                "Missing or changed chapter artwork")
+        require([int.from_bytes(raw[16:20], "big"), int.from_bytes(raw[20:24], "big")] == panel["pixel_dimensions"],
+                "Chapter artwork dimensions drift")
+        x, y = panel["position"]
+        w, h = panel["width"], panel["height"]
+        require(all(math.isfinite(v) for v in (x, y, w, h)) and w > 0 and h > 0, "Invalid art bounds")
+        def overlap(X, Y, W, H):
+            return abs(x-X) < (w+W)/2 and abs(y-Y) < (h+H)/2
+        for node in positions.values():
+            require(not overlap(*node["position"], node["size"]+1, node["size"]+1), "Art overlaps quest node")
+        require(not any(overlap(*b) for b in bounds), "Chapter art panels overlap")
+        bounds.append((x, y, w, h))
+        records.append(f'\t\t{{\n\t\t\timage: {quote(resource)}\n\t\t\tx: {x:.2f}d\n\t\t\ty: {y:.2f}d\n'
+                       f'\t\t\twidth: {w:.4f}d\n\t\t\theight: {h:.4f}d\n\t\t\trotation: 0.0d\n\t\t}}')
+    return "[\n" + ",\n".join(records) + "\n\t]" if records else "[ ]"
+
+
 def projections(spec, data, positions):
     CHAPTER = spec["chapter"]
     quests = data["quests"]
@@ -144,7 +178,7 @@ def projections(spec, data, positions):
     chapter = next(c for c in read(ROOT / "manifest/quest_chapters.json")["chapters"] if c["name"] == CHAPTER)
     header = ('{\n\tdefault_hide_dependency_lines: false\n\tdefault_quest_shape: "rsquare"\n\tfilename: "' + spec["slug"] + '"\n'
               f'\tgroup: {quote(chapter["group_id"])}\n\ticon: {{ id: {quote(spec["icon"])} }}\n\tid: {quote(chapter["chapter_id"])}\n'
-              f'\timages: [ ]\n\torder_index: {chapter["order_index"]}\n\tprogression_mode: "flexible"\n\tquest_links: [ ]\n\tquests: [\n')
+              f'\timages: {render_images(spec, positions)}\n\torder_index: {chapter["order_index"]}\n\tprogression_mode: "flexible"\n\tquest_links: [ ]\n\tquests: [\n')
     snbt = header + "\n".join(blocks) + "\n\t]\n}\n"
     locale = "{\n" + "\n".join(loc) + "\n}\n"
     layout = [{"quest_id": q["quest_id"], "chapter": CHAPTER, "position": q["position"], "authored": True} for q in quests]
