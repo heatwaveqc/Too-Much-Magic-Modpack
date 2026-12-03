@@ -96,6 +96,12 @@
       "base_emc": 1024,
       "expected_runtime_emc": 102400,
       "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7364186616"
+    },
+    {
+      "id": "goety:venomous_fang",
+      "base_emc": 128,
+      "expected_runtime_emc": 12800,
+      "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7365348956"
     }
   ],
   "relative_anchors": [
