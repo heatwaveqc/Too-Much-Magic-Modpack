@@ -12,6 +12,7 @@ on:
       - 'scripts/select_integration_candidate.py'
       - 'tests/test_integration_candidate_selection.py'
       - 'tests/test_packwiz_lock_reconciliation.py'
+      - '.github/workflows/feature-reconciliation.yml'
       - '.github/workflows/integration-infrastructure-tests.yml'
       - '.github/workflows/integration-queue.yml'
       - '.github/workflows/integration-candidate.yml'

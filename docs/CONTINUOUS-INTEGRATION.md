@@ -332,3 +332,17 @@ Run read-only Integration Preflight (`python scripts/validate_integration_source
 ### Candidate receipt disposition (#998)
 
 The dashboard distinguishes a skipped selection guard, selection completed without a candidate, missing upstream inventory, unsuccessful selection, attempted quick-check failure, successful quick job with a missing receipt, invalid/inaccessible receipt and verified current/stale receipts. Classification of an absent artifact uses exact run/attempt job metadata; unknown or incomplete evidence never implies PASS. The ready handoff entries show a fixed next action from validated reason codes. These are work-routing hints, not authority. An attempted success with unavailable receipt needs artifact/upload diagnosis, not broad log enumeration. Main and subsystem policy pointer checks remain independently required; a baseline receipt cannot satisfy PR-specific checks. The next scheduled report covers missed candidate completion events without reintroducing event fan-out.
+
+### Existing feature PR native repair (#1019)
+
+The default-branch `.github/workflows/feature-reconciliation.yml` calls the reviewed immutable Tyr Standards revision `1fa2c0e756e576d2174eeee1fd137c96734be93f` (Standards #42). Only the repository owner identity `heatwaveqc` on an existing same-repository `feature/*` or `fix/*` PR to `test/full-integration` is configured; this is a delegated mechanical repair route, not general branch-write authority. The accountable writer must coordinate with the designated pack integrator. On the PR comment:
+
+    /feature-reconcile preview refresh HEAD_SHA BASE_SHA
+    /feature-reconcile preview reconcile HEAD_SHA BASE_SHA
+
+Refresh repairs stale hashes without changing indexed membership; reconcile requires valid parent locks and rejects non-lock conflicts. Review exact artifact tree, parents, paths, Packwiz receipt and diff before a separate exact-tree apply command:
+
+    /feature-reconcile apply refresh HEAD_SHA BASE_SHA REVIEWED_TREE_SHA
+    /feature-reconcile apply reconcile HEAD_SHA BASE_SHA REVIEWED_TREE_SHA
+
+Preview has read-only permissions; apply has contents write but only permits an ancestry-verified, exact-old-head leased update of the existing feature ref. Verify ref readback, current base and fresh ordinary/combined quick CI (bot pushes may not trigger CI); do not retry uncertain writes. No PR status promotion, shared merge, ref creation/deletion, source execution, assembly, boot, packaging or release. Keep semantic conflicts with the accountable writer. First live pilot: #890 read-only refresh preview, separately reviewed apply coordinated with Economy, then normal reconciliation and CI. Existing integration/* refs are not eligible.
