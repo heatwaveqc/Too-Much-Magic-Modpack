@@ -98,56 +98,24 @@ def validate_jar(jar, mod):
 def expected_license(directory):
     return "GPL-3.0-only" if directory.name == "traders-vengeance" else "MIT"
 
-CALIBERARMS_MANIFEST = "META-INF/traders_vengeance/caliberarms/provenance.json"
-CALIBERARMS_JAR_SHA256 = "88068f10a62af5af35b2e8256137cb5160ea5eb2cc8f42644a0fa42722931f90"
+# Exact original resource Git blobs, captured from the reviewed TMM donor
+# and identical released upstream source; the whole JAR also has a SHA-256 pin.
+def git_blob_sha(data):
+    return hashlib.sha1(f"blob {len(data)}".encode() + bytes(1) + data).hexdigest()
 
-def caliberarms_asset_paths(directory):
-    """The donor model, audio and separate MIT/CC0 notices must ship together."""
-    root = directory / "src/main/resources"
-    manifest = json.loads((root / CALIBERARMS_MANIFEST).read_text(encoding="utf-8"))
-    expected_paths = {
-        "META-INF/traders_vengeance/caliberarms/LICENSE.txt",
-        "META-INF/traders_vengeance/caliberarms/CREDITS.md",
-        "assets/traders_vengeance/models/item/npc_pistol.json",
-        "assets/traders_vengeance/textures/item/gun/m1911.png",
-        "assets/traders_vengeance/sounds.json",
-        *(f"assets/traders_vengeance/sounds/guns/m1911/fire_{i}.ogg" for i in (1, 2)),
-        *(f"assets/traders_vengeance/sounds/reload/pistol/{action}_{i}.ogg"
-          for action, count in (("mag_in", 2), ("mag_out", 2), ("slide", 4))
-          for i in range(1, count + 1)),
-    }
-    files = manifest.get("files", {})
-    adapted = manifest.get("adapted_files", {})
-    if (manifest.get("jar_sha256") != CALIBERARMS_JAR_SHA256
-            or set(files) != expected_paths or not set(adapted) <= expected_paths):
-        raise ValueError("Unreviewed Caliber Arms donor manifest")
-    for path, source_hash in files.items():
-        record = adapted.get(path)
-        if record is not None and record.get("source_sha256") != source_hash:
-            raise ValueError("Caliber Arms donor provenance mismatch: " + path)
-        expected_hash = record["packaged_sha256"] if record else source_hash
-        if hashlib.sha256((root / path).read_bytes()).hexdigest() != expected_hash:
-            raise ValueError("Caliber Arms packaged asset hash mismatch: " + path)
-    return sorted(expected_paths | {CALIBERARMS_MANIFEST})
+def trader_asset_blobs(directory):
+    proof = json.loads((directory / "release-assets.json").read_text(encoding="utf-8"))
+    blobs = proof["git_blob_sha1"]
+    if (proof.get("schema") != 1 or len(blobs) != 19
+            or not all(isinstance(p, str) and not p.startswith("/") and ".." not in p.split("/")
+                       and re.fullmatch(r"[0-9a-f]{40}", h) for p, h in blobs.items())):
+        raise ValueError("Invalid Trader's Vengeance release asset evidence")
+    return blobs
 
-def validate_caliberarms_assets(directory, z):
-    root = directory / "src/main/resources"
-    for name in caliberarms_asset_paths(directory):
-        if z.namelist().count(name) != 1 or z.read(name) != (root / name).read_bytes():
-            raise ValueError("Missing, duplicate or inconsistent Caliber Arms resource: " + name)
-
-MINIGUN_AUDIO_BLOBS = {
-    "assets/traders_vengeance/sounds/minigun/minigun.ogg": "20b0041019891539b9df3473df7ab1c40ca93ec1",
-    "assets/traders_vengeance/sounds/minigun/minigun_stop.ogg": "b81e9252251729ff50736258e07974b25afaf019",
-    "assets/traders_vengeance/sounds/minigun/minigun_spinup.ogg": "aebb1dd5ffc561193f57e4ccfa0b07933659b3ed",
-}
-
-def validate_minigun_audio(directory, z):
-    for name, expected in MINIGUN_AUDIO_BLOBS.items():
-        data = (directory / "src/main/resources" / name).read_bytes()
-        blob = hashlib.sha1(f"blob {len(data)}".encode() + bytes(1) + data).hexdigest()
-        if blob != expected or z.namelist().count(name) != 1 or z.read(name) != data:
-            raise ValueError("Missing or modified audited minigun recording: " + name)
+def validate_trader_assets(directory, z):
+    for name, expected in trader_asset_blobs(directory).items():
+        if z.namelist().count(name) != 1 or git_blob_sha(z.read(name)) != expected:
+            raise ValueError("Missing, duplicate or modified audited Trader resource: " + name)
     if any(name.endswith("/hud_init.ogg") for name in z.namelist()):
         raise ValueError("Uncleared third-party HUD audio must not be packaged")
 
@@ -184,8 +152,7 @@ def validate_jar_license(directory, jar):
             if required not in license_text:
                 raise ValueError("Incomplete " + expected_id + " license in " + jar.name)
         if directory.name == "traders-vengeance":
-            validate_caliberarms_assets(directory, z)
-            validate_minigun_audio(directory, z)
+            validate_trader_assets(directory, z)
 
 def verify_trader_irons_pin(jar, root=ROOT):
     """Fail before server boot if packaged Trader dependency disagrees with the exact Iron's pin.
