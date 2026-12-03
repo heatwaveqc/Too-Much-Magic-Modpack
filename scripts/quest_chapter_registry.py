@@ -19,6 +19,8 @@ def load_specs(root=ROOT):
         if (type(spec["count"]) is not int or spec["count"] < 1
                 or type(spec["previous_authored_count"]) is not int or spec["previous_authored_count"] < 0
                 or type(spec["previous_runtime_count"]) is not int or spec["previous_runtime_count"] < 1
+                or spec["previous_authored_count"] not in (0, spec["previous_runtime_count"])
+                or (spec["previous_authored_count"] == 0 and spec["previous_runtime_count"] != 1)
                 or len(set(spec["xp_only_keys"])) != len(spec["xp_only_keys"])):
             raise ValueError(f"Invalid chapter counts or reward exceptions: {path.name}")
         specs[name] = spec

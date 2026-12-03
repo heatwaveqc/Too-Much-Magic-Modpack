@@ -107,8 +107,14 @@ def main() -> None:
     resolved = json.loads((ROOT / "manifest" / "quest_content_resolved.json").read_text(encoding="utf-8"))
     authored_by_key = {(q["chapter"], q["title"]): q for q in authored["quests"]}
     resolved_by_id = {q["quest_id"]: q for q in resolved["quests"]}
-    from quest_chapter_registry import load_specs
-    from quest_chapter import source, check_installed
+    try:
+        from scripts.quest_chapter_registry import load_specs
+        from scripts.quest_chapter import source, check_installed
+    except ModuleNotFoundError as exc:
+        if exc.name != "scripts":
+            raise
+        from quest_chapter_registry import load_specs
+        from quest_chapter import source, check_installed
     managed = load_specs()
     managed_counts = {name: spec["count"] for name, spec in managed.items()}
     legacy_runtime = {"Getting Started": 20, "Tips & Tricks": 34, "Food & Fishing": 22,

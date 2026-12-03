@@ -2,7 +2,6 @@
 """Compile registered, data-owned walkthrough chapters without rewriting unrelated chapters."""
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 from pathlib import Path
@@ -38,11 +37,11 @@ def quote(value):
     return json.dumps(value, ensure_ascii=False)
 
 
-def replace_section(rows, additions, spec):
+def replace_section(rows, additions, spec, runtime=False):
     CHAPTER = spec["chapter"]
     old = [q for q in rows if q["chapter"] == CHAPTER]
-    require(len(old) in (spec["previous_authored_count"], spec["count"]), "Unexpected existing chapter section size")
-    start = next(i for i, q in enumerate(rows) if q["chapter"] == CHAPTER)
+    require(len(old) in (spec["previous_runtime_count"] if runtime else spec["previous_authored_count"], spec["count"]), "Unexpected existing chapter section size")
+    start = next((i for i, q in enumerate(rows) if q["chapter"] == CHAPTER), len(rows))
     return rows[:start] + additions + [q for q in rows[start:] if q["chapter"] != CHAPTER]
 
 
@@ -183,6 +182,27 @@ def apply(spec):
     new_by_id = {q["quest_id"]: q for q in resolved_rows}
     reserved = {x["id"] for x in data["reserved_item_reward_ids"]}
     require(len(old) in (spec["previous_authored_count"], spec["count"]), "Unexpected old chapter roster")
+    placeholder_ids = set()
+    if not old:
+        chapter = next(c for c in read(ROOT / "manifest/quest_chapters.json")["chapters"]
+                       if c["name"] == CHAPTER)
+        legacy = (QUESTS / "chapters" / (slug + ".snbt")).read_text(encoding="utf-8")
+        # Retain the original overview and its claim receipts on a one-placeholder migration.
+        require(spec["previous_runtime_count"] == 1, "Unsupported placeholder migration")
+        legacy_ids = set(re.findall(r'\bid: "([0-9A-F]{16})"', legacy)) - {chapter["chapter_id"]}
+        placeholder = new_by_id.get(chapter["overview_quest_id"])
+        require(placeholder is not None and placeholder["task_id"] == chapter["overview_task_id"],
+                "Lost placeholder quest/task identity")
+        # Identify the reward IDs by their actual legacy reward types, not just membership.
+        legacy_xp = re.findall(r'\{\s*id: "([0-9A-F]{16})", type: "xp"', legacy)
+        legacy_item = re.findall(r'\{\s*id: "([0-9A-F]{16})", type: "item"', legacy)
+        require(legacy_xp == [placeholder["xp_reward_id"]] and len(legacy_item) == 1 and
+                (legacy_item[0] == placeholder.get("item_reward_id") or legacy_item[0] in reserved),
+                "Lost placeholder reward receipt")
+        require(legacy_ids == {placeholder["quest_id"], placeholder["task_id"],
+                               legacy_xp[0], legacy_item[0]} and legacy.count('type: "checkmark"') == 1,
+                "Unsupported legacy placeholder shape")
+        placeholder_ids.add(chapter["overview_quest_id"])
     for q in old:
         n = new_by_id.get(q["quest_id"])
         require(n is not None and n["task_id"] == q["task_id"] and n["xp_reward_id"] == q["xp_reward_id"],
@@ -196,40 +216,48 @@ def apply(spec):
     def items(q):
         c = q["criterion"]
         return [c["id"]] if c["type"] == "item" else c["ids"] if c["type"] == "item_any" else []
-    ars_tasks = {i for q in resolved_rows for i in items(q)}
+    chapter_tasks = {i for q in resolved_rows for i in items(q)}
     other_tasks = {i for q in other for i in items(q)}
-    require(not ars_tasks.intersection(other_tasks), "Chapter duplicates another chapter's item objective")
-    require(not any(q["reward"].get("item") in ars_tasks for q in other) and
+    require(not chapter_tasks.intersection(other_tasks), "Chapter duplicates another chapter's item objective")
+    require(not any(q["reward"].get("item") in chapter_tasks for q in other) and
             not any(q["reward"].get("item") in other_tasks for q in resolved_rows), "Cross-chapter reward shortcut")
     author["quests"] = replace_section(author["quests"], author_rows, spec)
     author["rules"][spec["rule_key"]] = spec["rule_text"]
     resolved["quests"] = replace_section(resolved["quests"], resolved_rows, spec)
-    layout["positions"] = replace_section(layout["positions"], layout_rows, spec)
+    layout["positions"] = replace_section(layout["positions"], layout_rows, spec, runtime=True)
     layout["quest_count"] = len(layout["positions"])
     loc_path = QUESTS / "lang/en_us.snbt"
     prior = loc_path.read_text(encoding="utf-8").splitlines()
-    old_ids = {q["quest_id"] for q in old}
+    old_ids = {q["quest_id"] for q in old} | placeholder_ids
     def is_old(line):
         m = LOCALE_KEY.match(line)
         return bool(m and m[1] in old_ids)
-    require(sum(map(is_old, prior)) == 2 * len(old), "Existing chapter locale entries missing")
+    require(sum(map(is_old, prior)) == 2 * len(old_ids), "Existing chapter locale entries missing")
     start = next(i for i, l in enumerate(prior) if is_old(l))
     merged_locale = "\n".join(prior[:start] + locale.splitlines()[1:-1] + [l for l in prior[start:] if not is_old(l)]) + "\n"
     validate_quest_locale(merged_locale)
     runtime = {QUESTS / "chapters" / (slug + ".snbt"): snbt, loc_path: merged_locale}
     outputs = {ap: dump(author), rp: dump(resolved), lp: dump(layout),
                SOURCE / (slug + ".snbt"): snbt, SOURCE / (slug + "_locale.snbt"): locale, **runtime}
-    before = {path: path.read_bytes() for path in [*outputs, ROOT / "index.toml", ROOT / "pack.toml"]}
+    before = {path: path.read_bytes() if path.exists() else None for path in [*outputs, ROOT / "index.toml", ROOT / "pack.toml"]}
     try:
         for path, content in outputs.items():
             path.write_text(content, encoding="utf-8")
         # Existing reviewed source-authoring lock updater; no new pack membership or pins.
-        from rebuild_quest_ui import update_packwiz
+        try:
+            from scripts.rebuild_quest_ui import update_packwiz
+        except ModuleNotFoundError as exc:
+            if exc.name != "scripts":
+                raise
+            from rebuild_quest_ui import update_packwiz
         update_packwiz(runtime)
         check_installed(spec)
     except Exception:
         for path, old_bytes in before.items():
-            path.write_bytes(old_bytes)
+            if old_bytes is None:
+                path.unlink(missing_ok=True)
+            else:
+                path.write_bytes(old_bytes)
         raise
 
 

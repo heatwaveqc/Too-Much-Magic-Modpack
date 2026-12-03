@@ -46,3 +46,15 @@ class RegisteredChapterTests(unittest.TestCase):
                 (source / "fixture_magic_runtime.json").write_text(json.dumps(data))
                 with self.assertRaises(ValueError):
                     quest_chapter.source(registered)
+
+    def test_placeholder_section_replacement(self):
+        spec = {"chapter":"Fixture Magic", "previous_authored_count":0,
+                "previous_runtime_count":1, "count":2}
+        other = {"chapter":"Other"}
+        old = {"chapter":"Fixture Magic","quest_id":"1234567890000001"}
+        additions = [old, {"chapter":"Fixture Magic","quest_id":"1234567890000002"}]
+        self.assertEqual(quest_chapter.replace_section([other], additions, spec), [other, *additions])
+        self.assertEqual(quest_chapter.replace_section([old, other], additions, spec, runtime=True),
+                         [*additions, other])
+        with self.assertRaises(ValueError):
+            quest_chapter.replace_section([old, other], additions, spec)
