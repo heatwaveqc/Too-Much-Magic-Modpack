@@ -18,7 +18,7 @@
             "count": 64
           },
           "currency": "coins",
-          "price": 1
+          "price": 4
         },
         {
           "uuid": "tmm-supplies-minecraft-oak_planks",
@@ -28,7 +28,7 @@
             "count": 64
           },
           "currency": "coins",
-          "price": 7
+          "price": 28
         },
         {
           "uuid": "tmm-supplies-minecraft-torch",
@@ -38,7 +38,7 @@
             "count": 24
           },
           "currency": "coins",
-          "price": 1
+          "price": 4
         },
         {
           "uuid": "tmm-supplies-minecraft-glass",
@@ -48,7 +48,7 @@
             "count": 64
           },
           "currency": "coins",
-          "price": 1
+          "price": 4
         },
         {
           "uuid": "tmm-supplies-minecraft-leather",
@@ -58,7 +58,7 @@
             "count": 8
           },
           "currency": "coins",
-          "price": 7
+          "price": 28
         },
         {
           "uuid": "tmm-supplies-minecraft-string",
@@ -68,7 +68,7 @@
             "count": 16
           },
           "currency": "coins",
-          "price": 3
+          "price": 12
         },
         {
           "uuid": "tmm-supplies-minecraft-coal",
@@ -78,7 +78,7 @@
             "count": 32
           },
           "currency": "coins",
-          "price": 60
+          "price": 240
         },
         {
           "uuid": "tmm-supplies-minecraft-arrow",
@@ -88,7 +88,7 @@
             "count": 64
           },
           "currency": "coins",
-          "price": 12
+          "price": 48
         },
         {
           "uuid": "tmm-supplies-bountiful-bountyboard",
@@ -98,7 +98,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 5
+          "price": 20
         }
       ]
     },
@@ -115,7 +115,7 @@
             "count": 16
           },
           "currency": "coins",
-          "price": 7
+          "price": 28
         },
         {
           "uuid": "tmm-reagents-minecraft-lapis_lazuli",
@@ -125,7 +125,7 @@
             "count": 16
           },
           "currency": "coins",
-          "price": 200
+          "price": 800
         },
         {
           "uuid": "tmm-reagents-minecraft-quartz",
@@ -135,7 +135,7 @@
             "count": 16
           },
           "currency": "coins",
-          "price": 60
+          "price": 240
         },
         {
           "uuid": "tmm-reagents-minecraft-glowstone_dust",
@@ -145,7 +145,7 @@
             "count": 16
           },
           "currency": "coins",
-          "price": 90
+          "price": 360
         },
         {
           "uuid": "tmm-reagents-minecraft-slime_ball",
@@ -155,7 +155,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 2
+          "price": 8
         },
         {
           "uuid": "tmm-reagents-minecraft-prismarine_shard",
@@ -165,7 +165,7 @@
             "count": 16
           },
           "currency": "coins",
-          "price": 60
+          "price": 240
         }
       ]
     },
@@ -182,7 +182,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 1
+          "price": 4
         },
         {
           "uuid": "tmm-ores-minecraft-deepslate_coal_ore",
@@ -192,7 +192,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 1
+          "price": 4
         },
         {
           "uuid": "tmm-ores-minecraft-copper_ore",
@@ -202,7 +202,7 @@
             "count": 2
           },
           "currency": "coins",
-          "price": 1
+          "price": 4
         },
         {
           "uuid": "tmm-ores-minecraft-deepslate_copper_ore",
@@ -212,7 +212,7 @@
             "count": 2
           },
           "currency": "coins",
-          "price": 1
+          "price": 4
         },
         {
           "uuid": "tmm-ores-minecraft-iron_ore",
@@ -222,7 +222,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 3
+          "price": 12
         },
         {
           "uuid": "tmm-ores-minecraft-deepslate_iron_ore",
@@ -232,7 +232,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 3
+          "price": 12
         },
         {
           "uuid": "tmm-ores-minecraft-gold_ore",
@@ -242,7 +242,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 4
+          "price": 16
         },
         {
           "uuid": "tmm-ores-minecraft-deepslate_gold_ore",
@@ -252,7 +252,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 4
+          "price": 16
         },
         {
           "uuid": "tmm-ores-minecraft-redstone_ore",
@@ -262,7 +262,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 3
+          "price": 12
         },
         {
           "uuid": "tmm-ores-minecraft-deepslate_redstone_ore",
@@ -272,7 +272,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 3
+          "price": 12
         },
         {
           "uuid": "tmm-ores-minecraft-lapis_ore",
@@ -282,7 +282,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 3
+          "price": 12
         },
         {
           "uuid": "tmm-ores-minecraft-deepslate_lapis_ore",
@@ -292,7 +292,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 3
+          "price": 12
         },
         {
           "uuid": "tmm-ores-minecraft-diamond_ore",
@@ -302,7 +302,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 10
+          "price": 40
         },
         {
           "uuid": "tmm-ores-minecraft-deepslate_diamond_ore",
@@ -312,7 +312,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 10
+          "price": 40
         },
         {
           "uuid": "tmm-ores-minecraft-emerald_ore",
@@ -322,7 +322,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 10
+          "price": 40
         },
         {
           "uuid": "tmm-ores-minecraft-deepslate_emerald_ore",
@@ -332,7 +332,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 10
+          "price": 40
         },
         {
           "uuid": "tmm-ores-minecraft-nether_quartz_ore",
@@ -342,7 +342,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 3
+          "price": 12
         },
         {
           "uuid": "tmm-ores-minecraft-nether_gold_ore",
@@ -352,7 +352,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 3
+          "price": 12
         }
       ]
     },
@@ -369,7 +369,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 450
+          "price": 1800
         },
         {
           "uuid": "tmm-exploration-minecraft-nautilus_shell",
@@ -379,7 +379,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 60
+          "price": 240
         },
         {
           "uuid": "tmm-exploration-minecraft-name_tag",
@@ -389,7 +389,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 3
+          "price": 12
         },
         {
           "uuid": "tmm-exploration-minecraft-saddle",
@@ -399,7 +399,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 3
+          "price": 12
         },
         {
           "uuid": "tmm-exploration-minecraft-prismarine_crystals",
@@ -409,7 +409,7 @@
             "count": 16
           },
           "currency": "coins",
-          "price": 120
+          "price": 480
         }
       ]
     },
@@ -426,7 +426,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 90
+          "price": 360
         },
         {
           "uuid": "tmm-artifacts-artifacts-charm_of_sinking",
@@ -436,7 +436,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 80
+          "price": 320
         },
         {
           "uuid": "tmm-artifacts-artifacts-digging_claws",
@@ -446,7 +446,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 90
+          "price": 360
         },
         {
           "uuid": "tmm-artifacts-artifacts-night_vision_goggles",
@@ -456,7 +456,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 90
+          "price": 360
         },
         {
           "uuid": "tmm-artifacts-artifacts-everlasting_beef",
@@ -466,7 +466,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 120
+          "price": 480
         },
         {
           "uuid": "tmm-artifacts-artifacts-crystal_heart",
@@ -476,7 +476,7 @@
             "count": 1
           },
           "currency": "coins",
-          "price": 120
+          "price": 480
         }
       ]
     },
@@ -493,7 +493,7 @@
             "count": 6
           },
           "currency": "coins",
-          "price": 1
+          "price": 4
         },
         {
           "uuid": "tmm-food-minecraft-cooked_beef",
@@ -503,7 +503,7 @@
             "count": 8
           },
           "currency": "coins",
-          "price": 7
+          "price": 28
         },
         {
           "uuid": "tmm-food-minecraft-bone_meal",
@@ -513,7 +513,7 @@
             "count": 32
           },
           "currency": "coins",
-          "price": 22
+          "price": 88
         },
         {
           "uuid": "tmm-food-minecraft-honey_bottle",
@@ -523,7 +523,7 @@
             "count": 4
           },
           "currency": "coins",
-          "price": 3
+          "price": 12
         }
       ]
     },
