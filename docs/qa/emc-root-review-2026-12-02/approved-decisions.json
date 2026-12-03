@@ -136,6 +136,14 @@
       "id": "eternal_starlight:dusted_shard",
       "reference": "minecraft:flint",
       "multiplier": 1
+    },
+    {
+      "id": "goety:soul_ruby",
+      "reference": "minecraft:nether_star",
+      "multiplier": 1,
+      "reference_base_emc": 139264,
+      "expected_runtime_emc": 13926400,
+      "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366574651"
     }
   ],
   "recipe_derived": [
@@ -202,5 +210,14 @@
     "This register is not an executable schema and must not be installed alongside legacy fixed values.",
     "Relative rules and exact recipe inputs are base-unit expressions; no pre-multiplied inputs fed to scale boundary.",
     "Approved values are initial balance, not current measured EMC."
+  ],
+  "approved_exclusions": [
+    {
+      "id": "goety:howling_soul",
+      "scope": "all_item_variants",
+      "emc": "unavailable",
+      "reason": "serialized servant identity; no EMC synthesis or consumption",
+      "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366574651"
+    }
   ]
 }
