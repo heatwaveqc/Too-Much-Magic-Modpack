@@ -102,6 +102,18 @@
       "base_emc": 128,
       "expected_runtime_emc": 12800,
       "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7365348956"
+    },
+    {
+      "id": "goety:henbane_seeds",
+      "base_emc": 16,
+      "expected_runtime_emc": 1600,
+      "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366112117"
+    },
+    {
+      "id": "goety:nightshade_seeds",
+      "base_emc": 16,
+      "expected_runtime_emc": 1600,
+      "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366112117"
     }
   ],
   "relative_anchors": [
@@ -183,7 +195,8 @@
     "ore": "compare recoverable yield and spawn abundance against vanilla; preserve existing approved raw/ore multiples and acquisition gates",
     "derived": "native ProjectE recipe graph and reusable adapters, not per-item hardcoded prices",
     "restricted": "preserve independent entitlement/document restrictions",
-    "runtime_acceptance": "matched post-map census and flow/capacity/currency/recipe regression; no silent scaling failure"
+    "runtime_acceptance": "matched post-map census and flow/capacity/currency/recipe regression; no silent scaling failure",
+    "grass_seeds": "Wheat seed parity for ordinary grass-breaking seeds, including verified native event or tool-gated renewable seed routes; not a blanket seed tag override. Preserve explicit progression gates and review exceptions."
   },
   "notes": [
     "This register is not an executable schema and must not be installed alongside legacy fixed values.",
