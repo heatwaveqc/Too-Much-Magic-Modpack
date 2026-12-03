@@ -1,4 +1,4 @@
-# Reviewed Standards #42; TMM #1019. Default-branch PR comments only.
+# Reviewed Standards #42/#43; TMM #1019. Default-branch PR comments only.
 name: Feature branch reconciliation
 on:
   issue_comment:
@@ -12,9 +12,9 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/feature-reconciliation.yml@1fa2c0e756e576d2174eeee1fd137c96734be93f
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/feature-reconciliation.yml@4394d5b6656d902a7fa6023b08b538f8ba85a2b7
     with:
-      tooling_ref: 1fa2c0e756e576d2174eeee1fd137c96734be93f
+      tooling_ref: 4394d5b6656d902a7fa6023b08b538f8ba85a2b7
       targets: '["test/full-integration"]'
       packwiz_targets: '["test/full-integration"]'
       writers: '["heatwaveqc"]'
@@ -24,9 +24,9 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/feature-reconciliation.yml@1fa2c0e756e576d2174eeee1fd137c96734be93f
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/feature-reconciliation.yml@4394d5b6656d902a7fa6023b08b538f8ba85a2b7
     with:
-      tooling_ref: 1fa2c0e756e576d2174eeee1fd137c96734be93f
+      tooling_ref: 4394d5b6656d902a7fa6023b08b538f8ba85a2b7
       targets: '["test/full-integration"]'
       packwiz_targets: '["test/full-integration"]'
       writers: '["heatwaveqc"]'
