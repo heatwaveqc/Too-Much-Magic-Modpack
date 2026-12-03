@@ -107,15 +107,30 @@ def main() -> None:
     resolved = json.loads((ROOT / "manifest" / "quest_content_resolved.json").read_text(encoding="utf-8"))
     authored_by_key = {(q["chapter"], q["title"]): q for q in authored["quests"]}
     resolved_by_id = {q["quest_id"]: q for q in resolved["quests"]}
-    ars_rows = [q for q in resolved["quests"] if q["chapter"] == "Ars Nouveau"]
-    ensure(len(ars_rows) in (49, 82), "Unexpected Ars chapter size")
-    ars_v5 = len(ars_rows) == 82
-    ars_delta = len(ars_rows) - 49
-    ars_xp_only = ({"544DB13000230000", "544DB13000410000", "544DB13000490000", "544DB130004E0000"}
-                   if ars_v5 else {"544D303000100001"})
-    if ars_v5:
-        from ars_quest_chapter import check_installed
-        check_installed()
+    from quest_chapter_registry import load_specs
+    from quest_chapter import source, check_installed
+    managed = load_specs()
+    managed_counts = {name: spec["count"] for name, spec in managed.items()}
+    legacy_runtime = {"Getting Started": 20, "Tips & Tricks": 34, "Food & Fishing": 22,
+                      "Alcohol is Magic": 19, "Ars Nouveau": 49, "Basic Progression": 27,
+                      "Advanced Progression": 11, "Endgame Roadmap": 7, "Skills & Factions": 18,
+                      "Theurgy": 20, "Friendship is Magic": 21, "Artifacts": 3,
+                      "ProjectE": 2, "A Sufficiently Advanced Magic": 14}
+    legacy_authored = dict(legacy_runtime)
+    for name in ("Basic Progression", "Advanced Progression", "Endgame Roadmap",
+                 "Skills & Factions", "Artifacts", "ProjectE", "A Sufficiently Advanced Magic"):
+        legacy_authored[name] -= 1
+    chapter_counts = legacy_runtime | managed_counts
+    authored_counts = legacy_authored | managed_counts
+    authored_count = sum(authored_counts.values())
+    runtime_count = sum(chapter_counts.get(c["name"], 1) for c in chapters_spec["chapters"])
+    xp_only_by_chapter = {"Ars Nouveau": {"544D303000100001"}}
+    for name, spec in managed.items():
+        data, _ = source(spec)
+        xp_only_by_chapter[name] = {q["quest_id"] for q in data["quests"]
+                                    if q["key"] in spec["xp_only_keys"]}
+        check_installed(spec)
+    xp_only_ids = set().union(*xp_only_by_chapter.values())
     groups = chapters_spec["groups"]
     chapters = chapters_spec["chapters"]
     ensure({g["name"]: g["count"] for g in groups} == EXPECTED, "Wrong group counts")
@@ -134,7 +149,7 @@ def main() -> None:
         ensure(all((art_dir / name).read_bytes().startswith(b"\x89PNG\r\n\x1a\n") for name in expected_art), "Invalid Theurgy PNG")
 
     check_friendship()
-    ensure(len(authored["quests"]) == len(resolved["quests"]) == 260 + ars_delta, "Unexpected authored quest count")
+    ensure(len(authored["quests"]) == len(resolved["quests"]) == authored_count, "Unexpected authored quest count")
     ensure([q["title"] for q in authored["quests"]] == [q["title"] for q in resolved["quests"]], "Authored/resolved quest order differs")
     names = {c["name"] for c in chapters}
     ensure({"Getting Started", "Tips & Tricks", "Food & Fishing"} <= names, "Intro chapter missing")
@@ -154,10 +169,10 @@ def main() -> None:
     chapterloc = lang_text
     translated_titles = re.findall(r'quest\.([0-9A-F]{16})\.title: ', lang_text)
     translated_desc = re.findall(r'quest\.([0-9A-F]{16})\.quest_desc: \[', lang_text)
-    ensure(len(translated_titles) == len(translated_desc) == 298 + ars_delta,
-           f"Expected {298 + ars_delta} localized quests, got {len(translated_titles)} titles and {len(translated_desc)} descriptions")
+    ensure(len(translated_titles) == len(translated_desc) == runtime_count,
+           f"Expected {runtime_count} localized quests, got {len(translated_titles)} titles and {len(translated_desc)} descriptions")
     lang_ids = set(translated_titles)
-    ensure(len(lang_ids) == 298 + ars_delta and lang_ids == set(translated_desc),
+    ensure(len(lang_ids) == runtime_count and lang_ids == set(translated_desc),
            "Missing/duplicate quest locale keys in lang/en_us.snbt")
     for g in groups:
         ensure(f'chapter_group.{g["id"]}.title: {quote_quest_text(g["name"])}' in grouploc, f"Missing group label {g['name']}")
@@ -196,9 +211,7 @@ def main() -> None:
             global_ids.add(ident)
         blocks = quest_blocks(text, path.name)
         ensure(blocks, f"Empty quest chapter: {path.name}")
-        expected = {"Getting Started": 20, "Tips & Tricks": 34, "Food & Fishing": 22, "Alcohol is Magic": 19, "Ars Nouveau": 49 + ars_delta,
-                    "Basic Progression": 27, "Advanced Progression": 11, "Endgame Roadmap": 7,
-                    "Skills & Factions": 18, "Theurgy": 20, "Friendship is Magic": 21, "Artifacts": 3, "ProjectE": 2, "A Sufficiently Advanced Magic": 14}.get(c["name"], 1)
+        expected = chapter_counts.get(c["name"], 1)
         ensure(len(blocks) == expected, f"Wrong quest count in {path.name}: got {len(blocks)} expected {expected}")
         coords = set()
         for block in blocks:
@@ -256,14 +269,14 @@ def main() -> None:
                 and 'type: "checkmark"' in tasks and itm is None and coins is None
             )
             ensure((itm is not None and int(itm.group(2)) > 0) or (coins is not None and int(coins.group(1)) > 0)
-                   or qid in ars_xp_only or newbie_graduation or starter_kit_claim or info_rewardless,
+                   or qid in xp_only_ids or newbie_graduation or starter_kit_claim or info_rewardless,
                    f"Missing fixed item or approved command reward on {qid}")
             # Only the two existing Getting Started quests may carry an extra starter item.
             starter_rewards = {
                 "544D301000100001": {("enigmaticlegacyplus:unwitnessed_amulet", "1"),
                                      ("enigmaticlegacyplus:cursed_ring", "1")},
             }
-            expected_reward_count = (0 if qid in ars_xp_only or info_rewardless else (2 if qid in starter_rewards else 1))
+            expected_reward_count = (0 if qid in xp_only_ids or info_rewardless else (2 if qid in starter_rewards else 1))
             ensure(rewards.count('type: "choice"') == (1 if newbie_graduation else 0),
                    f"Only personal graduation may have a housing choice reward: {qid}")
             ensure(rewards.count('type: "xp"') == 1 and
@@ -281,14 +294,14 @@ def main() -> None:
                 ensure("consume_items: true" in tasks, f"Sale input must be consumed on {qid}")
                 ensure("can_repeat: true" not in block or "repeat_cooldown: 2" in block, f"Sale cooldown missing on {qid}")
             else:
-                ensure((qid in ars_xp_only and c["name"] == "Ars Nouveau")
+                ensure((qid in xp_only_by_chapter.get(c["name"], set()))
                        or newbie_graduation or starter_kit_claim or info_rewardless, "Unapproved no-item quest reward")
             task_items = re.findall(r'item: \{ id: "([^"]+)", count: 1 \}(?:, count: (\d+)L)?', tasks)
             if record is not None and record["criterion"]["type"] == "item_any":
                 criterion = record["criterion"]
                 members = criterion["ids"]
                 expression = "ftbfiltersystem:or(" + "".join("ftbfiltersystem:item(" + ident + ")" for ident in members) + ")"
-                ensure(c["name"] == "Ars Nouveau" and ars_v5 and len(members) > 1 and len(set(members)) == len(members),
+                ensure(c["name"] in managed and len(members) > 1 and len(set(members)) == len(members),
                        f"Invalid choice task on {qid}")
                 ensure(criterion["expression"] == expression and
                        '"ftbfiltersystem:filter": ' + json.dumps(expression) in tasks and
@@ -308,14 +321,13 @@ def main() -> None:
             for advance in re.findall(r'advancement: "([^"]+)"', tasks):
                 ensure(advance not in advancement_tasks, f"Accidental repeated advancement criterion {advance}")
                 advancement_tasks[advance] = qid
-            if c["name"] not in {"Getting Started", "Tips & Tricks", "Food & Fishing", "Alcohol is Magic", "Basic Progression",
-                                 "Advanced Progression", "Endgame Roadmap", "Skills & Factions", "Artifacts", "ProjectE", "A Sufficiently Advanced Magic", "Ars Nouveau", "Theurgy", "Friendship is Magic"}:
+            if c["name"] not in chapter_counts:
                 ensure(qid == c["overview_quest_id"], f"Unexpected nonintro quest in {path.name}")
                 ensure("optional: true" in block and 'type: "checkmark"' in tasks, f"Unapproved placeholder objective in {path.name}")
             if qid == c["overview_quest_id"]:
                 ensure(f'id: "{c["overview_task_id"]}"' in tasks, f"Changed stable overview task ID {path.name}")
 
-    ensure(len(all_blocks) == 298 + ars_delta, f"Expected {298 + ars_delta} quests, found {len(all_blocks)}")
+    ensure(len(all_blocks) == runtime_count, f"Expected {runtime_count} quests, found {len(all_blocks)}")
     for q in resolved["quests"]:
         qid = q["quest_id"]
         ensure(qid in all_blocks, f"Authored quest missing {q['title']}")
@@ -338,7 +350,7 @@ def main() -> None:
                    "Unexpected/nonpersonal quest command reward")
         else:
             info_xp_only = q["chapter"] == "Tips & Tricks" and qid.startswith("544D50200") and int(qid[9:11], 16) in range(0x16, 0x23)
-            ensure((qid in ars_xp_only and q["chapter"] == "Ars Nouveau" and set(q["reward"]) == {"xp"}) or info_xp_only,
+            ensure((qid in xp_only_by_chapter.get(q["chapter"], set()) and set(q["reward"]) == {"xp"}) or info_xp_only,
                    "Unexpected XP-only quest reward")
         if q.get("depends"):
             match = next((x for x in resolved["quests"] if x["chapter"] == q["chapter"] and x["title"] == q["depends"]), None)
@@ -381,7 +393,7 @@ def main() -> None:
     ensure(not shortcuts, f"Quest item rewards alone could complete another item task: {shortcuts}")
     expected_advancement_tasks = {q["criterion"]["id"]: q["quest_id"] for q in resolved["quests"] if q["criterion"]["type"] == "advancement"}
     ensure(advancement_tasks == expected_advancement_tasks, "Unexpected advancement objective overlap")
-    if ars_v5:
+    if managed:
         expected_targets = {ident for q in resolved["quests"] for ident in ([q["criterion"]["id"]] if q["criterion"]["type"] == "item" else q["criterion"].get("ids", []) if q["criterion"]["type"] == "item_any" else [])}
         ensure(set(item_tasks) == expected_targets, "Resolved item/choice objectives differ from runtime tasks")
     else:
