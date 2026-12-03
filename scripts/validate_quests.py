@@ -119,7 +119,7 @@ def main() -> None:
     managed_counts = {name: spec["count"] for name, spec in managed.items()}
     legacy_runtime = {"Getting Started": 20, "Tips & Tricks": 34, "Food & Fishing": 22,
                       "Alcohol is Magic": 19, "Ars Nouveau": 49, "Basic Progression": 27,
-                      "Advanced Progression": 11, "Endgame Roadmap": 7, "Skills & Factions": 18,
+                      "Advanced Progression": 10, "Endgame Roadmap": 7, "Skills & Factions": 18,
                       "Theurgy": 20, "Friendship is Magic": 21, "Artifacts": 3,
                       "ProjectE": 2, "A Sufficiently Advanced Magic": 14}
     legacy_authored = dict(legacy_runtime)
@@ -407,9 +407,9 @@ def main() -> None:
     ensure([q["quest_id"] for q in resolved["quests"] if q["criterion"]["type"] == "item_tag"] == ["544D4D1100000001"],
            "Only Punch a Tree may use the native tag filter")
     progression = json.loads((ROOT / "manifest" / "progression_quest_content.json").read_text(encoding="utf-8"))
-    planned = {"Basic Progression": 10, "Advanced Progression": 10, "Endgame Roadmap": 6,
+    planned = {"Basic Progression": 10, "Advanced Progression": 9, "Endgame Roadmap": 6,
                "Skills & Factions": 17, "A Sufficiently Advanced Magic": 13}
-    ensure(len(progression["quests"]) == 56 and progression["counts"] == planned,
+    ensure(len(progression["quests"]) == 55 and progression["counts"] == planned,
            "Full Progression source count or chapter distribution drift")
     ensure(all(x["criterion"]["type"] == "checkmark" for x in progression["quests"] if x["chapter"] == "Endgame Roadmap"),
            "Roadmap must not duplicate boss/material progression tasks")
