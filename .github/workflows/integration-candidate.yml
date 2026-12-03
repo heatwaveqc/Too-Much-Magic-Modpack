@@ -1,5 +1,7 @@
 name: Integration candidate quick checks
 on:
+  issue_comment:
+    types: [created]
   workflow_run:
     workflows: ['Integration queue']
     branches: [main]
@@ -20,7 +22,7 @@ permissions:
   actions: read
 jobs:
   select:
-    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.path == '.github/workflows/integration-queue.yml') }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.path == '.github/workflows/integration-queue.yml') || (github.event_name == 'issue_comment' && github.ref == 'refs/heads/main' && github.event.issue.pull_request && github.event.comment.user.login == 'heatwaveqc' && github.event.comment.author_association == 'OWNER' && startsWith(github.event.comment.body, '/integration-check ')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -55,7 +57,7 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id }}
       - name: Select one current exact snapshot
-        if: github.event_name == 'workflow_dispatch' || steps.inventory.outputs.found == 'true'
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'issue_comment' || steps.inventory.outputs.found == 'true'
         id: snapshot
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -67,6 +69,8 @@ jobs:
           set -euo pipefail
           if [[ "$EVENT" == workflow_run ]]; then
             python3 scripts/select_integration_candidate.py --inventory "$RUNNER_TEMP/queue/integration-queue.json"
+          elif [[ "$EVENT" == issue_comment ]]; then
+            python3 scripts/select_integration_candidate.py --comment
           else
             python3 scripts/select_integration_candidate.py --target "$TARGET" --pr "${PR:-0}"
           fi

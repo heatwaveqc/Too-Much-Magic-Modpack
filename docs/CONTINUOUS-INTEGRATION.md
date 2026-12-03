@@ -346,3 +346,11 @@ Use the live target ref SHA, not stale PR base.sha metadata. Refresh repairs sta
     /feature-reconcile apply reconcile HEAD_SHA BASE_SHA REVIEWED_TREE_SHA
 
 Preview has read-only permissions; apply has contents write but only permits an ancestry-verified, exact-old-head leased update of the existing feature ref. Verify ref readback, current base and fresh ordinary/combined quick CI (bot pushes may not trigger CI); do not retry uncertain writes. No PR status promotion, shared merge, ref creation/deletion, source execution, assembly, boot, packaging or release. Keep semantic conflicts with the accountable writer. First live pilot: #890 read-only refresh preview, separately reviewed apply coordinated with Economy, then normal reconciliation and CI. Existing integration/* refs are not eligible.
+
+### Exact candidate quick CI recovery (#1019, Standards #45)
+
+Reviewed selector delta from Standards `a9bc0c3964e2560493c2d8fdd066dc743d418057` is retained in the local selector with the existing TMM target and Monk coverage policy (not a wholesale policy migration). The default-branch candidate workflow accepts an exact owner PR comment:
+
+    /integration-check HEAD_SHA BASE_SHA
+
+Use full live head and target SHA; an open non-draft same-repo PR and actual ordered prospective parents are mandatory. Only the configured heatwaveqc owner comment from the trusted main workflow is allowed; selector independently checks actor/sender/event/default branch and exact leases. Explicit requests bypass automatic dedup only; all existing quick checkout, module/preflight, freshness, receipts, ordinary required-check and merge gates remain. No write, build authorization or new permissions. Automatic skips now log bounded attempt artifact/run IDs (not PASS), inventory blockers, moved snapshots and approved ordinary coverage. Review an unsuccessful attempt before deliberately retrying; no blind loop. Use #1029 for first valid live quick check; denied event/lease cases are tested offline. No full assembly, boot or packaging.
