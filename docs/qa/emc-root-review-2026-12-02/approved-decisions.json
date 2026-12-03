@@ -120,6 +120,12 @@
       "base_emc": 8192,
       "expected_runtime_emc": 819200,
       "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366662948"
+    },
+    {
+      "id": "goety:void_shard",
+      "base_emc": 65536,
+      "expected_runtime_emc": 6553600,
+      "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366879101"
     }
   ],
   "relative_anchors": [
@@ -244,6 +250,13 @@
       "emc": "unavailable",
       "reason": "transient spell-generated trap; ordinary survival acquisition not evidenced",
       "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366662948"
+    },
+    {
+      "id": "goety:bone_shard",
+      "scope": "all_item_variants",
+      "emc": "unavailable",
+      "reason": "internal projectile; native pickup explicitly disabled; ordinary survival acquisition not evidenced",
+      "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366879101"
     }
   ]
 }
