@@ -335,12 +335,12 @@ The dashboard distinguishes a skipped selection guard, selection completed witho
 
 ### Existing feature PR native repair (#1019)
 
-The default-branch `.github/workflows/feature-reconciliation.yml` calls the reviewed immutable Tyr Standards revision `1fa2c0e756e576d2174eeee1fd137c96734be93f` (Standards #42). Only the repository owner identity `heatwaveqc` on an existing same-repository `feature/*` or `fix/*` PR to `test/full-integration` is configured; this is a delegated mechanical repair route, not general branch-write authority. The accountable writer must coordinate with the designated pack integrator. On the PR comment:
+The default-branch `.github/workflows/feature-reconciliation.yml` calls the reviewed immutable Tyr Standards revision `4394d5b6656d902a7fa6023b08b538f8ba85a2b7` (Standards #42/#43). Only the repository owner identity `heatwaveqc` on an existing same-repository `feature/*` or `fix/*` PR to `test/full-integration` is configured; this is a delegated mechanical repair route, not general branch-write authority. The accountable writer must coordinate with the designated pack integrator. On the PR comment:
 
     /feature-reconcile preview refresh HEAD_SHA BASE_SHA
     /feature-reconcile preview reconcile HEAD_SHA BASE_SHA
 
-Refresh repairs stale hashes without changing indexed membership; reconcile requires valid parent locks and rejects non-lock conflicts. Review exact artifact tree, parents, paths, Packwiz receipt and diff before a separate exact-tree apply command:
+Use the live target ref SHA, not stale PR base.sha metadata. Refresh repairs stale hashes without changing indexed membership; reconcile requires valid parent locks and rejects non-lock conflicts. Review exact artifact tree, parents, paths, Packwiz receipt and diff before a separate exact-tree apply command:
 
     /feature-reconcile apply refresh HEAD_SHA BASE_SHA REVIEWED_TREE_SHA
     /feature-reconcile apply reconcile HEAD_SHA BASE_SHA REVIEWED_TREE_SHA
