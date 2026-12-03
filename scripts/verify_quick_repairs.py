@@ -59,10 +59,20 @@ def main():
         assert trader_source["integrated_into_baseline"] is True
         assert trader_source["source_commit"] == "a5c8f32bd50744e2b3e083273c50e75d93b27c82"
         assert trader_source["paths"] == ["compat/traders-vengeance/"]
-        assert trader_source["mode"] == "source-module-ci-not-installed"
         assert "feature/traders-vengence" in sources["covered_by_baseline"]
-        assert any("TRADER'S VENGEANCE" in s and "NOT an installed" in s
-                   for s in sources["pending_runtime_work"])
+        if trader_source["mode"] == "pinned-upstream-release":
+            from first_party_runtime import release_pins, selected
+            pins = release_pins(ROOT)
+            assert "traders_vengeance" in pins
+            assert pins["traders_vengeance"]["repository"] == "heatwaveqc/Traders-Vengeance"
+            assert any(mod == "traders_vengeance" for _, mod, _ in selected(ROOT))
+            assert not (ROOT / "compat/traders-vengeance/src").exists()
+            assert any("TRADER'S VENGEANCE" in s and "pending" in s
+                       for s in sources["pending_runtime_work"])
+        else:
+            assert trader_source["mode"] == "source-module-ci-not-installed"
+            assert any("TRADER'S VENGEANCE" in s and "NOT an installed" in s
+                       for s in sources["pending_runtime_work"])
         # Do not confuse a compiled source directory with a Packwiz-installed JAR.
         assert not (ROOT / "mods/traders-vengeance.pw.toml").exists()
 

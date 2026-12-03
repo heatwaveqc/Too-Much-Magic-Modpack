@@ -23,18 +23,18 @@ def main() -> None:
     for name in ("options.txt", "tmm-qa-preferences.ps1", "IMPORT-OLD-TMM-PREFERENCES.cmd"):
         assert name not in index, "Personal QA preferences must not be packwiz indexed"
     sys.path.insert(0, str(ROOT / 'scripts'))
-    from first_party_runtime import selected, release_pins, verify_packaging_inputs, verify_trader_irons_pin, validate_jar_license, expected_license, caliberarms_asset_paths, MINIGUN_AUDIO_BLOBS
+    from first_party_runtime import selected, release_pins, verify_packaging_inputs, verify_trader_irons_pin, validate_jar_license, expected_license, trader_asset_blobs, git_blob_sha
     def add_donor_fixture(z, directory, case="valid"):
         if directory.name != "traders-vengeance":
             return
-        for path in [*caliberarms_asset_paths(directory), *MINIGUN_AUDIO_BLOBS]:
+        for path in trader_asset_blobs(directory):
             if case == "missing_donor_license" and path.endswith("/caliberarms/LICENSE.txt"):
                 continue
             if case == "missing_minigun_audio" and path.endswith("/minigun_stop.ogg"):
                 continue
             if case == "missing_spinup_audio" and path.endswith("/minigun_spinup.ogg"):
                 continue
-            data = (directory / "src/main/resources" / path).read_bytes()
+            data = ("fixture:" + path).encode()
             if case == "wrong_donor_audio" and path.endswith("/guns/m1911/fire_1.ogg"):
                 data += b"modified"
             if case == "wrong_minigun_audio" and path.endswith("/minigun/minigun.ogg"):
@@ -43,7 +43,11 @@ def main() -> None:
         if case == "uncleared_hud_audio":
             z.writestr("assets/traders_vengeance/sounds/hud_init.ogg", b"not allowed")
 
-    with tempfile.TemporaryDirectory(prefix="tmm-personal-qa-") as d:
+    # Keep synthetic resource expectations local to this test, exactly as
+    # synthetic full-JAR release pins are local to the packaging regression.
+    actual = trader_asset_blobs(ROOT / "compat/traders-vengeance")
+    synthetic = {p: git_blob_sha(("fixture:" + p).encode()) for p in actual}
+    with patch("first_party_runtime.trader_asset_blobs", return_value=synthetic), tempfile.TemporaryDirectory(prefix="tmm-personal-qa-") as d:
         folder = pathlib.Path(d)
         bootstrap = folder / "bootstrap.jar"
         bootstrap.write_bytes(b"PK" + b"\x00" * (98989 - 2))
