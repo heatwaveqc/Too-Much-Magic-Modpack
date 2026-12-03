@@ -75,7 +75,24 @@
           "key": "guides",
           "title": "Guidebooks",
           "icon": "minecraft:book",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "guides",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Worn Notebook",
+              "accessibility": "Entry; Akashic Tome or book + lapis-tag gem",
+              "reuse": "Reusable manual",
+              "indicative_cost": "Book and lapis if not already owned",
+              "dealbreakers": "Reading acknowledgment; no proof book was read",
+              "authoritative_quest_id": "544D303000100001",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "orientation",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         },
         {
@@ -198,7 +215,24 @@
           "key": "area-mining",
           "title": "Area Excavation",
           "icon": "minecraft:iron_shovel",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "area-mining",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Touch → Break → AoE",
+              "accessibility": "Tier II Mage spellbook",
+              "reuse": "Repeatable spell",
+              "indicative_cost": "Native 50 mana before modifiers; compared with 15 for Touch → Break",
+              "dealbreakers": "Area, not connected vein; permissions and glyph availability",
+              "authoritative_quest_id": "544DB13000090000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "mage",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         },
         {
@@ -212,7 +246,24 @@
           "key": "tree-felling",
           "title": "Tree Felling",
           "icon": "minecraft:oak_log",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "tree-felling",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Fell glyph",
+              "accessibility": "Learn glyph and appropriate spell form",
+              "reuse": "Repeatable spell",
+              "indicative_cost": "Mana and glyph-learning cost; effective cost unverified",
+              "dealbreakers": "Native tree rules and permissions",
+              "authoritative_quest_id": "544DB13000330000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "spell-utilities",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         },
         {
@@ -280,28 +331,112 @@
           "key": "bound-travel",
           "title": "There's No Waystone",
           "icon": "minecraft:lodestone",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "bound-travel",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Warp Scroll",
+              "accessibility": "Blank Parchment, lapis and Source Gem ingredients; record destination",
+              "reuse": "One use, consumed",
+              "indicative_cost": "One recorded scroll per ordinary trip",
+              "dealbreakers": "Same dimension; not automatic home",
+              "authoritative_quest_id": "544DB13000180000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "warp",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            },
+            {
+              "topic_key": "bound-travel",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Warp Portal / Stable Warp Scroll",
+              "accessibility": "Sourcestone ring and recorded scroll; stable upgrade uses Apparatus",
+              "reuse": "Permanent route or reusable temporary stable scroll",
+              "indicative_cost": "9,000 Source and consumed scroll for permanent creation; no inspected per-passenger cost",
+              "dealbreakers": "One-way; establish return; honor dimension permissions",
+              "authoritative_quest_id": "544DB13000360000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "warp-portal",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         },
         {
           "key": "local-teleport",
           "title": "Blink and Rewind",
           "icon": "minecraft:chorus_fruit",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "local-teleport",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Blink",
+              "accessibility": "Tier III glyph",
+              "reuse": "Repeatable spell",
+              "indicative_cost": "Native 50 mana base effect before form and modifiers",
+              "dealbreakers": "Target/form and permissions matter",
+              "authoritative_quest_id": "544DB13000340000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "advanced-spells",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         },
         {
           "key": "flight",
           "title": "Magical Flight",
           "icon": "minecraft:feather",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "flight",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Tablet of Flight",
+              "accessibility": "Brazier ritual and supplied Source",
+              "reuse": "Local temporary buff refreshed while in range",
+              "indicative_cost": "Ongoing Source; exact effective cost unverified",
+              "dealbreakers": "Not permanent global flight; safe landing",
+              "authoritative_quest_id": "544DB13000190000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "flight",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         },
         {
           "key": "navigation",
           "title": "Find Your Way",
           "icon": "minecraft:compass",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "navigation",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Wayfinder / Locate Structure tablet",
+              "accessibility": "Craft Wayfinder and ritual tablet; select supported structure",
+              "reuse": "Ritual service",
+              "indicative_cost": "Effective tablet and ritual costs not fully verified",
+              "dealbreakers": "Not every structure; dimension permissions",
+              "authoritative_quest_id": "544DB130003C0000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "wayfinder",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         }
       ]
@@ -321,28 +456,128 @@
           "key": "portable-storage",
           "title": "There's No Backpack",
           "icon": "minecraft:bundle",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "portable-storage",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Handy Haversack",
+              "accessibility": "Craft and bind external inventory; set pickup filter",
+              "reuse": "Reusable routing equipment",
+              "indicative_cost": "Purple wool, string, gold, Ender Pearl per lesson",
+              "dealbreakers": "Not additional personal inventory; destination must be accessible",
+              "authoritative_quest_id": "544DB130003A0000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "haversack",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         },
         {
           "key": "warehouses",
           "title": "Magical Warehouses",
           "icon": "minecraft:ender_chest",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "warehouses",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Storage Lectern and Bookwyrm",
+              "accessibility": "Apparatus, Awakening, Dominion Wand and chests",
+              "reuse": "Reusable linked storage interface",
+              "indicative_cost": "Native eight linked positions per living Bookwyrm; 30-block binding default",
+              "dealbreakers": "Existing storage only; loading and actual configuration",
+              "authoritative_quest_id": "544DB13000160000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "lectern",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            },
+            {
+              "topic_key": "warehouses",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Repository and Repository Catalog",
+              "accessibility": "Craft compact storage, name and link to lectern",
+              "reuse": "Reusable storage / catalog",
+              "indicative_cost": "See effective JEI recipes",
+              "dealbreakers": "Filter and linked storage restrictions",
+              "authoritative_quest_id": "544DB13000170000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "repository",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         },
         {
           "key": "item-logistics",
           "title": "Item Logistics",
           "icon": "minecraft:hopper",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "item-logistics",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Starbuncle",
+              "accessibility": "Convert wild worker with Gold Nugget, make charm; bind source/destination",
+              "reuse": "Reusable worker",
+              "indicative_cost": "No inspected ordinary Source debit",
+              "dealbreakers": "Reachable loaded inventories; filters and permissions",
+              "authoritative_quest_id": "544DB13000100000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "starby",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            },
+            {
+              "topic_key": "item-logistics",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Scryer's Linkage",
+              "accessibility": "Apparatus and Dominion Wand linked endpoints",
+              "reuse": "Reusable link",
+              "indicative_cost": "Effective JEI setup; no general transfer price verified",
+              "dealbreakers": "Compatible loaded endpoints, channel and direction",
+              "authoritative_quest_id": "544DB130003B0000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "linkage",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         },
         {
           "key": "fluid-logistics",
           "title": "Fluid Logistics",
           "icon": "minecraft:bucket",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "fluid-logistics",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Scryer's Linkage",
+              "accessibility": "Apparatus and Dominion Wand linked endpoints",
+              "reuse": "Reusable link",
+              "indicative_cost": "Effective JEI setup; no general transfer price verified",
+              "dealbreakers": "Compatible loaded endpoints, channel and direction",
+              "authoritative_quest_id": "544DB130003B0000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "linkage",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         }
       ]
@@ -423,14 +658,48 @@
           "key": "spawners",
           "title": "Spawner Alternatives",
           "icon": "minecraft:spawner",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "spawners",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Source Spawner",
+              "accessibility": "Apparatus, Summoning Focus, eligible captured mob and Source",
+              "reuse": "Repeatable actual spawns",
+              "indicative_cost": "Native default 200 + 50 × max health, plus persistence costs",
+              "dealbreakers": "TMM eligibility, proximity and enclosure; no protected creatures or bosses",
+              "authoritative_quest_id": "544DB13000390000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "source-spawner",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         },
         {
           "key": "mob-drops",
           "title": "Renewable Mob Drops",
           "icon": "minecraft:bone",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "mob-drops",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Drygmy Henge",
+              "accessibility": "Charm, Henge, eligible nearby mobs, Source and output storage",
+              "reuse": "Repeatable loot batches",
+              "indicative_cost": "Native default 1,000 Source",
+              "dealbreakers": "No killing sample mobs; native and TMM eligibility exclusions",
+              "authoritative_quest_id": "544DB13000120000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "drygmy",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         }
       ]
@@ -525,21 +794,88 @@
           "key": "automatic-crafting",
           "title": "Automatic Crafting",
           "icon": "minecraft:crafter",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "automatic-crafting",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Wixie Cauldron",
+              "accessibility": "Obtain shard, make charm, supply recipe sample, ingredients and Source",
+              "reuse": "Reusable worker",
+              "indicative_cost": "Effective recipe inputs and Source",
+              "dealbreakers": "Supported recipe, accepting output; item advancement not output proof",
+              "authoritative_quest_id": "544DB13000130000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "wixie",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            },
+            {
+              "topic_key": "automatic-crafting",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Bulk Scribing",
+              "accessibility": "Imbuement Chamber and compatible spell-bearing carrier",
+              "reuse": "Repeatable operation",
+              "indicative_cost": "Source varies with stored spell",
+              "dealbreakers": "Supported scribable items only",
+              "authoritative_quest_id": "544DB13000380000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "bulk-scribing",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         },
         {
           "key": "magical-workers",
           "title": "Magical Workers",
           "icon": "minecraft:armor_stand",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "magical-workers",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Whirlisprig",
+              "accessibility": "Charm, diverse grove, output storage and Source",
+              "reuse": "Repeatable plant resource batches",
+              "indicative_cost": "Native default 250 Source",
+              "dealbreakers": "Generates plant materials, not Source",
+              "authoritative_quest_id": "544DB13000110000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "whirl",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         },
         {
           "key": "machine-control",
           "title": "Machine Control",
           "icon": "minecraft:comparator",
-          "entries": [],
+          "entries": [
+            {
+              "topic_key": "machine-control",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Spell Turret",
+              "accessibility": "Copied spell, nearby Source and redstone rising edge",
+              "reuse": "Repeatable device",
+              "indicative_cost": "Source, not personal mana; cost depends on spell",
+              "dealbreakers": "Basic constant power does not repeat; variants differ",
+              "authoritative_quest_id": "544DB13000150000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "turret",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
           "role": "comparison directory; populate from authoritative chapter work"
         }
       ]
@@ -914,13 +1250,14 @@
   },
   "implementation_handoff": {
     "owner": "quest design writer for draft; integration writer reconciles shared quest/locale/layout/packwiz output",
-    "next": "Ars Nouveau pilot; resolve existing native target IDs and exact FTB navigation API before writing live references",
+    "next": "Ars directory entries drafted from actual authoritative IDs. Complete remaining provider entries during native chapter authoring; verify exact pinned FTB navigation API before writing live references.",
     "blocked": [
       "exact native navigation syntax and locked-target visibility",
       "final reward/section semantics for new actual quest objects",
       "final artwork and icon registry check",
       "current shared-file reconciliation with integration writer"
     ],
-    "runtime_changed": false
+    "runtime_changed": false,
+    "ars_entries": 20
   }
 }
