@@ -114,6 +114,12 @@
       "base_emc": 16,
       "expected_runtime_emc": 1600,
       "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366112117"
+    },
+    {
+      "id": "goety:ominous_shard",
+      "base_emc": 8192,
+      "expected_runtime_emc": 819200,
+      "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366662948"
     }
   ],
   "relative_anchors": [
@@ -196,6 +202,19 @@
         }
       ],
       "status": "additional_consumed_resources_pending"
+    },
+    {
+      "id": "goety:ominous_orb",
+      "base_inputs": [
+        {
+          "id": "goety:ominous_shard",
+          "count": 4
+        }
+      ],
+      "expected_base_emc": 32768,
+      "expected_runtime_emc": 3276800,
+      "status": "approved_recipe_derived_not_independent_anchor",
+      "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366662948"
     }
   ],
   "principles": {
@@ -218,6 +237,13 @@
       "emc": "unavailable",
       "reason": "serialized servant identity; no EMC synthesis or consumption",
       "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366574651"
+    },
+    {
+      "id": "goety:magic_thorn",
+      "scope": "all_item_variants",
+      "emc": "unavailable",
+      "reason": "transient spell-generated trap; ordinary survival acquisition not evidenced",
+      "decision": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/326#issuecomment-7366662948"
     }
   ]
 }
