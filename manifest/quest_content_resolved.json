@@ -3049,18 +3049,30 @@
     },
     {
       "chapter": "Ars Nouveau",
-      "title": "Ars: A Workshop with Teeth",
+      "title": "Find Your Field Notes",
       "criterion": {
         "type": "checkmark"
       },
       "reward": {
-        "xp": 5
+        "xp": 5,
+        "item": "minecraft:ink_sac",
+        "count": 2
       },
       "depends": null,
       "optional": true,
       "quest_id": "544D303000100001",
       "task_id": "544D403000100001",
-      "xp_reward_id": "544D903000100001"
+      "xp_reward_id": "544D903000100001",
+      "item_reward_id": "544DB43000000000",
+      "key": "orientation",
+      "position": [
+        0,
+        0
+      ],
+      "icon": "ars_nouveau:worn_notebook",
+      "task_truth": "manual reading confirmation",
+      "teaching_parents": [],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3071,15 +3083,26 @@
       },
       "reward": {
         "xp": 20,
-        "item": "ars_nouveau:source_berry_roll",
-        "count": 2
+        "item": "ars_nouveau:glyph_light",
+        "count": 1
       },
-      "depends": "Ars: A Workshop with Teeth",
-      "optional": false,
+      "depends": "Find Your Field Notes",
+      "optional": true,
       "quest_id": "544DB13000010000",
       "task_id": "544DB23000010000",
       "xp_reward_id": "544DB33000010000",
-      "item_reward_id": "544DB43000010000"
+      "item_reward_id": "544DB43000010000",
+      "key": "novice",
+      "position": [
+        7,
+        0.64
+      ],
+      "icon": "ars_nouveau:novice_spell_book",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544D303000100001"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3091,15 +3114,26 @@
       },
       "reward": {
         "xp": 25,
-        "item": "ars_nouveau:source_gem",
-        "count": 4
+        "item": "ars_nouveau:dowsing_rod",
+        "count": 1
       },
-      "depends": "Your First Spellbook",
-      "optional": false,
+      "depends": "Find Your Field Notes",
+      "optional": true,
       "quest_id": "544DB13000020000",
       "task_id": "544DB23000020000",
       "xp_reward_id": "544DB33000020000",
-      "item_reward_id": "544DB43000020000"
+      "item_reward_id": "544DB43000020000",
+      "key": "chamber",
+      "position": [
+        7,
+        -2.16
+      ],
+      "icon": "ars_nouveau:imbuement_chamber",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544D303000100001"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3111,15 +3145,26 @@
       },
       "reward": {
         "xp": 25,
-        "item": "minecraft:lapis_lazuli",
-        "count": 6
+        "item": "ars_nouveau:glyph_amplify",
+        "count": 1
       },
       "depends": "Your First Spellbook",
-      "optional": false,
+      "optional": true,
       "quest_id": "544DB13000030000",
       "task_id": "544DB23000030000",
       "xp_reward_id": "544DB33000030000",
-      "item_reward_id": "544DB43000030000"
+      "item_reward_id": "544DB43000030000",
+      "key": "scribe",
+      "position": [
+        14,
+        3.12
+      ],
+      "icon": "ars_nouveau:scribes_table",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000010000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3131,15 +3176,26 @@
       },
       "reward": {
         "xp": 20,
-        "item": "minecraft:blue_stained_glass",
-        "count": 8
+        "item": "ars_nouveau:volcanic_sourcelink",
+        "count": 1
       },
-      "depends": "Amethyst Goes In, Source Gems Come Out",
-      "optional": false,
+      "depends": "Find Your Field Notes",
+      "optional": true,
       "quest_id": "544DB13000040000",
       "task_id": "544DB23000040000",
       "xp_reward_id": "544DB33000040000",
-      "item_reward_id": "544DB43000040000"
+      "item_reward_id": "544DB43000040000",
+      "key": "jar",
+      "position": [
+        7,
+        -4.96
+      ],
+      "icon": "ars_nouveau:source_jar",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544D303000100001"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3151,15 +3207,27 @@
       },
       "reward": {
         "xp": 35,
-        "item": "minecraft:bone_meal",
-        "count": 12
+        "item": "ars_nouveau:sourceberry_bush",
+        "count": 4
       },
-      "depends": "Bottle the Workshop Budget",
-      "optional": false,
+      "depends": "Your First Source Gem",
+      "optional": true,
       "quest_id": "544DB13000050000",
       "task_id": "544DB23000050000",
       "xp_reward_id": "544DB33000050000",
-      "item_reward_id": "544DB43000050000"
+      "item_reward_id": "544DB43000050000",
+      "key": "agro",
+      "position": [
+        21,
+        -4.64
+      ],
+      "icon": "ars_nouveau:agronomic_sourcelink",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000310000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3174,12 +3242,24 @@
         "item": "minecraft:lever",
         "count": 2
       },
-      "depends": "Bottle the Workshop Budget",
+      "depends": "Your First Source Gem",
       "optional": true,
       "quest_id": "544DB13000060000",
       "task_id": "544DB23000060000",
       "xp_reward_id": "544DB33000060000",
-      "item_reward_id": "544DB43000060000"
+      "item_reward_id": "544DB43000060000",
+      "key": "relay",
+      "position": [
+        21,
+        -7.44
+      ],
+      "icon": "ars_nouveau:relay",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000310000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3194,12 +3274,23 @@
         "item": "ars_nouveau:arcane_pedestal",
         "count": 8
       },
-      "depends": "Amethyst Goes In, Source Gems Come Out",
-      "optional": false,
+      "depends": "Your First Source Gem",
+      "optional": true,
       "quest_id": "544DB13000070000",
       "task_id": "544DB23000070000",
       "xp_reward_id": "544DB33000070000",
-      "item_reward_id": "544DB43000070000"
+      "item_reward_id": "544DB43000070000",
+      "key": "apparatus",
+      "position": [
+        21,
+        0.96
+      ],
+      "icon": "ars_nouveau:enchanting_apparatus",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000310000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3211,15 +3302,26 @@
       },
       "reward": {
         "xp": 30,
-        "item": "minecraft:string",
-        "count": 12
+        "item": "ars_nouveau:blank_parchment",
+        "count": 4
       },
       "depends": "Eight Pedestals and a Plan",
       "optional": true,
       "quest_id": "544DB13000080000",
       "task_id": "544DB23000080000",
       "xp_reward_id": "544DB33000080000",
-      "item_reward_id": "544DB43000080000"
+      "item_reward_id": "544DB43000080000",
+      "key": "magebloom",
+      "position": [
+        28,
+        0.08
+      ],
+      "icon": "ars_nouveau:magebloom_crop",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000070000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3230,15 +3332,26 @@
       },
       "reward": {
         "xp": 75,
-        "item": "ars_nouveau:air_essence",
-        "count": 2
+        "item": "ars_nouveau:glyph_crush",
+        "count": 1
       },
-      "depends": "Eight Pedestals and a Plan",
-      "optional": false,
+      "depends": "Your First Spellbook",
+      "optional": true,
       "quest_id": "544DB13000090000",
       "task_id": "544DB23000090000",
       "xp_reward_id": "544DB33000090000",
-      "item_reward_id": "544DB43000090000"
+      "item_reward_id": "544DB43000090000",
+      "key": "mage",
+      "position": [
+        14,
+        0.32
+      ],
+      "icon": "ars_nouveau:apprentice_spell_book",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB13000010000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3250,15 +3363,26 @@
       },
       "reward": {
         "xp": 40,
-        "item": "minecraft:soul_lantern",
-        "count": 4
+        "item": "ars_nouveau:ritual_awakening",
+        "count": 1
       },
-      "depends": "Eight Pedestals and a Plan",
-      "optional": false,
+      "depends": "Your First Source Gem",
+      "optional": true,
       "quest_id": "544DB130000A0000",
       "task_id": "544DB230000A0000",
       "xp_reward_id": "544DB330000A0000",
-      "item_reward_id": "544DB430000A0000"
+      "item_reward_id": "544DB430000A0000",
+      "key": "brazier",
+      "position": [
+        21,
+        12.16
+      ],
+      "icon": "ars_nouveau:ritual_brazier",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000310000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3270,15 +3394,26 @@
       },
       "reward": {
         "xp": 60,
-        "item": "minecraft:cooked_beef",
-        "count": 8
+        "item": "ars_nouveau:wilden_wing",
+        "count": 1
       },
       "depends": "Rituals Need Floor Space",
-      "optional": false,
+      "optional": true,
       "quest_id": "544DB130000B0000",
       "task_id": "544DB230000B0000",
       "xp_reward_id": "544DB330000B0000",
-      "item_reward_id": "544DB430000B0000"
+      "item_reward_id": "544DB430000B0000",
+      "key": "summon",
+      "position": [
+        28,
+        16.88
+      ],
+      "icon": "ars_nouveau:ritual_wilden_summon",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB130000A0000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3293,50 +3428,98 @@
         "count": 1
       },
       "depends": "Schedule a Very Bad Meeting",
-      "optional": false,
+      "optional": true,
       "quest_id": "544DB130000C0000",
       "task_id": "544DB230000C0000",
       "xp_reward_id": "544DB330000C0000",
-      "item_reward_id": "544DB430000C0000"
+      "item_reward_id": "544DB430000C0000",
+      "key": "chimera",
+      "position": [
+        35,
+        2.48
+      ],
+      "icon": "ars_nouveau:wilden_tribute",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB130000B0000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
-      "title": "Archmage, Pending Paperwork",
+      "title": "Archmage",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:archmage_spell_book"
       },
       "reward": {
         "xp": 250,
-        "item": "ars_nouveau:thread_spellpower",
+        "item": "ars_nouveau:glyph_blink",
         "count": 1
       },
-      "depends": "The Meeting Has Escalated",
-      "optional": false,
+      "depends": "The Mage Upgrade",
+      "optional": true,
       "quest_id": "544DB130000D0000",
       "task_id": "544DB230000D0000",
       "xp_reward_id": "544DB330000D0000",
-      "item_reward_id": "544DB430000D0000"
+      "item_reward_id": "544DB430000D0000",
+      "key": "archmage",
+      "position": [
+        42,
+        0
+      ],
+      "icon": "ars_nouveau:archmage_spell_book",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB13000090000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Robes with Actual Benefits",
       "criterion": {
-        "type": "item",
-        "id": "ars_nouveau:arcanist_robes",
-        "count": 1
+        "type": "item_any",
+        "ids": [
+          "ars_nouveau:arcanist_boots",
+          "ars_nouveau:arcanist_hood",
+          "ars_nouveau:arcanist_leggings",
+          "ars_nouveau:arcanist_robes",
+          "ars_nouveau:battlemage_boots",
+          "ars_nouveau:battlemage_hood",
+          "ars_nouveau:battlemage_leggings",
+          "ars_nouveau:battlemage_robes",
+          "ars_nouveau:sorcerer_boots",
+          "ars_nouveau:sorcerer_hood",
+          "ars_nouveau:sorcerer_leggings",
+          "ars_nouveau:sorcerer_robes"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_nouveau:arcanist_boots)ftbfiltersystem:item(ars_nouveau:arcanist_hood)ftbfiltersystem:item(ars_nouveau:arcanist_leggings)ftbfiltersystem:item(ars_nouveau:arcanist_robes)ftbfiltersystem:item(ars_nouveau:battlemage_boots)ftbfiltersystem:item(ars_nouveau:battlemage_hood)ftbfiltersystem:item(ars_nouveau:battlemage_leggings)ftbfiltersystem:item(ars_nouveau:battlemage_robes)ftbfiltersystem:item(ars_nouveau:sorcerer_boots)ftbfiltersystem:item(ars_nouveau:sorcerer_hood)ftbfiltersystem:item(ars_nouveau:sorcerer_leggings)ftbfiltersystem:item(ars_nouveau:sorcerer_robes))"
       },
       "reward": {
         "xp": 35,
-        "item": "minecraft:purple_dye",
-        "count": 4
+        "item": "ars_nouveau:thread_magic_capacity",
+        "count": 1
       },
       "depends": "Grow Your Own Wardrobe",
       "optional": true,
       "quest_id": "544DB130000E0000",
       "task_id": "544DB230000E0000",
       "xp_reward_id": "544DB330000E0000",
-      "item_reward_id": "544DB430000E0000"
+      "item_reward_id": "544DB430000E0000",
+      "key": "robes",
+      "position": [
+        35,
+        -3.68
+      ],
+      "icon": "ars_nouveau:arcanist_robes",
+      "task_truth": "candidate one-of material acquisition; no equip check",
+      "teaching_parents": [
+        "544DB13000080000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3356,7 +3539,18 @@
       "quest_id": "544DB130000F0000",
       "task_id": "544DB230000F0000",
       "xp_reward_id": "544DB330000F0000",
-      "item_reward_id": "544DB430000F0000"
+      "item_reward_id": "544DB430000F0000",
+      "key": "alteration",
+      "position": [
+        42,
+        -9.92
+      ],
+      "icon": "ars_nouveau:alteration_table",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB130000E0000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3370,12 +3564,23 @@
         "item": "ars_nouveau:starbuncle_shades",
         "count": 1
       },
-      "depends": null,
+      "depends": "Eight Pedestals and a Plan",
       "optional": true,
       "quest_id": "544DB13000100000",
       "task_id": "544DB23000100000",
       "xp_reward_id": "544DB33000100000",
-      "item_reward_id": "544DB43000100000"
+      "item_reward_id": "544DB43000100000",
+      "key": "starby",
+      "position": [
+        28,
+        19.68
+      ],
+      "icon": "ars_nouveau:starbuncle_charm",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB13000070000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3386,15 +3591,27 @@
       },
       "reward": {
         "xp": 40,
-        "item": "minecraft:flowering_azalea",
-        "count": 4
+        "item": "ars_nouveau:ritual_flowering",
+        "count": 1
       },
-      "depends": null,
+      "depends": "Grow Your Own Wardrobe",
       "optional": true,
       "quest_id": "544DB13000110000",
       "task_id": "544DB23000110000",
       "xp_reward_id": "544DB33000110000",
-      "item_reward_id": "544DB43000110000"
+      "item_reward_id": "544DB43000110000",
+      "key": "whirl",
+      "position": [
+        35,
+        7.44
+      ],
+      "icon": "ars_nouveau:whirlisprig_charm",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB13000080000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3406,14 +3623,26 @@
       "reward": {
         "xp": 50,
         "item": "minecraft:mossy_cobblestone",
-        "count": 8
+        "count": 1
       },
-      "depends": null,
+      "depends": "Eight Pedestals and a Plan",
       "optional": true,
       "quest_id": "544DB13000120000",
       "task_id": "544DB23000120000",
       "xp_reward_id": "544DB33000120000",
-      "item_reward_id": "544DB43000120000"
+      "item_reward_id": "544DB43000120000",
+      "key": "drygmy",
+      "position": [
+        28,
+        22.48
+      ],
+      "icon": "ars_nouveau:drygmy_charm",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3424,15 +3653,28 @@
       },
       "reward": {
         "xp": 40,
-        "item": "minecraft:nether_wart",
-        "count": 8
+        "item": "ars_nouveau:potion_jar",
+        "count": 1
       },
-      "depends": null,
+      "depends": "Eight Pedestals and a Plan",
       "optional": true,
       "quest_id": "544DB13000130000",
       "task_id": "544DB23000130000",
       "xp_reward_id": "544DB33000130000",
-      "item_reward_id": "544DB43000130000"
+      "item_reward_id": "544DB43000130000",
+      "key": "wixie",
+      "position": [
+        28,
+        25.28
+      ],
+      "icon": "ars_nouveau:wixie_charm",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB13000040000",
+        "544DB13000030000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3446,12 +3688,23 @@
         "item": "ars_nouveau:source_berry_pie",
         "count": 3
       },
-      "depends": null,
+      "depends": "Rituals Need Floor Space",
       "optional": true,
       "quest_id": "544DB13000140000",
       "task_id": "544DB23000140000",
       "xp_reward_id": "544DB33000140000",
-      "item_reward_id": "544DB43000140000"
+      "item_reward_id": "544DB43000140000",
+      "key": "familiar",
+      "position": [
+        28,
+        28.08
+      ],
+      "icon": "ars_nouveau:ritual_binding",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB130000A0000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3462,15 +3715,28 @@
       },
       "reward": {
         "xp": 45,
-        "item": "minecraft:daylight_detector",
-        "count": 1
+        "item": "ars_nouveau:spell_prism",
+        "count": 2
       },
-      "depends": null,
+      "depends": "Your First Source Gem",
       "optional": true,
       "quest_id": "544DB13000150000",
       "task_id": "544DB23000150000",
       "xp_reward_id": "544DB33000150000",
-      "item_reward_id": "544DB43000150000"
+      "item_reward_id": "544DB43000150000",
+      "key": "turret",
+      "position": [
+        21,
+        17.36
+      ],
+      "icon": "ars_nouveau:basic_spell_turret",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB13000010000",
+        "544DB13000310000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3482,15 +3748,27 @@
       },
       "reward": {
         "xp": 45,
-        "item": "ars_nouveau:archwood_sign",
-        "count": 4
+        "item": "minecraft:writable_book",
+        "count": 2
       },
-      "depends": null,
+      "depends": "Eight Pedestals and a Plan",
       "optional": true,
       "quest_id": "544DB13000160000",
       "task_id": "544DB23000160000",
       "xp_reward_id": "544DB33000160000",
-      "item_reward_id": "544DB43000160000"
+      "item_reward_id": "544DB43000160000",
+      "key": "lectern",
+      "position": [
+        28,
+        -2.72
+      ],
+      "icon": "ars_nouveau:storage_lectern",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB130000A0000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3502,7 +3780,7 @@
       },
       "reward": {
         "xp": 35,
-        "item": "minecraft:name_tag",
+        "item": "ars_nouveau:allow_scroll",
         "count": 2
       },
       "depends": "Craft from a Magical Library",
@@ -3510,26 +3788,49 @@
       "quest_id": "544DB13000170000",
       "task_id": "544DB23000170000",
       "xp_reward_id": "544DB33000170000",
-      "item_reward_id": "544DB43000170000"
+      "item_reward_id": "544DB43000170000",
+      "key": "repository",
+      "position": [
+        35,
+        -6.48
+      ],
+      "icon": "ars_nouveau:repository",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000160000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
-      "title": "Leave Yourself a Way Home",
+      "title": "A Destination, Not a Way Home",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:warp_scroll"
       },
       "reward": {
         "xp": 35,
-        "item": "minecraft:glow_item_frame",
-        "count": 2
+        "item": "ars_nouveau:sourcestone",
+        "count": 14
       },
-      "depends": null,
+      "depends": "Grow Your Own Wardrobe",
       "optional": true,
       "quest_id": "544DB13000180000",
       "task_id": "544DB23000180000",
       "xp_reward_id": "544DB33000180000",
-      "item_reward_id": "544DB43000180000"
+      "item_reward_id": "544DB43000180000",
+      "key": "warp",
+      "position": [
+        35,
+        -12.08
+      ],
+      "icon": "ars_nouveau:warp_scroll",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB13000080000",
+        "544DB13000310000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3541,15 +3842,27 @@
       },
       "reward": {
         "xp": 70,
-        "item": "minecraft:hay_block",
-        "count": 8
+        "item": "ars_nouveau:brazier_relay",
+        "count": 1
       },
-      "depends": null,
+      "depends": "Rituals Need Floor Space",
       "optional": true,
       "quest_id": "544DB13000190000",
       "task_id": "544DB23000190000",
       "xp_reward_id": "544DB33000190000",
-      "item_reward_id": "544DB43000190000"
+      "item_reward_id": "544DB43000190000",
+      "key": "flight",
+      "position": [
+        28,
+        11.28
+      ],
+      "icon": "ars_nouveau:ritual_flight",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB130000A0000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3561,15 +3874,27 @@
       },
       "reward": {
         "xp": 45,
-        "item": "minecraft:feather",
-        "count": 12
+        "item": "ars_nouveau:glyph_leap",
+        "count": 1
       },
-      "depends": null,
+      "depends": "Eight Pedestals and a Plan",
       "optional": true,
       "quest_id": "544DB130001A0000",
       "task_id": "544DB230001A0000",
       "xp_reward_id": "544DB330001A0000",
-      "item_reward_id": "544DB430001A0000"
+      "item_reward_id": "544DB430001A0000",
+      "key": "mirror",
+      "position": [
+        28,
+        -13.92
+      ],
+      "icon": "ars_nouveau:enchanters_mirror",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000030000",
+        "544DB13000070000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3580,15 +3905,26 @@
       },
       "reward": {
         "xp": 40,
-        "item": "minecraft:glistering_melon_slice",
-        "count": 4
+        "item": "ars_nouveau:potion_jar",
+        "count": 1
       },
-      "depends": null,
+      "depends": "Eight Pedestals and a Plan",
       "optional": true,
       "quest_id": "544DB130001B0000",
       "task_id": "544DB230001B0000",
       "xp_reward_id": "544DB330001B0000",
-      "item_reward_id": "544DB430001B0000"
+      "item_reward_id": "544DB430001B0000",
+      "key": "flask",
+      "position": [
+        28,
+        -16.72
+      ],
+      "icon": "ars_nouveau:potion_flask",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB13000070000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3599,15 +3935,27 @@
       },
       "reward": {
         "xp": 45,
-        "item": "minecraft:calcite",
-        "count": 16
+        "item": "minecraft:amethyst_block",
+        "count": 8
       },
-      "depends": null,
+      "depends": "Rituals Need Floor Space",
       "optional": true,
       "quest_id": "544DB130001C0000",
       "task_id": "544DB230001C0000",
       "xp_reward_id": "544DB330001C0000",
-      "item_reward_id": "544DB430001C0000"
+      "item_reward_id": "544DB430001C0000",
+      "key": "golem",
+      "position": [
+        28,
+        39.28
+      ],
+      "icon": "ars_nouveau:amethyst_golem_charm",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB130000A0000",
+        "544DB13000030000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3619,15 +3967,27 @@
       },
       "reward": {
         "xp": 45,
-        "item": "minecraft:glow_ink_sac",
-        "count": 4
+        "item": "ars_nouveau:relay_splitter",
+        "count": 1
       },
-      "depends": null,
+      "depends": "Eight Pedestals and a Plan",
       "optional": true,
       "quest_id": "544DB130001D0000",
       "task_id": "544DB230001D0000",
       "xp_reward_id": "544DB330001D0000",
-      "item_reward_id": "544DB430001D0000"
+      "item_reward_id": "544DB430001D0000",
+      "key": "add_wand",
+      "position": [
+        28,
+        2.88
+      ],
+      "icon": "ars_additions:advanced_dominion_wand",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB13000060000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3639,15 +3999,27 @@
       },
       "reward": {
         "xp": 60,
-        "item": "ars_nouveau:archwood_hanging_sign",
-        "count": 2
+        "item": "ars_nouveau:bookwyrm_charm",
+        "count": 1
       },
-      "depends": "Additions: Bulk Linking, Fewer Clicks",
+      "depends": "Craft from a Magical Library",
       "optional": true,
       "quest_id": "544DB130001E0000",
       "task_id": "544DB230001E0000",
       "xp_reward_id": "544DB330001E0000",
-      "item_reward_id": "544DB430001E0000"
+      "item_reward_id": "544DB430001E0000",
+      "key": "add_index",
+      "position": [
+        35,
+        -9.28
+      ],
+      "icon": "ars_additions:warp_index",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000160000",
+        "544DB13000070000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3659,15 +4031,27 @@
       },
       "reward": {
         "xp": 75,
-        "item": "minecraft:ender_eye",
-        "count": 2
+        "item": "ars_nouveau:relay_collector",
+        "count": 1
       },
-      "depends": "Additions: The Library Travels with You",
+      "depends": "Eight Pedestals and a Plan",
       "optional": true,
       "quest_id": "544DB130001F0000",
       "task_id": "544DB230001F0000",
       "xp_reward_id": "544DB330001F0000",
-      "item_reward_id": "544DB430001F0000"
+      "item_reward_id": "544DB430001F0000",
+      "key": "add_ender",
+      "position": [
+        28,
+        5.68
+      ],
+      "icon": "ars_additions:ender_source_jar",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000040000",
+        "544DB13000070000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3679,15 +4063,27 @@
       },
       "reward": {
         "xp": 40,
-        "item": "minecraft:redstone_torch",
-        "count": 4
+        "item": "ars_nouveau:redstone_relay",
+        "count": 1
       },
-      "depends": null,
+      "depends": "Link Direction Is a Verb",
       "optional": true,
       "quest_id": "544DB13000200000",
       "task_id": "544DB23000200000",
       "xp_reward_id": "544DB33000200000",
-      "item_reward_id": "544DB43000200000"
+      "item_reward_id": "544DB43000200000",
+      "key": "control_remote",
+      "position": [
+        28,
+        -22.32
+      ],
+      "icon": "ars_controle:remote",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000060000",
+        "544DB13000070000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3699,15 +4095,26 @@
       },
       "reward": {
         "xp": 50,
-        "item": "minecraft:repeater",
-        "count": 4
+        "item": "minecraft:comparator",
+        "count": 1
       },
       "depends": "Controle: Configure from a Distance",
       "optional": true,
       "quest_id": "544DB13000210000",
       "task_id": "544DB23000210000",
       "xp_reward_id": "544DB33000210000",
-      "item_reward_id": "544DB43000210000"
+      "item_reward_id": "544DB43000210000",
+      "key": "control_sensor",
+      "position": [
+        35,
+        -22
+      ],
+      "icon": "ars_controle:temporal_stability_sensor",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000200000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3719,35 +4126,62 @@
       },
       "reward": {
         "xp": 65,
-        "item": "minecraft:firework_rocket",
-        "count": 8
+        "item": "ars_nouveau:ritual_restoration",
+        "count": 1
       },
       "depends": "Controle: Configure from a Distance",
       "optional": true,
       "quest_id": "544DB13000220000",
       "task_id": "544DB23000220000",
       "xp_reward_id": "544DB33000220000",
-      "item_reward_id": "544DB43000220000"
+      "item_reward_id": "544DB43000220000",
+      "key": "control_brazier",
+      "position": [
+        35,
+        -24.8
+      ],
+      "icon": "ars_controle:portable_brazier_relay",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB130000A0000",
+        "544DB13000200000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Elemental: Choose an Element, Keep Options",
       "criterion": {
-        "type": "item",
-        "id": "ars_elemental:lesser_fire_focus",
-        "count": 1
+        "type": "item_any",
+        "ids": [
+          "ars_elemental:lesser_fire_focus",
+          "ars_elemental:lesser_water_focus",
+          "ars_elemental:lesser_air_focus",
+          "ars_elemental:lesser_earth_focus"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_elemental:lesser_fire_focus)ftbfiltersystem:item(ars_elemental:lesser_water_focus)ftbfiltersystem:item(ars_elemental:lesser_air_focus)ftbfiltersystem:item(ars_elemental:lesser_earth_focus))"
       },
       "reward": {
-        "xp": 45,
-        "item": "minecraft:magma_cream",
-        "count": 4
+        "xp": 45
       },
-      "depends": null,
+      "depends": "The Language of Essences",
       "optional": true,
       "quest_id": "544DB13000230000",
       "task_id": "544DB23000230000",
       "xp_reward_id": "544DB33000230000",
-      "item_reward_id": "544DB43000230000"
+      "key": "element_focus",
+      "position": [
+        28,
+        -26.96
+      ],
+      "icon": "ars_elemental:lesser_fire_focus",
+      "task_truth": "candidate OR item acquisition, not wearing/casting; prior exact item task receipt retained",
+      "teaching_parents": [
+        "544DB130004D0000"
+      ],
+      "reward_status": "owner-deferred-item"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3762,72 +4196,183 @@
         "item": "minecraft:cauldron",
         "count": 1
       },
-      "depends": "Elemental: Choose an Element, Keep Options",
+      "depends": "Eight Pedestals and a Plan",
       "optional": true,
       "quest_id": "544DB13000240000",
       "task_id": "544DB23000240000",
       "xp_reward_id": "544DB33000240000",
-      "item_reward_id": "544DB43000240000"
+      "item_reward_id": "544DB43000240000",
+      "key": "element_urn",
+      "position": [
+        28,
+        -29.76
+      ],
+      "icon": "ars_elemental:everfull_urn",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Elemental: Dress for Your School",
       "criterion": {
-        "type": "item",
-        "id": "ars_elemental:fire_hat",
-        "count": 1
+        "type": "item_any",
+        "ids": [
+          "ars_elemental:fire_hood",
+          "ars_elemental:fire_tunic",
+          "ars_elemental:fire_pants",
+          "ars_elemental:fire_shoes",
+          "ars_elemental:fire_hat",
+          "ars_elemental:fire_robes",
+          "ars_elemental:fire_leggings",
+          "ars_elemental:fire_boots",
+          "ars_elemental:fire_leggings_heavy",
+          "ars_elemental:fire_boots_heavy",
+          "ars_elemental:aqua_hood",
+          "ars_elemental:aqua_tunic",
+          "ars_elemental:aqua_pants",
+          "ars_elemental:aqua_shoes",
+          "ars_elemental:aqua_hat",
+          "ars_elemental:aqua_robes",
+          "ars_elemental:aqua_leggings",
+          "ars_elemental:aqua_boots",
+          "ars_elemental:aqua_leggings_heavy",
+          "ars_elemental:aqua_boots_heavy",
+          "ars_elemental:air_hood",
+          "ars_elemental:air_tunic",
+          "ars_elemental:air_pants",
+          "ars_elemental:air_shoes",
+          "ars_elemental:air_hat",
+          "ars_elemental:air_robes",
+          "ars_elemental:air_leggings",
+          "ars_elemental:air_boots",
+          "ars_elemental:air_leggings_heavy",
+          "ars_elemental:air_boots_heavy",
+          "ars_elemental:earth_hood",
+          "ars_elemental:earth_tunic",
+          "ars_elemental:earth_pants",
+          "ars_elemental:earth_shoes",
+          "ars_elemental:earth_hat",
+          "ars_elemental:earth_robes",
+          "ars_elemental:earth_leggings",
+          "ars_elemental:earth_boots",
+          "ars_elemental:earth_leggings_heavy",
+          "ars_elemental:earth_boots_heavy"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_elemental:fire_hood)ftbfiltersystem:item(ars_elemental:fire_tunic)ftbfiltersystem:item(ars_elemental:fire_pants)ftbfiltersystem:item(ars_elemental:fire_shoes)ftbfiltersystem:item(ars_elemental:fire_hat)ftbfiltersystem:item(ars_elemental:fire_robes)ftbfiltersystem:item(ars_elemental:fire_leggings)ftbfiltersystem:item(ars_elemental:fire_boots)ftbfiltersystem:item(ars_elemental:fire_leggings_heavy)ftbfiltersystem:item(ars_elemental:fire_boots_heavy)ftbfiltersystem:item(ars_elemental:aqua_hood)ftbfiltersystem:item(ars_elemental:aqua_tunic)ftbfiltersystem:item(ars_elemental:aqua_pants)ftbfiltersystem:item(ars_elemental:aqua_shoes)ftbfiltersystem:item(ars_elemental:aqua_hat)ftbfiltersystem:item(ars_elemental:aqua_robes)ftbfiltersystem:item(ars_elemental:aqua_leggings)ftbfiltersystem:item(ars_elemental:aqua_boots)ftbfiltersystem:item(ars_elemental:aqua_leggings_heavy)ftbfiltersystem:item(ars_elemental:aqua_boots_heavy)ftbfiltersystem:item(ars_elemental:air_hood)ftbfiltersystem:item(ars_elemental:air_tunic)ftbfiltersystem:item(ars_elemental:air_pants)ftbfiltersystem:item(ars_elemental:air_shoes)ftbfiltersystem:item(ars_elemental:air_hat)ftbfiltersystem:item(ars_elemental:air_robes)ftbfiltersystem:item(ars_elemental:air_leggings)ftbfiltersystem:item(ars_elemental:air_boots)ftbfiltersystem:item(ars_elemental:air_leggings_heavy)ftbfiltersystem:item(ars_elemental:air_boots_heavy)ftbfiltersystem:item(ars_elemental:earth_hood)ftbfiltersystem:item(ars_elemental:earth_tunic)ftbfiltersystem:item(ars_elemental:earth_pants)ftbfiltersystem:item(ars_elemental:earth_shoes)ftbfiltersystem:item(ars_elemental:earth_hat)ftbfiltersystem:item(ars_elemental:earth_robes)ftbfiltersystem:item(ars_elemental:earth_leggings)ftbfiltersystem:item(ars_elemental:earth_boots)ftbfiltersystem:item(ars_elemental:earth_leggings_heavy)ftbfiltersystem:item(ars_elemental:earth_boots_heavy))"
       },
       "reward": {
         "xp": 60,
-        "item": "minecraft:orange_dye",
-        "count": 4
+        "item": "ars_elemental:thread_shock",
+        "count": 1
       },
-      "depends": "Elemental: Choose an Element, Keep Options",
+      "depends": "Armor That Grows With You",
       "optional": true,
       "quest_id": "544DB13000250000",
       "task_id": "544DB23000250000",
       "xp_reward_id": "544DB33000250000",
-      "item_reward_id": "544DB43000250000"
+      "item_reward_id": "544DB43000250000",
+      "key": "element_hat",
+      "position": [
+        49,
+        -27.28
+      ],
+      "icon": "ars_elemental:fire_hat",
+      "task_truth": "candidate OR item acquisition, not wearing/casting; prior exact item task receipt retained",
+      "teaching_parents": [
+        "544DB13000450000",
+        "544DB13000400000",
+        "544DB13000070000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Elemancy: Fire Meets Air",
       "criterion": {
-        "type": "item",
-        "id": "ars_elemancy:cinder_essence",
-        "count": 1
+        "type": "item_any",
+        "ids": [
+          "ars_elemancy:cinder_essence",
+          "ars_elemancy:tempest_essence",
+          "ars_elemancy:silt_essence",
+          "ars_elemancy:mire_essence",
+          "ars_elemancy:vapor_essence",
+          "ars_elemancy:lava_essence"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_elemancy:cinder_essence)ftbfiltersystem:item(ars_elemancy:tempest_essence)ftbfiltersystem:item(ars_elemancy:silt_essence)ftbfiltersystem:item(ars_elemancy:mire_essence)ftbfiltersystem:item(ars_elemancy:vapor_essence)ftbfiltersystem:item(ars_elemancy:lava_essence))"
       },
       "reward": {
         "xp": 60,
         "item": "ars_nouveau:manipulation_essence",
         "count": 2
       },
-      "depends": null,
+      "depends": "Elemental: Choose an Element, Keep Options",
       "optional": true,
       "quest_id": "544DB13000260000",
       "task_id": "544DB23000260000",
       "xp_reward_id": "544DB33000260000",
-      "item_reward_id": "544DB43000260000"
+      "item_reward_id": "544DB43000260000",
+      "key": "elemancy_essence",
+      "position": [
+        35,
+        -32.24
+      ],
+      "icon": "ars_elemancy:cinder_essence",
+      "task_truth": "candidate OR item acquisition, not wearing/casting; prior exact item task receipt retained",
+      "teaching_parents": [
+        "544DB130004D0000",
+        "544DB13000230000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Elemancy: Two Schools, One Hat",
       "criterion": {
-        "type": "item",
-        "id": "ars_elemancy:cinder_hat",
-        "count": 1
+        "type": "item_any",
+        "ids": [
+          "ars_elemancy:cinder_hat",
+          "ars_elemancy:tempest_hat",
+          "ars_elemancy:silt_hat",
+          "ars_elemancy:mire_hat",
+          "ars_elemancy:vapor_hat",
+          "ars_elemancy:lava_hat"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_elemancy:cinder_hat)ftbfiltersystem:item(ars_elemancy:tempest_hat)ftbfiltersystem:item(ars_elemancy:silt_hat)ftbfiltersystem:item(ars_elemancy:mire_hat)ftbfiltersystem:item(ars_elemancy:vapor_hat)ftbfiltersystem:item(ars_elemancy:lava_hat))"
       },
       "reward": {
         "xp": 100,
-        "item": "minecraft:fire_charge",
-        "count": 8
+        "item": "ars_elemental:thread_spore",
+        "count": 1
       },
-      "depends": "Elemancy: Fire Meets Air",
+      "depends": "Elemental: Dress for Your School",
       "optional": true,
       "quest_id": "544DB13000270000",
       "task_id": "544DB23000270000",
       "xp_reward_id": "544DB33000270000",
-      "item_reward_id": "544DB43000270000"
+      "item_reward_id": "544DB43000270000",
+      "key": "elemancy_hat",
+      "position": [
+        56,
+        -29.44
+      ],
+      "icon": "ars_elemancy:cinder_hat",
+      "task_truth": "candidate OR item acquisition, not wearing/casting; prior exact item task receipt retained",
+      "teaching_parents": [
+        "544DB13000260000",
+        "544DB13000250000",
+        "544DB13000400000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3839,19 +4384,31 @@
       },
       "reward": {
         "xp": 40,
-        "item": "minecraft:purple_candle",
-        "count": 4
+        "item": "ars_nouveau:manipulation_essence",
+        "count": 1
       },
-      "depends": null,
+      "depends": "Eight Pedestals and a Plan",
       "optional": true,
       "quest_id": "544DB13000280000",
       "task_id": "544DB23000280000",
       "xp_reward_id": "544DB33000280000",
-      "item_reward_id": "544DB43000280000"
+      "item_reward_id": "544DB43000280000",
+      "key": "ocultas_gem",
+      "position": [
+        28,
+        44.88
+      ],
+      "icon": "occultism:spirit_attuned_gem",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
-      "title": "Ocultas: Prepare a Spirit Office",
+      "title": "Containment and a Spirit Office",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:mob_jar",
@@ -3859,15 +4416,28 @@
       },
       "reward": {
         "xp": 55,
-        "item": "minecraft:hopper",
-        "count": 2
+        "item": "ars_nouveau:ritual_containment",
+        "count": 1
       },
-      "depends": "Ocultas: Attunement without a Diamond",
+      "depends": "Rituals Need Floor Space",
       "optional": true,
       "quest_id": "544DB13000290000",
       "task_id": "544DB23000290000",
       "xp_reward_id": "544DB33000290000",
-      "item_reward_id": "544DB43000290000"
+      "item_reward_id": "544DB43000290000",
+      "key": "ocultas_jar",
+      "position": [
+        28,
+        47.68
+      ],
+      "icon": "ars_nouveau:mob_jar",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB130000A0000",
+        "544DB13000310000",
+        "544DB130004D0000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3879,15 +4449,29 @@
       },
       "reward": {
         "xp": 80,
-        "item": "minecraft:crying_obsidian",
-        "count": 4
+        "item": "occultism:golden_sacrificial_bowl",
+        "count": 1
       },
-      "depends": "Ocultas: Prepare a Spirit Office",
+      "depends": "Containment and a Spirit Office",
       "optional": true,
       "quest_id": "544DB130002A0000",
       "task_id": "544DB230002A0000",
       "xp_reward_id": "544DB330002A0000",
-      "item_reward_id": "544DB430002A0000"
+      "item_reward_id": "544DB430002A0000",
+      "key": "ocultas_altar",
+      "position": [
+        35,
+        22.96
+      ],
+      "icon": "ars_ocultas:altar",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000290000",
+        "544DB13000280000",
+        "544DB13000070000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3901,12 +4485,23 @@
         "item": "ars_n_spells:blank_scroll",
         "count": 3
       },
-      "depends": null,
+      "depends": "Your First Spellbook",
       "optional": true,
       "quest_id": "544DB130002B0000",
       "task_id": "544DB230002B0000",
       "xp_reward_id": "544DB330002B0000",
-      "item_reward_id": "544DB430002B0000"
+      "item_reward_id": "544DB430002B0000",
+      "key": "ans_loom",
+      "position": [
+        14,
+        24.8
+      ],
+      "icon": "ars_n_spells:spell_loom",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB13000010000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3917,15 +4512,26 @@
       },
       "reward": {
         "xp": 60,
-        "item": "irons_spellbooks:arcane_essence",
-        "count": 8
+        "item": "ars_n_spells:blank_scroll",
+        "count": 4
       },
       "depends": "Ars 'n Spells: Build the Spell Loom",
       "optional": true,
       "quest_id": "544DB130002C0000",
       "task_id": "544DB230002C0000",
       "xp_reward_id": "544DB330002C0000",
-      "item_reward_id": "544DB430002C0000"
+      "item_reward_id": "544DB430002C0000",
+      "key": "ans_transcribe",
+      "position": [
+        21,
+        24.8
+      ],
+      "icon": "ars_n_spells:blank_scroll",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB130002B0000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3936,15 +4542,26 @@
       },
       "reward": {
         "xp": 75,
-        "item": "ars_nouveau:source_berry_roll",
-        "count": 4
+        "item": "ars_n_spells:spell_uninscription",
+        "count": 1
       },
       "depends": "Ars 'n Spells: Weave a Carrier Scroll",
       "optional": true,
       "quest_id": "544DB130002D0000",
       "task_id": "544DB230002D0000",
       "xp_reward_id": "544DB330002D0000",
-      "item_reward_id": "544DB430002D0000"
+      "item_reward_id": "544DB430002D0000",
+      "key": "ans_bind",
+      "position": [
+        28,
+        50.48
+      ],
+      "icon": "ars_nouveau:spell_parchment",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB130002C0000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3955,7 +4572,7 @@
       },
       "reward": {
         "xp": 125,
-        "item": "minecraft:enchanted_golden_apple",
+        "item": "ars_n_spells:mana_well",
         "count": 1
       },
       "depends": "Ars 'n Spells: Bind It into the Wheel",
@@ -3963,7 +4580,18 @@
       "quest_id": "544DB130002E0000",
       "task_id": "544DB230002E0000",
       "xp_reward_id": "544DB330002E0000",
-      "item_reward_id": "544DB430002E0000"
+      "item_reward_id": "544DB430002E0000",
+      "key": "ans_cast",
+      "position": [
+        35,
+        28.56
+      ],
+      "icon": "ars_nouveau:archmage_spell_book",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "teaching_parents": [
+        "544DB130002D0000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -3978,12 +4606,24 @@
         "item": "farmersdelight:pumpkin_soup",
         "count": 2
       },
-      "depends": null,
+      "depends": "The Table That Eats Your Homework",
       "optional": true,
       "quest_id": "544DB130002F0000",
       "task_id": "544DB230002F0000",
       "xp_reward_id": "544DB330002F0000",
-      "item_reward_id": "544DB430002F0000"
+      "item_reward_id": "544DB430002F0000",
+      "key": "unify_pumpkin",
+      "position": [
+        21,
+        30.4
+      ],
+      "icon": "farmersdelight:pumpkin_slice",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000010000",
+        "544DB13000030000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
@@ -4003,7 +4643,1097 @@
       "quest_id": "544DB13000300000",
       "task_id": "544DB23000300000",
       "xp_reward_id": "544DB33000300000",
-      "item_reward_id": "544DB43000300000"
+      "item_reward_id": "544DB43000300000",
+      "key": "unify_cabbage",
+      "position": [
+        28,
+        56.08
+      ],
+      "icon": "farmersdelight:cabbage_leaf",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB130002F0000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Your First Source Gem",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:source_gem",
+        "count": 1
+      },
+      "reward": {
+        "xp": 20,
+        "item": "ars_nouveau:sourcestone",
+        "count": 8
+      },
+      "depends": "Amethyst Goes In, Source Gems Come Out",
+      "optional": true,
+      "quest_id": "544DB13000310000",
+      "task_id": "544DB23000310000",
+      "xp_reward_id": "544DB33000310000",
+      "item_reward_id": "544DB43000310000",
+      "key": "source-gem",
+      "position": [
+        14,
+        -2.48
+      ],
+      "icon": "ars_nouveau:source_gem",
+      "task_truth": "possession only",
+      "teaching_parents": [
+        "544DB13000020000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Other Ways to Power the Workshop",
+      "criterion": {
+        "type": "item_any",
+        "ids": [
+          "ars_nouveau:mycelial_sourcelink",
+          "ars_nouveau:alchemical_sourcelink",
+          "ars_nouveau:vitalic_sourcelink"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_nouveau:mycelial_sourcelink)ftbfiltersystem:item(ars_nouveau:alchemical_sourcelink)ftbfiltersystem:item(ars_nouveau:vitalic_sourcelink))"
+      },
+      "reward": {
+        "xp": 35,
+        "item": "ars_nouveau:source_berry_roll",
+        "count": 4
+      },
+      "depends": "Your First Source Gem",
+      "optional": true,
+      "quest_id": "544DB13000320000",
+      "task_id": "544DB23000320000",
+      "xp_reward_id": "544DB33000320000",
+      "item_reward_id": "544DB43000320000",
+      "key": "source-alternatives",
+      "position": [
+        21,
+        -1.84
+      ],
+      "icon": "ars_nouveau:mycelial_sourcelink",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000310000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Magic Is a Tool",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 30,
+        "item": "ars_nouveau:glyph_aoe",
+        "count": 1
+      },
+      "depends": "The Table That Eats Your Homework",
+      "optional": true,
+      "quest_id": "544DB13000330000",
+      "task_id": "544DB23000330000",
+      "xp_reward_id": "544DB33000330000",
+      "item_reward_id": "544DB43000330000",
+      "key": "spell-utilities",
+      "position": [
+        21,
+        9.36
+      ],
+      "icon": "ars_nouveau:glyph_aoe",
+      "task_truth": "manual acknowledgement only",
+      "teaching_parents": [
+        "544DB13000030000",
+        "544DB13000090000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Magic with a Little Foresight",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 65,
+        "item": "ars_additions:glyph_mark",
+        "count": 1
+      },
+      "depends": "Archmage",
+      "optional": true,
+      "quest_id": "544DB13000340000",
+      "task_id": "544DB23000340000",
+      "xp_reward_id": "544DB33000340000",
+      "item_reward_id": "544DB43000340000",
+      "key": "advanced-spells",
+      "position": [
+        49,
+        0
+      ],
+      "icon": "ars_nouveau:glyph_blink",
+      "task_truth": "manual acknowledgement only",
+      "teaching_parents": [
+        "544DB130000D0000",
+        "544DB13000030000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Ritual for the Living",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:ritual_harvest",
+        "count": 1
+      },
+      "reward": {
+        "xp": 40,
+        "item": "ars_elemental:ritual_pollination",
+        "count": 1
+      },
+      "depends": "Rituals Need Floor Space",
+      "optional": true,
+      "quest_id": "544DB13000350000",
+      "task_id": "544DB23000350000",
+      "xp_reward_id": "544DB33000350000",
+      "item_reward_id": "544DB43000350000",
+      "key": "ritual-operations",
+      "position": [
+        28,
+        14.08
+      ],
+      "icon": "ars_nouveau:ritual_harvest",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB130000A0000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Door Through Space",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:stable_warp_scroll",
+        "count": 1
+      },
+      "reward": {
+        "xp": 60,
+        "item": "ars_controle:scroll_holder",
+        "count": 1
+      },
+      "depends": "A Destination, Not a Way Home",
+      "optional": true,
+      "quest_id": "544DB13000360000",
+      "task_id": "544DB23000360000",
+      "xp_reward_id": "544DB33000360000",
+      "item_reward_id": "544DB43000360000",
+      "key": "warp-portal",
+      "position": [
+        42,
+        -14.88
+      ],
+      "icon": "ars_nouveau:stable_warp_scroll",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000180000",
+        "544DB13000040000",
+        "544DB13000070000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Experience from Excess",
+      "criterion": {
+        "type": "item",
+        "id": "ars_additions:xp_jar",
+        "count": 1
+      },
+      "reward": {
+        "xp": 35,
+        "item": "minecraft:rotten_flesh",
+        "count": 32
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "quest_id": "544DB13000370000",
+      "task_id": "544DB23000370000",
+      "xp_reward_id": "544DB33000370000",
+      "item_reward_id": "544DB43000370000",
+      "key": "xp-jar",
+      "position": [
+        28,
+        -8.32
+      ],
+      "icon": "ars_additions:xp_jar",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000070000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Spell for Every Scroll",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 45,
+        "item": "ars_nouveau:blank_parchment",
+        "count": 4
+      },
+      "depends": "The Table That Eats Your Homework",
+      "optional": true,
+      "quest_id": "544DB13000380000",
+      "task_id": "544DB23000380000",
+      "xp_reward_id": "544DB33000380000",
+      "item_reward_id": "544DB43000380000",
+      "key": "bulk-scribing",
+      "position": [
+        21,
+        3.76
+      ],
+      "icon": "ars_nouveau:spell_parchment",
+      "task_truth": "manual acknowledgement only",
+      "teaching_parents": [
+        "544DB13000030000",
+        "544DB13000020000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Population Under Control",
+      "criterion": {
+        "type": "item",
+        "id": "ars_additions:source_spawner",
+        "count": 1
+      },
+      "reward": {
+        "xp": 65,
+        "item": "ars_nouveau:ritual_containment",
+        "count": 1
+      },
+      "depends": "Loot without the Assembly Line",
+      "optional": true,
+      "quest_id": "544DB13000390000",
+      "task_id": "544DB23000390000",
+      "xp_reward_id": "544DB33000390000",
+      "item_reward_id": "544DB43000390000",
+      "key": "source-spawner",
+      "position": [
+        42,
+        9.92
+      ],
+      "icon": "ars_additions:source_spawner",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000120000",
+        "544DB13000070000",
+        "544DB13000040000",
+        "544DB130004D0000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Bag That Isn't a Warehouse",
+      "criterion": {
+        "type": "item",
+        "id": "ars_additions:handy_haversack",
+        "count": 1
+      },
+      "reward": {
+        "xp": 35,
+        "item": "minecraft:barrel",
+        "count": 1
+      },
+      "depends": "Find Your Field Notes",
+      "optional": true,
+      "quest_id": "544DB130003A0000",
+      "task_id": "544DB230003A0000",
+      "xp_reward_id": "544DB330003A0000",
+      "item_reward_id": "544DB430003A0000",
+      "key": "haversack",
+      "position": [
+        7,
+        -12.4
+      ],
+      "icon": "ars_additions:handy_haversack",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544D303000100001"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "One Link, Several Kinds of Cargo",
+      "criterion": {
+        "type": "item",
+        "id": "ars_controle:scryers_linkage",
+        "count": 1
+      },
+      "reward": {
+        "xp": 60,
+        "item": "minecraft:comparator",
+        "count": 2
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "quest_id": "544DB130003B0000",
+      "task_id": "544DB230003B0000",
+      "xp_reward_id": "544DB330003B0000",
+      "item_reward_id": "544DB430003B0000",
+      "key": "linkage",
+      "position": [
+        28,
+        -19.52
+      ],
+      "icon": "ars_controle:scryers_linkage",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB13000060000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Find What the World Has Hidden",
+      "criterion": {
+        "type": "item",
+        "id": "ars_additions:wayfinder",
+        "count": 1
+      },
+      "reward": {
+        "xp": 45,
+        "item": "minecraft:spyglass",
+        "count": 1
+      },
+      "depends": "Rituals Need Floor Space",
+      "optional": true,
+      "quest_id": "544DB130003C0000",
+      "task_id": "544DB230003C0000",
+      "xp_reward_id": "544DB330003C0000",
+      "item_reward_id": "544DB430003C0000",
+      "key": "wayfinder",
+      "position": [
+        28,
+        -5.52
+      ],
+      "icon": "ars_additions:wayfinder",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB130000A0000",
+        "544DB13000310000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Spell on the Other Side",
+      "criterion": {
+        "type": "item",
+        "id": "ars_controle:warping_spell_prism",
+        "count": 1
+      },
+      "reward": {
+        "xp": 65,
+        "item": "ars_nouveau:spell_prism",
+        "count": 2
+      },
+      "depends": "A Door Through Space",
+      "optional": true,
+      "quest_id": "544DB130003D0000",
+      "task_id": "544DB230003D0000",
+      "xp_reward_id": "544DB330003D0000",
+      "item_reward_id": "544DB430003D0000",
+      "key": "scroll-prism",
+      "position": [
+        49,
+        -12.08
+      ],
+      "icon": "ars_controle:warping_spell_prism",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000360000",
+        "544DB13000070000",
+        "544DB13000200000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Song for the Fishing Pond",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemental:siren_charm",
+        "count": 1
+      },
+      "reward": {
+        "xp": 50,
+        "item": "minecraft:prismarine",
+        "count": 1
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "quest_id": "544DB130003E0000",
+      "task_id": "544DB230003E0000",
+      "xp_reward_id": "544DB330003E0000",
+      "item_reward_id": "544DB430003E0000",
+      "key": "siren",
+      "position": [
+        28,
+        42.08
+      ],
+      "icon": "ars_elemental:siren_charm",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Keep the Invaders at Bay",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemental:ritual_attraction",
+        "count": 1
+      },
+      "reward": {
+        "xp": 55,
+        "item": "ars_elemental:ritual_repulsion",
+        "count": 1
+      },
+      "depends": "Rituals Need Floor Space",
+      "optional": true,
+      "quest_id": "544DB130003F0000",
+      "task_id": "544DB230003F0000",
+      "xp_reward_id": "544DB330003F0000",
+      "item_reward_id": "544DB430003F0000",
+      "key": "elemental-rituals",
+      "position": [
+        28,
+        8.48
+      ],
+      "icon": "ars_elemental:ritual_attraction",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB130000A0000",
+        "544DB13000040000",
+        "544DB13000310000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Mark of Mastery",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemental:mark_of_mastery",
+        "count": 1
+      },
+      "reward": {
+        "xp": 90,
+        "item": "ars_elemental:base_bangle",
+        "count": 1
+      },
+      "depends": "Elemental: Choose an Element, Keep Options",
+      "optional": true,
+      "quest_id": "544DB13000400000",
+      "task_id": "544DB23000400000",
+      "xp_reward_id": "544DB33000400000",
+      "item_reward_id": "544DB43000400000",
+      "key": "elemental-mastery",
+      "position": [
+        42,
+        -27.28
+      ],
+      "icon": "ars_elemental:mark_of_mastery",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB130004D0000",
+        "544DB13000230000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Four Elements, One Purpose",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemancy:elemancer_focus",
+        "count": 1
+      },
+      "reward": {
+        "xp": 125
+      },
+      "depends": "Two Schools, One Spell",
+      "optional": true,
+      "quest_id": "544DB13000410000",
+      "task_id": "544DB23000410000",
+      "xp_reward_id": "544DB33000410000",
+      "key": "elemancy-capstone",
+      "position": [
+        63,
+        -32.24
+      ],
+      "icon": "ars_elemancy:elemancer_focus",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB130004F0000"
+      ],
+      "reward_status": "owner-deferred-item"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Spirit Alchemy",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 35,
+        "item": "ars_nouveau:magebloom",
+        "count": 1
+      },
+      "depends": "Ocultas: Attunement without a Diamond",
+      "optional": true,
+      "quest_id": "544DB13000420000",
+      "task_id": "544DB23000420000",
+      "xp_reward_id": "544DB33000420000",
+      "item_reward_id": "544DB43000420000",
+      "key": "silver-gold",
+      "position": [
+        35,
+        25.76
+      ],
+      "icon": "occultism:spirit_attuned_gem",
+      "task_truth": "manual acknowledgement only",
+      "teaching_parents": [
+        "544DB13000280000",
+        "544DB13000020000",
+        "544DB13000080000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Shared Knowledge, Shared Power",
+      "criterion": {
+        "type": "item",
+        "id": "ars_n_spells:spell_transcription",
+        "count": 1
+      },
+      "reward": {
+        "xp": 65,
+        "item": "ars_n_spells:blank_scroll",
+        "count": 3
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "quest_id": "544DB13000430000",
+      "task_id": "544DB23000430000",
+      "xp_reward_id": "544DB33000430000",
+      "item_reward_id": "544DB43000430000",
+      "key": "transcription",
+      "position": [
+        28,
+        53.28
+      ],
+      "icon": "ars_n_spells:spell_transcription",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB130002B0000",
+        "544DB13000070000",
+        "544DB130000A0000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Millstone Made of Magic",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 35,
+        "item": "ars_nouveau:glyph_sensitive",
+        "count": 1
+      },
+      "depends": "The Table That Eats Your Homework",
+      "optional": true,
+      "quest_id": "544DB13000440000",
+      "task_id": "544DB23000440000",
+      "xp_reward_id": "544DB33000440000",
+      "item_reward_id": "544DB43000440000",
+      "key": "crush-bridge",
+      "position": [
+        21,
+        27.6
+      ],
+      "icon": "ars_nouveau:glyph_crush",
+      "task_truth": "manual acknowledgement only",
+      "teaching_parents": [
+        "544DB13000030000",
+        "544DB13000090000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Armor That Grows With You",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 50,
+        "item": "ars_nouveau:thread_spellpower",
+        "count": 1
+      },
+      "depends": "Robes with Actual Benefits",
+      "optional": true,
+      "quest_id": "544DB13000450000",
+      "task_id": "544DB23000450000",
+      "xp_reward_id": "544DB33000450000",
+      "item_reward_id": "544DB43000450000",
+      "key": "armor-upgrades",
+      "position": [
+        42,
+        -7.12
+      ],
+      "icon": "ars_nouveau:arcanist_robes",
+      "task_truth": "manual acknowledgement only",
+      "teaching_parents": [
+        "544DB130000E0000",
+        "544DB13000070000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Different Kind of Arrow",
+      "criterion": {
+        "type": "item_any",
+        "ids": [
+          "ars_nouveau:spell_bow",
+          "ars_nouveau:spell_crossbow"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_nouveau:spell_bow)ftbfiltersystem:item(ars_nouveau:spell_crossbow))"
+      },
+      "reward": {
+        "xp": 40,
+        "item": "ars_nouveau:amplify_arrow",
+        "count": 8
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "quest_id": "544DB13000460000",
+      "task_id": "544DB23000460000",
+      "xp_reward_id": "544DB33000460000",
+      "item_reward_id": "544DB43000460000",
+      "key": "spell-bow",
+      "position": [
+        28,
+        33.68
+      ],
+      "icon": "ars_nouveau:spell_bow",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB13000030000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Tools of the Spellwright",
+      "criterion": {
+        "type": "item_any",
+        "ids": [
+          "ars_nouveau:enchanters_sword",
+          "ars_nouveau:enchanters_shield",
+          "ars_nouveau:enchanters_gauntlet",
+          "ars_nouveau:enchanters_fishing_rod"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_nouveau:enchanters_sword)ftbfiltersystem:item(ars_nouveau:enchanters_shield)ftbfiltersystem:item(ars_nouveau:enchanters_gauntlet)ftbfiltersystem:item(ars_nouveau:enchanters_fishing_rod))"
+      },
+      "reward": {
+        "xp": 45,
+        "item": "ars_nouveau:glyph_interact",
+        "count": 1
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "quest_id": "544DB13000470000",
+      "task_id": "544DB23000470000",
+      "xp_reward_id": "544DB33000470000",
+      "item_reward_id": "544DB43000470000",
+      "key": "enchanter-tools",
+      "position": [
+        28,
+        30.88
+      ],
+      "icon": "ars_nouveau:enchanters_gauntlet",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB13000030000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Eyes Beyond the Walls",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:scryers_crystal",
+        "count": 1
+      },
+      "reward": {
+        "xp": 45,
+        "item": "ars_nouveau:blank_parchment",
+        "count": 3
+      },
+      "depends": "Grow Your Own Wardrobe",
+      "optional": true,
+      "quest_id": "544DB13000480000",
+      "task_id": "544DB23000480000",
+      "xp_reward_id": "544DB33000480000",
+      "item_reward_id": "544DB43000480000",
+      "key": "scrying",
+      "position": [
+        35,
+        -14.88
+      ],
+      "icon": "ars_nouveau:scryers_crystal",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB13000080000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Light and Less Luggage",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 35
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "quest_id": "544DB13000490000",
+      "task_id": "544DB23000490000",
+      "xp_reward_id": "544DB33000490000",
+      "key": "utility-jars",
+      "position": [
+        28,
+        -11.12
+      ],
+      "icon": "ars_nouveau:void_jar",
+      "task_truth": "manual acknowledgement only",
+      "teaching_parents": [
+        "544DB13000070000"
+      ],
+      "reward_status": "owner-deferred-item"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Runes and Fieldwork",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:runic_chalk",
+        "count": 1
+      },
+      "reward": {
+        "xp": 35,
+        "item": "ars_nouveau:blank_parchment",
+        "count": 4
+      },
+      "depends": "Grow Your Own Wardrobe",
+      "optional": true,
+      "quest_id": "544DB130004A0000",
+      "task_id": "544DB230004A0000",
+      "xp_reward_id": "544DB330004A0000",
+      "item_reward_id": "544DB430004A0000",
+      "key": "field-tools",
+      "position": [
+        35,
+        17.36
+      ],
+      "icon": "ars_nouveau:runic_chalk",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000030000",
+        "544DB13000080000",
+        "544DB13000070000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Refuge Within a Refuge",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:planarium",
+        "count": 1
+      },
+      "reward": {
+        "xp": 75,
+        "item": "ars_nouveau:glyph_name",
+        "count": 1
+      },
+      "depends": "A Door Through Space",
+      "optional": true,
+      "quest_id": "544DB130004B0000",
+      "task_id": "544DB230004B0000",
+      "xp_reward_id": "544DB330004B0000",
+      "item_reward_id": "544DB430004B0000",
+      "key": "planarium",
+      "position": [
+        49,
+        -14.88
+      ],
+      "icon": "ars_nouveau:planarium",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000360000",
+        "544DB13000290000",
+        "544DB13000070000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "An Archaeologist with Claws",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:alakarkinos_charm",
+        "count": 1
+      },
+      "reward": {
+        "xp": 45,
+        "item": "minecraft:gravel",
+        "count": 16
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "quest_id": "544DB130004C0000",
+      "task_id": "544DB230004C0000",
+      "xp_reward_id": "544DB330004C0000",
+      "item_reward_id": "544DB430004C0000",
+      "key": "alakarkinos",
+      "position": [
+        28,
+        36.48
+      ],
+      "icon": "ars_nouveau:alakarkinos_charm",
+      "task_truth": "item possession, no operation claim",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "The Language of Essences",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 35,
+        "item": "ars_nouveau:arcane_pedestal",
+        "count": 3
+      },
+      "depends": "Your First Source Gem",
+      "optional": true,
+      "quest_id": "544DB130004D0000",
+      "task_id": "544DB230004D0000",
+      "xp_reward_id": "544DB330004D0000",
+      "item_reward_id": "544DB430004D0000",
+      "key": "essences",
+      "position": [
+        21,
+        6.56
+      ],
+      "icon": "ars_nouveau:conjuration_essence",
+      "task_truth": "manual acknowledgement only",
+      "teaching_parents": [
+        "544DB13000310000",
+        "544DB13000040000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Focus Worth Mastering",
+      "criterion": {
+        "type": "item_any",
+        "ids": [
+          "ars_elemental:fire_focus",
+          "ars_elemental:water_focus",
+          "ars_elemental:air_focus",
+          "ars_elemental:earth_focus"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_elemental:fire_focus)ftbfiltersystem:item(ars_elemental:water_focus)ftbfiltersystem:item(ars_elemental:air_focus)ftbfiltersystem:item(ars_elemental:earth_focus))"
+      },
+      "reward": {
+        "xp": 75
+      },
+      "depends": "Mark of Mastery",
+      "optional": true,
+      "quest_id": "544DB130004E0000",
+      "task_id": "544DB230004E0000",
+      "xp_reward_id": "544DB330004E0000",
+      "key": "greater-focus",
+      "position": [
+        49,
+        -24.48
+      ],
+      "icon": "ars_elemental:fire_focus",
+      "task_truth": "item possession only",
+      "teaching_parents": [
+        "544DB13000400000",
+        "544DB13000070000"
+      ],
+      "reward_status": "owner-deferred-item"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Two Schools, One Spell",
+      "criterion": {
+        "type": "item_any",
+        "ids": [
+          "ars_elemancy:cinder_focus",
+          "ars_elemancy:tempest_focus",
+          "ars_elemancy:silt_focus",
+          "ars_elemancy:mire_focus",
+          "ars_elemancy:vapor_focus",
+          "ars_elemancy:lava_focus"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_elemancy:cinder_focus)ftbfiltersystem:item(ars_elemancy:tempest_focus)ftbfiltersystem:item(ars_elemancy:silt_focus)ftbfiltersystem:item(ars_elemancy:mire_focus)ftbfiltersystem:item(ars_elemancy:vapor_focus)ftbfiltersystem:item(ars_elemancy:lava_focus))"
+      },
+      "reward": {
+        "xp": 90,
+        "item": "ars_elemancy:elemancer_essence",
+        "count": 1
+      },
+      "depends": "A Focus Worth Mastering",
+      "optional": true,
+      "quest_id": "544DB130004F0000",
+      "task_id": "544DB230004F0000",
+      "xp_reward_id": "544DB330004F0000",
+      "item_reward_id": "544DB430004F0000",
+      "key": "dual-focus",
+      "position": [
+        56,
+        -32.24
+      ],
+      "icon": "ars_elemancy:cinder_focus",
+      "task_truth": "item possession only",
+      "teaching_parents": [
+        "544DB13000260000",
+        "544DB130004E0000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Workshop of the Elements",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 65,
+        "item": "ars_elemental:chaining_prism_lens",
+        "count": 1
+      },
+      "depends": "A Focus Worth Mastering",
+      "optional": true,
+      "quest_id": "544DB13000500000",
+      "task_id": "544DB23000500000",
+      "xp_reward_id": "544DB33000500000",
+      "item_reward_id": "544DB43000500000",
+      "key": "elemental-devices",
+      "position": [
+        56,
+        -24.8
+      ],
+      "icon": "ars_elemental:air_turret",
+      "task_truth": "manual acknowledgement only",
+      "teaching_parents": [
+        "544DB130004E0000",
+        "544DB13000150000",
+        "544DB13000060000"
+      ],
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Friends of the Elements",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 50,
+        "item": "ars_elemental:flashpine_pod",
+        "count": 2
+      },
+      "depends": "Elemental: Choose an Element, Keep Options",
+      "optional": true,
+      "quest_id": "544DB13000510000",
+      "task_id": "544DB23000510000",
+      "xp_reward_id": "544DB33000510000",
+      "item_reward_id": "544DB43000510000",
+      "key": "elemental-companions",
+      "position": [
+        35,
+        20.16
+      ],
+      "icon": "ars_elemental:flashjack_charm",
+      "task_truth": "manual acknowledgement only",
+      "teaching_parents": [
+        "544DB13000070000",
+        "544DB13000230000"
+      ],
+      "reward_status": "authored"
     },
     {
       "chapter": "Skills & Factions",

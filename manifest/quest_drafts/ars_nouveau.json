@@ -1,0 +1,2282 @@
+{
+  "schema_version": "authoring-v2",
+  "chapter": "Ars Nouveau",
+  "group": "Major Magic Mods",
+  "status": "Ars runtime source projection staged on reconciled feature branch; CI/live registry/client acceptance pending",
+  "story": "The guardian goddess speaks to summoned champions to help stop the Invasion. She encourages practical magic, allies and refuge-building as well as combat; no invented lore, deity name or boss allegiance. #900.",
+  "source_files": [
+    {
+      "path": "manifest/quest_drafts/ars_nouveau_walkthrough_core.json",
+      "blob": "754b747d98c09d1a1133ef6257bd16d1cc945818",
+      "count": 50
+    },
+    {
+      "path": "manifest/quest_drafts/ars_nouveau_walkthrough_extensions.json",
+      "blob": "c3b6aede2a1eac8899557b3eee33d68b9fc21cc2",
+      "count": 32
+    }
+  ],
+  "original_pilot": {
+    "pilot": "9fb2bb36e7bedba3276236e2490ff55def19fec0",
+    "resolved": "e0a90e865627b88d44f9dd96d0f9c3a128dd6c17",
+    "atlas_map": "45736c4605272b59d5fb3503c1c0b59dc54bbe49",
+    "current_research": "#265 exact head 61d945b79d0a6c031195e0ba5f13b6bcdf0e6f45"
+  },
+  "chapter_id": "544D203000100000",
+  "presentation": {
+    "archetype": "connected left-to-right branching acquisition graph",
+    "primary_entry": "orientation",
+    "positions": {
+      "orientation": {
+        "position": [
+          0,
+          0
+        ],
+        "role": "milestone/entry",
+        "size": 1.6,
+        "icon": "ars_nouveau:worn_notebook"
+      },
+      "novice": {
+        "position": [
+          7,
+          0.64
+        ],
+        "role": "milestone/entry",
+        "size": 1.6,
+        "icon": "ars_nouveau:novice_spell_book"
+      },
+      "chamber": {
+        "position": [
+          7,
+          -2.16
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:imbuement_chamber"
+      },
+      "scribe": {
+        "position": [
+          14,
+          3.12
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:scribes_table"
+      },
+      "jar": {
+        "position": [
+          7,
+          -4.96
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:source_jar"
+      },
+      "agro": {
+        "position": [
+          21,
+          -4.64
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:agronomic_sourcelink"
+      },
+      "relay": {
+        "position": [
+          21,
+          -7.44
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:relay"
+      },
+      "apparatus": {
+        "position": [
+          21,
+          0.96
+        ],
+        "role": "milestone/entry",
+        "size": 1.6,
+        "icon": "ars_nouveau:enchanting_apparatus"
+      },
+      "magebloom": {
+        "position": [
+          28,
+          0.08
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:magebloom_crop"
+      },
+      "mage": {
+        "position": [
+          14,
+          0.32
+        ],
+        "role": "milestone/entry",
+        "size": 1.6,
+        "icon": "ars_nouveau:apprentice_spell_book"
+      },
+      "brazier": {
+        "position": [
+          21,
+          12.16
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:ritual_brazier"
+      },
+      "summon": {
+        "position": [
+          28,
+          16.88
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:ritual_wilden_summon"
+      },
+      "chimera": {
+        "position": [
+          35,
+          2.48
+        ],
+        "role": "milestone/entry",
+        "size": 1.6,
+        "icon": "ars_nouveau:wilden_tribute"
+      },
+      "archmage": {
+        "position": [
+          42,
+          0
+        ],
+        "role": "milestone/entry",
+        "size": 1.6,
+        "icon": "ars_nouveau:archmage_spell_book"
+      },
+      "robes": {
+        "position": [
+          35,
+          -3.68
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:arcanist_robes"
+      },
+      "alteration": {
+        "position": [
+          42,
+          -9.92
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:alteration_table"
+      },
+      "starby": {
+        "position": [
+          28,
+          19.68
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:starbuncle_charm"
+      },
+      "whirl": {
+        "position": [
+          35,
+          7.44
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:whirlisprig_charm"
+      },
+      "drygmy": {
+        "position": [
+          28,
+          22.48
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:drygmy_charm"
+      },
+      "wixie": {
+        "position": [
+          28,
+          25.28
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:wixie_charm"
+      },
+      "familiar": {
+        "position": [
+          28,
+          28.08
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:ritual_binding"
+      },
+      "turret": {
+        "position": [
+          21,
+          17.36
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:basic_spell_turret"
+      },
+      "lectern": {
+        "position": [
+          28,
+          -2.72
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:storage_lectern"
+      },
+      "repository": {
+        "position": [
+          35,
+          -6.48
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:repository"
+      },
+      "warp": {
+        "position": [
+          35,
+          -12.08
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:warp_scroll"
+      },
+      "flight": {
+        "position": [
+          28,
+          11.28
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:ritual_flight"
+      },
+      "mirror": {
+        "position": [
+          28,
+          -13.92
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:enchanters_mirror"
+      },
+      "flask": {
+        "position": [
+          28,
+          -16.72
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:potion_flask"
+      },
+      "golem": {
+        "position": [
+          28,
+          39.28
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:amethyst_golem_charm"
+      },
+      "add_wand": {
+        "position": [
+          28,
+          2.88
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_additions:advanced_dominion_wand"
+      },
+      "add_index": {
+        "position": [
+          35,
+          -9.28
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_additions:warp_index"
+      },
+      "add_ender": {
+        "position": [
+          28,
+          5.68
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_additions:ender_source_jar"
+      },
+      "control_remote": {
+        "position": [
+          28,
+          -22.32
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_controle:remote"
+      },
+      "control_sensor": {
+        "position": [
+          35,
+          -22
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_controle:temporal_stability_sensor"
+      },
+      "control_brazier": {
+        "position": [
+          35,
+          -24.8
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_controle:portable_brazier_relay"
+      },
+      "element_focus": {
+        "position": [
+          28,
+          -26.96
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_elemental:lesser_fire_focus"
+      },
+      "element_urn": {
+        "position": [
+          28,
+          -29.76
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_elemental:everfull_urn"
+      },
+      "element_hat": {
+        "position": [
+          49,
+          -27.28
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_elemental:fire_hat"
+      },
+      "elemancy_essence": {
+        "position": [
+          35,
+          -32.24
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_elemancy:cinder_essence"
+      },
+      "elemancy_hat": {
+        "position": [
+          56,
+          -29.44
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_elemancy:cinder_hat"
+      },
+      "ocultas_gem": {
+        "position": [
+          28,
+          44.88
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "occultism:spirit_attuned_gem"
+      },
+      "ocultas_jar": {
+        "position": [
+          28,
+          47.68
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:mob_jar"
+      },
+      "ocultas_altar": {
+        "position": [
+          35,
+          22.96
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_ocultas:altar"
+      },
+      "ans_loom": {
+        "position": [
+          14,
+          24.8
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_n_spells:spell_loom"
+      },
+      "ans_transcribe": {
+        "position": [
+          21,
+          24.8
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_n_spells:blank_scroll"
+      },
+      "ans_bind": {
+        "position": [
+          28,
+          50.48
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:spell_parchment"
+      },
+      "ans_cast": {
+        "position": [
+          35,
+          28.56
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:archmage_spell_book"
+      },
+      "unify_pumpkin": {
+        "position": [
+          21,
+          30.4
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "farmersdelight:pumpkin_slice"
+      },
+      "unify_cabbage": {
+        "position": [
+          28,
+          56.08
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "farmersdelight:cabbage_leaf"
+      },
+      "source-gem": {
+        "position": [
+          14,
+          -2.48
+        ],
+        "role": "milestone/entry",
+        "size": 1.6,
+        "icon": "ars_nouveau:source_gem"
+      },
+      "source-alternatives": {
+        "position": [
+          21,
+          -1.84
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:mycelial_sourcelink"
+      },
+      "spell-utilities": {
+        "position": [
+          21,
+          9.36
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:glyph_aoe"
+      },
+      "advanced-spells": {
+        "position": [
+          49,
+          0
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:glyph_blink"
+      },
+      "ritual-operations": {
+        "position": [
+          28,
+          14.08
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:ritual_harvest"
+      },
+      "warp-portal": {
+        "position": [
+          42,
+          -14.88
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:stable_warp_scroll"
+      },
+      "xp-jar": {
+        "position": [
+          28,
+          -8.32
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_additions:xp_jar"
+      },
+      "bulk-scribing": {
+        "position": [
+          21,
+          3.76
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:spell_parchment"
+      },
+      "source-spawner": {
+        "position": [
+          42,
+          9.92
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_additions:source_spawner"
+      },
+      "haversack": {
+        "position": [
+          7,
+          -12.4
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_additions:handy_haversack"
+      },
+      "linkage": {
+        "position": [
+          28,
+          -19.52
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_controle:scryers_linkage"
+      },
+      "wayfinder": {
+        "position": [
+          28,
+          -5.52
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_additions:wayfinder"
+      },
+      "scroll-prism": {
+        "position": [
+          49,
+          -12.08
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_controle:warping_spell_prism"
+      },
+      "siren": {
+        "position": [
+          28,
+          42.08
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_elemental:siren_charm"
+      },
+      "elemental-rituals": {
+        "position": [
+          28,
+          8.48
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_elemental:ritual_attraction"
+      },
+      "elemental-mastery": {
+        "position": [
+          42,
+          -27.28
+        ],
+        "role": "milestone/entry",
+        "size": 1.6,
+        "icon": "ars_elemental:mark_of_mastery"
+      },
+      "elemancy-capstone": {
+        "position": [
+          63,
+          -32.24
+        ],
+        "role": "milestone/entry",
+        "size": 1.6,
+        "icon": "ars_elemancy:elemancer_focus"
+      },
+      "silver-gold": {
+        "position": [
+          35,
+          25.76
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "occultism:spirit_attuned_gem"
+      },
+      "transcription": {
+        "position": [
+          28,
+          53.28
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_n_spells:spell_transcription"
+      },
+      "crush-bridge": {
+        "position": [
+          21,
+          27.6
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:glyph_crush"
+      },
+      "armor-upgrades": {
+        "position": [
+          42,
+          -7.12
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:arcanist_robes"
+      },
+      "spell-bow": {
+        "position": [
+          28,
+          33.68
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:spell_bow"
+      },
+      "enchanter-tools": {
+        "position": [
+          28,
+          30.88
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:enchanters_gauntlet"
+      },
+      "scrying": {
+        "position": [
+          35,
+          -14.88
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:scryers_crystal"
+      },
+      "utility-jars": {
+        "position": [
+          28,
+          -11.12
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:void_jar"
+      },
+      "field-tools": {
+        "position": [
+          35,
+          17.36
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:runic_chalk"
+      },
+      "planarium": {
+        "position": [
+          49,
+          -14.88
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:planarium"
+      },
+      "alakarkinos": {
+        "position": [
+          28,
+          36.48
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:alakarkinos_charm"
+      },
+      "essences": {
+        "position": [
+          21,
+          6.56
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_nouveau:conjuration_essence"
+      },
+      "greater-focus": {
+        "position": [
+          49,
+          -24.48
+        ],
+        "role": "milestone/entry",
+        "size": 1.6,
+        "icon": "ars_elemental:fire_focus"
+      },
+      "dual-focus": {
+        "position": [
+          56,
+          -32.24
+        ],
+        "role": "milestone/entry",
+        "size": 1.6,
+        "icon": "ars_elemancy:cinder_focus"
+      },
+      "elemental-devices": {
+        "position": [
+          56,
+          -24.8
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_elemental:air_turret"
+      },
+      "elemental-companions": {
+        "position": [
+          35,
+          20.16
+        ],
+        "role": "lesson",
+        "size": 1,
+        "icon": "ars_elemental:flashjack_charm"
+      }
+    },
+    "edges": [
+      {
+        "from": "orientation",
+        "to": "novice",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "orientation",
+        "to": "chamber",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "novice",
+        "to": "scribe",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "orientation",
+        "to": "jar",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "source-gem",
+        "to": "agro",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "agro",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "source-gem",
+        "to": "relay",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "relay",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "source-gem",
+        "to": "apparatus",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "magebloom",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "novice",
+        "to": "mage",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "source-gem",
+        "to": "brazier",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "brazier",
+        "to": "summon",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "summon",
+        "to": "chimera",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "mage",
+        "to": "archmage",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "magebloom",
+        "to": "robes",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "robes",
+        "to": "alteration",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "starby",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "magebloom",
+        "to": "whirl",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "whirl",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "drygmy",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "drygmy",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "wixie",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "wixie",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "scribe",
+        "to": "wixie",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "brazier",
+        "to": "familiar",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "novice",
+        "to": "turret",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "source-gem",
+        "to": "turret",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "turret",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "lectern",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "brazier",
+        "to": "lectern",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "lectern",
+        "to": "repository",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "magebloom",
+        "to": "warp",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "source-gem",
+        "to": "warp",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "brazier",
+        "to": "flight",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "flight",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "scribe",
+        "to": "mirror",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "mirror",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "flask",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "brazier",
+        "to": "golem",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "scribe",
+        "to": "golem",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "add_wand",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "relay",
+        "to": "add_wand",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "lectern",
+        "to": "add_index",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "add_index",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "add_ender",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "add_ender",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "relay",
+        "to": "control_remote",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "control_remote",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "control_remote",
+        "to": "control_sensor",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "brazier",
+        "to": "control_brazier",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "control_remote",
+        "to": "control_brazier",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "essences",
+        "to": "element_focus",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "element_urn",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "element_urn",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "armor-upgrades",
+        "to": "element_hat",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "elemental-mastery",
+        "to": "element_hat",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "element_hat",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "essences",
+        "to": "elemancy_essence",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "element_focus",
+        "to": "elemancy_essence",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "elemancy_essence",
+        "to": "elemancy_hat",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "element_hat",
+        "to": "elemancy_hat",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "elemental-mastery",
+        "to": "elemancy_hat",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "ocultas_gem",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "ocultas_gem",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "brazier",
+        "to": "ocultas_jar",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "source-gem",
+        "to": "ocultas_jar",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "essences",
+        "to": "ocultas_jar",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "ocultas_jar",
+        "to": "ocultas_altar",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "ocultas_gem",
+        "to": "ocultas_altar",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "ocultas_altar",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "ocultas_altar",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "novice",
+        "to": "ans_loom",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "ans_loom",
+        "to": "ans_transcribe",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "ans_transcribe",
+        "to": "ans_bind",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "ans_bind",
+        "to": "ans_cast",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "novice",
+        "to": "unify_pumpkin",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "scribe",
+        "to": "unify_pumpkin",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "unify_pumpkin",
+        "to": "unify_cabbage",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "chamber",
+        "to": "source-gem",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "source-gem",
+        "to": "source-alternatives",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "source-alternatives",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "scribe",
+        "to": "spell-utilities",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "mage",
+        "to": "spell-utilities",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "archmage",
+        "to": "advanced-spells",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "scribe",
+        "to": "advanced-spells",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "brazier",
+        "to": "ritual-operations",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "ritual-operations",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "warp",
+        "to": "warp-portal",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "warp-portal",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "warp-portal",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "xp-jar",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "scribe",
+        "to": "bulk-scribing",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "chamber",
+        "to": "bulk-scribing",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "bulk-scribing",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "drygmy",
+        "to": "source-spawner",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "source-spawner",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "source-spawner",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "essences",
+        "to": "source-spawner",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "orientation",
+        "to": "haversack",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "linkage",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "relay",
+        "to": "linkage",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "brazier",
+        "to": "wayfinder",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "source-gem",
+        "to": "wayfinder",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "warp-portal",
+        "to": "scroll-prism",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "scroll-prism",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "control_remote",
+        "to": "scroll-prism",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "siren",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "siren",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "brazier",
+        "to": "elemental-rituals",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "elemental-rituals",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "source-gem",
+        "to": "elemental-rituals",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "essences",
+        "to": "elemental-mastery",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "element_focus",
+        "to": "elemental-mastery",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "dual-focus",
+        "to": "elemancy-capstone",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "ocultas_gem",
+        "to": "silver-gold",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "chamber",
+        "to": "silver-gold",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "magebloom",
+        "to": "silver-gold",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "silver-gold",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "ans_loom",
+        "to": "transcription",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "transcription",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "brazier",
+        "to": "transcription",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "scribe",
+        "to": "crush-bridge",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "mage",
+        "to": "crush-bridge",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "robes",
+        "to": "armor-upgrades",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "armor-upgrades",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "armor-upgrades",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "spell-bow",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "scribe",
+        "to": "spell-bow",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "enchanter-tools",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "scribe",
+        "to": "enchanter-tools",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "scrying",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "magebloom",
+        "to": "scrying",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "utility-jars",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "scribe",
+        "to": "field-tools",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "magebloom",
+        "to": "field-tools",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "field-tools",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "warp-portal",
+        "to": "planarium",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "ocultas_jar",
+        "to": "planarium",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "planarium",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "alakarkinos",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "alakarkinos",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "source-gem",
+        "to": "essences",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "jar",
+        "to": "essences",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "elemental-mastery",
+        "to": "greater-focus",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "greater-focus",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "elemancy_essence",
+        "to": "dual-focus",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "greater-focus",
+        "to": "dual-focus",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "greater-focus",
+        "to": "elemental-devices",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "turret",
+        "to": "elemental-devices",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "relay",
+        "to": "elemental-devices",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "apparatus",
+        "to": "elemental-companions",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "element_focus",
+        "to": "elemental-companions",
+        "kind": "acquisition/operation teaching",
+        "hard_task_gate": false
+      },
+      {
+        "from": "chimera",
+        "to": "archmage",
+        "kind": "alternate native acquisition route / advisory",
+        "hard_task_gate": false
+      },
+      {
+        "from": "chimera",
+        "to": "elemental-mastery",
+        "kind": "alternate native acquisition route / advisory",
+        "hard_task_gate": false
+      },
+      {
+        "from": "chimera",
+        "to": "source-spawner",
+        "kind": "alternate native acquisition route / advisory",
+        "hard_task_gate": false
+      }
+    ],
+    "spine": [
+      "orientation",
+      "novice",
+      "mage",
+      "archmage"
+    ],
+    "required_visible_chain": [
+      "orientation",
+      "chamber",
+      "source-gem",
+      "apparatus",
+      "magebloom"
+    ],
+    "role_note": "Positions are in draft quest coordinate units. Every child is right of every parent. Edges are teaching order and actual material routes, not synthetic compulsory quest gates; FTB encoding/visibility must be verified. Boss credited-kill independent from Tribute acquisition.",
+    "art": {
+      "source": "manifest/quest_drafts/art/ars_nouveau.svg",
+      "blob": "1988172ed3391123f06bccf94710e2b61f21e326",
+      "origin": "Original TMM vector artwork, no borrowed assets or external images",
+      "panels": [
+        {
+          "key": "title",
+          "crop": [
+            0,
+            0,
+            1024,
+            176
+          ],
+          "position": [
+            31.5,
+            -41.24
+          ],
+          "width": 50.400000000000006,
+          "height": 8.662500000000001
+        },
+        {
+          "key": "workshop",
+          "crop": [
+            0,
+            192,
+            320,
+            320
+          ],
+          "position": [
+            11.34,
+            65.08
+          ],
+          "width": 13,
+          "height": 13
+        },
+        {
+          "key": "grove",
+          "crop": [
+            352,
+            192,
+            320,
+            320
+          ],
+          "position": [
+            31.5,
+            65.08
+          ],
+          "width": 13,
+          "height": 13
+        },
+        {
+          "key": "elemental",
+          "crop": [
+            704,
+            192,
+            320,
+            320
+          ],
+          "position": [
+            51.66,
+            65.08
+          ],
+          "width": 13,
+          "height": 13
+        }
+      ],
+      "layer": "reserve noninteractive space outside node bounds; verify raster crop/FTB images placement, actual packaged PNG paths and client zoom. No runtime textures shipped yet."
+    }
+  },
+  "atlas_coverage": {
+    "AR-01": {
+      "targets": [
+        "orientation"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-02": {
+      "targets": [
+        "novice"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-03": {
+      "targets": [
+        "scribe"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-04": {
+      "targets": [
+        "jar",
+        "agro"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-05": {
+      "targets": [
+        "source-alternatives"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-06": {
+      "targets": [
+        "relay"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-07": {
+      "targets": [
+        "apparatus"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-08": {
+      "targets": [
+        "spell-utilities",
+        "mage"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-09": {
+      "targets": [
+        "ritual-operations"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-10": {
+      "targets": [
+        "summon",
+        "chimera"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-11": {
+      "targets": [
+        "starby"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-12": {
+      "targets": [
+        "whirl"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-13": {
+      "targets": [
+        "drygmy"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-14": {
+      "targets": [
+        "wixie"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-15": {
+      "targets": [
+        "ritual-operations",
+        "flight"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-16": {
+      "targets": [
+        "alteration",
+        "robes"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-17": {
+      "targets": [
+        "familiar",
+        "turret"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-18": {
+      "targets": [
+        "warp",
+        "warp-portal",
+        "lectern"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-19": {
+      "targets": [
+        "advanced-spells"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-20": {
+      "targets": [
+        "add_index"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-21": {
+      "targets": [
+        "linkage"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-22": {
+      "targets": [
+        "control_sensor",
+        "advanced-spells"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-23": {
+      "targets": [
+        "scroll-prism"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-24": {
+      "targets": [
+        "element_focus",
+        "element_hat",
+        "greater-focus"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-25": {
+      "targets": [
+        "siren"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-26": {
+      "targets": [
+        "elemental-devices",
+        "elemental-companions"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-27": {
+      "targets": [
+        "elemancy_essence",
+        "dual-focus",
+        "elemancy-capstone"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-28": {
+      "targets": [
+        "ocultas_jar"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-29": {
+      "targets": [
+        "ocultas_altar"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-30": {
+      "targets": [
+        "silver-gold"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-31": {
+      "targets": [
+        "transcription"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-32": {
+      "targets": [
+        "transcription",
+        "ans_loom"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-33": {
+      "targets": [
+        "crush-bridge"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-34": {
+      "targets": [
+        "drygmy",
+        "ocultas_jar"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-35": {
+      "targets": [
+        "source-spawner"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-36": {
+      "targets": [
+        "drygmy",
+        "source-spawner"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-37": {
+      "targets": [
+        "xp-jar"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-38": {
+      "targets": [
+        "haversack"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-39": {
+      "targets": [
+        "bulk-scribing"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-40": {
+      "targets": [
+        "wayfinder"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-41": {
+      "targets": [],
+      "disposition": "disabled Arcane Permanence; no player task"
+    },
+    "AR-42": {
+      "targets": [
+        "advanced-spells"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-43": {
+      "targets": [
+        "elemental-rituals"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-44": {
+      "targets": [
+        "elemental-rituals"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-45": {
+      "targets": [
+        "elemental-rituals"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-46": {
+      "targets": [
+        "elemental-rituals"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-47": {
+      "targets": [
+        "siren"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-48": {
+      "targets": [
+        "element_urn"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-49": {
+      "targets": [
+        "advanced-spells"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-50": {
+      "targets": [
+        "elemental-mastery",
+        "greater-focus"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-51": {
+      "targets": [
+        "elemancy_essence",
+        "elemancy_hat",
+        "elemancy-capstone"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    },
+    "AR-52": {
+      "targets": [
+        "essences",
+        "armor-upgrades",
+        "alteration"
+      ],
+      "disposition": "editorial/lesson allocation; exact current recipe, guide and task review pending"
+    }
+  },
+  "utility_crosslink_candidates": {
+    "mining-gathering/area-mining": [
+      "spell-utilities",
+      "mage"
+    ],
+    "travel/bound-travel": [
+      "warp",
+      "warp-portal"
+    ],
+    "travel/local-teleport": [
+      "advanced-spells"
+    ],
+    "travel/flight": [
+      "flight"
+    ],
+    "storage-logistics/warehouses": [
+      "lectern",
+      "repository",
+      "add_index"
+    ],
+    "storage-logistics/portable-storage": [
+      "haversack"
+    ],
+    "storage-logistics/item-logistics": [
+      "starby",
+      "linkage"
+    ],
+    "storage-logistics/fluid-logistics": [
+      "linkage",
+      "element_urn"
+    ],
+    "monster-farming/mob-drops": [
+      "drygmy",
+      "siren"
+    ],
+    "monster-farming/spawners": [
+      "source-spawner"
+    ],
+    "resource-processing/ore-processing": [
+      "crush-bridge"
+    ],
+    "automation/automatic-crafting": [
+      "wixie",
+      "bulk-scribing"
+    ],
+    "automation/machine-control": [
+      "turret",
+      "control_sensor"
+    ],
+    "mining-gathering/tree-felling": [
+      "spell-utilities"
+    ],
+    "agriculture/crop-growth": [
+      "ritual-operations",
+      "whirl",
+      "spell-utilities"
+    ],
+    "survival-recovery/death-prevention": [
+      "mirror",
+      "flask"
+    ],
+    "travel/navigation": [
+      "wayfinder",
+      "scrying"
+    ],
+    "agriculture/villagers": [
+      "ocultas_jar"
+    ],
+    "automation/magical-workers": [
+      "starby",
+      "drygmy",
+      "wixie",
+      "golem",
+      "alakarkinos"
+    ],
+    "resource-processing/material-conversion": [
+      "silver-gold",
+      "essences"
+    ]
+  },
+  "general_progression_candidates": {
+    "basic": [
+      "novice",
+      "scribe",
+      "jar",
+      "agro",
+      "apparatus",
+      "lectern"
+    ],
+    "advanced": [
+      "mage",
+      "archmage",
+      "drygmy",
+      "warp-portal",
+      "source-spawner",
+      "elemental-mastery",
+      "elemancy-capstone",
+      "ans_cast"
+    ],
+    "challenges": [
+      "chimera"
+    ]
+  },
+  "verification": {
+    "static": {
+      "unique_quests": 82,
+      "existing_id_sets": 49,
+      "new_lessons": 33,
+      "manual_acknowledgements": 11,
+      "choice_task_candidates": 10,
+      "positive_xp_fixed_reward": 78,
+      "connected_nodes": 82,
+      "forward_edges": 156,
+      "min_center_distance": 2.8,
+      "old_atlas_labels": 52,
+      "known_item_reward_task_collisions": 0,
+      "known_item_criterion_collisions": 0,
+      "known_external_incoming_reward_collisions": 0,
+      "scope": "compared actual item IDs in authored Ars, resolved other chapters, and Vanilla explicit criteria; tag membership/other pending drafts/actual registry and migration still require review",
+      "positive_xp": 82,
+      "owner_approved_xp_only": 4,
+      "elemental_armor_filter_count": 40
+    },
+    "pending": [
+      "Current nine-family exact pin/delta especially Elemental 0.7.11.3, Elemancy and Additions/Conflux effective config; no full claim of current research coverage",
+      "Choice item task, exact advancement, guide/localization, all tags and reward audit across final chapter roster; no reward replay on changed legacy claims",
+      "Native Source Spawner tag parity, actual dimension policy, cross-mana, all TMM recipes/overrides",
+      "Original SVG raster export/package, actual FTB navigation and presentation generator, serialized SNBT, exact head CI, client walkthrough/claim acceptance",
+      "Owner-approved XP-only interim exceptions on element_focus, greater-focus, elemancy-capstone, utility-jars. Preserve reserved old receipt IDs; Volcanic gift excluded from alternative Source producer criterion. Verify actual filters/registry/claims before integration.",
+      "2026-12-02: actual runtime source projection, generator, validators and scoped lock digest updates prepared on feature branch; CI unavailable, full source/preflight tests and review pending."
+    ],
+    "runtime_changed": true,
+    "reward_review": {
+      "reviewed": 82,
+      "changed": 67,
+      "xp": 4490,
+      "by_fit": {
+        "character/trophy": 6,
+        "direct-use": 35,
+        "supporting-synergy": 20,
+        "needs-better-match": 0,
+        "operating-input": 17,
+        "owner-deferred-item": 4
+      },
+      "vanilla": 13,
+      "modded": 65,
+      "ars_addon": 15,
+      "weak": [],
+      "known_explicit_item_task_collisions": 0,
+      "source_scope": "Actual authored item IDs and candidate item-any IDs plus integrated other chapters and explicit Vanilla draft; tag expansion, native advancement triggers, later chapters, actual loaded recipe restrictions and per-player receipts still outstanding.",
+      "owner_deferred_item": [
+        "element_focus",
+        "greater-focus",
+        "elemancy-capstone",
+        "utility-jars"
+      ]
+    }
+  }
+}

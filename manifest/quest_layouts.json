@@ -3,7 +3,7 @@
   "source": "scripts/rebuild_quest_ui.py",
   "source_of_titles": "manifest/quest_content.json and manifest/quest_content_resolved.json",
   "notes": "Stable signed IDs and layouts: 259 quests / 221 authored; includes the 20-node Atlas-derived Theurgy branch and 5 original procedural quest backgrounds. Updated by scripts/rebuild_quest_ui.py; client rendering not yet tested. Four Iron sale tiers added (owner 2026-11-23).",
-  "quest_count": 297,
+  "quest_count": 330,
   "chapters": 45,
   "positions": [
     {
@@ -1945,8 +1945,8 @@
       "quest_id": "544DB13000010000",
       "chapter": "Ars Nouveau",
       "position": [
-        0,
-        2
+        7,
+        0.64
       ],
       "authored": true
     },
@@ -1954,8 +1954,8 @@
       "quest_id": "544DB13000020000",
       "chapter": "Ars Nouveau",
       "position": [
-        0,
-        4
+        7,
+        -2.16
       ],
       "authored": true
     },
@@ -1963,8 +1963,8 @@
       "quest_id": "544DB13000030000",
       "chapter": "Ars Nouveau",
       "position": [
-        -4,
-        4
+        14,
+        3.12
       ],
       "authored": true
     },
@@ -1972,8 +1972,8 @@
       "quest_id": "544DB13000040000",
       "chapter": "Ars Nouveau",
       "position": [
-        4,
-        4
+        7,
+        -4.96
       ],
       "authored": true
     },
@@ -1981,8 +1981,8 @@
       "quest_id": "544DB13000050000",
       "chapter": "Ars Nouveau",
       "position": [
-        4,
-        6
+        21,
+        -4.64
       ],
       "authored": true
     },
@@ -1990,8 +1990,8 @@
       "quest_id": "544DB13000060000",
       "chapter": "Ars Nouveau",
       "position": [
-        8,
-        6
+        21,
+        -7.44
       ],
       "authored": true
     },
@@ -1999,8 +1999,8 @@
       "quest_id": "544DB13000070000",
       "chapter": "Ars Nouveau",
       "position": [
-        0,
-        8
+        21,
+        0.96
       ],
       "authored": true
     },
@@ -2008,8 +2008,8 @@
       "quest_id": "544DB13000080000",
       "chapter": "Ars Nouveau",
       "position": [
-        -4,
-        10
+        28,
+        0.08
       ],
       "authored": true
     },
@@ -2017,8 +2017,8 @@
       "quest_id": "544DB13000090000",
       "chapter": "Ars Nouveau",
       "position": [
-        0,
-        10
+        14,
+        0.32
       ],
       "authored": true
     },
@@ -2026,8 +2026,8 @@
       "quest_id": "544DB130000A0000",
       "chapter": "Ars Nouveau",
       "position": [
-        4,
-        10
+        21,
+        12.16
       ],
       "authored": true
     },
@@ -2035,8 +2035,8 @@
       "quest_id": "544DB130000B0000",
       "chapter": "Ars Nouveau",
       "position": [
-        4,
-        12
+        28,
+        16.88
       ],
       "authored": true
     },
@@ -2044,8 +2044,8 @@
       "quest_id": "544DB130000C0000",
       "chapter": "Ars Nouveau",
       "position": [
-        0,
-        14
+        35,
+        2.48
       ],
       "authored": true
     },
@@ -2053,8 +2053,8 @@
       "quest_id": "544DB130000D0000",
       "chapter": "Ars Nouveau",
       "position": [
-        0,
-        16
+        42,
+        0
       ],
       "authored": true
     },
@@ -2062,8 +2062,8 @@
       "quest_id": "544DB130000E0000",
       "chapter": "Ars Nouveau",
       "position": [
-        -8,
-        10
+        35,
+        -3.68
       ],
       "authored": true
     },
@@ -2071,8 +2071,8 @@
       "quest_id": "544DB130000F0000",
       "chapter": "Ars Nouveau",
       "position": [
-        -8,
-        12
+        42,
+        -9.92
       ],
       "authored": true
     },
@@ -2080,8 +2080,8 @@
       "quest_id": "544DB13000100000",
       "chapter": "Ars Nouveau",
       "position": [
-        -4,
-        12
+        28,
+        19.68
       ],
       "authored": true
     },
@@ -2089,8 +2089,8 @@
       "quest_id": "544DB13000110000",
       "chapter": "Ars Nouveau",
       "position": [
-        -12,
-        14
+        35,
+        7.44
       ],
       "authored": true
     },
@@ -2098,8 +2098,8 @@
       "quest_id": "544DB13000120000",
       "chapter": "Ars Nouveau",
       "position": [
-        -8,
-        14
+        28,
+        22.48
       ],
       "authored": true
     },
@@ -2107,8 +2107,8 @@
       "quest_id": "544DB13000130000",
       "chapter": "Ars Nouveau",
       "position": [
-        -4,
-        14
+        28,
+        25.28
       ],
       "authored": true
     },
@@ -2116,8 +2116,8 @@
       "quest_id": "544DB13000140000",
       "chapter": "Ars Nouveau",
       "position": [
-        -4,
-        18
+        28,
+        28.08
       ],
       "authored": true
     },
@@ -2125,8 +2125,8 @@
       "quest_id": "544DB13000150000",
       "chapter": "Ars Nouveau",
       "position": [
-        8,
-        10
+        21,
+        17.36
       ],
       "authored": true
     },
@@ -2134,8 +2134,8 @@
       "quest_id": "544DB13000160000",
       "chapter": "Ars Nouveau",
       "position": [
-        12,
-        10
+        28,
+        -2.72
       ],
       "authored": true
     },
@@ -2143,8 +2143,8 @@
       "quest_id": "544DB13000170000",
       "chapter": "Ars Nouveau",
       "position": [
-        12,
-        12
+        35,
+        -6.48
       ],
       "authored": true
     },
@@ -2152,8 +2152,8 @@
       "quest_id": "544DB13000180000",
       "chapter": "Ars Nouveau",
       "position": [
-        8,
-        14
+        35,
+        -12.08
       ],
       "authored": true
     },
@@ -2161,8 +2161,8 @@
       "quest_id": "544DB13000190000",
       "chapter": "Ars Nouveau",
       "position": [
-        8,
-        16
+        28,
+        11.28
       ],
       "authored": true
     },
@@ -2170,8 +2170,8 @@
       "quest_id": "544DB130001A0000",
       "chapter": "Ars Nouveau",
       "position": [
-        12,
-        16
+        28,
+        -13.92
       ],
       "authored": true
     },
@@ -2179,8 +2179,8 @@
       "quest_id": "544DB130001B0000",
       "chapter": "Ars Nouveau",
       "position": [
-        12,
-        18
+        28,
+        -16.72
       ],
       "authored": true
     },
@@ -2188,8 +2188,8 @@
       "quest_id": "544DB130001C0000",
       "chapter": "Ars Nouveau",
       "position": [
-        -12,
-        18
+        28,
+        39.28
       ],
       "authored": true
     },
@@ -2197,8 +2197,8 @@
       "quest_id": "544DB130001D0000",
       "chapter": "Ars Nouveau",
       "position": [
-        -8,
-        22
+        28,
+        2.88
       ],
       "authored": true
     },
@@ -2206,8 +2206,8 @@
       "quest_id": "544DB130001E0000",
       "chapter": "Ars Nouveau",
       "position": [
-        -8,
-        24
+        35,
+        -9.28
       ],
       "authored": true
     },
@@ -2215,8 +2215,8 @@
       "quest_id": "544DB130001F0000",
       "chapter": "Ars Nouveau",
       "position": [
-        -8,
-        26
+        28,
+        5.68
       ],
       "authored": true
     },
@@ -2224,8 +2224,8 @@
       "quest_id": "544DB13000200000",
       "chapter": "Ars Nouveau",
       "position": [
-        0,
-        22
+        28,
+        -22.32
       ],
       "authored": true
     },
@@ -2233,8 +2233,8 @@
       "quest_id": "544DB13000210000",
       "chapter": "Ars Nouveau",
       "position": [
-        0,
-        24
+        35,
+        -22
       ],
       "authored": true
     },
@@ -2242,8 +2242,8 @@
       "quest_id": "544DB13000220000",
       "chapter": "Ars Nouveau",
       "position": [
-        0,
-        26
+        35,
+        -24.8
       ],
       "authored": true
     },
@@ -2251,8 +2251,8 @@
       "quest_id": "544DB13000230000",
       "chapter": "Ars Nouveau",
       "position": [
-        8,
-        22
+        28,
+        -26.96
       ],
       "authored": true
     },
@@ -2260,8 +2260,8 @@
       "quest_id": "544DB13000240000",
       "chapter": "Ars Nouveau",
       "position": [
-        8,
-        24
+        28,
+        -29.76
       ],
       "authored": true
     },
@@ -2269,8 +2269,8 @@
       "quest_id": "544DB13000250000",
       "chapter": "Ars Nouveau",
       "position": [
-        8,
-        26
+        49,
+        -27.28
       ],
       "authored": true
     },
@@ -2278,8 +2278,8 @@
       "quest_id": "544DB13000260000",
       "chapter": "Ars Nouveau",
       "position": [
-        -8,
-        30
+        35,
+        -32.24
       ],
       "authored": true
     },
@@ -2287,8 +2287,8 @@
       "quest_id": "544DB13000270000",
       "chapter": "Ars Nouveau",
       "position": [
-        -8,
-        32
+        56,
+        -29.44
       ],
       "authored": true
     },
@@ -2296,8 +2296,8 @@
       "quest_id": "544DB13000280000",
       "chapter": "Ars Nouveau",
       "position": [
-        0,
-        30
+        28,
+        44.88
       ],
       "authored": true
     },
@@ -2305,8 +2305,8 @@
       "quest_id": "544DB13000290000",
       "chapter": "Ars Nouveau",
       "position": [
-        0,
-        32
+        28,
+        47.68
       ],
       "authored": true
     },
@@ -2314,8 +2314,8 @@
       "quest_id": "544DB130002A0000",
       "chapter": "Ars Nouveau",
       "position": [
-        0,
-        34
+        35,
+        22.96
       ],
       "authored": true
     },
@@ -2323,8 +2323,8 @@
       "quest_id": "544DB130002B0000",
       "chapter": "Ars Nouveau",
       "position": [
-        8,
-        30
+        14,
+        24.8
       ],
       "authored": true
     },
@@ -2332,8 +2332,8 @@
       "quest_id": "544DB130002C0000",
       "chapter": "Ars Nouveau",
       "position": [
-        8,
-        32
+        21,
+        24.8
       ],
       "authored": true
     },
@@ -2341,8 +2341,8 @@
       "quest_id": "544DB130002D0000",
       "chapter": "Ars Nouveau",
       "position": [
-        8,
-        34
+        28,
+        50.48
       ],
       "authored": true
     },
@@ -2350,8 +2350,8 @@
       "quest_id": "544DB130002E0000",
       "chapter": "Ars Nouveau",
       "position": [
-        8,
-        36
+        35,
+        28.56
       ],
       "authored": true
     },
@@ -2359,8 +2359,8 @@
       "quest_id": "544DB130002F0000",
       "chapter": "Ars Nouveau",
       "position": [
-        -8,
-        36
+        21,
+        30.4
       ],
       "authored": true
     },
@@ -2368,8 +2368,305 @@
       "quest_id": "544DB13000300000",
       "chapter": "Ars Nouveau",
       "position": [
-        -8,
-        38
+        28,
+        56.08
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000310000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        14,
+        -2.48
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000320000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        21,
+        -1.84
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000330000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        21,
+        9.36
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000340000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        49,
+        0
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000350000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        28,
+        14.08
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000360000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        42,
+        -14.88
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000370000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        28,
+        -8.32
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000380000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        21,
+        3.76
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000390000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        42,
+        9.92
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB130003A0000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        7,
+        -12.4
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB130003B0000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        28,
+        -19.52
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB130003C0000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        28,
+        -5.52
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB130003D0000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        49,
+        -12.08
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB130003E0000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        28,
+        42.08
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB130003F0000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        28,
+        8.48
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000400000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        42,
+        -27.28
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000410000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        63,
+        -32.24
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000420000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        35,
+        25.76
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000430000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        28,
+        53.28
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000440000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        21,
+        27.6
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000450000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        42,
+        -7.12
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000460000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        28,
+        33.68
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000470000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        28,
+        30.88
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000480000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        35,
+        -14.88
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000490000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        28,
+        -11.12
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB130004A0000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        35,
+        17.36
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB130004B0000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        49,
+        -14.88
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB130004C0000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        28,
+        36.48
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB130004D0000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        21,
+        6.56
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB130004E0000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        49,
+        -24.48
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB130004F0000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        56,
+        -32.24
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000500000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        56,
+        -24.8
+      ],
+      "authored": true
+    },
+    {
+      "quest_id": "544DB13000510000",
+      "chapter": "Ars Nouveau",
+      "position": [
+        35,
+        20.16
       ],
       "authored": true
     },
