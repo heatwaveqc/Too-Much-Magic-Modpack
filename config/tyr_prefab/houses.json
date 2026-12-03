@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "houses": [
+    {
+      "id": "tmm:adventurers_inn",
+      "name": "Adventurer's Inn",
+      "file": "adventurers_inn.gz",
+      "sha256": "858964a6535ce3b35b9a88e8225599adc065b8e85a65cd216a3defa5ddbbd592",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:arcane_forge",
+      "name": "Arcane Forge",
+      "file": "arcane_forge.gz",
+      "sha256": "fb8661953812e509605e72dd3e9b2317db302e3d1342b2f086baf0eb6012df90",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:arcane_sanctum",
+      "name": "Arcane Sanctum",
+      "file": "arcane_sanctum.gz",
+      "sha256": "02dd5bfd0c0551a8873be63f5f96c00c56d98d2c945af10cbd90d0a615a72cff",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:castaways_retreat",
+      "name": "Castaway's Retreat",
+      "file": "castaways_retreat.gz",
+      "sha256": "8c7033bb1ec79758afd115aa39e047fc16239eff080136da03fdd29d7b3ac8b0",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:celestial_observatory",
+      "name": "Celestial Observatory",
+      "file": "celestial_observatory.gz",
+      "sha256": "e9ddfd66c7e38dc5eb3c53cbad80a4177826bef4b68459c57a88f78d8b71a407",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:chromatic_manor",
+      "name": "Chromatic Manor",
+      "file": "chromatic_manor.gz",
+      "sha256": "ec8e467c409db8120ce49a1281666156579505565049a6aa0a17375b47087361",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:dark_citadel",
+      "name": "Dark Citadel",
+      "file": "dark_citadel.gz",
+      "sha256": "fdc16f0fcb8d7c6f43b96c6dbdc02ce2334c24f89bd67aad49cd8e369a636cda",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:dwarven_foundry",
+      "name": "Dwarven Foundry",
+      "file": "dwarven_foundry.gz",
+      "sha256": "6ae9d2ddadd45e0b95e87a45cad55e413aab2a488a911057d0cae4d83c08e6cb",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true,
+      "mineShaft": {
+        "hatch": [
+          0,
+          0,
+          33
+        ],
+        "bottomLadder": [
+          0,
+          -3,
+          33
+        ],
+        "ladderFacing": "south",
+        "includeChest": false
+      }
+    },
+    {
+      "id": "tmm:elven_garden",
+      "name": "Elven Garden",
+      "file": "elven_garden.gz",
+      "sha256": "2ae2bd5fe7565791f15fbea53a565528af03ef2cb008199f51ce6fdd68609eb6",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:farmers_homestead",
+      "name": "Farmer's Homestead",
+      "file": "farmers_homestead.gz",
+      "sha256": "5e17d1a870c59aefa0999ee75a890ff477123cef9f725fb014b6aefa0c4df0c5",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:hearthkeeper",
+      "name": "Hearthkeeper",
+      "file": "hearthkeeper.gz",
+      "sha256": "fe5aa472c344fb3d40209434957330cddebe7af16fc23d51f063d1a6cb451944",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:mages_academy",
+      "name": "Mage's Academy",
+      "file": "mages_academy.gz",
+      "sha256": "338ab661933de0c1a210986dcb2256f7533c4dc613bc8fb3afa6900c530210bd",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:summoners_lodge",
+      "name": "Summoner's Lodge",
+      "file": "summoners_lodge.gz",
+      "sha256": "56ef5b5162b0be580490a24b58a1a118bdbe6f98638f461cef50927a773be730",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:sanguine_temple",
+      "name": "Sanguine Temple",
+      "file": "sanguine_temple.gz",
+      "sha256": "0348ab5e1df6c07e82d56ac3e64097d39d0ef195caaa9714c0d76d2da5e06dfa",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:spirit_shrine",
+      "name": "Spirit Shrine",
+      "file": "spirit_shrine.gz",
+      "sha256": "e35ac9d10bb4365026313042a0ca978c3d4332f798ece868e14023bb7e5618cd",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:witch_cottage",
+      "name": "Witch's Cottage",
+      "file": "witch_cottage.gz",
+      "sha256": "70a4c0cab5976c3b9fb30e6610d91df6eb8ff21cb7a1361c56505ecd805d1ef8",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:witchs_manor",
+      "name": "Witch's Manor",
+      "file": "witchs_manor.gz",
+      "sha256": "4162f4c1952bf5c47c9c65c210423fbbd8034bd2be18cf32206f0bd1b2515d2a",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    },
+    {
+      "id": "tmm:wizards_tower",
+      "name": "Wizard's Tower",
+      "file": "wizards_tower.gz",
+      "sha256": "b09464f4fb6de5d64c0998184e4540d7e79f565e9755e4239ae80aa158222838",
+      "picture": "prefab:textures/item/item_house.png",
+      "preserveOmitted": true
+    }
+  ]
+}

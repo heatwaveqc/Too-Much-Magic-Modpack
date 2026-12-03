@@ -196,11 +196,11 @@ def layout() -> dict[str, dict[str, tuple[int, int]]]:
         "Chapter Overview", "Map Out Your Infrastructure", "Install an Enchanting Table",
         "Bring an Anvil", "Build a Brewing Stand", "Build a Portal Reserve",
         "Keep an Ender Chest", "Recover Ancient Debris Products", "Construct a Lodestone",
-        "Understand Summoning Rituals", "Prepare a Protected Ritual Chamber",
+        "Prepare a Protected Ritual Chamber",
     ]
     adv_coords = [
         (0, 0), (3, 0), (0, 4), (3, 4), (6, 4), (9, 4),
-        (0, 8), (3, 8), (6, 8), (9, 8), (9, 12),
+        (0, 8), (3, 8), (6, 8), (9, 12),
     ]
     for title, xy in zip(advanced, adv_coords, strict=True):
         put("Advanced Progression", title, *xy)
@@ -258,7 +258,9 @@ def layout() -> dict[str, dict[str, tuple[int, int]]]:
     for title, xy in zip(reactor, [(0, 14), (3, 14), (6, 14), (9, 14), (9, 18), (6, 18)], strict=True):
         put(tech, title, *xy)
     # The Ars pilot owns its full layout and keeps the current Alcohol chapter intact.
-    for row in json.loads((ROOT / "manifest/ars_quest_pilot.json").read_text(encoding="utf-8"))["quests"]:
+    ars_rows = [row for row in RESOLVED["quests"] if row["chapter"] == "Ars Nouveau"]
+    ars_source = (ROOT / "manifest/quest_drafts/runtime/ars_nouveau_runtime.json" if len(ars_rows) == 82 else ROOT / "manifest/ars_quest_pilot.json")
+    for row in json.loads(ars_source.read_text(encoding="utf-8"))["quests"]:
         put("Ars Nouveau", row["title"], *row["position"])
     # Theurgy pilot positions are first-class source; never flatten its branching graph.
     for node in json.loads((ROOT / "manifest/theurgy_quest_pilot.json").read_text(encoding="utf-8"))["quests"]:
@@ -354,8 +356,9 @@ def rewrite_quest_block(block: str, id_to_chapter: dict, positions: dict) -> tup
         xy = positions[chapter][title]
     else:
         xy = (0, 0)
-    block, nx = re.subn(r"\n\t\t\tx: -?[\d.]+d", f"\n\t\t\tx: {xy[0]:.1f}d", block, count=1)
-    block, ny = re.subn(r"\n\t\t\ty: -?[\d.]+d", f"\n\t\t\ty: {xy[1]:.1f}d", block, count=1)
+    precision = 2 if chapter == "Ars Nouveau" and len([q for q in RESOLVED["quests"] if q["chapter"] == chapter]) == 82 else 1
+    block, nx = re.subn(r"\n\t\t\tx: -?[\d.]+d", f"\n\t\t\tx: {xy[0]:.{precision}f}d", block, count=1)
+    block, ny = re.subn(r"\n\t\t\ty: -?[\d.]+d", f"\n\t\t\ty: {xy[1]:.{precision}f}d", block, count=1)
     if nx != 1 or ny != 1:
         raise ValueError(f"Missing FTB quest position for {qid}")
     if title in {"Chapter Overview", "Welcome to Too Much Magic", "The Rest of the Pack Is Yours"} and "\n\t\t\tsize:" not in block:
@@ -440,7 +443,11 @@ def main() -> None:
         changes[chapter_path] = original
         all_quest_translations.extend(translations)
 
-    if len(seen) != 277 + len(companion["quests"]) or intro_count != 239 + len(companion["quests"]):
+    ars_count = sum(q["chapter"] == "Ars Nouveau" for q in RESOLVED["quests"])
+    if ars_count not in (49, 82):
+        raise ValueError(f"Unexpected Ars chapter count {ars_count}")
+    delta = ars_count - 49
+    if len(seen) != 277 + delta + len(companion["quests"]) or intro_count != 239 + delta + len(companion["quests"]):
         raise ValueError(f"Expected 277 objects / 239 authored, got {len(seen)} / {intro_count}")
     chapter_translations = []
     group_translations = []

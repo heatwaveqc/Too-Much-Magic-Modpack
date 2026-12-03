@@ -9,7 +9,7 @@
     "progression_chapters": "56 authored progression quests; Skills & Factions replaces stale Pufferfish skill guidance and owns class and transformation orientation.",
     "onboarding": "Seven added Getting Started quests beyond iron, guiding first spell/ritual and exploration; no specific magical school required.",
     "new_tips": "Four optional practical Tips: Scriptor fuel-free automatic smelting, Occultism/Mahou ore processing, broom alternatives, and Vengeance Pickaxe.",
-    "ars_pilot": "49 completed Ars quests from manifest/ars_quest_pilot.json; no auto-claim and 48 substantive item rewards; current Welcome and Punch a Tree retain all starter items."
+    "ars_pilot": "82-node Ars v5 runtime source: manifest/quest_drafts/runtime/ars_nouveau_runtime.json. Four owner-approved XP-only exceptions; all other fixed item rewards personal. Historical 49-node pilot retained as evidence."
   },
   "quests": [
     {
@@ -1682,26 +1682,6 @@
     },
     {
       "chapter": "Advanced Progression",
-      "title": "Understand Summoning Rituals",
-      "criterion": {
-        "type": "checkmark"
-      },
-      "description": "Summoning Rituals is a custom recipe framework: it does not bring a complete fixed questline of ritual recipes by default. Check JEI and the TMM recipe registry for any implemented pack-specific offerings. Do not assume speculative rituals work until authored and tested.",
-      "reward": {
-        "xp": 20,
-        "item": "minecraft:candle",
-        "count": 4
-      },
-      "depends": null,
-      "optional": true,
-      "role": "guide",
-      "stage": "",
-      "layout": null,
-      "overview": false,
-      "first_log": false
-    },
-    {
-      "chapter": "Advanced Progression",
       "title": "Prepare a Protected Ritual Chamber",
       "criterion": {
         "type": "checkmark"
@@ -2997,38 +2977,55 @@
     },
     {
       "chapter": "Ars Nouveau",
-      "title": "Ars: A Workshop with Teeth",
-      "description": "Start with a spellbook, build a Source-powered workshop, then challenge the Wilden Chimera and pursue archmage spells. Side branches teach helpers, practical tricks, and all seven installed Ars add-ons. Explore freely; the side branches are optional, and recipes still enforce their own costs.",
+      "title": "Find Your Field Notes",
+      "description": "I summoned you because this world needs champions. You need not meet the invaders with a sword. Learn how magic can become your hands, your shield and your workshop. Open the Worn Notebook from your Akashic Tome, or craft it using a book and a lapis-tag gem. Start with Getting Started: 1 - Spell Books, 2 - Glyphs, 3 - Spellcrafting, 6 - Learning Glyphs, 7 - Important Resources and 8 - Source. Player mana pays for casting; Source powers machines; ordinary XP learns glyphs; Tyr Progression MXP is separate. Check this lesson when you understand where to find your instructions. No task asserts that the book was read automatically.\n\nJEI: Worn Notebook; Notebook: Getting Started",
       "criterion": {
         "type": "checkmark"
       },
       "reward": {
-        "xp": 5
+        "xp": 5,
+        "item": "minecraft:ink_sac",
+        "count": 2
       },
       "depends": null,
       "optional": true,
-      "manual_rationale": "Brief initial chapter orientation; no gameplay accomplishment or item payout is claimed."
+      "key": "orientation",
+      "position": [
+        0,
+        0
+      ],
+      "icon": "ars_nouveau:worn_notebook",
+      "task_truth": "manual reading confirmation",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Your First Spellbook",
-      "description": "Obtain a Novice Spell Book, either by crafting it or choosing it as your starter gift. Open its spell editor and begin with a simple Touch spell before stacking expensive effects. Mana pays for personal casting; Source in jars runs your workshop. Those are different resources.",
+      "description": "A champion need not carry every weapon forever. Craft a Novice Spell Book using a book and one each of an iron shovel, pickaxe, axe and sword (check JEI for the current recipe). Hold the book, press C by default to open spellcrafting, choose Touch and Break, save the spell and cast at an eligible block. Watch your mana and the block's result. This native default spell costs 15 mana before modifiers. The book unlocks Tier I; its acquisition advancement does not prove a cast. Oh! Your first spellbook! Ahem. Here is Magelight: learn it and try Touch or Projectile → Magelight for lighting, or Self → Magelight for night vision.\n\nNotebook: Getting Started / 1 - Spell Books, 3 - Spellcrafting",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:novice_spell_book"
       },
       "reward": {
         "xp": 20,
-        "item": "ars_nouveau:source_berry_roll",
-        "count": 2
+        "item": "ars_nouveau:glyph_light",
+        "count": 1
       },
-      "depends": "Ars: A Workshop with Teeth",
-      "optional": false
+      "depends": "Find Your Field Notes",
+      "optional": true,
+      "key": "novice",
+      "position": [
+        7,
+        0.64
+      ],
+      "icon": "ars_nouveau:novice_spell_book",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Amethyst Goes In, Source Gems Come Out",
-      "description": "Craft an Imbuement Chamber and place amethyst or lapis inside to make Source Gems. It can slowly complete basic recipes without a generator; nearby Source accelerates production. For essence recipes, arrange the displayed ingredients on nearby pedestals. Those surrounding ingredients are catalysts, so keep them for the next batch.",
+      "description": "Find archwood and gold for an Imbuement Chamber. Place it, insert amethyst or lapis and allow it to make a Source Gem. Basic gem recipes can run slowly without Source; a nearby supplied jar accelerates the process. More complex essence recipes use reusable catalysts on nearby pedestals. The chamber itself is the first milestone; the gem comes next. Even a small workshop can help sustain this world.\n\nNotebook: Crafting / Imbuement Chamber; JEI: Imbuement recipes",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:imbuement_chamber",
@@ -3036,16 +3033,24 @@
       },
       "reward": {
         "xp": 25,
-        "item": "ars_nouveau:source_gem",
-        "count": 4
+        "item": "ars_nouveau:dowsing_rod",
+        "count": 1
       },
-      "depends": "Your First Spellbook",
-      "optional": false
+      "depends": "Find Your Field Notes",
+      "optional": true,
+      "key": "chamber",
+      "position": [
+        7,
+        -2.16
+      ],
+      "icon": "ars_nouveau:imbuement_chamber",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "The Table That Eats Your Homework",
-      "description": "Craft a Scribe's Table, then use your spellbook on it to choose a glyph. Supply the displayed ingredients and the required experience; learning the resulting glyph expands your spell editor. The table can pull ingredients from nearby inventories. A Dominion Wand can disable that behavior when your storage starts volunteering valuables.",
+      "description": "Your first spells are only the beginning. Craft the Scribe's Table with archwood slabs/logs and gold nuggets. Use your book at the table, select a glyph, provide the JEI ingredients and vanilla experience, then collect and use the glyph item to learn it. The native tier charges are 27, 55 and 160 XP before pack changes. A Dominion Wand toggles nearby inventory extraction; protect ingredients you meant to keep. I ask you to obtain the table, not to learn every glyph.\n\nNotebook: Crafting / Scribe's Table; Getting Started / 6 - Learning Glyphs; JEI: Glyph recipes",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:scribes_table",
@@ -3053,16 +3058,24 @@
       },
       "reward": {
         "xp": 25,
-        "item": "minecraft:lapis_lazuli",
-        "count": 6
+        "item": "ars_nouveau:glyph_amplify",
+        "count": 1
       },
       "depends": "Your First Spellbook",
-      "optional": false
+      "optional": true,
+      "key": "scribe",
+      "position": [
+        14,
+        3.12
+      ],
+      "icon": "ars_nouveau:scribes_table",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Bottle the Workshop Budget",
-      "description": "Craft a Source Jar before expecting a Sourcelink to power your machines. Jars store Source, rather than your personal casting mana. Keep the first jar close to both your generator and its consumers, and watch its fill level while you work. An empty jar is an attractive explanation for a stalled recipe.",
+      "description": "Oh! You've made a Source Jar. Ahem. Every great magical workshop needs a power supply. Build it from archwood slabs and glass; it stores 10,000 Source by native default, not casting mana. My gift is a Volcanic Sourcelink. Put it beside the jar and drop a little coal or another eligible furnace fuel nearby, or offer fuel on a nearby Arcane Pedestal. Watch the jar fill as the link consumes fuel. Keep it away from construction you value: the native link can alter nearby stone into magma and lava. Please don't set the refuge on fire.\n\nNotebook: Getting Started / Source; Source / Source Jar, Volcanic Sourcelink; JEI: Source Jar",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:source_jar",
@@ -3070,16 +3083,24 @@
       },
       "reward": {
         "xp": 20,
-        "item": "minecraft:blue_stained_glass",
-        "count": 8
+        "item": "ars_nouveau:volcanic_sourcelink",
+        "count": 1
       },
-      "depends": "Amethyst Goes In, Source Gems Come Out",
-      "optional": false
+      "depends": "Find Your Field Notes",
+      "optional": true,
+      "key": "jar",
+      "position": [
+        7,
+        -4.96
+      ],
+      "icon": "ars_nouveau:source_jar",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Your Garden Has a Second Job",
-      "description": "Craft an Agronomic Sourcelink and place it near growing crops or trees, with a Source Jar nearby. Natural growth generates Source; magical plants receive bonuses. Bone meal does not directly earn Source from this link, so use the reward to establish the garden rather than expecting a perpetual bone-meal power station.",
+      "description": "Make an Agronomic Sourcelink from Source Gems, gold and wheat. Place it near growing crops or trees and a Source Jar; natural growth produces Source, especially magical plants. Bone meal alone does not directly trigger this link's natural growth credit. Watch a nearby jar fill. Food and a reliable Source supply will be useful long after the first battle.\n\nNotebook: Getting Started / 8 - Source; JEI: Agronomic Sourcelink",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:agronomic_sourcelink",
@@ -3087,16 +3108,24 @@
       },
       "reward": {
         "xp": 35,
-        "item": "minecraft:bone_meal",
-        "count": 12
+        "item": "ars_nouveau:sourceberry_bush",
+        "count": 4
       },
-      "depends": "Bottle the Workshop Budget",
-      "optional": false
+      "depends": "Your First Source Gem",
+      "optional": true,
+      "key": "agro",
+      "position": [
+        21,
+        -4.64
+      ],
+      "icon": "ars_nouveau:agronomic_sourcelink",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Link Direction Is a Verb",
-      "description": "Craft a Source Relay to move energy beyond a single workbench. With a Dominion Wand, select the jar first and the relay second to draw Source; select the relay first and a destination jar second to deliver it. Redstone disables a relay. This is useful when your factory needs an actual off switch.",
+      "description": "Make a Source Relay using a Source storage block and gold. With a Dominion Wand select the source jar then the relay; select the relay then the receiving jar. Check that Source moves; redstone disables the relay. After building the Apparatus, JEI shows collector, depositor, splitter and warp upgrades, including the latter's End materials. They move energy rather than create it. A reliable supply line matters as much as a strong spell.\n\nJEI: Source Relay and relay variants; Notebook: Getting Started / 8 - Source",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:relay",
@@ -3107,13 +3136,21 @@
         "item": "minecraft:lever",
         "count": 2
       },
-      "depends": "Bottle the Workshop Budget",
-      "optional": true
+      "depends": "Your First Source Gem",
+      "optional": true,
+      "key": "relay",
+      "position": [
+        21,
+        -7.44
+      ],
+      "icon": "ars_nouveau:relay",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Eight Pedestals and a Plan",
-      "description": "Craft an Enchanting Apparatus and give it an Arcane Core at its base. Arrange Arcane Pedestals within three blocks, load the recipe's surrounding ingredients, then use its central reagent on the apparatus. Supply Source when the recipe requests it. The reward covers the pedestal ring; it does not replace the core or the ingredients.",
+      "description": "Use Source Gems to make Sourcestone, an Arcane Core and pedestals. Craft the Enchanting Apparatus with Sourcestone, diamond, gold ingots and nuggets. Place the Core beneath the Apparatus, pedestals within three blocks, the JEI-listed surrounding ingredients on them and the central reagent on the Apparatus. Supply Source if the recipe calls for it. A completed recipe produces its item; possessing the apparatus alone is what I can recognize here. I will supply the pedestal ring, but you must provide the Core and recipe inputs.\n\nNotebook: Crafting / Enchanting Apparatus; JEI: Enchanting Apparatus recipes",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:enchanting_apparatus",
@@ -3124,13 +3161,21 @@
         "item": "ars_nouveau:arcane_pedestal",
         "count": 8
       },
-      "depends": "Amethyst Goes In, Source Gems Come Out",
-      "optional": false
+      "depends": "Your First Source Gem",
+      "optional": true,
+      "key": "apparatus",
+      "position": [
+        21,
+        0.96
+      ],
+      "icon": "ars_nouveau:enchanting_apparatus",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Grow Your Own Wardrobe",
-      "description": "Obtain Magebloom Seeds through the apparatus recipe, then grow a renewable supply. Magebloom becomes fiber for magical clothing and also contributes to an Agronomic Sourcelink's garden. Reserve some harvest for crafting before feeding everything into another machine. A wizard whose shirt was eaten by the power plant has made a planning error.",
+      "description": "Make Magebloom Seeds with the Enchanting Apparatus recipe, plant and grow a renewable supply, then turn the harvest into fiber for clothing. Reserve some seeds and harvest instead of using everything as fuel. This garden is a supply depot for your own protection, not merely decoration.\n\nJEI: Magebloom Seeds, Magebloom Fiber; Notebook: Crafting / Enchanting Apparatus",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:magebloom_crop",
@@ -3138,32 +3183,48 @@
       },
       "reward": {
         "xp": 30,
-        "item": "minecraft:string",
-        "count": 12
+        "item": "ars_nouveau:blank_parchment",
+        "count": 4
       },
       "depends": "Eight Pedestals and a Plan",
-      "optional": true
+      "optional": true,
+      "key": "magebloom",
+      "position": [
+        28,
+        0.08
+      ],
+      "icon": "ars_nouveau:magebloom_crop",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "The Mage Upgrade",
-      "description": "Upgrade your Novice Spell Book to the Mage's Spell Book, whose registry name still says apprentice. This unlocks the second spell tier and more room for combinations. Upgrade the existing book so your work travels with you. Your next experiments can include mobility and automation, rather than simply making every projectile more expensive.",
+      "description": "Upgrade the Novice Book using the JEI book-upgrade recipe: one obsidian-tag ingredient, three diamonds, two quartz blocks and two blaze-rod-tag ingredients in the native recipe. It preserves your spells and permits Tier II glyphs. Compare Touch → Break with Touch → Break → AoE; their native costs are 15 and 50 mana before modifiers. AoE enlarges the affected area, not a guaranteed connected vein. I need champions who can use power with judgment, not merely spend it. I have given you Crush to try with your newly unlocked Tier II book; learn it and use JEI's supported Crush recipes.\n\nNotebook: Getting Started / 1 - Spell Books, 3 - Spellcrafting; JEI: Mage's Spell Book",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:apprentice_spell_book"
       },
       "reward": {
         "xp": 75,
-        "item": "ars_nouveau:air_essence",
-        "count": 2
+        "item": "ars_nouveau:glyph_crush",
+        "count": 1
       },
-      "depends": "Eight Pedestals and a Plan",
-      "optional": false
+      "depends": "Your First Spellbook",
+      "optional": true,
+      "key": "mage",
+      "position": [
+        14,
+        0.32
+      ],
+      "icon": "ars_nouveau:apprentice_spell_book",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Rituals Need Floor Space",
-      "description": "Craft a Ritual Brazier and leave working space around it. Insert the desired tablet, supply any required augments, and activate with an empty hand. Read the ritual's Source requirements before lighting it. Different rituals have different effects and costs; a decorative brazier on the bookshelf is a poor place to discover that distinction.",
+      "description": "Craft the Ritual Brazier from a pedestal, Source storage block and gold. Place it in a clear workspace, insert the selected tablet, supply required augments and activate empty-handed. Tablets are consumed on activation; some rituals draw Source from nearby jars. Use the actual tablet's page to see costs and conditions before activation. Do not put an unknown ritual beside your home.\n\nNotebook: Ritual Index / Performing Rituals; JEI: Ritual Brazier",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:ritual_brazier",
@@ -3171,16 +3232,24 @@
       },
       "reward": {
         "xp": 40,
-        "item": "minecraft:soul_lantern",
-        "count": 4
+        "item": "ars_nouveau:ritual_awakening",
+        "count": 1
       },
-      "depends": "Eight Pedestals and a Plan",
-      "optional": false
+      "depends": "Your First Source Gem",
+      "optional": true,
+      "key": "brazier",
+      "position": [
+        21,
+        12.16
+      ],
+      "icon": "ars_nouveau:ritual_brazier",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Schedule a Very Bad Meeting",
-      "description": "Craft the Tablet of Summon Wilden, then prepare a separate arena away from your workshop. Unaugmented, it summons ordinary Wilden. To call the Chimera, augment the ritual with a Wilden Spike, Horn, and Wing before activating it. The Chimera summon destroys nearby blocks, so keep your storage, home, and other players' builds out of the clearing. Bring armor, reliable damage, food, and a way to recover from movement mistakes. Merely making the tablet completes this preparation quest; the next quest requires a credited kill.",
+      "description": "Craft the Tablet of Summon Wilden. Unaugmented it summons ordinary Wilden. To summon the Chimera, add a Wilden Horn, Spike and Wing before activating. Prepare a distant clear arena: the summoning destroys nearby blocks. Check your food, movement, healing and damage. I have called you to defend this world, but that does not mean every creature you encounter is an invader. This fight is a way to obtain a needed tribute, not a claim that the Chimera serves the invasion.\n\nNotebook: Ritual Index / Summon Wilden; JEI: Tablet of Summon Wilden",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:ritual_wilden_summon",
@@ -3188,16 +3257,24 @@
       },
       "reward": {
         "xp": 60,
-        "item": "minecraft:cooked_beef",
-        "count": 8
+        "item": "ars_nouveau:wilden_wing",
+        "count": 1
       },
       "depends": "Rituals Need Floor Space",
-      "optional": false
+      "optional": true,
+      "key": "summon",
+      "position": [
+        28,
+        16.88
+      ],
+      "icon": "ars_nouveau:ritual_wilden_summon",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "The Meeting Has Escalated",
-      "description": "Defeat a Wilden Chimera with a player-credited kill. Keep moving through its changing attacks, and collect the Wilden Tribute before leaving the arena. This quest detects the kill itself; buying or borrowing a Tribute does not substitute. Your commemorative soundtrack is considerably less destructive than the performance you just attended.",
+      "description": "Defeat the Wilden Chimera in your prepared arena. Stay mobile, recover between attacks and collect its Wilden Tribute. This quest recognizes a credited kill, not simply owning a Tribute. If another legitimate source supplies the material for your book, the book upgrade does not require you to repeat a fight. You have proven that your training can stand against a formidable threat.\n\nNotebook: Ritual Index / Summon Wilden",
       "criterion": {
         "type": "advancement",
         "id": "tmm:ars_pilot/chimera"
@@ -3208,45 +3285,84 @@
         "count": 1
       },
       "depends": "Schedule a Very Bad Meeting",
-      "optional": false
+      "optional": true,
+      "key": "chimera",
+      "position": [
+        35,
+        2.48
+      ],
+      "icon": "ars_nouveau:wilden_tribute",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
-      "title": "Archmage, Pending Paperwork",
-      "description": "Upgrade your Mage's Spell Book to an Archmage Spell Book to unlock the highest native spell tier. The recipe also demands a Wilden Tribute, Nether Star, Totem, and other valuables; winning the Chimera fight is only part of the bill. The Spell Power thread is a finishing gift for your existing armor, not a substitute for its upgrades.",
+      "title": "Archmage",
+      "description": "Upgrade your Mage's Spell Book with three ender pearls, two emeralds, a Totem of Undying, a Nether Star and Wilden Tribute as shown in JEI. The Archmage Book permits Tier III glyphs; you still learn the ones you need at the Scribe's Table. The Tribute can come from any legitimate source; the Chimera branch teaches the native route. This is not the end of your studies, champion. The invasion will demand ingenuity as well as strength. My gift is Blink, a Tier III effect. Learn it and test Self → Blink in a safe clear area.\n\nNotebook: Getting Started / 1 - Spell Books, 6 - Learning Glyphs; JEI: Archmage Spell Book",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:archmage_spell_book"
       },
       "reward": {
         "xp": 250,
-        "item": "ars_nouveau:thread_spellpower",
+        "item": "ars_nouveau:glyph_blink",
         "count": 1
       },
-      "depends": "The Meeting Has Escalated",
-      "optional": false
+      "depends": "The Mage Upgrade",
+      "optional": true,
+      "key": "archmage",
+      "position": [
+        42,
+        0
+      ],
+      "icon": "ars_nouveau:archmage_spell_book",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Robes with Actual Benefits",
-      "description": "Craft Arcanist's Robes as your entry into Ars magical armor. Armor families trade protection against their thread-slot arrangements, so compare them before committing resources to a full set. Upgrade recipes and enchanting matter too. The dye is for professional credibility; enemies remain unconvinced by academic dress alone.",
+      "description": "Protect yourself if your Path allows it. For each native family, place four Magebloom Fiber on separate Apparatus pedestals and use the corresponding vanilla armor piece as reagent: gold becomes light Sorcerer, iron medium Arcanist, and diamond heavy Battlemage. Choose the one that suits your playstyle. These are separate armor weights, not three mandatory tiers. Craft one piece and inspect its mana and thread slots. I recognize the robe acquisition, not that you wore it.\n\nNotebook: Items/Equipment / Armor; JEI: native armor recipes",
       "criterion": {
-        "type": "item",
-        "id": "ars_nouveau:arcanist_robes",
-        "count": 1
+        "type": "item_any",
+        "ids": [
+          "ars_nouveau:arcanist_boots",
+          "ars_nouveau:arcanist_hood",
+          "ars_nouveau:arcanist_leggings",
+          "ars_nouveau:arcanist_robes",
+          "ars_nouveau:battlemage_boots",
+          "ars_nouveau:battlemage_hood",
+          "ars_nouveau:battlemage_leggings",
+          "ars_nouveau:battlemage_robes",
+          "ars_nouveau:sorcerer_boots",
+          "ars_nouveau:sorcerer_hood",
+          "ars_nouveau:sorcerer_leggings",
+          "ars_nouveau:sorcerer_robes"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_nouveau:arcanist_boots)ftbfiltersystem:item(ars_nouveau:arcanist_hood)ftbfiltersystem:item(ars_nouveau:arcanist_leggings)ftbfiltersystem:item(ars_nouveau:arcanist_robes)ftbfiltersystem:item(ars_nouveau:battlemage_boots)ftbfiltersystem:item(ars_nouveau:battlemage_hood)ftbfiltersystem:item(ars_nouveau:battlemage_leggings)ftbfiltersystem:item(ars_nouveau:battlemage_robes)ftbfiltersystem:item(ars_nouveau:sorcerer_boots)ftbfiltersystem:item(ars_nouveau:sorcerer_hood)ftbfiltersystem:item(ars_nouveau:sorcerer_leggings)ftbfiltersystem:item(ars_nouveau:sorcerer_robes))"
       },
       "reward": {
         "xp": 35,
-        "item": "minecraft:purple_dye",
-        "count": 4
+        "item": "ars_nouveau:thread_magic_capacity",
+        "count": 1
       },
       "depends": "Grow Your Own Wardrobe",
-      "optional": true
+      "optional": true,
+      "key": "robes",
+      "position": [
+        35,
+        -3.68
+      ],
+      "icon": "ars_nouveau:arcanist_robes",
+      "task_truth": "candidate one-of material acquisition; no equip check",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Read the Slot Before Sewing",
-      "description": "Craft an Alteration Table to manage armor threads. Match each thread to a slot that supports its required level; some effects only work in a level-three slot. Thread of Gliding is a particularly useful later target. Owning a thread and wearing armor are not enough if you have stitched it into the wrong slot.",
+      "description": "Build an Alteration Table and put a compatible piece of magic armor into it. Read the armor diagram and the named Thread entry to select a suitable slot; apply a thread, inspect its benefit, and learn how to remove or change it before you invest in expensive equipment. Higher internal armor tiers increase options. Possessing the table is what the quest detects; your experiment teaches the rest. Your strength may grow through gear or through other traditions.\n\nNotebook: Items/Equipment / Armor / Alteration Table; JEI: Armor Threads",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:alteration_table",
@@ -3258,12 +3374,20 @@
         "count": 2
       },
       "depends": "Robes with Actual Benefits",
-      "optional": true
+      "optional": true,
+      "key": "alteration",
+      "position": [
+        42,
+        -9.92
+      ],
+      "icon": "ars_nouveau:alteration_table",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Hire a Small Orange Courier",
-      "description": "Obtain a Starbuncle Charm, then use it to establish your first item-carrying helper. Use the Dominion Wand to assign inventories and test a short route before building a complicated factory. Keep walkable paths between its jobs. The sunglasses are compensation for being asked to carry your entire magical career one stack at a time.",
+      "description": "Let the little creatures help carry supplies. Offer a wild Starbuncle a Gold Nugget in your main hand or drop it nearby; wait for conversion into shards. Make its charm in the Apparatus and use it on a clear block face. With a Dominion Wand, select source chest then worker to set the take endpoint; worker then destination chest to set the store endpoint. Give it one mundane item and observe transfer. Add an Allow, Deny or Mimic Scroll for filtering. Ordinary transport has no inspected Source debit, but needs reachable loaded inventories. The charm advancement does not prove item movement.\n\nNotebook: Crafting / Starbuncle Charm; Dominion Wand; Allow/Deny/Mimic Scrolls; JEI: Starbuncle Charm",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:starby_charm"
@@ -3273,29 +3397,45 @@
         "item": "ars_nouveau:starbuncle_shades",
         "count": 1
       },
-      "depends": null,
-      "optional": true
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "starby",
+      "position": [
+        28,
+        19.68
+      ],
+      "icon": "ars_nouveau:starbuncle_charm",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "A Gardener with Standards",
-      "description": "Obtain a Whirlisprig Charm and read its garden requirements before setting up production. Give the helper a varied, suitable environment and Source, rather than an empty box with one miserable plant. Observe the output before expanding. The reward helps decorate its workplace; job satisfaction is unusually literal in this branch of horticulture.",
+      "description": "A flourishing garden is worth protecting. Find a wild Whirlisprig and successfully grow a tree within ten blocks to obtain its shard. The Apparatus recipe needs that shard, Source Gem, Magebloom Seeds and Magebloom, Diamond, three named saplings and seeds. Use the charm on a flower and wait for its station to summon the worker. Build a diverse grove with adjacent output inventory and replenished Source. It consumes Source (native default 250 per batch) to generate plant-associated materials; it does NOT generate Source. Watch the output rather than judging the farm by its beauty alone.\n\nNotebook: Crafting / Whirlisprig Charm; JEI: Whirlisprig Charm",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:whirlisprig_charm"
       },
       "reward": {
         "xp": 40,
-        "item": "minecraft:flowering_azalea",
-        "count": 4
+        "item": "ars_nouveau:ritual_flowering",
+        "count": 1
       },
-      "depends": null,
-      "optional": true
+      "depends": "Grow Your Own Wardrobe",
+      "optional": true,
+      "key": "whirl",
+      "position": [
+        35,
+        7.44
+      ],
+      "icon": "ars_nouveau:whirlisprig_charm",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Loot without the Assembly Line",
-      "description": "Obtain a Drygmy Charm, then build its henge and supply Source near suitable creatures. Drygmy automation can generate drops without repeatedly killing its neighbors. More setup and creature variety matter; it is not a promise that every boss or special drop is eligible. Test ordinary mobs before designing your retirement around a rare loot table.",
+      "description": "You need supplies, not needless slaughter. Offer a wild Drygmy a Wilden Horn, Spike or Wing for shards. Craft the charm in the Apparatus with its food, seeds and Source Gem inputs, then use it on Mossy Cobblestone to create a Henge. Place eligible live mobs or suitable occupied Mob Jars nearby, adjacent output storage and a Source Jar. Native default generation costs 1,000 Source; inspect actual output. Native Iron Golem restrictions and TMM replication exclusions still apply. Drygmy generates loot without killing its sample mobs; the charm advancement is not proof of a loot cycle.\n\nNotebook: Crafting / Drygmy Charm; JEI: Drygmy Henge; Ritual Index / Containment",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:drygmy_charm"
@@ -3303,31 +3443,47 @@
       "reward": {
         "xp": 50,
         "item": "minecraft:mossy_cobblestone",
-        "count": 8
+        "count": 1
       },
-      "depends": null,
-      "optional": true
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "drygmy",
+      "position": [
+        28,
+        22.48
+      ],
+      "icon": "ars_nouveau:drygmy_charm",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "A Witch with a Work Order",
-      "description": "Obtain a Wixie Charm to start investigating potion and crafting automation. Consult its notebook entry for the correct base block and workstation setup, then provide reachable ingredients and Source. Test a single recipe before scaling. The reward starts a potion ingredient reserve; it does not persuade a Wixie to work without the rest of its recipe.",
+      "description": "A dependable potion supply may save lives. Learn Dispel (native recipe Abjuration Essence, three Milk Buckets and 27 vanilla XP). Weaken a living witch to at most half health and cast Dispel to obtain its shard. Make a Wixie Charm with the shard, sapling, emerald, Crafting Table and Brewing Stand; use it on an empty cauldron. Put a sample desired output on a nearby unpowered pedestal, provide ingredients and Source, and arrange output storage using the native guide. Test a cheap supported recipe and inspect its output. Additions' Wixie Apparatus is a separate optional upgrade; verify its actual recipe/operation in JEI. The goddess's reward is empty bottles, not a shortcut to the separate Nether Wart milestone.\n\nNotebook: Crafting / Wixie Charm; Glyph Index / Dispel; JEI: Wixie Charm, Wixie Cauldron",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:wixie_charm"
       },
       "reward": {
         "xp": 40,
-        "item": "minecraft:nether_wart",
-        "count": 8
+        "item": "ars_nouveau:potion_jar",
+        "count": 1
       },
-      "depends": null,
-      "optional": true
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "wixie",
+      "position": [
+        28,
+        25.28
+      ],
+      "icon": "ars_nouveau:wixie_charm",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Promote a Helper to Familiar",
-      "description": "Use the Ritual of Binding with an eligible Ars creature to unlock a familiar, then select it through your spellbook's familiar controls. A working helper and a summoned familiar serve different roles. This quest waits for Ars's familiar-unlock advancement, so merely carrying a charm does not count. Celebrate with pie before assigning another shift.",
+      "description": "Care for your companions. Use a Binding ritual near an eligible creature you own: it removes the creature and yields a Familiar Script. Use the script in your main hand to unlock the role, then open the spellbook's familiar screen, select it, summon or dismiss it; bind Familiar Toggle in Controls if needed. The six native familiar roles are separate from working charms and stations. Read the matching Familiars entry for its effect, and choose one. Do not sacrifice another player's companion. The existing advancement detects the relevant familiar milestone, not all buffs.\n\nNotebook: Ritual Index / Binding; Familiars / matching role",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:familiar"
@@ -3337,29 +3493,45 @@
         "item": "ars_nouveau:source_berry_pie",
         "count": 3
       },
-      "depends": null,
-      "optional": true
+      "depends": "Rituals Need Floor Space",
+      "optional": true,
+      "key": "familiar",
+      "position": [
+        28,
+        28.08
+      ],
+      "icon": "ars_nouveau:ritual_binding",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "A Spell with a Day Job",
-      "description": "Obtain a Basic Spell Turret, inscribe a simple spell, and provide Source plus a redstone trigger. A light or crop utility spell makes a better first test than uncontrolled explosions. Verify its aim and cost before giving it a repeating signal. The daylight detector offers a practical scheduling option once the spell behaves.",
+      "description": "Prepare a spell with a day job. Craft a Basic Spell Turret with four Source Gems, four Gold Ingots and a Redstone Block. Place it facing a harmless target, select a Touch or Projectile spell and use the casting item on the turret to copy it. Supply Source within the native ten-block search, then apply a redstone rising edge. Observe the actual effect and Source debit; constant power is not repeated basic firing. Timer, Rotating and Enchanted turrets have separate recipes/controls. A turret pays Source, not your personal mana, and the acquisition advancement does not prove firing.\n\nNotebook: Getting Started / Magical Automation; Crafting / Basic Spell Turret; JEI: Basic, Timer, Rotating, Enchanted turrets",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:basic_spell_turret"
       },
       "reward": {
         "xp": 45,
-        "item": "minecraft:daylight_detector",
-        "count": 1
+        "item": "ars_nouveau:spell_prism",
+        "count": 2
       },
-      "depends": null,
-      "optional": true
+      "depends": "Your First Source Gem",
+      "optional": true,
+      "key": "turret",
+      "position": [
+        21,
+        17.36
+      ],
+      "icon": "ars_nouveau:basic_spell_turret",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Craft from a Magical Library",
-      "description": "Craft a Storage Lectern to browse and craft from linked inventories. Connect inventory to lectern with the Dominion Wand and add Bookwyrms when you need more connections. Name storage clearly so future searches make sense. This is Ars's storage lectern, distinct from both the ordinary lectern and Scriptor's fuel-free Casting Lectern.",
+      "description": "Make a Storage Lectern from an ordinary Lectern and four chest-tag pedestals in the Apparatus. Run Awakening with a Book and Quill augment to obtain a Bookwyrm Charm, then use the charm on the Lectern. With a Dominion Wand select storage first and Lectern last; start with one ordinary chest. The native defaults permit eight linked inventory positions per living Bookwyrm and a 30-block binding distance; configuration may differ. Open the Lectern to search items and craft from linked inventories. This is remote access to actual storage, not extra infinite inventory. I would rather you spend your time protecting people than searching chests.\n\nNotebook: Crafting / Storage Lectern; Ritual Index / Awakening; JEI: Storage Lectern",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:storage_lectern",
@@ -3367,16 +3539,24 @@
       },
       "reward": {
         "xp": 45,
-        "item": "ars_nouveau:archwood_sign",
-        "count": 4
+        "item": "minecraft:writable_book",
+        "count": 2
       },
-      "depends": null,
-      "optional": true
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "lectern",
+      "position": [
+        28,
+        -2.72
+      ],
+      "icon": "ars_nouveau:storage_lectern",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Give the Library a Catalog",
-      "description": "Craft a Repository as compact storage for your magical library. Naming repositories makes their tabs easier to recognize, while a Repository Catalog can proxy a connected chain for the lectern. Read filter behavior before connecting automated input. The name tags are an invitation to improve your filing system, not to label every chest Miscellaneous Two.",
+      "description": "I would rather you spend your time defending the world than searching through chests. Craft a Repository as compact storage for your magical library. Naming repositories makes their tabs easier to recognize, while a Repository Catalog can proxy a connected chain for the lectern. Read filter behavior before connecting automated input. Use a compatible filter scroll only where the current guide and endpoint support it; label inventories by their actual names.\n\nJEI: Repository and Storage Lectern uses",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:repository",
@@ -3384,32 +3564,48 @@
       },
       "reward": {
         "xp": 35,
-        "item": "minecraft:name_tag",
+        "item": "ars_nouveau:allow_scroll",
         "count": 2
       },
       "depends": "Craft from a Magical Library",
-      "optional": true
+      "optional": true,
+      "key": "repository",
+      "position": [
+        35,
+        -6.48
+      ],
+      "icon": "ars_nouveau:repository",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
-      "title": "Leave Yourself a Way Home",
-      "description": "Obtain a Warp Scroll and bind a safe destination before taking it exploring. Scrolls also participate in Ars portal building; read the notebook's frame and activation instructions for that route. Mark the destination clearly and test it before relying on a desperate escape. A return address inside a wall is still an address.",
+      "title": "A Destination, Not a Way Home",
+      "description": "Record a destination before you venture into danger. Craft Blank Parchment from paper surrounded by eight Magebloom Fiber, then a Warp Scroll with four lapis-tag and four Source-gem-tag ingredients. In your main hand, sneak-use an unrecorded scroll at a safe destination to save position and rotation. Using that recorded scroll elsewhere in the same dimension teleports you and consumes one scroll; sneak-use does not overwrite it. Offhand use does not directly teleport you. This is a selected location, not automatically your bed or spawn. Recraft to reset an unwanted recorded scroll. Learn permanent and stable portals in the next lesson.\n\nNotebook: Crafting / Warp Portal; JEI: Warp Scroll, Blank Parchment",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:warp_scroll"
       },
       "reward": {
         "xp": 35,
-        "item": "minecraft:glow_item_frame",
-        "count": 2
+        "item": "ars_nouveau:sourcestone",
+        "count": 14
       },
-      "depends": null,
-      "optional": true
+      "depends": "Grow Your Own Wardrobe",
+      "optional": true,
+      "key": "warp",
+      "position": [
+        35,
+        -12.08
+      ],
+      "icon": "ars_nouveau:warp_scroll",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Creative Flight, Local Subscription",
-      "description": "Craft the Tablet of Flight for Source-powered work around a base. Its ritual refreshes nearby players' temporary flight buff when they jump; leaving the ritual area or exhausting Source ends that convenience. Build a safe landing area and test the range close to the ground. This is excellent construction infrastructure, but it is not permanent global flight.",
+      "description": "Build a safe place to land. This local blessing is sustained by your own Source, not by my protection. Craft the Tablet of Flight for Source-powered work around a base. Its ritual refreshes nearby players' temporary flight buff when they jump; leaving the ritual area or exhausting Source ends that convenience. Build a safe landing area and test the range close to the ground. This is excellent construction infrastructure, but it is not permanent global flight.\n\nNotebook: Ritual Index / Flight; JEI: Tablet of Flight",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:ritual_flight",
@@ -3417,16 +3613,24 @@
       },
       "reward": {
         "xp": 70,
-        "item": "minecraft:hay_block",
-        "count": 8
+        "item": "ars_nouveau:brazier_relay",
+        "count": 1
       },
-      "depends": null,
-      "optional": true
+      "depends": "Rituals Need Floor Space",
+      "optional": true,
+      "key": "flight",
+      "position": [
+        28,
+        11.28
+      ],
+      "icon": "ars_nouveau:ritual_flight",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Put an Emergency Spell in Your Pocket",
-      "description": "Craft an Enchanter's Mirror and inscribe a useful self-targeted spell at the Scribe's Table. Slowfall is a good safety experiment once learned, particularly before testing Launch movement. Select the intended spell before inscribing and test at a safe height. A beautifully copied attack spell is not a parachute.",
+      "description": "Keep a means of escaping danger at hand. Craft an Enchanter's Mirror in the Apparatus. Make a spell of effects and augments only, such as Slowfall after learning it; place the Mirror on the Scribe's Table and sneak-use the selected spell from your book. The Mirror adds Self internally, so do not inscribe a full Self-form spell. Test at ground level and watch mana before trusting it during a fall. This quest recognizes the Mirror itself.\n\nNotebook: Spell Casting / Enchanter's Mirror; Crafting / Scribe's Table / Scribing; JEI: Mirror",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:enchanters_mirror",
@@ -3434,48 +3638,72 @@
       },
       "reward": {
         "xp": 45,
-        "item": "minecraft:feather",
-        "count": 12
+        "item": "ars_nouveau:glyph_leap",
+        "count": 1
       },
-      "depends": null,
-      "optional": true
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "mirror",
+      "position": [
+        28,
+        -13.92
+      ],
+      "icon": "ars_nouveau:enchanters_mirror",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "A Potion for More than One Occasion",
-      "description": "Obtain a Potion Flask to investigate reusable potion storage rather than carrying a bag of individual drinks. Use the Ars notebook's filling instructions and compare the extended or amplified flask upgrades later. Keep a reliable healing or utility supply for rituals and boss attempts. The reward supplies brewing ingredients; it does not fill the flask automatically.",
+      "description": "Prepare healing before a fight. Make a Potion Flask in the Apparatus using a Glass Bottle, two Abjuration Essences, Source Block and Gold Block. Pair it with a potion using its filling recipe. A Potion Jar stores potion charges, not Source; use a matching potion and the native guide for refills. Amplified and extended flask variants upgrade an empty flask using eight Abjuration or Manipulation Essences respectively; stored contents need not survive. Potion Diffusers, Alchemist's Crown and Splash/Lingering Flask Cannons are additional delivery branches. Use their named JEI recipes and item guide entries, and test one cheap potion.\n\nNotebook: Items / Potion Flask, Alchemist's Crown, Flask Cannons; Crafting / Potion Jar, Potion Diffuser; JEI: fill and upgrade recipes",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:potion_flask"
       },
       "reward": {
         "xp": 40,
-        "item": "minecraft:glistering_melon_slice",
-        "count": 4
+        "item": "ars_nouveau:potion_jar",
+        "count": 1
       },
-      "depends": null,
-      "optional": true
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "flask",
+      "position": [
+        28,
+        -16.72
+      ],
+      "icon": "ars_nouveau:potion_flask",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "An Amethyst Department",
-      "description": "Obtain an Amethyst Golem Charm and investigate its amethyst-farming role around a geode. Preserve your budding amethyst and give the helper suitable access rather than mining the productive blocks away. This pairs naturally with Source Gem production. The calcite is decorative compensation for turning a geological discovery into another department.",
+      "description": "Preserve your geode. Run Awakening near a Budding Amethyst block without the Book and Quill augment; it replaces the bud with an Amethyst Golem. With Dominion Wand select golem then a compatible home inventory near the remaining buds. Leave room for crystals to grow; the worker can convert Amethyst Blocks to Budding Amethyst and harvest mature clusters under its native rules. Dispel your own golem to obtain its charm for relocation, then summon and reassign the home. The charm advancement does not verify actual farm output.\n\nNotebook: Crafting / Amethyst Golem Charm / summoning, farming, storage; Ritual Index / Awakening; JEI: Budding Conversion",
       "criterion": {
         "type": "advancement",
         "id": "ars_nouveau:amethyst_golem_charm"
       },
       "reward": {
         "xp": 45,
-        "item": "minecraft:calcite",
-        "count": 16
+        "item": "minecraft:amethyst_block",
+        "count": 8
       },
-      "depends": null,
-      "optional": true
+      "depends": "Rituals Need Floor Space",
+      "optional": true,
+      "key": "golem",
+      "position": [
+        28,
+        39.28
+      ],
+      "icon": "ars_nouveau:amethyst_golem_charm",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Additions: Bulk Linking, Fewer Clicks",
-      "description": "Craft an Advanced Dominion Wand for configurable link order and bulk selection. Use its radial controls to choose first or second endpoint and single or multiple targets. In multi mode, crouch-use can find connected matching blocks. Test on a small row first; a convenient bulk tool also makes it convenient to misunderstand a whole row at once.",
+      "description": "A good supply network should free your time, not consume it. Craft an Advanced Dominion Wand for configurable link order and bulk selection. Use its radial controls to choose first or second endpoint and single or multiple targets. In multi mode, crouch-use can find connected matching blocks. Test on a small row first; a convenient bulk tool also makes it convenient to misunderstand a whole row at once.\n\nJEI: Advanced Dominion Wand; radial controls",
       "criterion": {
         "type": "item",
         "id": "ars_additions:advanced_dominion_wand",
@@ -3483,16 +3711,24 @@
       },
       "reward": {
         "xp": 45,
-        "item": "minecraft:glow_ink_sac",
-        "count": 4
+        "item": "ars_nouveau:relay_splitter",
+        "count": 1
       },
-      "depends": null,
-      "optional": true
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "add_wand",
+      "position": [
+        28,
+        2.88
+      ],
+      "icon": "ars_additions:advanced_dominion_wand",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Additions: The Library Travels with You",
-      "description": "Craft a Warp Index and link it to your Storage Lectern for remote inventory access in the same dimension. The lectern must remain chunk-loaded; distance access does not keep your base running. The Stabilized Warp Index extends access across dimensions. Label the destination and verify a small withdrawal before leaving your entire expedition kit in remote storage.",
+      "description": "A distant workshop is useful only while it remains accessible. Craft a Warp Index and link it to your Storage Lectern for remote inventory access in the same dimension. The lectern must remain chunk-loaded; distance access does not keep your base running. The Stabilized Warp Index extends access across dimensions. Label the destination and verify a small withdrawal before leaving your entire expedition kit in remote storage.\n\nJEI: Warp Index and Stabilized Warp Index; bound lectern",
       "criterion": {
         "type": "item",
         "id": "ars_additions:warp_index",
@@ -3500,16 +3736,24 @@
       },
       "reward": {
         "xp": 60,
-        "item": "ars_nouveau:archwood_hanging_sign",
-        "count": 2
+        "item": "ars_nouveau:bookwyrm_charm",
+        "count": 1
       },
-      "depends": "Additions: Bulk Linking, Fewer Clicks",
-      "optional": true
+      "depends": "Craft from a Magical Library",
+      "optional": true,
+      "key": "add_index",
+      "position": [
+        35,
+        -9.28
+      ],
+      "icon": "ars_additions:warp_index",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Additions: Source on the Other End",
-      "description": "Craft an Ender Source Jar to investigate its shared Source pool across placed jars. Supply generation at your base, keep the relevant areas loaded, and compare a consumer's behavior before and after connecting it. Shared storage moves your Source budget; it does not multiply production. The reward helps fund more spatially questionable workshop experiments.",
+      "description": "This is another way to prepare yourself for the task I have given you. Craft an Ender Source Jar to investigate its shared Source pool across placed jars. Supply generation at your base, keep the relevant areas loaded, and compare a consumer's behavior before and after connecting it. Shared storage moves your Source budget; it does not multiply production. The reward helps fund more spatially questionable workshop experiments.\n\nJEI: Ender Source Jar; compare placed jars",
       "criterion": {
         "type": "item",
         "id": "ars_additions:ender_source_jar",
@@ -3517,16 +3761,24 @@
       },
       "reward": {
         "xp": 75,
-        "item": "minecraft:ender_eye",
-        "count": 2
+        "item": "ars_nouveau:relay_collector",
+        "count": 1
       },
-      "depends": "Additions: The Library Travels with You",
-      "optional": true
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "add_ender",
+      "position": [
+        28,
+        5.68
+      ],
+      "icon": "ars_additions:ender_source_jar",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Controle: Configure from a Distance",
-      "description": "Craft Controle's Remote for Dominion-Wand-compatible configuration. Crouch-use a target, then choose endpoint locking and single or multiple selection with its radial controls. For example, locking a Storage Lectern as the last endpoint simplifies inventory linking. Clear the stored target when finished. The Remote reports invalid or cross-dimension targets rather than making every connection possible.",
+      "description": "Configure one safe endpoint before trusting a whole network. Craft Controle's Remote for Dominion-Wand-compatible configuration. Crouch-use a target, then choose endpoint locking and single or multiple selection with its radial controls. For example, locking a Storage Lectern as the last endpoint simplifies inventory linking. Clear the stored target when finished. The Remote reports invalid or cross-dimension targets rather than making every connection possible.\n\nJEI: Remote; radial controls",
       "criterion": {
         "type": "item",
         "id": "ars_controle:remote",
@@ -3534,16 +3786,24 @@
       },
       "reward": {
         "xp": 40,
-        "item": "minecraft:redstone_torch",
-        "count": 4
+        "item": "ars_nouveau:redstone_relay",
+        "count": 1
       },
-      "depends": null,
-      "optional": true
+      "depends": "Link Direction Is a Verb",
+      "optional": true,
+      "key": "control_remote",
+      "position": [
+        28,
+        -22.32
+      ],
+      "icon": "ars_controle:remote",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Controle: Give the Farm an Off Switch",
-      "description": "Craft a Temporal Stability Sensor and read it with a comparator. Higher output indicates the world is closer to lagging; use that signal to stop optional automation before it overwhelms the server. Start with a reversible farm cutoff and test both states. This is a control signal, not a machine that removes lag by existing nearby.",
+      "description": "Do not let your workshop become a burden to the world I asked you to protect. Craft a Temporal Stability Sensor and read it with a comparator. Higher output indicates the world is closer to lagging; use that signal to stop optional automation before it overwhelms the server. Start with a reversible farm cutoff and test both states. This is a control signal, not a machine that removes lag by existing nearby.\n\nJEI: Temporal Stability Sensor; comparator output",
       "criterion": {
         "type": "item",
         "id": "ars_controle:temporal_stability_sensor",
@@ -3551,16 +3811,24 @@
       },
       "reward": {
         "xp": 50,
-        "item": "minecraft:repeater",
-        "count": 4
+        "item": "minecraft:comparator",
+        "count": 1
       },
       "depends": "Controle: Configure from a Distance",
-      "optional": true
+      "optional": true,
+      "key": "control_sensor",
+      "position": [
+        35,
+        -22
+      ],
+      "icon": "ars_controle:temporal_stability_sensor",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Controle: A Ritual That Follows You",
-      "description": "Craft a Portable Brazier Relay to investigate carrying supported ritual effects with you. The original brazier must stay loaded and supplied with Source, and some rituals are blacklisted. Start with a safe utility ritual and verify its behavior near the base before traveling. Portability relocates the benefit; it does not make the original ritual self-sufficient.",
+      "description": "Your ritual still has a home, even when its effect travels with you. Craft a Portable Brazier Relay to investigate carrying supported ritual effects with you. The original brazier must stay loaded and supplied with Source, and some rituals are blacklisted. Start with a safe utility ritual and verify its behavior near the base before traveling. Portability relocates the benefit; it does not make the original ritual self-sufficient.\n\nJEI: Portable Brazier Relay; Notebook: Ritual Index / Performing Rituals",
       "criterion": {
         "type": "item",
         "id": "ars_controle:portable_brazier_relay",
@@ -3568,33 +3836,54 @@
       },
       "reward": {
         "xp": 65,
-        "item": "minecraft:firework_rocket",
-        "count": 8
+        "item": "ars_nouveau:ritual_restoration",
+        "count": 1
       },
       "depends": "Controle: Configure from a Distance",
-      "optional": true
+      "optional": true,
+      "key": "control_brazier",
+      "position": [
+        35,
+        -24.8
+      ],
+      "icon": "ars_controle:portable_brazier_relay",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Elemental: Choose an Element, Keep Options",
-      "description": "Create a Lesser Fire Focus in the Imbuement Chamber as an introduction to elemental specialization. Read the focus's bonuses and its penalties to other schools before equipping it. Upgrading to the major focus is a later project. This fire example does not lock your character into fire; other elemental foci remain available when your spell designs change.",
+      "description": "Begin with a lesser elemental focus. Fire is one example: imbuement uses amethyst, three Fire Essences, three gold ingots as catalysts and 5,000 Source in the earlier inspected recipe; check JEI against the current Elemental version. Air, Earth and Water have their own recipes. Equip a chosen focus and compare matching and off-school spell costs/effects. You are not bound to one school, and I judge you by what you protect, not by the element you choose.\n\nJEI: Lesser Fire/Air/Earth/Water Focus, current effect tooltips",
       "criterion": {
-        "type": "item",
-        "id": "ars_elemental:lesser_fire_focus",
-        "count": 1
+        "type": "item_any",
+        "ids": [
+          "ars_elemental:lesser_fire_focus",
+          "ars_elemental:lesser_water_focus",
+          "ars_elemental:lesser_air_focus",
+          "ars_elemental:lesser_earth_focus"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_elemental:lesser_fire_focus)ftbfiltersystem:item(ars_elemental:lesser_water_focus)ftbfiltersystem:item(ars_elemental:lesser_air_focus)ftbfiltersystem:item(ars_elemental:lesser_earth_focus))"
       },
       "reward": {
-        "xp": 45,
-        "item": "minecraft:magma_cream",
-        "count": 4
+        "xp": 45
       },
-      "depends": null,
-      "optional": true
+      "depends": "The Language of Essences",
+      "optional": true,
+      "key": "element_focus",
+      "position": [
+        28,
+        -26.96
+      ],
+      "icon": "ars_elemental:lesser_fire_focus",
+      "task_truth": "candidate OR item acquisition, not wearing/casting; prior exact item task receipt retained",
+      "reward_status": "owner-deferred-item"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Elemental: Source-Powered Plumbing",
-      "description": "Craft an Urn of Endless Waters and link a supported destination with a Dominion Wand. It converts Source into water for containers such as cauldrons and Botania's Apothecary. Supply Source and check the destination before expanding. The reward gives it an immediate job, and establishes that even an endless urn can have a utility bill.",
+      "description": "Water is a humble resource, but a dependable supply benefits every refuge. Craft an Urn of Endless Waters and link a supported destination with a Dominion Wand. It converts Source into water for containers such as cauldrons and Botania's Apothecary. Supply Source and check the destination before expanding. The reward gives it an immediate job, and establishes that even an endless urn can have a utility bill. The inspected native refill costs 100 Source for up to 1,000 mB water; verify the current version in JEI.\n\nJEI: Everfull Urn; inspect destination and link",
       "criterion": {
         "type": "item",
         "id": "ars_elemental:everfull_urn",
@@ -3605,64 +3894,157 @@
         "item": "minecraft:cauldron",
         "count": 1
       },
-      "depends": "Elemental: Choose an Element, Keep Options",
-      "optional": true
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "element_urn",
+      "position": [
+        28,
+        -29.76
+      ],
+      "icon": "ars_elemental:everfull_urn",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Elemental: Dress for Your School",
-      "description": "Craft a Pyromancer's Hat as a first elemental armor upgrade. Compare its school benefits, thread slots, and full-set conditions with your current armor before replacing every piece. The recipe's actual armor tier matters, so inspect it in JEI. You may pursue the water, air, or earth counterparts independently; this quest uses fire as a worked example.",
+      "description": "After both native armor upgrades and a Mark of Mastery, convert the corresponding internal-tier-two native piece in the dedicated JEI Armor Upgrade category. The earlier exact recipe consumes a Mark, Netherite Ingot and two matching school Essences with 7,000 Source per piece; verify against the current Elemental pin. Choose school and weight (light, medium or heavy), inspect thread retention and the complete set conditions. A new unupgraded robe cannot substitute for the required armor tier. You are not required to wear this gear, or collect every school.\n\nNotebook: Armor / school set, Mark of Mastery; JEI: Armor Upgrade (not ordinary Apparatus category)",
       "criterion": {
-        "type": "item",
-        "id": "ars_elemental:fire_hat",
-        "count": 1
+        "type": "item_any",
+        "ids": [
+          "ars_elemental:fire_hood",
+          "ars_elemental:fire_tunic",
+          "ars_elemental:fire_pants",
+          "ars_elemental:fire_shoes",
+          "ars_elemental:fire_hat",
+          "ars_elemental:fire_robes",
+          "ars_elemental:fire_leggings",
+          "ars_elemental:fire_boots",
+          "ars_elemental:fire_leggings_heavy",
+          "ars_elemental:fire_boots_heavy",
+          "ars_elemental:aqua_hood",
+          "ars_elemental:aqua_tunic",
+          "ars_elemental:aqua_pants",
+          "ars_elemental:aqua_shoes",
+          "ars_elemental:aqua_hat",
+          "ars_elemental:aqua_robes",
+          "ars_elemental:aqua_leggings",
+          "ars_elemental:aqua_boots",
+          "ars_elemental:aqua_leggings_heavy",
+          "ars_elemental:aqua_boots_heavy",
+          "ars_elemental:air_hood",
+          "ars_elemental:air_tunic",
+          "ars_elemental:air_pants",
+          "ars_elemental:air_shoes",
+          "ars_elemental:air_hat",
+          "ars_elemental:air_robes",
+          "ars_elemental:air_leggings",
+          "ars_elemental:air_boots",
+          "ars_elemental:air_leggings_heavy",
+          "ars_elemental:air_boots_heavy",
+          "ars_elemental:earth_hood",
+          "ars_elemental:earth_tunic",
+          "ars_elemental:earth_pants",
+          "ars_elemental:earth_shoes",
+          "ars_elemental:earth_hat",
+          "ars_elemental:earth_robes",
+          "ars_elemental:earth_leggings",
+          "ars_elemental:earth_boots",
+          "ars_elemental:earth_leggings_heavy",
+          "ars_elemental:earth_boots_heavy"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_elemental:fire_hood)ftbfiltersystem:item(ars_elemental:fire_tunic)ftbfiltersystem:item(ars_elemental:fire_pants)ftbfiltersystem:item(ars_elemental:fire_shoes)ftbfiltersystem:item(ars_elemental:fire_hat)ftbfiltersystem:item(ars_elemental:fire_robes)ftbfiltersystem:item(ars_elemental:fire_leggings)ftbfiltersystem:item(ars_elemental:fire_boots)ftbfiltersystem:item(ars_elemental:fire_leggings_heavy)ftbfiltersystem:item(ars_elemental:fire_boots_heavy)ftbfiltersystem:item(ars_elemental:aqua_hood)ftbfiltersystem:item(ars_elemental:aqua_tunic)ftbfiltersystem:item(ars_elemental:aqua_pants)ftbfiltersystem:item(ars_elemental:aqua_shoes)ftbfiltersystem:item(ars_elemental:aqua_hat)ftbfiltersystem:item(ars_elemental:aqua_robes)ftbfiltersystem:item(ars_elemental:aqua_leggings)ftbfiltersystem:item(ars_elemental:aqua_boots)ftbfiltersystem:item(ars_elemental:aqua_leggings_heavy)ftbfiltersystem:item(ars_elemental:aqua_boots_heavy)ftbfiltersystem:item(ars_elemental:air_hood)ftbfiltersystem:item(ars_elemental:air_tunic)ftbfiltersystem:item(ars_elemental:air_pants)ftbfiltersystem:item(ars_elemental:air_shoes)ftbfiltersystem:item(ars_elemental:air_hat)ftbfiltersystem:item(ars_elemental:air_robes)ftbfiltersystem:item(ars_elemental:air_leggings)ftbfiltersystem:item(ars_elemental:air_boots)ftbfiltersystem:item(ars_elemental:air_leggings_heavy)ftbfiltersystem:item(ars_elemental:air_boots_heavy)ftbfiltersystem:item(ars_elemental:earth_hood)ftbfiltersystem:item(ars_elemental:earth_tunic)ftbfiltersystem:item(ars_elemental:earth_pants)ftbfiltersystem:item(ars_elemental:earth_shoes)ftbfiltersystem:item(ars_elemental:earth_hat)ftbfiltersystem:item(ars_elemental:earth_robes)ftbfiltersystem:item(ars_elemental:earth_leggings)ftbfiltersystem:item(ars_elemental:earth_boots)ftbfiltersystem:item(ars_elemental:earth_leggings_heavy)ftbfiltersystem:item(ars_elemental:earth_boots_heavy))"
       },
       "reward": {
         "xp": 60,
-        "item": "minecraft:orange_dye",
-        "count": 4
+        "item": "ars_elemental:thread_shock",
+        "count": 1
       },
-      "depends": "Elemental: Choose an Element, Keep Options",
-      "optional": true
+      "depends": "Armor That Grows With You",
+      "optional": true,
+      "key": "element_hat",
+      "position": [
+        49,
+        -27.28
+      ],
+      "icon": "ars_elemental:fire_hat",
+      "task_truth": "candidate OR item acquisition, not wearing/casting; prior exact item task receipt retained",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Elemancy: Fire Meets Air",
-      "description": "Make Cinder Essence by imbuing Manipulation Essence with Fire and Air Essences on the surrounding pedestals. This introduces Elemancy's combined-school crafting without asking you to memorize every combination. The surrounding catalysts stay in place during imbuement; keep them for another batch. Cinder is the fire-and-air route, while other pairings have their own essences and armor.",
+      "description": "You may combine schools as readily as you combine allies. Make Cinder Essence by imbuing Manipulation Essence with Fire and Air Essences on the surrounding pedestals. This introduces Elemancy's combined-school crafting without asking you to memorize every combination. The surrounding catalysts stay in place during imbuement; keep them for another batch. Cinder is the fire-and-air route, while other pairings have their own essences and armor. The inspected recipe uses 3,000 Source, and the six dual pairings are alternatives, not a checklist.\n\nJEI: Cinder, Tempest, Silt, Mire, Vapor and Lava Essence",
       "criterion": {
-        "type": "item",
-        "id": "ars_elemancy:cinder_essence",
-        "count": 1
+        "type": "item_any",
+        "ids": [
+          "ars_elemancy:cinder_essence",
+          "ars_elemancy:tempest_essence",
+          "ars_elemancy:silt_essence",
+          "ars_elemancy:mire_essence",
+          "ars_elemancy:vapor_essence",
+          "ars_elemancy:lava_essence"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_elemancy:cinder_essence)ftbfiltersystem:item(ars_elemancy:tempest_essence)ftbfiltersystem:item(ars_elemancy:silt_essence)ftbfiltersystem:item(ars_elemancy:mire_essence)ftbfiltersystem:item(ars_elemancy:vapor_essence)ftbfiltersystem:item(ars_elemancy:lava_essence))"
       },
       "reward": {
         "xp": 60,
         "item": "ars_nouveau:manipulation_essence",
         "count": 2
       },
-      "depends": null,
-      "optional": true
+      "depends": "Elemental: Choose an Element, Keep Options",
+      "optional": true,
+      "key": "elemancy_essence",
+      "position": [
+        35,
+        -32.24
+      ],
+      "icon": "ars_elemancy:cinder_essence",
+      "task_truth": "candidate OR item acquisition, not wearing/casting; prior exact item task receipt retained",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Elemancy: Two Schools, One Hat",
-      "description": "Craft a Cindermancer Hat through Elemancy's upgraded armor route. Its fire-and-air identity builds on elemental specialization; compare the actual recipe and set conditions before converting your favorite armor. Inspect retained threads and enchantments after upgrading. The reward is a small supply of literal firepower, because apparently the combined-school hat was not sufficient warning.",
+      "description": "After obtaining a Mark of Mastery, choose a dual-school armor piece. For Cinder, the inspected armor-upgrade route combines Fire and Air hats, two Cinder Essences, a Mark and 7,000 Source; consult JEI for the effective recipe. Check carried threads and enchantments. Any of the six representative medium hats is sufficient for this milestone; the other weights remain valid native alternatives. One valid route is enough to demonstrate the system; do not craft all six pairings just for my approval.\n\nJEI: Cindermancer and equivalent dual-school armor upgrades",
       "criterion": {
-        "type": "item",
-        "id": "ars_elemancy:cinder_hat",
-        "count": 1
+        "type": "item_any",
+        "ids": [
+          "ars_elemancy:cinder_hat",
+          "ars_elemancy:tempest_hat",
+          "ars_elemancy:silt_hat",
+          "ars_elemancy:mire_hat",
+          "ars_elemancy:vapor_hat",
+          "ars_elemancy:lava_hat"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_elemancy:cinder_hat)ftbfiltersystem:item(ars_elemancy:tempest_hat)ftbfiltersystem:item(ars_elemancy:silt_hat)ftbfiltersystem:item(ars_elemancy:mire_hat)ftbfiltersystem:item(ars_elemancy:vapor_hat)ftbfiltersystem:item(ars_elemancy:lava_hat))"
       },
       "reward": {
         "xp": 100,
-        "item": "minecraft:fire_charge",
-        "count": 8
+        "item": "ars_elemental:thread_spore",
+        "count": 1
       },
-      "depends": "Elemancy: Fire Meets Air",
-      "optional": true
+      "depends": "Elemental: Dress for Your School",
+      "optional": true,
+      "key": "elemancy_hat",
+      "position": [
+        56,
+        -29.44
+      ],
+      "icon": "ars_elemancy:cinder_hat",
+      "task_truth": "candidate OR item acquisition, not wearing/casting; prior exact item task receipt retained",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Ocultas: Attunement without a Diamond",
-      "description": "Obtain a Spirit Attuned Gem. Ars Ocultas offers an Enchanting Apparatus route using a Source Gem, Conjuration Essence, Manipulation Essence, and Demon's Dream Essence, plus Source. Check JEI against your available ingredients. This inventory objective accepts a gem from either valid route; it teaches an alternative when diamonds are scarce without pretending to identify how you crafted it.",
+      "description": "Use the path available to you; I do not ask you to abandon another tradition. Obtain a Spirit Attuned Gem. Ars Ocultas offers an Enchanting Apparatus route using a Source Gem, Conjuration Essence, Manipulation Essence, and Demon's Dream Essence, plus Source. Check JEI against your available ingredients. This inventory objective accepts a gem from either valid route; it teaches an alternative when diamonds are scarce without pretending to identify how you crafted it.\n\nJEI: Spirit Attuned Gem / Ars apparatus recipe",
       "criterion": {
         "type": "item",
         "id": "occultism:spirit_attuned_gem",
@@ -3670,16 +4052,24 @@
       },
       "reward": {
         "xp": 40,
-        "item": "minecraft:purple_candle",
-        "count": 4
+        "item": "ars_nouveau:manipulation_essence",
+        "count": 1
       },
-      "depends": null,
-      "optional": true
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "ocultas_gem",
+      "position": [
+        28,
+        44.88
+      ],
+      "icon": "occultism:spirit_attuned_gem",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
-      "title": "Ocultas: Prepare a Spirit Office",
-      "description": "Obtain a Containment Jar, then investigate placing a summoned Occultism worker spirit inside through Ars containment. Jarred spirits retain their normal jobs without expiring, and accept suitable nearby items or hopper input. A crusher still needs output collection. This task detects the jar as equipment; trapping and testing a worker are the practical next steps, not an implied completed automation.",
+      "title": "Containment and a Spirit Office",
+      "description": "An empty Containment Jar is only equipment. Craft it with archwood slabs and glass, make the Containment tablet with purple archwood, Manipulation Essence and three Glass Bottles, and place an empty Jar and an eligible creature within three blocks of a Brazier. Activate the ritual and observe the capture. The native Source request is a subsequent recharge gate, not a guaranteed per-mob prepayment. Only permitted creatures may be captured: TMM's rules, player ownership and native restrictions apply. For Ocultas, a compatible summoned spirit inside the Jar can retain its job; supply the correct input, collect its output and inspect restrictions. An empty Jar does not prove this integration. Dark magic can serve the world.\n\nNotebook: Crafting / Containment Jar; Ritual Index / Containment; JEI: Containment Jar/tablet; Occultism worker guide",
       "criterion": {
         "type": "item",
         "id": "ars_nouveau:mob_jar",
@@ -3687,16 +4077,24 @@
       },
       "reward": {
         "xp": 55,
-        "item": "minecraft:hopper",
-        "count": 2
+        "item": "ars_nouveau:ritual_containment",
+        "count": 1
       },
-      "depends": "Ocultas: Attunement without a Diamond",
-      "optional": true
+      "depends": "Rituals Need Floor Space",
+      "optional": true,
+      "key": "ocultas_jar",
+      "position": [
+        28,
+        47.68
+      ],
+      "icon": "ars_nouveau:mob_jar",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Ocultas: The Sacrifice Has Been Delegated",
-      "description": "Craft the Sacrificial Altar through Ars Ocultas's apparatus recipe. Its integration supports Occultism ritual work involving nearby contained creatures and supplied items. Follow the installed recipe and test with an ordinary eligible ritual before trusting valuable summons to the arrangement. Acquiring the altar is the milestone here; it does not prove a ritual ran or waive its native requirements.",
+      "description": "Craft the Sacrificial Altar in the Apparatus using its Occultism and Ars ingredients and 5,000 Source as shown in the inspected recipe. Supply an eligible jarred creature/item and the required ritual setup. The intended native alternative spends 5,000 Source per fulfilled sacrifice/item flag; the bound inputs are retained in the supported pathway. Check effective TMM integration; owning the altar is not proof that a ritual ran. Dark magic is not my enemy. The invasion is. The bowl consumed in making the Altar is not the operating bowl. Place the replacement Golden Sacrificial Bowl directly above the Altar, then follow the chosen Occultism Dictionary ritual.\n\nJEI: Sacrificial Altar; Occultism relevant ritual recipe",
       "criterion": {
         "type": "item",
         "id": "ars_ocultas:altar",
@@ -3704,16 +4102,24 @@
       },
       "reward": {
         "xp": 80,
-        "item": "minecraft:crying_obsidian",
-        "count": 4
+        "item": "occultism:golden_sacrificial_bowl",
+        "count": 1
       },
-      "depends": "Ocultas: Prepare a Spirit Office",
-      "optional": true
+      "depends": "Containment and a Spirit Office",
+      "optional": true,
+      "key": "ocultas_altar",
+      "position": [
+        35,
+        22.96
+      ],
+      "icon": "ars_ocultas:altar",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Ars 'n Spells: Build the Spell Loom",
-      "description": "Build a Spell Loom to carry an Ars spell into Iron's Spellbooks. Select the desired spell in a reusable Ars book, place it in the source slot, and supply a blank scroll. Names, backgrounds, and icons help identify the result; they do not change its school or cost. A filled Iron's scroll is not a blank target.",
+      "description": "The Shattering divided magical knowledge; your ingenuity may join its branches. Build a Spell Loom to carry an Ars spell into Iron's Spellbooks. Select the desired spell in a reusable Ars book, place it in the source slot, and supply a blank scroll. Names, backgrounds, and icons help identify the result; they do not change its school or cost. A filled Iron's scroll is not a blank target.\n\nJEI: Spell Loom; Iron's spellbook UI",
       "criterion": {
         "type": "advancement",
         "id": "ars_n_spells:craft_spell_loom"
@@ -3723,61 +4129,93 @@
         "item": "ars_n_spells:blank_scroll",
         "count": 3
       },
-      "depends": null,
-      "optional": true
+      "depends": "Your First Spellbook",
+      "optional": true,
+      "key": "ans_loom",
+      "position": [
+        14,
+        24.8
+      ],
+      "icon": "ars_n_spells:spell_loom",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Ars 'n Spells: Weave a Carrier Scroll",
-      "description": "Use the Spell Loom to inscribe an Ars spell onto a blank target scroll. A reusable book or focus stays intact; a disposable parchment costs one unit. Clear the output slot before another inscription. This quest uses the add-on's transcription advancement, so owning a Loom alone is insufficient. Avoid Convert unless you intend to erase an existing spell.",
+      "description": "Test a cheap spell before you entrust precious scrolls to a new process. Use the Spell Loom to inscribe an Ars spell onto a blank target scroll. A reusable book or focus stays intact; a disposable parchment costs one unit. Clear the output slot before another inscription. This quest uses the add-on's transcription advancement, so owning a Loom alone is insufficient. Avoid Convert unless you intend to erase an existing spell.\n\nJEI: Spell Loom and blank scroll; Loom UI",
       "criterion": {
         "type": "advancement",
         "id": "ars_n_spells:transcribe_spell"
       },
       "reward": {
         "xp": 60,
-        "item": "irons_spellbooks:arcane_essence",
-        "count": 8
+        "item": "ars_n_spells:blank_scroll",
+        "count": 4
       },
       "depends": "Ars 'n Spells: Build the Spell Loom",
-      "optional": true
+      "optional": true,
+      "key": "ans_transcribe",
+      "position": [
+        21,
+        24.8
+      ],
+      "icon": "ars_n_spells:blank_scroll",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Ars 'n Spells: Bind It into the Wheel",
-      "description": "Bind your inscribed carrier scroll into a real Iron's spellbook at its Inscription Table, or use the Spellbook Binding ritual. For that ritual, leave exactly one carrier and one book within three blocks, with no other dropped items, then activate the brazier empty-handed. Binding consumes the carrier and adds a spell-wheel entry; a full or duplicate book can refuse it.",
+      "description": "Keep each tradition's true costs and limitations in mind. Bind your inscribed carrier scroll into a real Iron's spellbook at its Inscription Table, or use the Spellbook Binding ritual. For that ritual, leave exactly one carrier and one book within three blocks, with no other dropped items, then activate the brazier empty-handed. Binding consumes the carrier and adds a spell-wheel entry; a full or duplicate book can refuse it.\n\nJEI: Spellbook Binding tablet; Iron's Inscription Table",
       "criterion": {
         "type": "advancement",
         "id": "ars_n_spells:bind_spell"
       },
       "reward": {
         "xp": 75,
-        "item": "ars_nouveau:source_berry_roll",
-        "count": 4
+        "item": "ars_n_spells:spell_uninscription",
+        "count": 1
       },
       "depends": "Ars 'n Spells: Weave a Carrier Scroll",
-      "optional": true
+      "optional": true,
+      "key": "ans_bind",
+      "position": [
+        28,
+        50.48
+      ],
+      "icon": "ars_nouveau:spell_parchment",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Ars 'n Spells: Cast across the Curriculum",
-      "description": "Select the bound Ars entry in Iron's native spell wheel and successfully cast it. This quest waits for the add-on's cross-cast advancement. Watch the shared mana payment and begin with a cheap harmless spell; cross-casting can add overhead and follows server resource settings. Having two casting interfaces is not permission to spend the same mana twice.",
+      "description": "Your choice of spellbook does not determine your loyalty to this world. Select the bound Ars entry in Iron's native spell wheel and successfully cast it. This quest waits for the add-on's cross-cast advancement. Watch the shared mana payment and begin with a cheap harmless spell; cross-casting can add overhead and follows server resource settings. Having two casting interfaces is not permission to spend the same mana twice.\n\nIron's spell wheel; Ars 'n Spells Loom and carrier references",
       "criterion": {
         "type": "advancement",
         "id": "ars_n_spells:first_cross_cast"
       },
       "reward": {
         "xp": 125,
-        "item": "minecraft:enchanted_golden_apple",
+        "item": "ars_n_spells:mana_well",
         "count": 1
       },
       "depends": "Ars 'n Spells: Bind It into the Wheel",
-      "optional": true
+      "optional": true,
+      "key": "ans_cast",
+      "position": [
+        35,
+        28.56
+      ],
+      "icon": "ars_nouveau:archmage_spell_book",
+      "task_truth": "existing native/pilot advancement; exact trigger audit required",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Unification: A Knife Made of Magic",
-      "description": "Collect four Pumpkin Slices. Ars Unification imports supported Farmer's Delight cutting recipes into the Cut glyph: try Touch, Cut, Sensitive on a dropped pumpkin, and inspect the Cut category in JEI. Keep the experiment away from valuables. This collection task accepts slices from any valid preparation method; it introduces the magical route without claiming to track which tool made them.",
+      "description": "Even a spell that prepares dinner helps sustain those who face the invasion. Collect four Pumpkin Slices. Ars Unification imports supported Farmer's Delight cutting recipes into the Cut glyph: try Touch, Cut, Sensitive on a dropped pumpkin, and inspect the Cut category in JEI. Keep the experiment away from valuables. This collection task accepts slices from any valid preparation method; it introduces the magical route without claiming to track which tool made them.\n\nJEI: Cut glyph and imported cutting recipes",
       "criterion": {
         "type": "item",
         "id": "farmersdelight:pumpkin_slice",
@@ -3788,13 +4226,21 @@
         "item": "farmersdelight:pumpkin_soup",
         "count": 2
       },
-      "depends": null,
-      "optional": true
+      "depends": "The Table That Eats Your Homework",
+      "optional": true,
+      "key": "unify_pumpkin",
+      "position": [
+        21,
+        30.4
+      ],
+      "icon": "farmersdelight:pumpkin_slice",
+      "task_truth": "possession only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Ars Nouveau",
       "title": "Unification: Prep More, Chase Less",
-      "description": "Collect eight Cabbage Leaves, trying the imported Cut recipe on dropped cabbages. Sensitive enables nearby-item processing; AoE expands the search and Pierce increases how many items Cut processes. Test a small stack and collect its output before automating. The leaves are inventory-detected regardless of preparation method. Only installed integrations contribute recipes; an add-on is not a promise of every machine from absent mods.",
+      "description": "Feed the people you defend; that too is a worthy use of magic. Collect eight Cabbage Leaves, trying the imported Cut recipe on dropped cabbages. Sensitive enables nearby-item processing; AoE expands the search and Pierce increases how many items Cut processes. Test a small stack and collect its output before automating. The leaves are inventory-detected regardless of preparation method. Only installed integrations contribute recipes; an add-on is not a promise of every machine from absent mods.\n\nJEI: Cut glyph and imported Farmer's Delight cutting recipes",
       "criterion": {
         "type": "item",
         "id": "farmersdelight:cabbage_leaf",
@@ -3806,7 +4252,858 @@
         "count": 2
       },
       "depends": "Unification: A Knife Made of Magic",
-      "optional": true
+      "optional": true,
+      "key": "unify_cabbage",
+      "position": [
+        28,
+        56.08
+      ],
+      "icon": "farmersdelight:cabbage_leaf",
+      "task_truth": "possession only",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Your First Source Gem",
+      "description": "Take amethyst or lapis to the Imbuement Chamber and collect a Source Gem when the recipe finishes. A gem is a crafting material, not the Source stored in a jar. Use it to make Sourcestone, then apparatus components and Sourcelinks. You may obtain a gem by any legitimate method; I recognize the material, not the way you acquired it.\n\nNotebook: Crafting / Imbuement Chamber; Getting Started / 7 - Important Resources; JEI: Source Gem, Sourcestone",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:source_gem",
+        "count": 1
+      },
+      "reward": {
+        "xp": 20,
+        "item": "ars_nouveau:sourcestone",
+        "count": 8
+      },
+      "depends": "Amethyst Goes In, Source Gems Come Out",
+      "optional": true,
+      "key": "source-gem",
+      "position": [
+        14,
+        -2.48
+      ],
+      "icon": "ars_nouveau:source_gem",
+      "task_truth": "possession only",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Other Ways to Power the Workshop",
+      "description": "Not every champion will tend a garden. Your Source Jar gift already introduces Volcanic fuel-to-Source; here choose another producer: Mycelial for food, Alchemical for brewing, or Vitalic for eligible entity events. Their recipes replace the wheat in the Agronomic recipe with the relevant catalyst. Place your new link beside a Jar, supply its actual input or trigger the native event, and watch Source rise. You need only one of these three alternatives; the gifted Volcanic link cannot complete this lesson. Check yield before spending rare supplies.\n\nNotebook: Source / Mycelial, Alchemical, Vitalic Sourcelinks; JEI: their recipes",
+      "criterion": {
+        "type": "item_any",
+        "ids": [
+          "ars_nouveau:mycelial_sourcelink",
+          "ars_nouveau:alchemical_sourcelink",
+          "ars_nouveau:vitalic_sourcelink"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_nouveau:mycelial_sourcelink)ftbfiltersystem:item(ars_nouveau:alchemical_sourcelink)ftbfiltersystem:item(ars_nouveau:vitalic_sourcelink))"
+      },
+      "reward": {
+        "xp": 35,
+        "item": "ars_nouveau:source_berry_roll",
+        "count": 4
+      },
+      "depends": "Your First Source Gem",
+      "optional": true,
+      "key": "source-alternatives",
+      "position": [
+        21,
+        -1.84
+      ],
+      "icon": "ars_nouveau:mycelial_sourcelink",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Magic Is a Tool",
+      "description": "You do not need to carry a pickaxe to serve me. Learn appropriate glyphs from the Scribe's Table; start with Touch → Break, then try AoE at Tier II. Fell removes trees under its rules, Harvest gathers crops, and Crush/Cut process supported targets. Look up each glyph in the Notebook Glyph Index and compose its required Form before the effect; put augments after the effect they modify. Test on ordinary blocks, observe mana and drops, and check permissions. This lesson is a manual reading/practice acknowledgement, not automated harvesting credit.\n\nNotebook: Glyph Index / Break, AoE, Fell, Harvest, Crush, Cut; Getting Started / 3 - Spellcrafting; JEI: Glyph recipes",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 30,
+        "item": "ars_nouveau:glyph_aoe",
+        "count": 1
+      },
+      "depends": "The Table That Eats Your Homework",
+      "optional": true,
+      "key": "spell-utilities",
+      "position": [
+        21,
+        9.36
+      ],
+      "icon": "ars_nouveau:glyph_aoe",
+      "task_truth": "manual acknowledgement only",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Magic with a Little Foresight",
+      "description": "At Tier III, learn Blink for nearby movement: Self → Blink moves you forward, while an appropriate targeted form can move you to a location. It has a native default 50-mana base effect cost before form and modifiers. Learn Additions Mark and Recall through their glyph recipes; they retain a target reference, not a general home command. Controle conditional glyphs can gate a later effect: test NOT/OR/XOR/XNOR, height or Random with a harmless effect, and Precise Delay with its time augment. Retaliate uses the actual attacker, not an unrelated environmental damage source. Check each glyph's tier and enabled state; use the Notebook for precise sequence. I ask you to understand these possibilities, not master them all.\n\nNotebook: Glyph Index / Blink, Mark, Recall, Retaliate, Controle conditions, Precise Delay; JEI: glyph recipes",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 65,
+        "item": "ars_additions:glyph_mark",
+        "count": 1
+      },
+      "depends": "Archmage",
+      "optional": true,
+      "key": "advanced-spells",
+      "position": [
+        49,
+        0
+      ],
+      "icon": "ars_nouveau:glyph_blink",
+      "task_truth": "manual acknowledgement only",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Ritual for the Living",
+      "description": "Help feed those I have asked you to defend. Craft a Tablet of Harvest in JEI, insert it in the Brazier near ripe crops and a supplied Source Jar, activate empty-handed, and put an inventory next to the Brazier. Watch harvested items arrive. The inspected ritual requests Source for successful harvest batches (native cost 100). Other ritual pages teach Flowering, Fertility, Overgrowth, Sanctuary, Restoration, Scrying, Containment and terrain effects; choose those appropriate to your workshop. Buying or crafting the tablet is what this task detects, not successful harvesting.\n\nNotebook: Ritual Index / Performing Rituals, Harvest and named tablets; JEI: Tablet of Harvest",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:ritual_harvest",
+        "count": 1
+      },
+      "reward": {
+        "xp": 40,
+        "item": "ars_elemental:ritual_pollination",
+        "count": 1
+      },
+      "depends": "Rituals Need Floor Space",
+      "optional": true,
+      "key": "ritual-operations",
+      "position": [
+        28,
+        14.08
+      ],
+      "icon": "ars_nouveau:ritual_harvest",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Door Through Space",
+      "description": "A reliable road home matters in troubled times. Record an ordinary scroll with main-hand sneak-use at a safe landing point. Using it elsewhere in the same world consumes it. Build a 4×5 outer Sourcestone ring with 2×3 empty interior, and drop the recorded scroll inside with 9,000 Source available within native range ten. The successful build consumes the scroll and Source; ordinary travel through the portal has no inspected per-passenger debit. This is one-way, so create a separate return route. For the stable upgrade, use a Warp Scroll in the Apparatus with four Blaze Powder and two Ender Pearls. A recorded stable scroll used on a block builds a temporary portal without an inspected item/Source debit; dropping it for permanent creation still consumes it. Respect actual dimension permissions. Obtain the stable scroll for the milestone; this does not verify a built portal.\n\nNotebook: Crafting / Warp Portal; Items/Equipment / Stable Warp Scroll; JEI: Stable Warp Scroll",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:stable_warp_scroll",
+        "count": 1
+      },
+      "reward": {
+        "xp": 60,
+        "item": "ars_controle:scroll_holder",
+        "count": 1
+      },
+      "depends": "A Destination, Not a Way Home",
+      "optional": true,
+      "key": "warp-portal",
+      "position": [
+        42,
+        -14.88
+      ],
+      "icon": "ars_nouveau:stable_warp_scroll",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Experience from Excess",
+      "description": "Craft the XP Jar in the Apparatus using a Glass Bottle as reagent and Allow Scroll, Furnace, Cobblestone, coal and lapis as pedestals. Configure an inexpensive example item and enable the jar with sneak-use. Pick up only expendable matching items: the jar destroys two items for one vanilla XP point. It is not XP storage or MXP. Matching may ignore item components, so never filter valuable gear. Let waste serve your studies, but take care not to destroy the supplies of your refuge.\n\nJEI: XP Jar; Notebook: Items / Void Jar",
+      "criterion": {
+        "type": "item",
+        "id": "ars_additions:xp_jar",
+        "count": 1
+      },
+      "reward": {
+        "xp": 35,
+        "item": "minecraft:rotten_flesh",
+        "count": 32
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "xp-jar",
+      "position": [
+        28,
+        -8.32
+      ],
+      "icon": "ars_additions:xp_jar",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Spell for Every Scroll",
+      "description": "Prepare a compatible spell-bearing carrier and target scribable items. Inspect the Imbuement Chamber's Bulk Scribing recipe in JEI; supply the listed compatible items and enough Source, which depends on the stored spell's cost. Start with a harmless inexpensive spell and inspect each resulting carrier. This is a separate process from learning glyphs at the Scribe's Table or binding a scroll in Iron's. A manual lesson acknowledgement is all I ask until the actual operation has a reliable detector.\n\nJEI: Imbuement / Bulk Scribing; Notebook: Crafting / Scribe's Table",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 45,
+        "item": "ars_nouveau:blank_parchment",
+        "count": 4
+      },
+      "depends": "The Table That Eats Your Homework",
+      "optional": true,
+      "key": "bulk-scribing",
+      "position": [
+        21,
+        3.76
+      ],
+      "icon": "ars_nouveau:spell_parchment",
+      "task_truth": "manual acknowledgement only",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Population Under Control",
+      "description": "Use a Drygmy Charm as the Apparatus reagent with Summoning Focus and Conjuration Essence. Put an eligible captured mob in a Mob Jar near the Source Spawner, supply Source within five blocks and remain near the worksite. The native default cost is 200 plus 50 times max health, with additional persistence costs; actual settings and custom recipes can change this. Unlike a Drygmy this creates real entities, so secure the enclosure. It must honor TMM's spawner/replication eligibility and native exclusions; never use it to multiply bosses or protected creatures. Disintegration instead removes eligible mobs for XP gems without ordinary loot. This block possession task does not certify spawning. Protect your world from your own machinery, too. The Summoning Focus recipe also consumes a Wilden Tribute; obtain it by the native Chimera route or another legitimate source. The boss encounter is a teaching link, not a forced kill gate.\n\nJEI: Source Spawner; Notebook: Crafting / Drygmy Charm, Ritual Index / Disintegration",
+      "criterion": {
+        "type": "item",
+        "id": "ars_additions:source_spawner",
+        "count": 1
+      },
+      "reward": {
+        "xp": 65,
+        "item": "ars_nouveau:ritual_containment",
+        "count": 1
+      },
+      "depends": "Loot without the Assembly Line",
+      "optional": true,
+      "key": "source-spawner",
+      "position": [
+        42,
+        9.92
+      ],
+      "icon": "ars_additions:source_spawner",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Bag That Isn't a Warehouse",
+      "description": "Craft the Handy Haversack with purple wool, string, gold and an Ender Pearl. Bind a legitimate external inventory and configure a limited pickup filter with its native controls. Test by picking up a single ordinary item and checking the destination. It routes accepted pickups to that handler; it does not create extra personal inventory. The remote destination must remain accessible, so check failure behavior before taking it on an expedition. Let your hands remain free for the work ahead.\n\nJEI: Handy Haversack; native item tooltip and controls",
+      "criterion": {
+        "type": "item",
+        "id": "ars_additions:handy_haversack",
+        "count": 1
+      },
+      "reward": {
+        "xp": 35,
+        "item": "minecraft:barrel",
+        "count": 1
+      },
+      "depends": "Find Your Field Notes",
+      "optional": true,
+      "key": "haversack",
+      "position": [
+        7,
+        -12.4
+      ],
+      "icon": "ars_additions:handy_haversack",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "One Link, Several Kinds of Cargo",
+      "description": "Craft the Scryer's Linkage through its Apparatus recipe, then use the Dominion Wand on the supported target and the Linkage in the native order. Choose one compatible item, fluid, FE or redstone endpoint and test a small transfer. Check loaded endpoints, permitted channels and direction. FE transport is not Source-to-FE generation. A disciplined supply network will serve your allies without wasting their resources.\n\nJEI: Scryer's Linkage; Dominion Wand",
+      "criterion": {
+        "type": "item",
+        "id": "ars_controle:scryers_linkage",
+        "count": 1
+      },
+      "reward": {
+        "xp": 60,
+        "item": "minecraft:comparator",
+        "count": 2
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "linkage",
+      "position": [
+        28,
+        -19.52
+      ],
+      "icon": "ars_controle:scryers_linkage",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Find What the World Has Hidden",
+      "description": "Craft the Wayfinder from amethyst and gold. Make the Locate Structure tablet with the Wayfinder, a compass, Source Gem and purple archwood. Select a structure supported by the current recipe/data, run the ritual in a valid location, and follow the reported direction. Do not assume it finds every TMM structure or bypasses its dimension permissions. The world is worth exploring; I ask you to find its resources, not to exhaust them.\n\nJEI: Wayfinder, Tablet of Locate Structure; Notebook: Ritual Index / Performing Rituals",
+      "criterion": {
+        "type": "item",
+        "id": "ars_additions:wayfinder",
+        "count": 1
+      },
+      "reward": {
+        "xp": 45,
+        "item": "minecraft:spyglass",
+        "count": 1
+      },
+      "depends": "Rituals Need Floor Space",
+      "optional": true,
+      "key": "wayfinder",
+      "position": [
+        28,
+        -5.52
+      ],
+      "icon": "ars_additions:wayfinder",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Spell on the Other Side",
+      "description": "Make a Warping Spell Prism in the Apparatus and configure a permitted target position using the addon controls. Test a harmless projectile before routing a dangerous spell; keep both endpoints accessible. A Warp Scroll Holder can instead use a written scroll within a portal frame with nearby Source; inspect its redstone and scroll configuration. They are different devices: one moves spell projectiles, the other manages portal travel. Neither is permission to cross a forbidden dimension or protected claim.\n\nJEI: Warp Scroll Holder, Warping Spell Prism; Notebook: Crafting / Warp Portal",
+      "criterion": {
+        "type": "item",
+        "id": "ars_controle:warping_spell_prism",
+        "count": 1
+      },
+      "reward": {
+        "xp": 65,
+        "item": "ars_nouveau:spell_prism",
+        "count": 2
+      },
+      "depends": "A Door Through Space",
+      "optional": true,
+      "key": "scroll-prism",
+      "position": [
+        49,
+        -12.08
+      ],
+      "icon": "ars_controle:warping_spell_prism",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Song for the Fishing Pond",
+      "description": "Find a wild Siren and offer a Sea Pickle; the native conversion yields tokens rather than a permanent wild pet. Make the Siren Charm in the Apparatus with a token, Prismarine Shard, three fish and three Source Gems. Use the charm on plain Prismarine to create its shrine. Build a diverse aquatic habitat with adjacent output inventory and a Source Jar nearby. The inspected shrine uses 1,000 Source per generation and rolls fishing, junk and treasure loot according to habitat; it does not receive the Angler's Hat bonus. This quest detects the charm, not fishing output. A peaceful pond is one of the things we fight to preserve.\n\nNotebook: Crafting / Siren Charm; JEI: Siren Charm",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemental:siren_charm",
+        "count": 1
+      },
+      "reward": {
+        "xp": 50,
+        "item": "minecraft:prismarine",
+        "count": 1
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "siren",
+      "position": [
+        28,
+        42.08
+      ],
+      "icon": "ars_elemental:siren_charm",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Keep the Invaders at Bay",
+      "description": "Craft the Attraction tablet, insert it and activate the Brazier as usual. Attraction draws eligible mobs and dropped items toward it; Earth Essence increases its radius. Repulsion pushes away living mobs, with Bone selecting an undead-only filter; Detection highlights monsters over a large area; Zapping summons lightning at eligible targets. The inspected Zapping Air Essence augment can enable player targeting, so keep it away from allies. Actual Source costs and targeting differ by ritual, and persistent ones may pause when Source runs out. Use the named Notebook pages and JEI to select the defense your refuge needs; I recognize the tablet, not a successful attack.\n\nNotebook: Ritual Index / Performing Rituals, Attraction, Repulsion, Detection, Zapping; JEI: respective tablets",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemental:ritual_attraction",
+        "count": 1
+      },
+      "reward": {
+        "xp": 55,
+        "item": "ars_elemental:ritual_repulsion",
+        "count": 1
+      },
+      "depends": "Rituals Need Floor Space",
+      "optional": true,
+      "key": "elemental-rituals",
+      "position": [
+        28,
+        8.48
+      ],
+      "icon": "ars_elemental:ritual_attraction",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Mark of Mastery",
+      "description": "The strongest elemental equipment requires a real investment. In the inspected recipe put Wilden Tribute in the Imbuement Chamber with Earth, Fire, Water, Air, Abjuration, Conjuration, Manipulation and Anima Essences as eight reusable pedestal catalysts. Supply 10,000 Source to create five Marks of Mastery; verify the current JEI recipe. Spend a Mark and 5,000 Source to upgrade your chosen lesser focus in the Apparatus. A Tribute obtained legitimately qualifies; the Chimera lesson shows its native source. Necrotic Focus has a separate Summoning Focus/Wither Rose/skull/Anima route. I have no quarrel with the school you choose, only the harm you prevent.\n\nNotebook: Armor / Mark of Mastery; Spell Casting / elemental and Necrotic Focus entries; JEI: Mark, Focus upgrades",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemental:mark_of_mastery",
+        "count": 1
+      },
+      "reward": {
+        "xp": 90,
+        "item": "ars_elemental:base_bangle",
+        "count": 1
+      },
+      "depends": "Elemental: Choose an Element, Keep Options",
+      "optional": true,
+      "key": "elemental-mastery",
+      "position": [
+        42,
+        -27.28
+      ],
+      "icon": "ars_elemental:mark_of_mastery",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Four Elements, One Purpose",
+      "description": "The Shattering separated knowledge; you need not leave it separated. Make Elemancer Essence in the Imbuement Chamber from a Source Gem with the four elemental essences as reusable catalysts (inspected cost 3,000 Source). In the Apparatus combine two complementary dual foci, such as Lava and Tempest, with that essence to form the Elemancer Focus. JEI also shows Vapor/Silt and Cinder/Mire routes. If you also chose dual-school armor, the matching armor upgrade uses a Mark, complementary armor and essences; check its current 7,000 Source recipe. Armor is not a prerequisite for the focus. Choose one actual compatible combination, not every pair. This milestone recognizes the focus.\n\nJEI: Elemancer Essence, Elemancer Focus, Elemancer armor upgrade",
+      "criterion": {
+        "type": "item",
+        "id": "ars_elemancy:elemancer_focus",
+        "count": 1
+      },
+      "reward": {
+        "xp": 125
+      },
+      "depends": "Two Schools, One Spell",
+      "optional": true,
+      "key": "elemancy-capstone",
+      "position": [
+        63,
+        -32.24
+      ],
+      "icon": "ars_elemancy:elemancer_focus",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "owner-deferred-item"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Spirit Alchemy",
+      "description": "An Ars chamber can offer another route to silver or gold. For gold, insert Silver Ingot with Manipulation Essence, Magebloom and Spirit Attuned Gem on pedestals; for silver, insert Gold Ingot with Manipulation Essence, Demon's Dream Essence and the Gem. Each inspected recipe spends 2,000 Source. The catalysts remain in the Imbuement setup. Check TMM's actual material unification in JEI. The gem lesson already owns acquisition credit, so this is a separate reading acknowledgement rather than another gem reward. The higher Marid stabilizer route belongs to the optional spirit progression.\n\nJEI: Imbuement recipes for Gold Ingot/Silver Ingot; Occultism spirit progression",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 35,
+        "item": "ars_nouveau:magebloom",
+        "count": 1
+      },
+      "depends": "Ocultas: Attunement without a Diamond",
+      "optional": true,
+      "key": "silver-gold",
+      "position": [
+        35,
+        25.76
+      ],
+      "icon": "occultism:spirit_attuned_gem",
+      "task_truth": "manual acknowledgement only",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Shared Knowledge, Shared Power",
+      "description": "Beyond the Loom there is a generic Spell Transcription ritual. Make its tablet in the Apparatus with the listed spellbooks, archwood and Source block; the inspected craft costs 2,000 Source. Use the ritual on a supported source-bearing spell and blank target, following JEI and the ritual's requirements. Uninscription clears a target; do not use it accidentally. The Mana Infusion and Mana Well routes turn Source into personal mana under the configured Ars/Iron's mode. The two systems' actual payment and regeneration must not be counted twice. I encourage cooperation between traditions, not free magic.\n\nJEI: Spell Transcription, Spell Uninscription, Mana Infusion, Mana Well; Notebook: Ritual Index",
+      "criterion": {
+        "type": "item",
+        "id": "ars_n_spells:spell_transcription",
+        "count": 1
+      },
+      "reward": {
+        "xp": 65,
+        "item": "ars_n_spells:blank_scroll",
+        "count": 3
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "transcription",
+      "position": [
+        28,
+        53.28
+      ],
+      "icon": "ars_n_spells:spell_transcription",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Millstone Made of Magic",
+      "description": "Inspect the Crush glyph and the imported Occultism Crusher recipes in JEI. Learn Crush if available at your book tier, compose a suitable Form and effect, and try a permitted mundane input; observe the real result. Cut similarly imports supported Farmer's Delight recipes, but an item produced another way does not prove you cast the spell. Use the appropriate recipe category; ore processing is not ore generation. Good logistics strengthen the whole resistance.\n\nJEI: Crush glyph and Occultism Crusher / Ars Crush recipes",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 35,
+        "item": "ars_nouveau:glyph_sensitive",
+        "count": 1
+      },
+      "depends": "The Table That Eats Your Homework",
+      "optional": true,
+      "key": "crush-bridge",
+      "position": [
+        21,
+        27.6
+      ],
+      "icon": "ars_nouveau:glyph_crush",
+      "task_truth": "manual acknowledgement only",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Armor That Grows With You",
+      "description": "Choose Sorcerer (gold/light), Arcanist (iron/medium) or Battlemage (diamond/heavy). Enchant the corresponding vanilla piece with four Magebloom Fiber on separate pedestals. Upgrade internal tier zero to one using two Blaze Rods and 2,500 Source; then one to two using two Ender Pearls and Chorus Fruit with 5,000 Source. The same item ID can represent all three tiers, so this is a manual lesson acknowledgement until an exact component predicate is available. Armor is optional, and your Path's restrictions still apply.\n\nNotebook: Items/Equipment / Armor / first_armor_upgrade and second_armor_upgrade; JEI: armor upgrades",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 50,
+        "item": "ars_nouveau:thread_spellpower",
+        "count": 1
+      },
+      "depends": "Robes with Actual Benefits",
+      "optional": true,
+      "key": "armor-upgrades",
+      "position": [
+        42,
+        -7.12
+      ],
+      "icon": "ars_nouveau:arcanist_robes",
+      "task_truth": "manual acknowledgement only",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Different Kind of Arrow",
+      "description": "Make an Enchanter's Bow or Crossbow in the Apparatus from the ordinary weapon with a Gold Block, Source Block and Manipulation Essence. Place it on the Scribe's Table and sneak-use a book containing effects and augments only; the weapon supplies Projectile itself. Test an ordinary arrow with a harmless spell, then investigate Amplify, Split and Pierce arrows via the Imbuement recipes. Choose the weapon you prefer; the quest accepts either carrier after the choice filter is verified. Do not inscribe a full Projectile form or test an explosive spell inside the refuge.\n\nNotebook: Spell Casting / Enchanter's Bow, Enchanter's Crossbow; Crafting / Scribe's Table / Scribing; JEI: augment arrows",
+      "criterion": {
+        "type": "item_any",
+        "ids": [
+          "ars_nouveau:spell_bow",
+          "ars_nouveau:spell_crossbow"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_nouveau:spell_bow)ftbfiltersystem:item(ars_nouveau:spell_crossbow))"
+      },
+      "reward": {
+        "xp": 40,
+        "item": "ars_nouveau:amplify_arrow",
+        "count": 8
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "spell-bow",
+      "position": [
+        28,
+        33.68
+      ],
+      "icon": "ars_nouveau:spell_bow",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Tools of the Spellwright",
+      "description": "If equipment suits your Path, make one of the enchanted Sword, Shield, Gauntlet or Fishing Rod using its Apparatus recipe. Sword, Gauntlet and Rod take effects/augments-only inscriptions from the Scribe's Table and supply Touch internally. Mirror supplies Self; Shield has a separate reactive behavior. Check the specific guide and test a harmless spell first. You may still fight or harvest without these tools; they are optional alternatives.\n\nNotebook: Spell Casting / Sword, Shield, Mirror; Items / Gauntlet, Fishing Rod; Crafting / Scribe's Table / Scribing; JEI: named equipment",
+      "criterion": {
+        "type": "item_any",
+        "ids": [
+          "ars_nouveau:enchanters_sword",
+          "ars_nouveau:enchanters_shield",
+          "ars_nouveau:enchanters_gauntlet",
+          "ars_nouveau:enchanters_fishing_rod"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_nouveau:enchanters_sword)ftbfiltersystem:item(ars_nouveau:enchanters_shield)ftbfiltersystem:item(ars_nouveau:enchanters_gauntlet)ftbfiltersystem:item(ars_nouveau:enchanters_fishing_rod))"
+      },
+      "reward": {
+        "xp": 45,
+        "item": "ars_nouveau:glyph_interact",
+        "count": 1
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "enchanter-tools",
+      "position": [
+        28,
+        30.88
+      ],
+      "icon": "ars_nouveau:enchanters_gauntlet",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Eyes Beyond the Walls",
+      "description": "Make a Scryer's Crystal from Eye of Ender and Source Gem; place facing a useful view and use with empty main hand to view its camera. Apply Blank Parchment to record a Scryer's Scroll. Existing scrolls can record another eligible camera. The Oculus and Enchanter's Eye open remote viewing/casting routes with distinct prerequisites; follow their named recipes and keep the camera loaded. This is not the Ritual of Scrying's ore-highlighting effect. Watch for danger rather than intruding on other champions.\n\nNotebook: Crafting / Scryer's Crystal, Scryer's Scroll, Scryer's Oculus; Spell Casting / Enchanter's Eye; JEI: named recipes",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:scryers_crystal",
+        "count": 1
+      },
+      "reward": {
+        "xp": 45,
+        "item": "ars_nouveau:blank_parchment",
+        "count": 3
+      },
+      "depends": "Grow Your Own Wardrobe",
+      "optional": true,
+      "key": "scrying",
+      "position": [
+        35,
+        -14.88
+      ],
+      "icon": "ars_nouveau:scryers_crystal",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Light and Less Luggage",
+      "description": "Build a Void Jar with its Glass Bottle reagent and Lava Bucket, empty Bucket, Allow Scroll and Ender Pearl on the Apparatus pedestals. Main-hand use with an offhand example sets the pickup list, sneak-use toggles activation. It destroys matching items to recover player mana, not Source; matching may ignore components. The Jar of Light uses a separate Glass Bottle apparatus recipe with Glowstone, Redstone Lamps and glass, and creates moving light. Choose useful equipment, and read the named pages before enabling destructive filters. This manual lesson does not claim an item was voided.\n\nNotebook: Items / Void Jar, Jar of Light; JEI: respective recipes",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 35
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "utility-jars",
+      "position": [
+        28,
+        -11.12
+      ],
+      "icon": "ars_nouveau:void_jar",
+      "task_truth": "manual acknowledgement only",
+      "reward_status": "owner-deferred-item"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Runes and Fieldwork",
+      "description": "A Dowsing Rod locates tagged magical creatures and budding blocks; ordinary use spends durability, while use on a compatible pedestal machine highlights its layout. Make Runic Chalk from Manipulation Essence, Bone Meal and Magebloom Fiber, place a rune on a block face, and use an appropriately inscribed parchment to supply its spell. Start with a harmless test and follow the Rune page for activation rules. Item Grates support controlled routing; look up its specific recipe and usage. I recognize chalk acquisition, not the operation of a rune.\n\nNotebook: Items / Dowsing Rod; Spell Casting / Runic Chalk; JEI: Runic Chalk, Item Grate",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:runic_chalk",
+        "count": 1
+      },
+      "reward": {
+        "xp": 35,
+        "item": "ars_nouveau:blank_parchment",
+        "count": 4
+      },
+      "depends": "Grow Your Own Wardrobe",
+      "optional": true,
+      "key": "field-tools",
+      "position": [
+        35,
+        17.36
+      ],
+      "icon": "ars_nouveau:runic_chalk",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Refuge Within a Refuge",
+      "description": "Make a Planarium using a Mob Jar in the Apparatus with Stable Warp Scroll, Conjuration Essence and Diamond. Place it with clearance above, name it with an anvil or Name glyph, and follow the Planarium page for sneak-entry, setting the interior spawn and boundary exit. Names map server-wide to persistent dimensions; reuse of a name is not a private new space. Respect the actual Newbie dimension policy and verify return before entering. The quest detects the block, not a dimension transition. Enter only when the actual dimension policy permits it; a Newbie must not assume this pocket world is on the whitelist. If you already have a Tier II book, learn the gifted Name glyph and use a safely named spell to set the Planarium's address; otherwise use the anvil route.\n\nNotebook: Crafting / Planarium; JEI: Planarium",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:planarium",
+        "count": 1
+      },
+      "reward": {
+        "xp": 75,
+        "item": "ars_nouveau:glyph_name",
+        "count": 1
+      },
+      "depends": "A Door Through Space",
+      "optional": true,
+      "key": "planarium",
+      "position": [
+        49,
+        -14.88
+      ],
+      "icon": "ars_nouveau:planarium",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "An Archaeologist with Claws",
+      "description": "Find a wild beach Alakarkinos and offer an eligible pottery sherd by dropping it nearby. Craft its charm via the Apparatus recipe, then follow the Summoning and Sifting pages to establish its worksite. Supply placed ordinary Sand or Gravel, Source and a bound output inventory; it consumes placed blocks and rolls archaeology results rather than mining every block. Check JEI Alakarkinos Conversion for possible loot, not a guaranteed rare item. Recover the past of the world you now defend.\n\nNotebook: Crafting / Alakarkinos Charm / Summoning, Sifting; JEI: Alakarkinos Conversion",
+      "criterion": {
+        "type": "item",
+        "id": "ars_nouveau:alakarkinos_charm",
+        "count": 1
+      },
+      "reward": {
+        "xp": 45,
+        "item": "minecraft:gravel",
+        "count": 16
+      },
+      "depends": "Eight Pedestals and a Plan",
+      "optional": true,
+      "key": "alakarkinos",
+      "position": [
+        28,
+        36.48
+      ],
+      "icon": "ars_nouveau:alakarkinos_charm",
+      "task_truth": "item possession, no operation claim",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "The Language of Essences",
+      "description": "Your Source Gems are the beginning of more specialized crafting. Inspect each Essence's Imbuement recipe in JEI; place its center input in the Chamber, arrange the listed catalysts on nearby Arcane Pedestals and supply enough Source. The catalysts remain available, unlike ingredients consumed by an Apparatus. Make a useful essence for a spell, ritual or focus you actually intend to use. Earth, Water, Fire, Air, Abjuration, Conjuration and Manipulation are distinct material reagents, not pools of personal mana. This reading/practice lesson does not demand all seven.\n\nNotebook: Crafting / Imbuement Chamber; JEI: individual Essence Imbuement recipes",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 35,
+        "item": "ars_nouveau:arcane_pedestal",
+        "count": 3
+      },
+      "depends": "Your First Source Gem",
+      "optional": true,
+      "key": "essences",
+      "position": [
+        21,
+        6.56
+      ],
+      "icon": "ars_nouveau:conjuration_essence",
+      "task_truth": "manual acknowledgement only",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Focus Worth Mastering",
+      "description": "Upgrade your chosen lesser focus using a Mark of Mastery on the Apparatus pedestal and 5,000 Source in the earlier exact recipe. Wear it in a compatible Curios slot, then compare a matching spell with an off-school spell. Read the elemental Focus page for the greater focus's passive and penalties; choose any school that suits you. I ask you to master your chosen magic, not buy every focus.\n\nNotebook: Spell Casting / Fire, Water, Air and Earth Focus; JEI: greater Focus recipes",
+      "criterion": {
+        "type": "item_any",
+        "ids": [
+          "ars_elemental:fire_focus",
+          "ars_elemental:water_focus",
+          "ars_elemental:air_focus",
+          "ars_elemental:earth_focus"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_elemental:fire_focus)ftbfiltersystem:item(ars_elemental:water_focus)ftbfiltersystem:item(ars_elemental:air_focus)ftbfiltersystem:item(ars_elemental:earth_focus))"
+      },
+      "reward": {
+        "xp": 75
+      },
+      "depends": "Mark of Mastery",
+      "optional": true,
+      "key": "greater-focus",
+      "position": [
+        49,
+        -24.48
+      ],
+      "icon": "ars_elemental:fire_focus",
+      "task_truth": "item possession only",
+      "reward_status": "owner-deferred-item"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Two Schools, One Spell",
+      "description": "Choose a dual school: Cinder (Fire/Air), Tempest (Water/Air), Silt (Earth/Air), Mire (Water/Earth), Vapor (Water/Fire) or Lava (Fire/Earth). For Cinder, put Cinder Essence in the Apparatus and the Fire and Air greater foci on pedestals; other pairs follow the same inspected pattern with their own components. The output is one combined focus; do not require armor or the other five options. Inspect the current JEI recipe and compare its supported spell effects before equipping it.\n\nJEI: Cinder/Tempest/Silt/Mire/Vapor/Lava Focus; corresponding Notebook glyph and focus entries",
+      "criterion": {
+        "type": "item_any",
+        "ids": [
+          "ars_elemancy:cinder_focus",
+          "ars_elemancy:tempest_focus",
+          "ars_elemancy:silt_focus",
+          "ars_elemancy:mire_focus",
+          "ars_elemancy:vapor_focus",
+          "ars_elemancy:lava_focus"
+        ],
+        "count": 1,
+        "filter": "ftbfiltersystem",
+        "expression": "ftbfiltersystem:or(ftbfiltersystem:item(ars_elemancy:cinder_focus)ftbfiltersystem:item(ars_elemancy:tempest_focus)ftbfiltersystem:item(ars_elemancy:silt_focus)ftbfiltersystem:item(ars_elemancy:mire_focus)ftbfiltersystem:item(ars_elemancy:vapor_focus)ftbfiltersystem:item(ars_elemancy:lava_focus))"
+      },
+      "reward": {
+        "xp": 90,
+        "item": "ars_elemancy:elemancer_essence",
+        "count": 1
+      },
+      "depends": "A Focus Worth Mastering",
+      "optional": true,
+      "key": "dual-focus",
+      "position": [
+        56,
+        -32.24
+      ],
+      "icon": "ars_elemancy:cinder_focus",
+      "task_truth": "item possession only",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "A Workshop of the Elements",
+      "description": "Elemental offers more than stronger spells. Read the named Notebook entries for elemental and Shaping Turrets, four elemental relays, upstreams, prisms and their lenses. For example, the inspected Air Turret upgrade uses a native Spell Turret in Imbuement with Air Essences, Air Focus and 5,000 Source; verify the current recipe. Select and test a cheap compatible spell, watch Source and the real transfer or effect. The Spell Horn and school bangles offer further optional casting equipment; use the guide's Spell Casting and Items entries and their actual JEI recipes. You need not build every machine to defend your home.\n\nNotebook: Crafting / named Turrets, Upstream, Advanced Prism and lenses; Source / elemental relays; Spell Casting / Spell Horn; Items / Enchanter's Bangle; JEI: named device recipes",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 65,
+        "item": "ars_elemental:chaining_prism_lens",
+        "count": 1
+      },
+      "depends": "A Focus Worth Mastering",
+      "optional": true,
+      "key": "elemental-devices",
+      "position": [
+        56,
+        -24.8
+      ],
+      "icon": "ars_elemental:air_turret",
+      "task_truth": "manual acknowledgement only",
+      "reward_status": "authored"
+    },
+    {
+      "chapter": "Ars Nouveau",
+      "title": "Friends of the Elements",
+      "description": "Seek out elemental companions and learn their native roles. The earlier Flashjack Charm recipe uses its shard, two Air Essences and two Gold Ingots in the Apparatus; use the current Notebook's Flashjack Charm entry for actual acquisition and deployment. The Firenando and Weald Walker or Flashing variant are distinct creatures, not arbitrary upgrades to the same worker. Examine their specific guide entries and permitted summoning/binding requirements. Choose a companion appropriate to the task rather than collecting them all. No claim of a successfully summoned creature from this reading lesson.\n\nNotebook: Crafting / Flashjack Charm, Firenando Charm and Weald Walker; Glyph Index / relevant summons; JEI: matching charm recipes",
+      "criterion": {
+        "type": "checkmark",
+        "scope": "manual reading/practice acknowledgement, not operation proof"
+      },
+      "reward": {
+        "xp": 50,
+        "item": "ars_elemental:flashpine_pod",
+        "count": 2
+      },
+      "depends": "Elemental: Choose an Element, Keep Options",
+      "optional": true,
+      "key": "elemental-companions",
+      "position": [
+        35,
+        20.16
+      ],
+      "icon": "ars_elemental:flashjack_charm",
+      "task_truth": "manual acknowledgement only",
+      "reward_status": "authored"
     },
     {
       "chapter": "Skills & Factions",

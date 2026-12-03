@@ -1,8 +1,12 @@
 hash-format = "sha256"
 
 [[files]]
+file = "TrashSlotSaveState.default.json"
+hash = "31b265abd7050635d86e54d59c87bb07d78fd08f5f25aeb3bd49c10d554aae4b"
+
+[[files]]
 file = "config/ProjectE/custom_emc.json"
-hash = "f6b0fd52edf58498e57bc9fe8fdb41f9d5582ba22b021cefd56a4cc840bd0491"
+hash = "38b5bad25fbf30b225f25453cae0a101ef2fe1973da35c837cab63469b61f59d"
 
 [[files]]
 file = "config/alexscaves_biome_generation/forlorn_hollows.json"
@@ -58,7 +62,7 @@ hash = "8413101a4b511ab0af58764c910949dca676df92638be5f011cc39e1dc41a53e"
 
 [[files]]
 file = "config/bountiful/bounty_pools/tmm_culinary_rews.json"
-hash = "d6e170830db42525a39cc7fb282ad8d7b82f083671106aa2a2ac5b647977ed85"
+hash = "17852af198534521f32387b0b4cb23067581d2beb707a0b9d41b3db71fb7bcc6"
 
 [[files]]
 file = "config/bountiful/bounty_pools/tmm_fishing_objs.json"
@@ -66,7 +70,7 @@ hash = "175ba2d16f255fd61d2790dd9ad5acce2b3dc5b1060f1de7b574fdb0eb760032"
 
 [[files]]
 file = "config/bountiful/bounty_pools/tmm_fishing_rews.json"
-hash = "c66b3571d0134d217ac394ad088d865a28b1cc81d59d33ea3ced2f5fa3e7b09b"
+hash = "d0ee0dca6894eea6d7bfd79f1e5b5745c91597303da118dada9f61f9cd88ab39"
 
 [[files]]
 file = "config/bountiful/bounty_pools/tmm_hunting_objs.json"
@@ -74,7 +78,7 @@ hash = "72a02f7f8a3736d613fc5e42e494c4cdaa7833ab60c64138c381678c7cf58e88"
 
 [[files]]
 file = "config/bountiful/bounty_pools/tmm_hunting_rews.json"
-hash = "9800a5c49af7bef50b244a929df0d526eadd1e1cce48c1112ad0706c9a27977e"
+hash = "e27af478bc2788d2dd9fdf679e746a49b32d7a7ce3c9519198db1c3b03776188"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
@@ -106,7 +110,7 @@ hash = "1b25f9b82d8868ca29ca6b11270612165ee079a48b19d129553bce8b3feda385"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/advanced_progression.snbt"
-hash = "d516d431088977e503353e4446d861ff2843b96b6015f8b28fa4412e2490514d"
+hash = "16e8e689ccf78952fdb853c0a1cd2ecd9894f6528a4d6b9a5daed5316debe551"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/alcohol_is_magic.snbt"
@@ -118,7 +122,7 @@ hash = "c9bbff2c864c6fdb80334c157523f8ae377408c9aab665064f385ebf9b9e007f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ars_nouveau.snbt"
-hash = "7fc0c0c2a4235d5b5addb22389bd5412ae8493a1b6ef1a1345e8a8daeaebeb2c"
+hash = "e540ccd37a31e509501eb78e24cc9c9602a04f79654d9efb6ed8f691b28c9993"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/artifacts.snbt"
@@ -130,7 +134,7 @@ hash = "e3dff7a80366d7df2a370626bd3278763ef1ed7c3be7967d536c739d3382b187"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/basic_progression.snbt"
-hash = "a430c26b91b68a744a5bad9502adc4143e3f84f9d221b1164d98df0e4a5a82e6"
+hash = "dd6c1b7073e10e9e27397a0546a800d4fa6240d7d4342d10b8ea360f26b0dbf6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botania_revived.snbt"
@@ -286,7 +290,7 @@ hash = "33d8c6b1f48c0df711adf6fb53e7fa39ccaaa4c0f0218eb0fb31cdf58bfeded9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "954d3bf1902d7343be8d718efde55fc164d3dc2d65db4bb03be79586f979dc7f"
+hash = "0ab22fd11384f0dd5e8db04bf9cee18562c12d9bbc65ed83aed04911f79b6b10"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/starter_homes.snbt"
@@ -294,11 +298,19 @@ hash = "eae0377a7bf2e90f01048612a150606a544870e809984c46066f1d4e6241b35a"
 
 [[files]]
 file = "config/improvableskills.cfg"
-hash = "65c28f667cdd221e4bc3ba3cdc169b45ac6bd4bf2ba8010e0545de4dab0ba31b"
+hash = "639445db5ce4050c3205927f07d49c684c49c1841a671c16cb6bc3691987f249"
+
+[[files]]
+file = "config/mahoutsukai-client.toml"
+hash = "2d79aa3f46168c5f1511226ab780c1a157ac3fe475ad7d0d5b0b08331f336504"
 
 [[files]]
 file = "config/neovitae/materials.json"
 hash = "b3b7fb874426febf36e261c0f22f5f9b4380805bec42b8dcbe843b8be7b538b4"
+
+[[files]]
+file = "config/projectexpansion/client.toml"
+hash = "b732b71993412ccd36e0353a64bb3387147010dd607f1b92685bfd798819fd02"
 
 [[files]]
 file = "config/qshop/currencies.json"
@@ -306,7 +318,7 @@ hash = "7fc38f1cf0430f89b8a8b4f1c753f0ebcad25c10a77feddfe5839dbbfeaab63b"
 
 [[files]]
 file = "config/qshop/shops/tmm.json"
-hash = "2c176e09bf5f777912f86553a8c1f636337cbf0193b8e533cdee238fa28cd333"
+hash = "144dac606132d1c0c13488acdadf2e3306a9a393a5cf764bab7acb5cb0c8a8e4"
 
 [[files]]
 file = "config/relics.yaml"
@@ -323,6 +335,90 @@ hash = "1a506c651bb81a5cc3edf0bf5f59bc91203af4a95f4027b3a38548c2d583b574"
 [[files]]
 file = "config/twilightforest-common.toml"
 hash = "d49610ac61a0f601a0a4745e5f1a5e0018dc5181522d5057536382ccefe357e6"
+
+[[files]]
+file = "config/tyr_prefab/adventurers_inn.gz"
+hash = "858964a6535ce3b35b9a88e8225599adc065b8e85a65cd216a3defa5ddbbd592"
+
+[[files]]
+file = "config/tyr_prefab/arcane_forge.gz"
+hash = "fb8661953812e509605e72dd3e9b2317db302e3d1342b2f086baf0eb6012df90"
+
+[[files]]
+file = "config/tyr_prefab/arcane_sanctum.gz"
+hash = "02dd5bfd0c0551a8873be63f5f96c00c56d98d2c945af10cbd90d0a615a72cff"
+
+[[files]]
+file = "config/tyr_prefab/castaways_retreat.gz"
+hash = "8c7033bb1ec79758afd115aa39e047fc16239eff080136da03fdd29d7b3ac8b0"
+
+[[files]]
+file = "config/tyr_prefab/celestial_observatory.gz"
+hash = "e9ddfd66c7e38dc5eb3c53cbad80a4177826bef4b68459c57a88f78d8b71a407"
+
+[[files]]
+file = "config/tyr_prefab/chromatic_manor.gz"
+hash = "ec8e467c409db8120ce49a1281666156579505565049a6aa0a17375b47087361"
+
+[[files]]
+file = "config/tyr_prefab/dark_citadel.gz"
+hash = "fdc16f0fcb8d7c6f43b96c6dbdc02ce2334c24f89bd67aad49cd8e369a636cda"
+
+[[files]]
+file = "config/tyr_prefab/dwarven_foundry.gz"
+hash = "6ae9d2ddadd45e0b95e87a45cad55e413aab2a488a911057d0cae4d83c08e6cb"
+
+[[files]]
+file = "config/tyr_prefab/elven_garden.gz"
+hash = "2ae2bd5fe7565791f15fbea53a565528af03ef2cb008199f51ce6fdd68609eb6"
+
+[[files]]
+file = "config/tyr_prefab/farmers_homestead.gz"
+hash = "5e17d1a870c59aefa0999ee75a890ff477123cef9f725fb014b6aefa0c4df0c5"
+
+[[files]]
+file = "config/tyr_prefab/hearthkeeper.gz"
+hash = "fe5aa472c344fb3d40209434957330cddebe7af16fc23d51f063d1a6cb451944"
+
+[[files]]
+file = "config/tyr_prefab/houses.json"
+hash = "e345386791d4b375b14b9d28d9774f36f6e4fea26df0a04fed58f1ad9f254a6e"
+
+[[files]]
+file = "config/tyr_prefab/licenses/arcane-forge-MIT.txt"
+hash = "fdf84e4524fdc8093bfcf74040248b632b4b33afe6b1c3c4ae9abfb8afc5f596"
+
+[[files]]
+file = "config/tyr_prefab/licenses/hearthkeeper-MIT.txt"
+hash = "f7ab41de5cf77e69f784b50ab3625ff2d6fdee43b77fc9568e74c23ff899c0dd"
+
+[[files]]
+file = "config/tyr_prefab/mages_academy.gz"
+hash = "338ab661933de0c1a210986dcb2256f7533c4dc613bc8fb3afa6900c530210bd"
+
+[[files]]
+file = "config/tyr_prefab/sanguine_temple.gz"
+hash = "0348ab5e1df6c07e82d56ac3e64097d39d0ef195caaa9714c0d76d2da5e06dfa"
+
+[[files]]
+file = "config/tyr_prefab/spirit_shrine.gz"
+hash = "e35ac9d10bb4365026313042a0ca978c3d4332f798ece868e14023bb7e5618cd"
+
+[[files]]
+file = "config/tyr_prefab/summoners_lodge.gz"
+hash = "56ef5b5162b0be580490a24b58a1a118bdbe6f98638f461cef50927a773be730"
+
+[[files]]
+file = "config/tyr_prefab/witch_cottage.gz"
+hash = "70a4c0cab5976c3b9fb30e6610d91df6eb8ff21cb7a1361c56505ecd805d1ef8"
+
+[[files]]
+file = "config/tyr_prefab/witchs_manor.gz"
+hash = "4162f4c1952bf5c47c9c65c210423fbbd8034bd2be18cf32206f0bd1b2515d2a"
+
+[[files]]
+file = "config/tyr_prefab/wizards_tower.gz"
+hash = "b09464f4fb6de5d64c0998184e4540d7e79f565e9755e4239ae80aa158222838"
 
 [[files]]
 file = "config/wover/client.json"
@@ -347,10 +443,6 @@ hash = "81e3c8f6fda1d813608fdf6d0285a790eb6e7227ff047bd05a772224fded3eef"
 [[files]]
 file = "defaultconfigs/ftbessentials-server.snbt"
 hash = "e0d929ffd97c4f896a06de76ac1f2e891d8b111f761565c0192f947d7fb7cbd8"
-
-[[files]]
-file = "defaultconfigs/multiplayerspawners-server.toml"
-hash = "fd8270f5c54f0adcf36d1fec196f9a66c859b1637fc43acc61502da2e0938776"
 
 [[files]]
 file = "kubejs/assets/bountiful/lang/en_us.json"
@@ -721,6 +813,10 @@ file = "kubejs/data/c/tags/item/pasta.json"
 hash = "24bc87e3296c74599fc7c56eefed06c170e1e1e4890960ae46ac0c260244a08e"
 
 [[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/ruined_citadel_biomes.json"
+hash = "ec107e55f6a81c22e5f7df1056c73707bf6fd10dd214ab31a8b9cda6a247cb6a"
+
+[[files]]
 file = "kubejs/data/cocktailsdelight/recipe/pouring/soymilk_bottle.json"
 hash = "818760174753c306115d03434ae5ec5c6eef54394a99d14d4dba35814674e1ef"
 
@@ -777,6 +873,10 @@ file = "kubejs/data/dragonsurvival/data_maps/dragonsurvival/dragon_species/diet_
 hash = "b5c04d49f1dbd4811a4cff824e103004487c538839c7ab1f735efea2201a9115"
 
 [[files]]
+file = "kubejs/data/dragonsurvival/tags/worldgen/biome/is_treasure_end_spawn.json"
+hash = "ec107e55f6a81c22e5f7df1056c73707bf6fd10dd214ab31a8b9cda6a247cb6a"
+
+[[files]]
 file = "kubejs/data/dungeonsdelight/recipe/integration/aether/smoker/ae_cooked_marbled_meat_from_smoking.json"
 hash = "2eaff7bba5db25f8504d5795fd4be7adec08beecc784891a6eb76f0995c44d28"
 
@@ -795,6 +895,10 @@ hash = "12a0d9fa3ce6a3d6e8d908734f55573ec6a85b857e280d5def6e0d0f84b700e8"
 [[files]]
 file = "kubejs/data/forbidden_arcanus/neoforge/biome_modifier/add_lost_soul_overworld.json"
 hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/goety/tags/worldgen/biome/has_structure/final_terminal.json"
+hash = "ec107e55f6a81c22e5f7df1056c73707bf6fd10dd214ab31a8b9cda6a247cb6a"
 
 [[files]]
 file = "kubejs/data/goety/worldgen/structure_set/blighted_shack.json"
@@ -1561,6 +1665,46 @@ file = "kubejs/data/sons_of_sins/worldgen/structure_set/sinful_church.json"
 hash = "4bbdf16736a0aaf38e7d4944a64b17f38e76002f3a1f8224016ea8318f9e9823"
 
 [[files]]
+file = "kubejs/data/swem/loot_modifiers/bastion.json"
+hash = "4095aed7b489fc176c2a2317502abeac09a8a8d64031154b6f762bd6e1820f0a"
+
+[[files]]
+file = "kubejs/data/swem/loot_modifiers/bastion_treasure.json"
+hash = "51a7e0e85b1c2c301660fc91f964a40d1c050e4dabf7856b9743e8f08fe56690"
+
+[[files]]
+file = "kubejs/data/swem/loot_modifiers/dungeon.json"
+hash = "d7963b5ac02109d91400e50e7dc9560c13b5df1836aa54a5770cbed7cf1c55c2"
+
+[[files]]
+file = "kubejs/data/swem/loot_modifiers/end_city_treasure.json"
+hash = "82da36f931cb2973b6b1d84ede480964af0f4a95c429d903ac10ba9e047d4c45"
+
+[[files]]
+file = "kubejs/data/swem/loot_modifiers/nether_bridge.json"
+hash = "7424f28813de3e9d337c60781efa330b33f7988bc2a0fb314aaa427f2436b850"
+
+[[files]]
+file = "kubejs/data/swem/loot_modifiers/pillager_outpost.json"
+hash = "d7e5ed9b90a0a17e9485ae4f4f5bd2ce3f015af83cbba32beaf7355c89981768"
+
+[[files]]
+file = "kubejs/data/swem/loot_modifiers/ruined_portal.json"
+hash = "a822c99b635c731d2af66b378cd6da757eb92e25397a4cd26d5dfb2345acc476"
+
+[[files]]
+file = "kubejs/data/swem/loot_modifiers/stronghold.json"
+hash = "5cad0e0a2395d063f5204b4633bc98ce3e069df7c08f248e01acbd40562ab419"
+
+[[files]]
+file = "kubejs/data/swem/loot_modifiers/treasure.json"
+hash = "892347a4790ae60494534a127f44555a110a0f7bbb91e05fa517fc1322dfc262"
+
+[[files]]
+file = "kubejs/data/swem/loot_modifiers/woodland_mansion.json"
+hash = "334c88733ae8d414d548d9fbdd8c06974085227555d42144ed690aef57231fed"
+
+[[files]]
 file = "kubejs/data/tmm/advancement/ars_pilot/chimera.json"
 hash = "2ac9259aefd71c5f229b8e237a7f8cf19eac5b07f08206d871a5e01d7d64cf38"
 
@@ -1614,7 +1758,7 @@ hash = "3f5b324642ee237cfc9f68ccd141a388a60fd8e6d1cf95527aa447729930e9fc"
 
 [[files]]
 file = "kubejs/data/tmm/function/rewards/starter_kit.mcfunction"
-hash = "dd70e6b4b2369524f636aacac4df045bafe0cde296a346700a714b659082b1c8"
+hash = "1326605d2115269110db1639ec009e7182337aa1df1b5aa3521e9bf94ad33603"
 
 [[files]]
 file = "kubejs/data/tmm/gateways/caerbannog.json"
@@ -1693,6 +1837,46 @@ file = "kubejs/data/tmm/gateways/mob_irons_pyromancer.json"
 hash = "d869e9e6f47b00fa45c8682615a70cbbcdf0feeb60f2810bfda662c7f0d27968"
 
 [[files]]
+file = "kubejs/data/tmm/loot_table/chests/swem/bastion.json"
+hash = "117d52698527abb50630130e0eb52b944cc54c3c07c6286f4b11b4ed91a1607b"
+
+[[files]]
+file = "kubejs/data/tmm/loot_table/chests/swem/bastion_treasure.json"
+hash = "cc9cd6e9a3115af90b6fc04013dbef893bb50b0e48f5233e22e0f3e454246e82"
+
+[[files]]
+file = "kubejs/data/tmm/loot_table/chests/swem/end_city_treasure.json"
+hash = "0a5b7669bfbbeae696b30138788ac3a21ada3c20563e59baf33b547209d60bca"
+
+[[files]]
+file = "kubejs/data/tmm/loot_table/chests/swem/nether_bridge.json"
+hash = "3c97be7ad0d06c97507c37d51cd2bfcda0a7ebc83c623ec19ece130fe007c3b7"
+
+[[files]]
+file = "kubejs/data/tmm/loot_table/chests/swem/pillager_outpost.json"
+hash = "c20c8943a8cf1f68fe68794f2e0a72955f83e1dfe2efe451a5a7c94a7e63c477"
+
+[[files]]
+file = "kubejs/data/tmm/loot_table/chests/swem/ruined_portal.json"
+hash = "1adb7fa41200359e5bccba821cd1e10ab0a41a5abe48d3804fd161559cc72b9c"
+
+[[files]]
+file = "kubejs/data/tmm/loot_table/chests/swem/stronghold.json"
+hash = "71918c26295e94b6c796086926243c1b63a7536dc8408d379564c4b6c67797b0"
+
+[[files]]
+file = "kubejs/data/tmm/loot_table/chests/swem/treasure.json"
+hash = "40a5062bd482908f5a55d04d299cdc242d19bff18fa09a0a5587fb7b8a25cbe9"
+
+[[files]]
+file = "kubejs/data/tmm/loot_table/chests/swem/woodland_mansion.json"
+hash = "185fc9ff5fc4add6c1dd933eef5a0a7365fcaef566f6355f9207a2c5107eb6c5"
+
+[[files]]
+file = "kubejs/data/tmm/loot_table/chests/wild_hunt.json"
+hash = "65c5096d3820831bbaf4dfc2b604cbde169a69783925615288196bcae39f91c0"
+
+[[files]]
 file = "kubejs/data/tmm/loot_table/entities/empty.json"
 hash = "901e3d1a8d2fcf1d60dc648470b7e458ff9e74823c20130fa1d7ce0e32ccbd86"
 
@@ -1706,7 +1890,7 @@ hash = "e1c85330897787edeb6d7cc9ecc61bbd1a56cce886898bcb153b4203c34251fa"
 
 [[files]]
 file = "kubejs/data/tmm/pe_custom_conversions/covalence_dust_virtual.json"
-hash = "bb9b496f32f688fd2e41601ef83c02b3da6bce32244eab30ff5535ae1101eec1"
+hash = "98d9d5b11c94d58ab62e0029f561838bf6124c02f04c2b8b7f18bf81e71e4076"
 
 [[files]]
 file = "kubejs/data/tmm/pe_custom_conversions/draconium.json"
@@ -2066,7 +2250,7 @@ hash = "bad53a8978f03e47c1bbd30b282e9c5085cd1f6553bea0eaf9d197a9af09b46e"
 
 [[files]]
 file = "kubejs/data/tmm/recipe/matter_values/adventurer_coin.json"
-hash = "49a0eac56084048825c7e8da1018e7e884a79d7c3a7f63d1fe2faca3149f11b7"
+hash = "bc09fc07b8a1f88186f02b532d218b83e62b5af211d67cbabb1b111c1c3be5d5"
 
 [[files]]
 file = "kubejs/data/tmm/recipe/miner/draconium_ore_eldritch.json"
@@ -2290,7 +2474,7 @@ hash = "ca24abbb4ce289f4906a30cc766ee60c5c1f5eaf02eb9414b4e67a1bcc04e957"
 
 [[files]]
 file = "kubejs/server_scripts/bootstrap.js"
-hash = "2f3d6e1f60494fc691abe31dcaf18bb15244983af4301e8ec3cee509d19b97a0"
+hash = "49014fad5b1660e0b16c591495b77dc5d18103e27f4fafd71b75dd09d672fe1f"
 
 [[files]]
 file = "kubejs/server_scripts/caerbannog_boss.js"
@@ -2330,7 +2514,7 @@ hash = "c7e9558cad133a6aca85da4d3bb6520a3ffba17bec4590ae2f5ad8eb05c6de32"
 
 [[files]]
 file = "kubejs/server_scripts/tmm_wandering_trader_magic_stock.js"
-hash = "e0d23af9003e0d11a225aa33ad3e49dd92e6b495bbcc41d52d4fde460f367770"
+hash = "98be585f3f2260b5d96c895b3afa8b4dd7501d480a328113bc49d46ebb694c06"
 
 [[files]]
 file = "kubejs/server_scripts/zz_reactive_loot_books.js"
@@ -2338,7 +2522,7 @@ hash = "0dc626dfc7c73a1b6b9f9eedd384d3dbba8543a7a523bf8a19befcdecfbd9083"
 
 [[files]]
 file = "kubejs/startup_scripts/adventurer_coin.js"
-hash = "a85fe93c95533268340f9ac163f7527bdd957527cf8627c40a05b1a31a3a524c"
+hash = "33467fceaccc80fffa6e5758854d65330852b42ab79ba7694b2537ad31792e54"
 
 [[files]]
 file = "kubejs/startup_scripts/bootstrap.js"
@@ -2769,6 +2953,11 @@ hash = "1598c4eaca8666404c4d1dbf117c7afff4aaa384cd3d4dc131a8a11b7dfc1616"
 metafile = true
 
 [[files]]
+file = "mods/enemy-echelons.pw.toml"
+hash = "2a084721ec5b3c1453cc1f636b2f1be78d5a33103bba10f87251215d1ff205ca"
+metafile = true
+
+[[files]]
 file = "mods/enigmaticlegacy-plus.pw.toml"
 hash = "8514d86365986f1eac584f4a5a3c38d24e7963685b814210b1a7b03ebc045f4b"
 metafile = true
@@ -2921,6 +3110,11 @@ metafile = true
 [[files]]
 file = "mods/golem-overhaul.pw.toml"
 hash = "1dd77e06dcd06a82bd5e635e0a10ff6fbcefd607fbda7cca542316c4f4c4ab74"
+metafile = true
+
+[[files]]
+file = "mods/gottschcore.pw.toml"
+hash = "755bc9064030aa89f4625bfe864e5fb85e4e8be041eef2ca2e1efa792360cfa1"
 metafile = true
 
 [[files]]
@@ -3156,11 +3350,6 @@ metafile = true
 [[files]]
 file = "mods/mowzies-mobs.pw.toml"
 hash = "ef5e19ba6a664e7d2b3d54723e3d3f05c0d9e987d807ecb899c1c2ba1a509519"
-metafile = true
-
-[[files]]
-file = "mods/multiplayer-spawners.pw.toml"
-hash = "d0048aaa88bbef220a0c578b4be2fada28fafbb1b1825da33d2fc4ffdb60b90f"
 metafile = true
 
 [[files]]
@@ -3439,8 +3628,8 @@ hash = "322a7defbd55448f14fcf447fd4514156aa6c083fb095a3347aebdf04e10069b"
 metafile = true
 
 [[files]]
-file = "mods/summoningrituals.pw.toml"
-hash = "59b49692f23195e2d53945afef3d8c29ecfd942305c5c3daa1d52275e939d7d6"
+file = "mods/stronger-mobs-below.pw.toml"
+hash = "ace64f0b9928d1d37bc92b5e6deec11b82d85e8997ebf8652f0214f795dfc0a8"
 metafile = true
 
 [[files]]
@@ -3636,10 +3825,5 @@ metafile = true
 [[files]]
 file = "mods/yungs-extras.pw.toml"
 hash = "96968019a1f0613cf803481ec97cbe457e6a02e95eea10aff5fb4332deb9fb5d"
-metafile = true
-
-[[files]]
-file = "resourcepacks/cathobb-unified-64.pw.toml"
-hash = "4e414e3b03da6cbd0c30f9562686e461b03790765ef1b733137190e381734f01"
 metafile = true
 
