@@ -47,3 +47,38 @@ Examples for discussion only: blood + lava could create a new blood-themed stone
 
 ## Handoff
 This document only, no runtime/Packwiz changes, no new installed artifacts or capture. Initial ID census complete; placeability, native reactions, architecture and balance remain research. No implementation-ready slice or gameplay acceptance case yet. Next action: existing warehouse lookup and targeted native inspection, then return findings for owner decision. Keep PR draft while researching. 
+
+
+## December 4 — world-block and flowing-variant census (partial Type A)
+
+Governance at entry `89db8da09107d91c17d9512b63ef2b440670599e`, refreshed before checkpoint to `613440fc962af4b7649c81b0d2ac270ef9634b84`. Retrieved the private registry.zip directly from the snapshot README's Drive locator; archive size 137673782 bytes; extracted SQLite SHA-256 matches recorded `e4567509b4485080d858a6a602334303ec973526b653dab830d6540fe4087798`. Read-only SQL: SELECT registry, registry_id FROM entries WHERE evidence='runtime' AND registry IN ('fluid','block','item'); 230 fluid IDs, 16744 blocks. Fluid and block native_value fields explicitly lack a generic value codec; capture supplies IDs/tags rather than native state relationships.
+
+Pairing heuristic: same namespace, match source ID to flowing_ prefix, _flowing suffix, or replace _still/_source/_fluid with _flowing (Mahou _still to _flow). Match candidate block IDs to source ID, normalized base or base with _block/_fluid/_liquid suffix, liquid_/fluid_ prefix; explicitly account for Mahou murky_water. Do not count multiple block-name matches as multiple fluids. This gives 106 provisional pairs (212 IDs), 17 unpaired nonempty IDs, and minecraft:empty. 56 pairs have a matching world-block ID, 50 lack one. Names alone do not establish native relationships or actual flow.
+
+| Provider | Candidate families with matching blocks | Count |
+|---|---|---:|
+| Alex's Caves | acid, purple_soda | 2 |
+| Astral Sorcery | liquid_starlight | 1 |
+| Embers | molten_aluminum, brass, bronze, constantan, copper, dawnstone, electrum, gold, invar, iron, lead, mithril, nickel, platinum, silver, tin, uranium, zinc (all molten_); dwarven_gas, dwarven_oil, soul_crude, steam | 22 |
+| Eternal Starlight | ether | 1 |
+| EvilCraft | blood, poison | 2 |
+| Extra Botany | fluidedmana | 1 |
+| Goety | end_mineral, end_mud, void | 3 |
+| Hexerei | blood_fluid, quicksilver_fluid, tallow_fluid | 3 |
+| Mahou Tsukai | murky_still / murky_flow; murky_water block | 1 |
+| Minecraft | water, lava | 2 |
+| Neo Vitae | animated_spiritus_source, essentia_vitae_source, liquified_experience_source | 3 |
+| Pastel | dragonrot, humus, liquid_crystal, midnight_solution | 4 |
+| Sauce | source_fluid | 1 |
+| Sons of Sins | blood | 1 |
+| Bumblezone | honey_fluid_still, royal_jelly_fluid_still, sugar_water_still | 3 |
+| Aurorian | molten_aurorian_steel, molten_cerulean, molten_moonstone | 3 |
+| Warden Tools | liquid_corruption | 1 |
+| Witchery | flowing_spirit_still, hollow_tears_still | 2 |
+| Total | provisional, including water and lava | 56 |
+
+50 pairs with no matched block: Brewin' and Chewin' 19, Cocktails Delight 27, milk 1, Reliquary XP 1, Theurgy Sal Ammoniac 1, Voidscape Voidic 1. Confirmed negative for ordinary native block mapping in three exact installed binaries retrieved directly from private TMM Drive: Reliquary 2.0.85.1599 (SHA-256 84fa046762259023129f78c5c202f6fed1cbb0eeb61fbdfccca83d0fab93ce3e), javap -p -c reliquary.init.ModFluids: BaseFlowingFluid.Properties without block binding; Theurgy 1.79.0 (95e06ebc14e2cdab7fa4eaae02ac8352f1f249a49c38c15c3f20a763334a8b5a), com.klikli_dev.theurgy.registry.FluidRegistry: bucket binding only; Voidscape 1.9.588 (f667d32e44286f0d75c18b0affbb8ecf87f5aac4b7c945e78df6db5a09f251a1), tamaized.voidscape.registry.fluid.ModFluidProperties and VoidicFluid: bucket binding only, no custom legacy block override. All three binary hashes match SQLite artifacts. No exhaustive external placement or mixin audit. Beverage negatives remain registry leads, not bytecode-confirmed.
+
+Unpaired nonempty fluids: Hexerei potion and 16 Iron's fluids (blood, five ink tiers, eight elixirs/venom/slurry/potion types as enumerated in the fluid index; use exact IDs rather than inferred categories). None has an obvious matching free-fluid block; Iron's blood_cauldron is a container, not evidence of free-standing blood. **Zero confirmed stationary world fluids; actual count unknown.** A registered flowing variant does not prove propagation; include candidate blocks with suppressed spread, notably custom fluids such as Mahou murky water, gases and any custom state or tick overrides, in follow-up rather than claiming these are stationary.
+
+Next: exact binary verification of candidate mappings and behavior; targeted future exporter probe if needed: each registered fluid's native class, default-state source/amount, createLegacyBlock block ID (air means no ordinary world block), getSource/getFlowing where supported, bucket ID, block default fluid-state ID and source/level; explicit unknowns on failed probes. Native tick/flow suppression and upward flow need code inspection or separate gameplay acceptance. This would avoid re-downloading each provider for basic relations. No new export, build, gameplay or implementation authorized. 
