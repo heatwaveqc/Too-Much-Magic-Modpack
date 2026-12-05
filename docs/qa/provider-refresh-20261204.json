@@ -1058,5 +1058,109 @@
     "artifact": 15911149392,
     "archive_sha256": "9efd0184882759b4549df3ae021d7dde30b5df4234c0252392f8191bbe2ea2c0"
   },
-  "reconciled_base": "b64165c76eb862415c0797eaa7a0039c3ef2070e"
+  "reconciled_base": "b64165c76eb862415c0797eaa7a0039c3ef2070e",
+  "resource_guard_audit": {
+    "run": 47472861456,
+    "job": 145525327266,
+    "artifact": 15912711525,
+    "archive_sha256": "4a22fe6eb71be8bdbc79a51b2e6a6ea86fdb83afaf24c8b4fa4e8980176ccb5c",
+    "source_head": "6ed6563ee9a2ed4eb3b6804cffa17f91895b085c",
+    "rows": {
+      "botania-revived": {
+        "creative": {
+          "additional_direct_results": [],
+          "infrangible_platform_present": true,
+          "six": {
+            "creative_corporea_spark_extreme": {
+              "marker": null,
+              "matches": true,
+              "output": "botania:corporea_spark_creative",
+              "type": "avaritia:shaped_table"
+            },
+            "creative_mana_tablet_extreme": {
+              "marker": true,
+              "matches": true,
+              "output": "botania:mana_tablet",
+              "type": "avaritia:shaped_table"
+            },
+            "creative_pool_extreme": {
+              "marker": null,
+              "matches": true,
+              "output": "botania:creative_pool",
+              "type": "avaritia:shaped_table"
+            },
+            "terra_plate/creative_corporea_spark": {
+              "marker": null,
+              "matches": true,
+              "output": "botania:corporea_spark_creative",
+              "type": "botania:terra_plate"
+            },
+            "terra_plate/creative_mana_tablet": {
+              "marker": 1,
+              "matches": true,
+              "output": "botania:mana_tablet",
+              "type": "botania:terra_plate"
+            },
+            "terra_plate/creative_pool": {
+              "marker": null,
+              "matches": true,
+              "output": "botania:creative_pool",
+              "type": "botania:terra_plate"
+            }
+          }
+        },
+        "filename": "Botania-Revived-1.21.1-3.0.1-NeoForge.jar",
+        "jar_sha512": "ea483d66e919982902f64fcba4d9f3dd3694ca659a141b73fe9a4fa8f31b66e5edc1c868cae5e01aa3c00f008476fa90832aeb6f3aaf150aaf85d5e4f8057150",
+        "pin_sha256": "93c176c57d546dd6a121b21e3cf9ee44987ee8853c94a406487a43f4a238f6a6",
+        "surface": {
+          "changed_or_missing": [],
+          "unchanged": [
+            "botania:exploration_broken_tree",
+            "botania:exploration_island",
+            "botania:exploration_lake",
+            "botania:exploration_plant",
+            "botania:exploration_ruin"
+          ]
+        }
+      },
+      "irons-spells-n-spellbooks": {
+        "filename": "irons_spellbooks-1.21.1-3.16.4.jar",
+        "jar_sha512": "05309957ea3fee35c337b001b8a6d9d457a2d299f1c36ab376de18fae10a8d7ae61688b0a746ddde15667bab532627999e7c8ae140f23e9af721c4a0e642d957",
+        "pin_sha256": "d4eb15bbb7ad77b86a1f7c63cf260dd8419892626b8a8eb3055b5373f0569ec6",
+        "surface": {
+          "changed_or_missing": [],
+          "unchanged": [
+            "irons_spellbooks:evoker_fort",
+            "irons_spellbooks:mangrove_hut",
+            "irons_spellbooks:mountain_tower",
+            "irons_spellbooks:pyromancer_tower"
+          ]
+        }
+      },
+      "just-another-witchery-remake": {
+        "filename": "witchery-0.5.42+mc1.21.1.jar",
+        "jar_sha512": "ee9a6ef92a6e14a9a1d34ea99630502ccb08012af48b8207a1ba39fa2398dfc9872b4ffd51d96a3d20692b7d98d1562c2e8d4162be0b7f9adcb1215da6d978ea",
+        "pin_sha256": "1a9374650dfe102a69be8716c885b5da2a255e818bfeb2deb63a5b536bd72361",
+        "surface": {
+          "changed_or_missing": [],
+          "unchanged": [
+            "witchery:hobgoblin_hut",
+            "witchery:small_well",
+            "witchery:well"
+          ]
+        }
+      },
+      "curios": {
+        "filename": "curios-neoforge-9.6.1+1.21.1.jar",
+        "icon": {
+          "native_reference": "curios:slot/empty_curio_slot",
+          "path": "assets/curios/textures/slot/empty_curio_slot.png",
+          "png": true,
+          "sha256": "90485c268d8287456a9dc7a5dedcbc7f42f38c4964b5d1b2c62cbf32ee7b1ddc"
+        },
+        "jar_sha512": "da2b98fac6c9c01cddbc37e35392f9ba4ef430b580549297bfbff2f04632d31b63da66f5db281e28bc7828f7a0f31672c0a71008ac8f2f530fe43e78ae0c4bc0",
+        "pin_sha256": "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
+      }
+    }
+  }
 }
