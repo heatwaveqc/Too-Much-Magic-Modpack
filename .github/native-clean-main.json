@@ -85,7 +85,18 @@
     "repository_id": 1457296889
   },
   "production_policy": {
-    "excluded_paths": [],
+    "excluded_paths": [
+      "docs/roles",
+      "docs/WORK-MANAGEMENT.md",
+      "docs/QA-POLICY.md",
+      "docs/PACK-CONSTRAINTS.md",
+      "docs/POLICY-MIGRATION.md",
+      "docs/BRANCH-AGENT-POINTER.md",
+      "docs/AGENT-POLICY-GUARD.md",
+      "docs/UNSTABLE-QA-DOWNLOAD.md",
+      "docs/MOD-UPDATE-QA-PROCESS.md",
+      "scripts/check_agent_policy.py"
+    ],
     "kind": "pack",
     "schema": 1
   },
