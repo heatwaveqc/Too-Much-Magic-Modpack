@@ -131,10 +131,14 @@ def verify_provider_version(jar,mod,version):
 
 def abi(jar, clazz, required):
     output = subprocess.check_output(["javap", "-p", "-s", "-c", "-classpath", str(jar), clazz], text=True)
+    missing=[token for token in required if token not in output]
+    if missing:
+        print("ABI MISMATCH",jar.name,clazz,json.dumps(missing),flush=True)
+        # Actual selected bytecode is diagnostic evidence, not a compatibility waiver.
+        print(output,flush=True)
+        return [f"{clazz}: {token}" for token in missing]
     print("PASS exact native ABI",jar.name,clazz,flush=True)
-    for token in required:
-        if token not in output:
-            raise ValueError(f"Missing {clazz} ABI: {token}")
+    return []
 
 def verify_abi(jar, pin):
     lock = pin["download"]
@@ -153,24 +157,25 @@ def capture_abi(jars):
     apoth=jars["apothic-spawners"]
     reliq=jars["reliquary-reincarnations"]
     consumers=CONSUMERS
+    failures=[]
     with zipfile.ZipFile(apoth) as z:
         native = json.loads(z.read("data/apothic_spawners/tags/entity_type/blacklisted_from_spawners.json"))
         print("Native blacklist:", native)
-    abi(apoth, "dev.shadowsoffire.apothic_spawners.ASEvents", ["handleCapturing(net.neoforged.neoforge.event.entity.living.LivingDropsEvent)", "(Lnet/neoforged/neoforge/event/entity/living/LivingDropsEvent;)V", "SpawnEggItem.byId"])
-    abi(reliq, "reliquary.item.MobCharmRegistry", ["handleAddingFragmentDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent)", "getCharmDefinitionFor(net.minecraft.world.entity.Entity)", "(Lnet/minecraft/world/entity/Entity;)Ljava/util/Optional;"])
-    abi(apoth, "dev.shadowsoffire.apothic_spawners.ASEvents", ["handleUseItem(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock)", "SpawnEggItem.getType", "BLACKLISTED_FROM_SPAWNERS", "RightClickBlock.setCanceled"])
-    abi(apoth, "dev.shadowsoffire.apothic_spawners.block.ApothSpawnerTile$SpawnerLogicExt", ["setEntityId(net.minecraft.world.entity.EntityType", "SpawnData.\"<init>\"", "BaseSpawner.setEntityId", "spawnPotentials"])
-    abi(apoth, "dev.shadowsoffire.apothic_spawners.block.ApothSpawnerBlock", ["setPlacedBy(", "BlockEntity.saveToItem", "CustomData.loadInto"])
-    abi(reliq, "reliquary.item.MobCharmItem", ["onEntityTargetedEvent(", "onLivingUpdate(", "onLivingDeath(", "MobCharmRegistry.getCharmDefinitionFor:(Lnet/minecraft/world/entity/Entity;)Ljava/util/Optional;", "isMobCharmPresent", "pedestalWithCharmInRange"])
-    abi(reliq, "reliquary.reference.Config$Common$ItemSettings$MobCharmSettings", ["entityBlockList", "isBlockedEntity(net.minecraft.resources.ResourceLocation)", "ResourceLocation.parse", "minecraft:ender_dragon", "minecraft:wither"])
-    abi(reliq, "reliquary.crafting.FragmentRecipeHelper", ["public static java.util.Optional<net.minecraft.resources.ResourceLocation> getRegistryName(net.minecraft.world.item.crafting.CraftingInput)", "(Lnet/minecraft/world/item/crafting/CraftingInput;)Ljava/util/Optional;", "MobCharmFragmentItem.getEntityRegistryName", "SpawnEggItem.byId"])
-    abi(reliq, "reliquary.crafting.FragmentToSpawnEggRecipe", ["(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/world/level/Level;)Z", "(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/world/item/ItemStack;", "FragmentRecipeHelper.hasOnlyOneFragmentType", "FragmentRecipeHelper.getRegistryName"])
+    failures.extend(abi(apoth, "dev.shadowsoffire.apothic_spawners.ASEvents", ["handleCapturing(net.neoforged.neoforge.event.entity.living.LivingDropsEvent)", "(Lnet/neoforged/neoforge/event/entity/living/LivingDropsEvent;)V", "SpawnEggItem.byId"]))
+    failures.extend(abi(reliq, "reliquary.item.MobCharmRegistry", ["handleAddingFragmentDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent)", "getCharmDefinitionFor(net.minecraft.world.entity.Entity)", "(Lnet/minecraft/world/entity/Entity;)Ljava/util/Optional;"]))
+    failures.extend(abi(apoth, "dev.shadowsoffire.apothic_spawners.ASEvents", ["handleUseItem(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock)", "SpawnEggItem.getType", "BLACKLISTED_FROM_SPAWNERS", "RightClickBlock.setCanceled"]))
+    failures.extend(abi(apoth, "dev.shadowsoffire.apothic_spawners.block.ApothSpawnerTile$SpawnerLogicExt", ["setEntityId(net.minecraft.world.entity.EntityType", "SpawnData.\"<init>\"", "BaseSpawner.setEntityId", "spawnPotentials"]))
+    failures.extend(abi(apoth, "dev.shadowsoffire.apothic_spawners.block.ApothSpawnerBlock", ["setPlacedBy(", "BlockEntity.saveToItem", "CustomData.loadInto"]))
+    failures.extend(abi(reliq, "reliquary.item.MobCharmItem", ["onEntityTargetedEvent(", "onLivingUpdate(", "onLivingDeath(", "MobCharmRegistry.getCharmDefinitionFor:(Lnet/minecraft/world/entity/Entity;)Ljava/util/Optional;", "isMobCharmPresent", "pedestalWithCharmInRange"]))
+    failures.extend(abi(reliq, "reliquary.reference.Config$Common$ItemSettings$MobCharmSettings", ["entityBlockList", "isBlockedEntity(net.minecraft.resources.ResourceLocation)", "ResourceLocation.parse", "minecraft:ender_dragon", "minecraft:wither"]))
+    failures.extend(abi(reliq, "reliquary.crafting.FragmentRecipeHelper", ["public static java.util.Optional<net.minecraft.resources.ResourceLocation> getRegistryName(net.minecraft.world.item.crafting.CraftingInput)", "(Lnet/minecraft/world/item/crafting/CraftingInput;)Ljava/util/Optional;", "MobCharmFragmentItem.getEntityRegistryName", "SpawnEggItem.byId"]))
+    failures.extend(abi(reliq, "reliquary.crafting.FragmentToSpawnEggRecipe", ["(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/world/level/Level;)Z", "(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/world/item/ItemStack;", "FragmentRecipeHelper.hasOnlyOneFragmentType", "FragmentRecipeHelper.getRegistryName"]))
     for neo in (jars["neovitae"],):
-        abi(neo, "com.breakinblocks.neovitae.common.entity.mob.DaemoniumDolorisEntity", ["public boolean isForeman()", "()Z", "Field isForeman:Z", "IsForeman", "addAdditionalSaveData", "readAdditionalSaveData"])
+        failures.extend(abi(neo, "com.breakinblocks.neovitae.common.entity.mob.DaemoniumDolorisEntity", ["public boolean isForeman()", "()Z", "Field isForeman:Z", "IsForeman", "addAdditionalSaveData", "readAdditionalSaveData"]))
         with zipfile.ZipFile(neo) as z:
             native_neo = json.loads(z.read("data/neovitae/tags/entity_type/deny_imprisonment.json"))
             assert {"minecraft:ender_dragon", "minecraft:wither", "minecraft:warden"} <= set(native_neo["values"])
-        abi(neo, "com.breakinblocks.neovitae.common.event.ImprisonmentArrayHandler", ["static void onLivingDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent)", "(Lnet/neoforged/neoforge/event/entity/living/LivingDeathEvent;)V", "DENY_IMPRISONMENT", "SpawnerBlockEntity.setEntityId"])
+        failures.extend(abi(neo, "com.breakinblocks.neovitae.common.event.ImprisonmentArrayHandler", ["static void onLivingDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent)", "(Lnet/neoforged/neoforge/event/entity/living/LivingDeathEvent;)V", "DENY_IMPRISONMENT", "SpawnerBlockEntity.setEntityId"]))
     consumer_jars = {"apothic_spawners": apoth, "ars_nouveau": jars["ars-nouveau"], "occultism": jars["occultism"], "forbidden_arcanus": jars["forbidden-arcanus"]}
     for key in consumers:
         ns, name = key.split(":")
@@ -187,7 +192,7 @@ def capture_abi(jars):
         for catcher in ("quantum_catcher", "boss_catcher"):
             path = "data/forbidden_arcanus/forbidden_arcanus/hephaestus_forge/ritual/" + catcher + ".json"
             print("Exact native catcher recipe", catcher, json.dumps(json.loads(z.read(path)), sort_keys=True))
-    abi(consumer_jars["forbidden_arcanus"], "com.stal111.forbidden_arcanus.common.item.QuantumCatcherItem", ["isValidEntity(net.minecraft.world.entity.LivingEntity)", "calculateAurealCost(net.minecraft.world.entity.LivingEntity)", "blacklistedEntities"])
+    failures.extend(abi(consumer_jars["forbidden_arcanus"], "com.stal111.forbidden_arcanus.common.item.QuantumCatcherItem", ["isValidEntity(net.minecraft.world.entity.LivingEntity)", "calculateAurealCost(net.minecraft.world.entity.LivingEntity)", "blacklistedEntities"]))
     with zipfile.ZipFile(consumer_jars["ars_nouveau"]) as z:
         print("Exact native jar whitelist", z.read("data/ars_nouveau/tags/entity_type/jar_whitelist.json").decode())
     with zipfile.ZipFile(consumer_jars["occultism"]) as z:
@@ -195,6 +200,7 @@ def capture_abi(jars):
     with zipfile.ZipFile(jars["ars-ocultas"]) as z:
         print("Transfer implementation candidates", sorted(n for n in z.namelist() if n.endswith(".class") and any(w in n.lower() for w in ("gem", "jar", "capture", "containment", "conversion"))))
 
+    require(not failures,"Selected native ABI mismatch: "+"; ".join(failures))
     print("PASS selected native capture ABI and resource survey")
 
 def main():
