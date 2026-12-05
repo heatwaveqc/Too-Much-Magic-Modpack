@@ -28,7 +28,14 @@
       "integrated_into_baseline": true,
       "merged_from": "feature/worldgen-safe-spawn",
       "merged_pr": 851,
-      "note": "Owner-approved #850/#864 source; includes #891 native production Infinity Cave picker correction. tmm_safe_spawn selected in first-party-runtime manifest; test-only provider/audit JARs excluded. Fresh seed/terrain certification, failure mode and C3 paired audit remain pending authorized runtime. No gameplay acceptance. Candidate #1036 selects immutable Tyr Utilities v0.1.1-dev, source bd3f3a1fd8d754687d95d75264b70de9f8ada8d1, SHA256 17917331a98dc7af078615974b185a2fa95ffd408fdebde917c6889e5a2cd860. Existing compat/worldgen donor retained as non-selected source/test evidence until workflow retirement; release retains same tmm_safe_spawn native ID. 18/20 original worldgen source/test blobs identical, two changed for compatibility registration and native metadata. The 19 transferred Economy mixins and Goety capability require coordinated donor activation retirement; eight utility switches default false, consumer-owned tags/config must be preserved. No runtime acceptance."
+      "note": "Owner-approved #850/#864 source; includes #891 native production Infinity Cave picker correction. tmm_safe_spawn selected in first-party-runtime manifest; test-only provider/audit JARs excluded. Fresh seed/terrain certification, failure mode and C3 paired audit remain pending authorized runtime. No gameplay acceptance. Candidate #1036 selects immutable Tyr Utilities v0.1.1-dev, source bd3f3a1fd8d754687d95d75264b70de9f8ada8d1, SHA256 17917331a98dc7af078615974b185a2fa95ffd408fdebde917c6889e5a2cd860. Existing compat/worldgen donor retained as non-selected source/test evidence until workflow retirement; release retains same tmm_safe_spawn native ID. 18/20 original worldgen source/test blobs identical, two changed for compatibility registration and native metadata. The 19 transferred Economy mixins and Goety capability require coordinated donor activation retirement; eight utility switches default false, consumer-owned tags/config must be preserved. No runtime acceptance.",
+      "release_transition": {
+        "mod_id": "tmm_safe_spawn",
+        "legacy_selector": "compat/worldgen/",
+        "release_paths": [
+          "compat/tyr-utilities/"
+        ]
+      }
     },
     {
       "name": "ars-complete-quest-pilot",
@@ -274,7 +281,12 @@
       "merged_pr": 376,
       "merged_commit": "5a9b4ba5680231cf65e5c5e40f1fda12cfc30eba",
       "latest_reconcile_pr": 810,
-      "source_commit": "317181636e72c64c1cb43c423116015a71e321a5"
+      "source_commit": "317181636e72c64c1cb43c423116015a71e321a5",
+      "release_transition": {
+        "mod_id": "tyr_progression",
+        "legacy_selector": "compat/progression/",
+        "release_paths": []
+      }
     },
     {
       "name": "projecte-early-recipes-44",
@@ -307,7 +319,12 @@
       "mode": "archived-source-test-only-not-runtime",
       "note": "Independent JAWR-native vampire/lycanthrope, Forbidden Magic/Goety lich and Dragon Survival diagnostics, mob alliances, guarded Archlich/Dracolich death arbitration. No TeamLapen code or dual-blood mixins. PR #282 imports strict JAWR ordinary blood bottle handling from frozen historical #126 into this current JAWR-only source, using the existing native JAWRVampireProbe (no retired VampireNativeAccess), no global tick scan or separate module. Three protected bottle variants, bounded 250 mB cauldron and +500 normal-drink JAWR refill; full cauldron/client game tests NOT RUN. No MXP awards on consumption/refill; native post-debit MXP adapter still open #280. 2026-11-16 Newbie source reconciliation: positive new JAWR vampire/werewolf, Dragon Survival species, Goety/Forbidden Magic lich setter guards added without dropping Dracolich visuals, resurrection, blood, or Thermalily. No full gameplay/client/server PASS. Superseded runtime by #515 internalization in tyr_progression at immutable dev/progression 4a027c5f0e78af0cc08bb004e1bbb4ca3688a42a. Retain standalone source as history; never build/package/load separate tmm_transformations alongside it. Native acceptance transferred, not waived.",
       "integrated_into_baseline": true,
-      "latest_reconcile_pr": 286
+      "latest_reconcile_pr": 286,
+      "release_transition": {
+        "mod_id": "tyr_progression",
+        "legacy_selector": "compat/transformations/",
+        "release_paths": []
+      }
     },
     {
       "name": "b19-required-mob-gateways",
@@ -782,7 +799,12 @@
       "integrated_into_baseline": true,
       "merged_from": "feature/economy-apotheosis-gem-emc",
       "merged_pr": 350,
-      "note": "Economy exact-pin compiled module and unit tests passed on prior head; repeat on combined candidate. Native capture, relic, scroll, resource, OP and converter gameplay checks required."
+      "note": "Economy exact-pin compiled module and unit tests passed on prior head; repeat on combined candidate. Native capture, relic, scroll, resource, OP and converter gameplay checks required.",
+      "release_transition": {
+        "mod_id": "tmm_economy",
+        "legacy_selector": "compat/economy/",
+        "release_paths": []
+      }
     },
     {
       "name": "astral-dimension-sky-config",
