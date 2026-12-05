@@ -22,5 +22,12 @@
     "assets/traders_vengeance/sounds/reload/pistol/slide_3.ogg": "670407ed8bff79443299794c7ebc753640e966ca",
     "assets/traders_vengeance/sounds/reload/pistol/slide_4.ogg": "e78279c070a3c567bac49333a01e4a64043cc1eb",
     "assets/traders_vengeance/textures/item/gun/m1911.png": "70f01cc651bf994a271e6929919c764173c73956"
+  },
+  "current_upstream_source": "69f2f2465947c48405bc974891d866f3ca46483f",
+  "reverification": {
+    "release": "v0.1.1-dev",
+    "artifact": 15912607361,
+    "sha256": "0cc4f741a63876c5d22ce6ba9632b7668ad4676b56479271143f24acfb224209",
+    "matching_original_git_blobs": 19
   }
 }

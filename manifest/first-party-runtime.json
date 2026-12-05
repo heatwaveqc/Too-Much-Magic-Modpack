@@ -10,11 +10,11 @@
       "mod_id": "traders_vengeance",
       "release": {
         "repository": "heatwaveqc/Traders-Vengeance",
-        "tag": "v0.1.0-dev",
-        "source_commit": "6c1de8f0e8384c12ea5ec516ec6899415bc5dbb9",
-        "filename": "traders_vengeance-0.1.0-dev.jar",
-        "sha256": "723299805921111aa402765da394275ca52f9ea76a82cece11795e7c4f59418c",
-        "size": 305585
+        "tag": "v0.1.1-dev",
+        "source_commit": "69f2f2465947c48405bc974891d866f3ca46483f",
+        "filename": "traders_vengeance-0.1.1-dev.jar",
+        "sha256": "0cc4f741a63876c5d22ce6ba9632b7668ad4676b56479271143f24acfb224209",
+        "size": 305586
       }
     },
     {
