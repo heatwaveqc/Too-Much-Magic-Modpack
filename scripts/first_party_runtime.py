@@ -238,7 +238,7 @@ def main():
             pairs = Path(temp) / "native-dependencies.tsv"
             subprocess.run([sys.executable,
                             str(ROOT / "scripts/verify_first_party_dependency_closure.py"),
-                            "--providers-dir", str(mods), "--pairs-out", str(pairs)],
+                            "--providers-dir", str(mods), "--pairs-out", str(pairs), "--fetch-missing"],
                            cwd=ROOT, check=True)
             environment = dict(os.environ, TMM_DEPENDENCY_PAIRS=str(pairs))
             subprocess.run(["gradle", "--no-daemon", "-p",
