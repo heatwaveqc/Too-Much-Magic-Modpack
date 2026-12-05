@@ -947,7 +947,7 @@
     {
       "chapter": "Basic Progression",
       "title": "Sell Copper I — First Trade",
-      "description": "Submit 8 copper ingots for 10 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
+      "description": "Submit 8 copper ingots for 40 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
       "criterion": {
         "type": "item",
         "id": "minecraft:copper_ingot",
@@ -955,7 +955,7 @@
       },
       "reward": {
         "xp": 5,
-        "coin": 10
+        "coin": 40
       },
       "depends": null,
       "optional": true,
@@ -968,7 +968,7 @@
     {
       "chapter": "Basic Progression",
       "title": "Sell Copper II — Regular Buyer",
-      "description": "Submit 32 copper ingots for 35 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
+      "description": "Submit 32 copper ingots for 140 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
       "criterion": {
         "type": "item",
         "id": "minecraft:copper_ingot",
@@ -976,7 +976,7 @@
       },
       "reward": {
         "xp": 10,
-        "coin": 35
+        "coin": 140
       },
       "depends": "Sell Copper I — First Trade",
       "optional": true,
@@ -989,7 +989,7 @@
     {
       "chapter": "Basic Progression",
       "title": "Sell Copper III — Packed Shipment",
-      "description": "Submit 16 copper blocks for 105 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
+      "description": "Submit 16 copper blocks for 420 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
       "criterion": {
         "type": "item",
         "id": "minecraft:copper_block",
@@ -997,7 +997,7 @@
       },
       "reward": {
         "xp": 15,
-        "coin": 105
+        "coin": 420
       },
       "depends": "Sell Copper II — Regular Buyer",
       "optional": true,
@@ -1010,7 +1010,7 @@
     {
       "chapter": "Basic Progression",
       "title": "Sell Copper IV — Industrial Exchange",
-      "description": "Submit 256 copper blocks for 405 coins in your personal Q Shop wallet. Repeatable bulk sale; the materials are consumed.",
+      "description": "Submit 256 copper blocks for 1,620 coins in your personal Q Shop wallet. Repeatable bulk sale; the materials are consumed.",
       "criterion": {
         "type": "item",
         "id": "minecraft:copper_block",
@@ -1018,7 +1018,7 @@
       },
       "reward": {
         "xp": 1,
-        "coin": 405
+        "coin": 1620
       },
       "depends": "Sell Copper III — Packed Shipment",
       "optional": true,
@@ -1033,11 +1033,97 @@
     {
       "chapter": "Basic Progression",
       "title": "Sell Emeralds I — First Trade",
-      "description": "Submit 2 emeralds for 5,000 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
+      "description": "Submit 2 emeralds for 20,000 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
       "criterion": {
         "type": "item",
         "id": "minecraft:emerald",
         "count": 2
+      },
+      "reward": {
+        "xp": 5,
+        "coin": 20000
+      },
+      "depends": null,
+      "optional": true,
+      "overview": false,
+      "first_log": false,
+      "consume_items": true,
+      "team_reward": true,
+      "purpose": "intentional-tiered-resource-sale"
+    },
+    {
+      "chapter": "Basic Progression",
+      "title": "Sell Emeralds II — Regular Buyer",
+      "description": "Submit 8 emeralds for 60,000 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:emerald",
+        "count": 8
+      },
+      "reward": {
+        "xp": 10,
+        "coin": 60000
+      },
+      "depends": "Sell Emeralds I — First Trade",
+      "optional": true,
+      "overview": false,
+      "first_log": false,
+      "consume_items": true,
+      "team_reward": true,
+      "purpose": "intentional-tiered-resource-sale"
+    },
+    {
+      "chapter": "Basic Progression",
+      "title": "Sell Emeralds III — Packed Shipment",
+      "description": "Submit 16 emerald blocks for 740,000 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:emerald_block",
+        "count": 16
+      },
+      "reward": {
+        "xp": 15,
+        "coin": 740000
+      },
+      "depends": "Sell Emeralds II — Regular Buyer",
+      "optional": true,
+      "overview": false,
+      "first_log": false,
+      "consume_items": true,
+      "team_reward": true,
+      "purpose": "intentional-tiered-resource-sale"
+    },
+    {
+      "chapter": "Basic Progression",
+      "title": "Sell Emeralds IV — Industrial Exchange",
+      "description": "Submit 128 emerald blocks for 1,480,000 coins in your personal Q Shop wallet. Repeatable bulk sale; the materials are consumed.",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:emerald_block",
+        "count": 128
+      },
+      "reward": {
+        "xp": 1,
+        "coin": 1480000
+      },
+      "depends": "Sell Emeralds III — Packed Shipment",
+      "optional": true,
+      "overview": false,
+      "first_log": false,
+      "repeatable": true,
+      "repeat_cooldown": 2,
+      "consume_items": true,
+      "team_reward": true,
+      "purpose": "intentional-tiered-resource-sale"
+    },
+    {
+      "chapter": "Basic Progression",
+      "title": "Sell Diamonds I — First Trade",
+      "description": "Submit 1 diamond for 5,000 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:diamond",
+        "count": 1
       },
       "reward": {
         "xp": 5,
@@ -1053,94 +1139,8 @@
     },
     {
       "chapter": "Basic Progression",
-      "title": "Sell Emeralds II — Regular Buyer",
-      "description": "Submit 8 emeralds for 15,000 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
-      "criterion": {
-        "type": "item",
-        "id": "minecraft:emerald",
-        "count": 8
-      },
-      "reward": {
-        "xp": 10,
-        "coin": 15000
-      },
-      "depends": "Sell Emeralds I — First Trade",
-      "optional": true,
-      "overview": false,
-      "first_log": false,
-      "consume_items": true,
-      "team_reward": true,
-      "purpose": "intentional-tiered-resource-sale"
-    },
-    {
-      "chapter": "Basic Progression",
-      "title": "Sell Emeralds III — Packed Shipment",
-      "description": "Submit 16 emerald blocks for 185,000 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
-      "criterion": {
-        "type": "item",
-        "id": "minecraft:emerald_block",
-        "count": 16
-      },
-      "reward": {
-        "xp": 15,
-        "coin": 185000
-      },
-      "depends": "Sell Emeralds II — Regular Buyer",
-      "optional": true,
-      "overview": false,
-      "first_log": false,
-      "consume_items": true,
-      "team_reward": true,
-      "purpose": "intentional-tiered-resource-sale"
-    },
-    {
-      "chapter": "Basic Progression",
-      "title": "Sell Emeralds IV — Industrial Exchange",
-      "description": "Submit 128 emerald blocks for 370,000 coins in your personal Q Shop wallet. Repeatable bulk sale; the materials are consumed.",
-      "criterion": {
-        "type": "item",
-        "id": "minecraft:emerald_block",
-        "count": 128
-      },
-      "reward": {
-        "xp": 1,
-        "coin": 370000
-      },
-      "depends": "Sell Emeralds III — Packed Shipment",
-      "optional": true,
-      "overview": false,
-      "first_log": false,
-      "repeatable": true,
-      "repeat_cooldown": 2,
-      "consume_items": true,
-      "team_reward": true,
-      "purpose": "intentional-tiered-resource-sale"
-    },
-    {
-      "chapter": "Basic Progression",
-      "title": "Sell Diamonds I — First Trade",
-      "description": "Submit 1 diamond for 1,250 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
-      "criterion": {
-        "type": "item",
-        "id": "minecraft:diamond",
-        "count": 1
-      },
-      "reward": {
-        "xp": 5,
-        "coin": 1250
-      },
-      "depends": null,
-      "optional": true,
-      "overview": false,
-      "first_log": false,
-      "consume_items": true,
-      "team_reward": true,
-      "purpose": "intentional-tiered-resource-sale"
-    },
-    {
-      "chapter": "Basic Progression",
       "title": "Sell Diamonds II — Regular Buyer",
-      "description": "Submit 4 diamonds for 3,850 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
+      "description": "Submit 4 diamonds for 15,400 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
       "criterion": {
         "type": "item",
         "id": "minecraft:diamond",
@@ -1148,7 +1148,7 @@
       },
       "reward": {
         "xp": 10,
-        "coin": 3850
+        "coin": 15400
       },
       "depends": "Sell Diamonds I — First Trade",
       "optional": true,
@@ -1161,7 +1161,7 @@
     {
       "chapter": "Basic Progression",
       "title": "Sell Diamonds III — Packed Shipment",
-      "description": "Submit 8 diamond blocks for 46,500 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
+      "description": "Submit 8 diamond blocks for 186,000 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
       "criterion": {
         "type": "item",
         "id": "minecraft:diamond_block",
@@ -1169,7 +1169,7 @@
       },
       "reward": {
         "xp": 15,
-        "coin": 46500
+        "coin": 186000
       },
       "depends": "Sell Diamonds II — Regular Buyer",
       "optional": true,
@@ -1182,7 +1182,7 @@
     {
       "chapter": "Basic Progression",
       "title": "Sell Diamonds IV — Industrial Exchange",
-      "description": "Submit 64 diamond blocks for 92,000 coins in your personal Q Shop wallet. Repeatable bulk sale; the materials are consumed.",
+      "description": "Submit 64 diamond blocks for 368,000 coins in your personal Q Shop wallet. Repeatable bulk sale; the materials are consumed.",
       "criterion": {
         "type": "item",
         "id": "minecraft:diamond_block",
@@ -1190,7 +1190,7 @@
       },
       "reward": {
         "xp": 1,
-        "coin": 92000
+        "coin": 368000
       },
       "depends": "Sell Diamonds III — Packed Shipment",
       "optional": true,
@@ -1205,7 +1205,7 @@
     {
       "chapter": "Basic Progression",
       "title": "Sell Iron I — First Trade",
-      "description": "Submit 8 iron ingots for 20 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
+      "description": "Submit 8 iron ingots for 80 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
       "criterion": {
         "type": "item",
         "id": "minecraft:iron_ingot",
@@ -1213,7 +1213,7 @@
       },
       "reward": {
         "xp": 5,
-        "coin": 20
+        "coin": 80
       },
       "depends": null,
       "optional": true,
@@ -1226,7 +1226,7 @@
     {
       "chapter": "Basic Progression",
       "title": "Sell Iron II — Regular Buyer",
-      "description": "Submit 32 iron ingots for 70 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
+      "description": "Submit 32 iron ingots for 280 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
       "criterion": {
         "type": "item",
         "id": "minecraft:iron_ingot",
@@ -1234,7 +1234,7 @@
       },
       "reward": {
         "xp": 10,
-        "coin": 70
+        "coin": 280
       },
       "depends": "Sell Iron I — First Trade",
       "optional": true,
@@ -1247,7 +1247,7 @@
     {
       "chapter": "Basic Progression",
       "title": "Sell Iron III — Packed Shipment",
-      "description": "Submit 16 iron blocks for 210 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
+      "description": "Submit 16 iron blocks for 840 coins in your personal Q Shop wallet. One-time trade bonus; the materials are consumed.",
       "criterion": {
         "type": "item",
         "id": "minecraft:iron_block",
@@ -1255,7 +1255,7 @@
       },
       "reward": {
         "xp": 15,
-        "coin": 210
+        "coin": 840
       },
       "depends": "Sell Iron II — Regular Buyer",
       "optional": true,
@@ -1268,7 +1268,7 @@
     {
       "chapter": "Basic Progression",
       "title": "Sell Iron IV — Industrial Exchange",
-      "description": "Submit 256 iron blocks for 810 coins in your personal Q Shop wallet. Repeatable bulk sale; the materials are consumed.",
+      "description": "Submit 256 iron blocks for 3,240 coins in your personal Q Shop wallet. Repeatable bulk sale; the materials are consumed.",
       "criterion": {
         "type": "item",
         "id": "minecraft:iron_block",
@@ -1276,7 +1276,7 @@
       },
       "reward": {
         "xp": 1,
-        "coin": 810
+        "coin": 3240
       },
       "depends": "Sell Iron III — Packed Shipment",
       "optional": true,

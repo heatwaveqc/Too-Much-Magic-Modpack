@@ -999,7 +999,7 @@
       },
       "reward": {
         "xp": 5,
-        "coin": 10
+        "coin": 40
       },
       "depends": null,
       "optional": true,
@@ -1020,7 +1020,7 @@
       },
       "reward": {
         "xp": 10,
-        "coin": 35
+        "coin": 140
       },
       "depends": "Sell Copper I — First Trade",
       "optional": true,
@@ -1041,7 +1041,7 @@
       },
       "reward": {
         "xp": 15,
-        "coin": 105
+        "coin": 420
       },
       "depends": "Sell Copper II — Regular Buyer",
       "optional": true,
@@ -1062,7 +1062,7 @@
       },
       "reward": {
         "xp": 1,
-        "coin": 405
+        "coin": 1620
       },
       "depends": "Sell Copper III — Packed Shipment",
       "optional": true,
@@ -1085,7 +1085,7 @@
       },
       "reward": {
         "xp": 5,
-        "coin": 5000
+        "coin": 20000
       },
       "depends": null,
       "optional": true,
@@ -1106,7 +1106,7 @@
       },
       "reward": {
         "xp": 10,
-        "coin": 15000
+        "coin": 60000
       },
       "depends": "Sell Emeralds I — First Trade",
       "optional": true,
@@ -1127,7 +1127,7 @@
       },
       "reward": {
         "xp": 15,
-        "coin": 185000
+        "coin": 740000
       },
       "depends": "Sell Emeralds II — Regular Buyer",
       "optional": true,
@@ -1148,7 +1148,7 @@
       },
       "reward": {
         "xp": 1,
-        "coin": 370000
+        "coin": 1480000
       },
       "depends": "Sell Emeralds III — Packed Shipment",
       "optional": true,
@@ -1171,7 +1171,7 @@
       },
       "reward": {
         "xp": 5,
-        "coin": 1250
+        "coin": 5000
       },
       "depends": null,
       "optional": true,
@@ -1192,7 +1192,7 @@
       },
       "reward": {
         "xp": 10,
-        "coin": 3850
+        "coin": 15400
       },
       "depends": "Sell Diamonds I — First Trade",
       "optional": true,
@@ -1213,7 +1213,7 @@
       },
       "reward": {
         "xp": 15,
-        "coin": 46500
+        "coin": 186000
       },
       "depends": "Sell Diamonds II — Regular Buyer",
       "optional": true,
@@ -1234,7 +1234,7 @@
       },
       "reward": {
         "xp": 1,
-        "coin": 92000
+        "coin": 368000
       },
       "depends": "Sell Diamonds III — Packed Shipment",
       "optional": true,
@@ -1257,7 +1257,7 @@
       },
       "reward": {
         "xp": 5,
-        "coin": 20
+        "coin": 80
       },
       "depends": null,
       "optional": true,
@@ -1278,7 +1278,7 @@
       },
       "reward": {
         "xp": 10,
-        "coin": 70
+        "coin": 280
       },
       "depends": "Sell Iron I — First Trade",
       "optional": true,
@@ -1299,7 +1299,7 @@
       },
       "reward": {
         "xp": 15,
-        "coin": 210
+        "coin": 840
       },
       "depends": "Sell Iron II — Regular Buyer",
       "optional": true,
@@ -1320,7 +1320,7 @@
       },
       "reward": {
         "xp": 1,
-        "coin": 810
+        "coin": 3240
       },
       "depends": "Sell Iron III — Packed Shipment",
       "optional": true,

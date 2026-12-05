@@ -6,10 +6,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 final class DiamondStockPricingTest {
     @Test void bandsUseOrdinaryPurchaseEfficiency() {
-        assertEquals(320, DiamondStockPricing.quote(8192, 2).orElseThrow());
-        assertEquals(640, DiamondStockPricing.quote(8192, 4).orElseThrow());
-        assertEquals(5, DiamondStockPricing.quote(128, 2).orElseThrow());
-        assertEquals(10, DiamondStockPricing.quote(128, 4).orElseThrow());
+        assertEquals(1280, DiamondStockPricing.quote(8192, 2).orElseThrow());
+        assertEquals(2560, DiamondStockPricing.quote(8192, 4).orElseThrow());
+        assertEquals(20, DiamondStockPricing.quote(128, 2).orElseThrow());
+        assertEquals(40, DiamondStockPricing.quote(128, 4).orElseThrow());
     }
     @Test void invalidAndOverflowHeld() {
         assertTrue(DiamondStockPricing.quote(0, 2).isEmpty());
