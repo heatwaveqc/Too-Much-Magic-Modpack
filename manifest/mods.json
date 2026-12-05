@@ -254,12 +254,12 @@
       "name": "Ars 'n Spells",
       "category": "magic_addon",
       "desired": true,
-      "version": "ars_n_spells-3.3.5",
+      "version": "ars_n_spells-3.4.3",
       "release_status": "verified_release",
-      "source": "https://modrinth.com/mod/NlMT8pQt",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/ars-n-spells",
       "enabled_in_pack": true,
       "dependencies_verified": false,
-      "note": "User-approved in PR #6. B5 pinned and server test pending. Modrinth upstream release type: release",
+      "note": "Owner-approved #1036: CurseForge release 9847936, exact Drive/Progression-audited 3.4.3 binary. Same-client/server upgrade; native tuple Ars Nouveau 5.14.0, Iron's 3.16.4, Iron's Lib 2.4.0. Runtime acceptance pending.",
       "packwiz_slug": "ars-n-spells"
     },
     {

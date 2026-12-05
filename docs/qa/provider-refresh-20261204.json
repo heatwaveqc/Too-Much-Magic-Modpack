@@ -26,6 +26,30 @@
       }
     },
     {
+      "slug": "ars-n-spells",
+      "status": "owner_directed_verified_candidate",
+      "from": "ars_n_spells-3.3.5.jar",
+      "to": "ars_n_spells-3.4.3.jar",
+      "provider": "curseforge",
+      "project": "1447914",
+      "version": "9847936",
+      "hashes": {
+        "sha1": "540b166576e47c5995e52b1389471846eecf881d",
+        "sha512": "15313d2139cc6cb1367c1b5b10fa35210e8387b8efff0c68e6d94f468114c9d5c12a7a15ccbf427625c439aa3cdcde11aee94777b4175fcf32b4af7727a90a85"
+      },
+      "url": "https://edge.forgecdn.net/files/9847/936/ars_n_spells-3.4.3.jar",
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "540b166576e47c5995e52b1389471846eecf881d",
+        "sha256": "872c33575f3be24846c5a8f731f0bb79bcbdd39be4a43dce93e32953bb1192c4",
+        "sha512": "15313d2139cc6cb1367c1b5b10fa35210e8387b8efff0c68e6d94f468114c9d5c12a7a15ccbf427625c439aa3cdcde11aee94777b4175fcf32b4af7727a90a85"
+      },
+      "size": 3761006,
+      "decision": "Owner-directed alignment with Tyr-Progression #13; retrieved authoritative Drive JAR, ZIP CRC and native metadata verified. Progression hosted audit uses exact same public file URL and SHA256. Prior TMM binary audit does not cover this late addition. Client/server protocol change requires paired upgrade; gameplay and dependent-addon closure pending.",
+      "progression_source": "2615816026154371d51f741a1c60f8bcc2ae1b6c",
+      "progression_ci": 47476923025
+    },
+    {
       "slug": "ars-nouveau",
       "status": "candidate_metadata_only",
       "from": "ars_nouveau-1.21.1-5.13.5.jar",
@@ -1045,8 +1069,8 @@
     ]
   },
   "counts": {
-    "staged": 43,
-    "byte_verified": 44,
+    "staged": 44,
+    "byte_verified": 45,
     "pending": 0,
     "dependency_holds": 9,
     "binary_layout_hold": 1,
