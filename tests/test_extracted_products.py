@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from verify_extracted_products import mode, verify_product_jar, verify_receipts
+from verify_extracted_products import mode, verify_product_jar, verify_receipts, CORE, NEWBIE, FORMS, ENCHANTING
 
 class ExtractedProductsTest(unittest.TestCase):
     def test_atomic_pair(self):
@@ -41,5 +41,31 @@ class ExtractedProductsTest(unittest.TestCase):
                 if case=="valid": verify_product_jar(jar,"tmm_economy",pins)
                 else:
                     with self.assertRaises(ValueError): verify_product_jar(jar,"tmm_economy",pins)
+
+    def test_progression_archive_coverage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            jar=Path(tmp)/"progression.jar"
+            for case in ("valid","missing_recipe","missing_mixin_class"):
+                with zipfile.ZipFile(jar,"w") as z:
+                    header='[[mods]]\nmodId="tyr_progression"\n[[dependencies.tyr_progression]]\nmodId="tyr_library"\ntype="required"\nside="BOTH"\nversionRange="[0.2.0]"\n'
+                    for k,(name,mixins,client,plugin) in enumerate((
+                        ("tyr_progression_mxp.mixins.json",CORE,set(),None),
+                        ("tyr_progression.mixins.json",NEWBIE,set(),None),
+                        ("tmm_transformations.mixins.json",FORMS,{"DracolichModelLoadMixin","DracolichDragonModelMixin","DracolichGlowLayerMixin","DracolichArmorLayerMixin"},"io.github.heatwaveqc.tmm.transformations.mixin.DracolichMixinPlugin"),
+                        ("tyr_progression_enchanting.mixins.json",ENCHANTING,set(),None))):
+                        header+='[[mixins]]\nconfig="'+name+'"\n'
+                        cfg={"package":"test.mixin"+str(k),"mixins":sorted(mixins),"client":sorted(client),"plugin":plugin}
+                        z.writestr(name,json.dumps(cfg))
+                        for m in mixins | client:
+                            if case=="missing_mixin_class" and m=="PortableAnvilOpenMixin": continue
+                            z.writestr("test/mixin"+str(k)+"/"+m+".class",b"fixture")
+                    z.writestr("META-INF/neoforge.mods.toml",header)
+                    z.writestr("io/github/heatwaveqc/tyr/progression/enchanting/EnchantingModule.class",b"fixture")
+                    z.writestr("io/github/heatwaveqc/tyr/progression/core/ProgressionApi.class",b"fixture")
+                    if case!="missing_recipe": z.writestr("data/tmm_economy/recipe/arcane_discrimination.json","{}")
+                pins={"tyr_library":{"tag":"v0.2.0"},"tyr_progression":{"filename":jar.name,"size":jar.stat().st_size,"sha256":hashlib.sha256(jar.read_bytes()).hexdigest()}}
+                if case=="valid": verify_product_jar(jar,"tyr_progression",pins)
+                else:
+                    with self.assertRaises(ValueError): verify_product_jar(jar,"tyr_progression",pins)
 
 if __name__=="__main__": unittest.main()
