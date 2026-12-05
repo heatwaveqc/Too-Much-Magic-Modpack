@@ -416,14 +416,10 @@ def main():
     # Explicit source intent: all donor paths checked against their old base.
     with tempfile.TemporaryDirectory(prefix="tmm-native-proposal-") as tmp:
         td=Path(tmp)
-        artifact=td/"c3.zip"
-        subprocess.run(["gh","api","repos/heatwaveqc/Too-Much-Magic-Modpack/actions/artifacts/15439477494/zip"],
-                       check=True,stdout=artifact.open("wb"))
         copy_coin()
         restore_art()
-        additions=terrain(artifact,td)
-        update_safe_spawn()
-        additions.extend(ART_PATHS)
+        # Separate the reviewed coin/artwork changes from the unresolved router rights review.
+        additions=list(ART_PATHS)
         additions.extend(p for p in COIN_PATHS if p.startswith("kubejs/data/replication/tags/"))
         relock(additions,td)
         # No strict build hold bypass. Current legacy Economy overlap remains
