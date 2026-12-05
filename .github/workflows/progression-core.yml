@@ -4,6 +4,12 @@ on:
   push:
     paths:
       - 'compat/progression/**'
+      - 'compat/mxp/**'
+      - 'compat/transformations/**'
+      - '.github/workflows/progression-jawr-mxp-unified.yml'
+      - '.github/workflows/transformation-bridge.yml'
+      - '.github/workflows/transformations-bridge.yml'
+      - '.github/workflows/mahou-native-exchange-audit.yml'
       - 'manifest/first-party-runtime.json'
       - 'scripts/verify_extracted_products.py'
       - 'scripts/verify_progression_contracts.py'
@@ -14,6 +20,12 @@ on:
   pull_request:
     paths:
       - 'compat/progression/**'
+      - 'compat/mxp/**'
+      - 'compat/transformations/**'
+      - '.github/workflows/progression-jawr-mxp-unified.yml'
+      - '.github/workflows/transformation-bridge.yml'
+      - '.github/workflows/transformations-bridge.yml'
+      - '.github/workflows/mahou-native-exchange-audit.yml'
       - 'manifest/first-party-runtime.json'
       - 'scripts/verify_extracted_products.py'
       - 'scripts/verify_progression_contracts.py'

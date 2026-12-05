@@ -16,7 +16,8 @@ def verify_selection(root=ROOT, manifest=None):
     assert ids == set(target["required_first_party_mod_ids"])
     assert "tyr_progression" in ids and not ({"tmm_progression", "tmm_mxp", "tmm_transformations"} & ids)
     for path in ("mods/tyzs-skills.pw.toml", "mods/puffish-skills.pw.toml",
-                 "mods/tmm-mxp.pw.toml", "config/tyzs_skills", "config/tyzs_skills-common.toml",
+                 "mods/tmm-mxp.pw.toml", "mods/tmm-form-skills.pw.toml",
+                 "kubejs/server_scripts/tyzs_form_cure_refund.js", "config/tyzs_skills", "config/tyzs_skills-common.toml",
                  "config/tyzs_skills-client.toml", "kubejs/server_scripts/tmm_magic_core_thrift.js"):
         assert not (root / path).exists(), "Retired XP runtime residue: " + path
     from verify_extracted_products import mode, verify_receipts

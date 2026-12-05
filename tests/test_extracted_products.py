@@ -9,7 +9,7 @@ from unittest.mock import patch
 import zipfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from verify_extracted_products import mode, verify_product_jar, verify_receipts, CORE, NEWBIE, FORMS, ENCHANTING
-from verify_progression_contracts import MONK_RESOURCE, BLOOD, BLOOD_POLICY, BLOOD_PROBE, TRANSFORM
+from verify_progression_contracts import MONK_RESOURCE, BLOOD, BLOOD_POLICY, BLOOD_PROBE, TRANSFORM, TRANSFORMATION_CLASSES
 
 class ExtractedProductsTest(unittest.TestCase):
     def test_atomic_pair(self):
@@ -46,7 +46,7 @@ class ExtractedProductsTest(unittest.TestCase):
     def test_progression_archive_coverage(self):
         with tempfile.TemporaryDirectory() as tmp:
             jar=Path(tmp)/"progression.jar"
-            for case in ("valid","missing_recipe","missing_mixin_class","missing_monk","wrong_mxp","missing_blood","unsafe_blood"):
+            for case in ("valid","missing_recipe","missing_mixin_class","missing_monk","wrong_mxp","missing_blood","unsafe_blood","missing_transform","active_preview"):
                 with zipfile.ZipFile(jar,"w") as z:
                     header='[[mods]]\nmodId="tyr_progression"\n[[dependencies.tyr_progression]]\nmodId="tyr_library"\ntype="required"\nside="BOTH"\nversionRange="[0.2.0]"\n'
                     for k,(name,mixins,client,plugin) in enumerate((
@@ -71,6 +71,12 @@ class ExtractedProductsTest(unittest.TestCase):
                     z.writestr(BLOOD_POLICY+".class",b"fixture")
                     z.writestr(BLOOD_PROBE+".class",b"fixture")
                     z.writestr(TRANSFORM+"TransformationsMod.class",BLOOD.encode())
+                    for name in TRANSFORMATION_CLASSES:
+                        if case=="missing_transform" and name.endswith("/TransitionPolicy"): continue
+                        z.writestr(name+".class",b"fixture")
+                    catalog={"status":"source_ready_not_active","skillCount":37,
+                             "skills":[{"id":str(i),"active":case=="active_preview" and i==0} for i in range(37)]}
+                    z.writestr("tyr-form-skills.json",json.dumps(catalog))
                     z.writestr("io/github/heatwaveqc/tyr/progression/enchanting/EnchantingModule.class",b"fixture")
                     z.writestr("io/github/heatwaveqc/tyr/progression/core/ProgressionApi.class",b"fixture")
                     if case!="missing_recipe": z.writestr("data/tmm_economy/recipe/arcane_discrimination.json","{}")

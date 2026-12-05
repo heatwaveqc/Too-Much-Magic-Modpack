@@ -20,7 +20,7 @@ CORE = {"MxpArsResolverMixin","MxpIronsCastMixin","ForgeRitualManagerMixin",
 NEWBIE = {"InventoryReservationMixin","MonkFortuneMixin","HunterLootingMixin","HunterRareLootMixin","VirtualElytraItemExtensionMixin"}
 FORMS = {"GoetyDracolichAcquisitionMixin","ForbiddenMagicDracolichAcquisitionMixin","DragonSurvivalDeathRepeatMixin",
          "BotaniaThermalilyFiftyEndoflamesMixin","BotaniaThermalilyNoCooldownMixin","NewbieVampireAcquisitionMixin",
-         "NewbieWerewolfAcquisitionMixin","NewbieDragonAcquisitionMixin"}
+         "NewbieWerewolfAcquisitionMixin","NewbieDragonAcquisitionMixin","MahouCatalystExchangeMixin"}
 REVIEW_FIELDS = {"upstream_checks","provider_lock_parity","ownership_review","rights_review"}
 HEX = re.compile(r"[0-9a-f]{64}")
 

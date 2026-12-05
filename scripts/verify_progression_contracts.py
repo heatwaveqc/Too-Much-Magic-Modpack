@@ -14,6 +14,7 @@ TRANSFORM = "io/github/heatwaveqc/tmm/transformations/"
 BLOOD = TRANSFORM + "vampire/JAWRBottleInterop"
 BLOOD_POLICY = TRANSFORM + "vampire/BloodBottlePolicy"
 BLOOD_PROBE = TRANSFORM + "adapters/JAWRVampireProbe"
+TRANSFORMATION_CLASSES = tuple(TRANSFORM+x for x in ("core/FormResolver","core/TransitionPolicy","core/ProgressionNativeSnapshot","magic/MahouCatalystDustBridge","magic/MahouCatalystDustPolicy","mixin/MahouCatalystExchangeMixin"))
 
 def require(value, message="Classic Monk contract changed"):
     if not value:
@@ -111,20 +112,52 @@ def verify_blood_archive(z):
     require(not any(x in data for x in (b"VampireNativeAccess",b"MxpService",b"com/teamlapen/")),"Released blood bridge references retired faction or direct XP")
     require(BLOOD.encode() in z.read(TRANSFORM+"TransformationsMod.class"),"Released transformations missing blood bridge reference")
 
+def verify_inert_catalog(data):
+    # A retired Tyz preview is not a live Path definition. If retained,
+    # it must remain inert; approved native Path content is validated
+    # separately and is not constrained by this historical preview.
+    require(data.get("status")=="source_ready_not_active","Historical form preview activated")
+    skills=data["skills"]
+    require(len(skills)==data["skillCount"]==37,"Historical form preview inventory changed")
+    require(len({row["id"] for row in skills})==37 and all(row["active"] is False for row in skills),"Historical preview duplicate/active skill")
+
+def verify_transformation_source(root=ROOT):
+    base=root/"compat/progression/src/main"
+    for name in TRANSFORMATION_CLASSES:
+        require((base/"java"/(name+".java")).is_file(),"Selected transformation source missing: "+name)
+    cfg=json.loads((base/"resources/tmm_transformations.mixins.json").read_text())
+    require(cfg["mixins"].count("MahouCatalystExchangeMixin")==1,"Selected native Mahou hook missing/duplicate")
+    catalog=base/"resources/tyr-form-skills.json"
+    if catalog.is_file():
+        data=json.loads(catalog.read_text())
+        verify_inert_catalog(data)
+        equal(data,json.loads((root/"compat/progression/design/jawr-forms/catalog.json").read_text()),"Historical catalog and preview differ")
+
+def verify_transformations_archive(z):
+    for name in TRANSFORMATION_CLASSES:
+        require(z.namelist().count(name+".class")==1,"Selected transformation archive missing/duplicate: "+name)
+    catalog="tyr-form-skills.json"
+    if catalog in z.namelist():
+        require(z.namelist().count(catalog)==1,"Duplicate historical form preview")
+        verify_inert_catalog(json.loads(z.read(catalog)))
+
 def verify_archive(z):
     require(z.namelist().count(MONK_RESOURCE)==1,"Missing/duplicate selected Classic Monk JSON")
     verify_classic_monk(json.loads(z.read(MONK_RESOURCE)))
     require(not any(n.endswith("/TyzMonkBridge.class") for n in z.namelist()),"Retired Tyz Monk class bundled")
     verify_blood_archive(z)
+    verify_transformations_archive(z)
 
 def main():
     from verify_extracted_products import mode, verify_receipts, verify_product_jar
     from verify_unified_progression import verify_selection
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=("blood","monk","unified"))
+    p.add_argument("action",choices=("blood","monk","unified","transformations"))
     args=p.parse_args()
     verify_selection()
     if mode()=="legacy":
+        if args.action in ("unified","transformations"):
+            verify_transformation_source()
         if args.action=="blood":
             verify_blood_source()
         elif args.action=="monk":
