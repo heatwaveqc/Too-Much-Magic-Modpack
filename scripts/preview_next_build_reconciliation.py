@@ -84,7 +84,7 @@ def blob(ref,path):
     out=git("ls-tree",ref,"--",path).decode().strip()
     if not out:return None
     mode,kind,digest=out.split("\t",1)[0].split()
-    require((mode,kind)==("100644","blob"),"Unexpected nonregular donor path: "+path)
+    require(mode in ("100644","100755") and kind=="blob","Unexpected nonregular donor path: "+path)
     return digest
 def patch(path,old,new):
     text=(ROOT/path).read_text()
@@ -105,6 +105,7 @@ def copy_coin():
         require(blob(BEFORE,path)==blob(COIN_BASE,path),"Coin source conflict: "+path)
         require(blob(COIN,path) is not None,"Missing approved coin source: "+path)
         write(path,show(COIN,path))
+        (ROOT/path).chmod(0o755 if git("ls-tree",COIN,"--",path).startswith(b"100755 ") else 0o644)
     # Product Economy already accepts caller's effective currency value; do not
     # overwrite it with the obsolete hard-coded embedded DiamondStockPricing.
     patch("scripts/audit_emc_snapshot.py",
@@ -196,7 +197,7 @@ def restore_art():
         lines.extend(("\\t\\t{",f'\\t\\t\\timage: {quote(resource)}',
                       f"\\t\\t\\tx: {x:.2f}d",f"\\t\\t\\ty: {y:.2f}d",
                       f"\\t\\t\\twidth: {w:.4f}d",f"\\t\\t\\theight: {h:.4f}d",
-                      "\\t\\t\\trotation: 0.0d","\\t\\t}"))
+                      "\\t\\t\\trotation: 0.0d","\\t\\t}," if name!="elemental" else "\\t\\t}"))
     return "\\n".join([*lines,"\\t]"])+"\\n"
 
 
@@ -243,7 +244,7 @@ def terrain(artifact,td):
     # Preserve source form and carry exact upstream notices and full licenses.
     tectonic=td/"tectonic-3.0.28-neoforge-21.1.jar"
     with zipfile.ZipFile(tectonic) as z:
-        choices=[n for n in z.namelist() if n.rsplit("/",1)[-1].lower() in ("license","license.txt","license.md","copying","copying.txt") and not n.endswith("/")]
+        choices=[n for n in z.namelist() if any(x in n.rsplit("/",1)[-1].lower() for x in ("license","copying")) and not n.endswith("/")]
         notices=[z.read(n) for n in choices if b"Permission is hereby granted" in z.read(n)]
     require(notices,"Exact Tectonic MIT copyright/permission notice not found; rights review required")
     notice_root="kubejs/data/tmm/terrain_router_licenses/"
@@ -386,7 +387,7 @@ def emit(td):
     records=[]
     for n,path in enumerate(names):
         row=git("ls-files","-s","--",path).decode().strip().split("\t")[0].split()
-        require(row[0]=="100644" and row[2]=="0","Nonregular or unresolved proposed path")
+        require(row[0] in ("100644","100755") and row[2]=="0","Nonregular or unresolved proposed path")
         sha1=row[1]; data=(ROOT/path).read_bytes()
         record={"n":n,"path":path,"mode":row[0],"blob":sha1,"sha256":sha(data),"size":len(data)}
         if any(blob(ref,path)==sha1 for ref in (BEFORE,COIN,ART)):
@@ -409,7 +410,7 @@ def emit(td):
     print("TMM_PREVIEW_COMPLETE "+str(len(records)),flush=True)
 def main():
     require(not git("status","--porcelain").strip(),"Preview requires clean exact checkout")
-    require(git("merge-base","--is-ancestor",BEFORE,"HEAD",check=False)==b"","Previous integration anchor")
+    git("merge-base","--is-ancestor",BEFORE,"HEAD")
     for ref in (BEFORE,COIN_BASE,COIN,ART,MAIN,AUDIT):
         subprocess.run(["git","cat-file","-e",ref+"^{commit}"],check=True,cwd=ROOT)
     # Explicit source intent: all donor paths checked against their old base.
