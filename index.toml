@@ -3054,7 +3054,7 @@ metafile = true
 
 [[files]]
 file = "mods/ftb-quests-forge.pw.toml"
-hash = "ce69874826195a0aed63a54128c8656b80e564cd32db59c1f9cfe3367150fd5e"
+hash = "b23520d601dc9cc0498373c908113fb422f2bc777724158a8d055346d248e973"
 metafile = true
 
 [[files]]
@@ -3069,7 +3069,7 @@ metafile = true
 
 [[files]]
 file = "mods/fusion-connected-textures.pw.toml"
-hash = "108739f2fdaa6a885a3217ae692b2521ab10b8e71fa1222c67274ea0562649a5"
+hash = "ed3ea4a28a0e9c706c4d69a9cec0211caa51883068a9df631c53176fc06a4096"
 metafile = true
 
 [[files]]
@@ -3084,7 +3084,7 @@ metafile = true
 
 [[files]]
 file = "mods/geckolib.pw.toml"
-hash = "4cf7eb494f48576e28895ee5f362878f95c6bad65372666106140fdae82d0c4c"
+hash = "26d27a50db414e5d7bc8227b670e6079c12865e6003d37c4906d3ef36927a161"
 metafile = true
 
 [[files]]
@@ -3094,7 +3094,7 @@ metafile = true
 
 [[files]]
 file = "mods/ghost.pw.toml"
-hash = "895a8abebb82f5cd662e71f765b0d1ae8e3bf5e9c7a1bff3270f4fa329cab0cd"
+hash = "40c2c5ce4da79d674ee851dd835ac32e5162017053b9748dd79e683d1fd11314"
 metafile = true
 
 [[files]]
@@ -3114,12 +3114,12 @@ metafile = true
 
 [[files]]
 file = "mods/gottschcore.pw.toml"
-hash = "755bc9064030aa89f4625bfe864e5fb85e4e8be041eef2ca2e1efa792360cfa1"
+hash = "896c6b440596e79449a28f00fad38f88cbc6f060387cdcec75dbd3f7db099584"
 metafile = true
 
 [[files]]
 file = "mods/hammer-lib.pw.toml"
-hash = "1e43aa344f623cf2fa46e0ec8b5afeb28e629310faf754b20f8ad58e54746d8e"
+hash = "2f03dc851b688415b3b0147e0d375e1ca0ae30796423ad693fee5a57ae31f75e"
 metafile = true
 
 [[files]]
@@ -3154,17 +3154,17 @@ metafile = true
 
 [[files]]
 file = "mods/inventory-tweaks-refoxed.pw.toml"
-hash = "445b323ba9a34faa2ad10207f41aac9da7eeac8e13cd66c771ba026e8bccaaf1"
+hash = "364547afc74a13b5509beb619f40ec3dbac3a55c934bc9e131b65590d22533c6"
 metafile = true
 
 [[files]]
 file = "mods/irons-lib.pw.toml"
-hash = "8941da7290825037921249274369a39440567f667df2eead412cf54423168f7e"
+hash = "7b2a2b43fe954008be6c638acb6c10586af817fa56b124b407dc23563b9675c1"
 metafile = true
 
 [[files]]
 file = "mods/irons-spells-n-spellbooks.pw.toml"
-hash = "4623bbc102dd3b7648a96569a1ab49b868774d46355b305ac40c4c79ad1c74e2"
+hash = "d4eb15bbb7ad77b86a1f7c63cf260dd8419892626b8a8eb3055b5373f0569ec6"
 metafile = true
 
 [[files]]
@@ -3174,12 +3174,12 @@ metafile = true
 
 [[files]]
 file = "mods/jawr-forbidden-magic.pw.toml"
-hash = "2b3863afe380785b94944c1793be81a17a4dc977212e2bd99c96368120bd0fc7"
+hash = "00cae9218db1299403d29e424217994bf861d4a54494337114caef350ee6acfd"
 metafile = true
 
 [[files]]
 file = "mods/just-another-witchery-remake.pw.toml"
-hash = "82157c87a4a1fd2bc2a42e9af88bea21673bfb15f25d4e8b253ef6eb835ce566"
+hash = "1a9374650dfe102a69be8716c885b5da2a255e818bfeb2deb63a5b536bd72361"
 metafile = true
 
 [[files]]
@@ -3229,7 +3229,7 @@ metafile = true
 
 [[files]]
 file = "mods/ldlib2.pw.toml"
-hash = "7e17d5d53a425ffc9c846feac5b2699bbebaf368646eacfe2d4af550a521279f"
+hash = "912118c5ec94c27183b134db192f95b06ce94d6de8a73ce7ff0456995319db05"
 metafile = true
 
 [[files]]
