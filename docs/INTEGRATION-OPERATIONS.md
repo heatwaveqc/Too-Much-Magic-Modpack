@@ -31,3 +31,14 @@ Integration is not authorization for assembly, full server boot, Prism packaging
 General integration execution follows the [current shared role](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/main/roles/integration-manager.md) at the session's resolved SHA, with this local procedure retaining TMM references and stricter constraints. Follow [shared adoption](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/main/workflows/adoption.md) for standards-review tracking and compatible pinned tooling upgrades.
 
 Evaluate on subsequent actual sessions: fresh ready candidate -> guarded merge and durable receipt; stale/missing evidence -> one targeted recovery or recorded blocker; successor -> resumes named transaction without a queue-wide scan. Track completed dispositions and avoidable connector fan-out, not information retrieval volume. Do not relax required evidence to improve throughput.
+
+## Deployed native target routes
+
+Shared production runtime pin `a3d02b950e4a28458d606fdf96c8640b732ff215`. Default-branch caller operations are observe, execute and revoke; on-demand observe is read-only, while execution requires an exact bounded authenticated grant from the delegated integrator. Use the current shared installation command contract; no owner relay of routine engineering CI.
+
+- `main`: `native-clean-main.yml`, control/execution issue #1040, target group `tyr-native-integration-main`.
+- `test/full-integration`: `native-clean-integration.yml`, control/execution issue #1041, target group `tyr-native-integration-integration`.
+- `dev/progression`: `native-clean-progression.yml`, control/execution issue #1042, target group `tyr-native-integration-progression`.
+- `dev/art`: `native-clean-art.yml`, control/execution issue #1043, target group `tyr-native-integration-art`.
+
+QA dispatch remains issue #291: `/tmm check <40-hex-integration-SHA>` is read-only; `/tmm smoke <SHA> <32-hex-nonce>` or `/tmm prism <SHA> <nonce>` require a fresh explicit owner request for that exact full run. Canonical launcher remains on main; tested source is test/full-integration. CurseForge secret metadata is present; current credential authentication has not been independently retested. The fixed unstable URL is `https://github.com/heatwaveqc/Too-Much-Magic-Modpack/releases/download/unstable/Too-Much-Magic-Unstable.zip`; only already-authorized successful artifacts may be reconciled to it, independently verifying digest/provenance. No module-release caller belongs in this pack.

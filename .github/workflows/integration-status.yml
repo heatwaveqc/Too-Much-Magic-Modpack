@@ -5,7 +5,7 @@ on:
     branches: [main]
     types: [completed]
   schedule:
-    - cron: '5,35 * * * *'
+    - cron: '35 7 * * *'
   workflow_dispatch:
   push:
     branches: [main]

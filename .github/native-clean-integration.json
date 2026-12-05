@@ -1,0 +1,105 @@
+{
+  "allow_clean_advance": false,
+  "authorization": {
+    "allowed_app_ids": [
+      null,
+      1144995
+    ],
+    "issue_id": 6817404891,
+    "issue_number": 1041,
+    "mode": "issue-comment"
+  },
+  "baseline": {
+    "evidence": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/1019#issuecomment-7445247294",
+    "no_bypass": true,
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "parameters": {
+          "allowed_merge_methods": [
+            "merge",
+            "squash",
+            "rebase"
+          ],
+          "dismiss_stale_reviews_on_push": false,
+          "require_code_owner_review": false,
+          "require_extra_approval_for_unattributed_changes": true,
+          "require_last_push_approval": false,
+          "required_approving_review_count": 0,
+          "required_review_thread_resolution": false,
+          "required_reviewers": []
+        },
+        "type": "pull_request"
+      },
+      {
+        "parameters": {
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "metadata",
+              "integration_id": 15368
+            }
+          ],
+          "strict_required_status_checks_policy": true
+        },
+        "type": "required_status_checks"
+      }
+    ],
+    "ruleset_id": 27407282,
+    "verified_at": "2026-12-05T20:57:28Z"
+  },
+  "caller": "native-clean-integration.yml",
+  "candidate_workflow_blob": "2e44a4353877b949311ecab6dc06c88267bb444b",
+  "integrator_ids": [
+    22598785
+  ],
+  "ledger": {
+    "app_ids": [
+      15368
+    ],
+    "issue_id": 6817404891,
+    "issue_number": 1041,
+    "writer_id": 41898282
+  },
+  "mode": "native",
+  "native_profile": {
+    "gates": [
+      {
+        "allowed_skipped_steps": [
+          "Resolve first Modrinth infrastructure pins (no repository writes)"
+        ],
+        "app_id": 15368,
+        "context": "metadata",
+        "identity_format": "checkout-v1",
+        "required_steps": [
+          "Run actions/checkout@v4",
+          "Verify manifest, packwiz hash chain and exclusions"
+        ],
+        "workflow": "verify.yml",
+        "workflow_blob": "2e44a4353877b949311ecab6dc06c88267bb444b",
+        "workflow_id": 417945036
+      }
+    ],
+    "nonrequired_skipped": {
+      "verify.yml": [
+        "loader-server",
+        "modded-server"
+      ]
+    },
+    "repository_id": 1457296889
+  },
+  "production_policy": {
+    "excluded_paths": [],
+    "kind": "pack",
+    "schema": 1
+  },
+  "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+  "schema": 2,
+  "target": "test/full-integration",
+  "tooling_sha": "a3d02b950e4a28458d606fdf96c8640b732ff215"
+}

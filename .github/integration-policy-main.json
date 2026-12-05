@@ -1,0 +1,46 @@
+{
+  "candidate_targets": [
+    "main"
+  ],
+  "candidate_workflow": "integration-policy-quick.yml",
+  "dashboard_issue": 975,
+  "default_branch": "main",
+  "ledger_issue": 1040,
+  "ordinary_policy": {
+    "main": {
+      "scope": "production-v1",
+      "workflows": {
+        "integration-policy-quick.yml": {
+          "allowed_skipped": [],
+          "blob": "0e3ad80f22a7f66c04f2f2a015e8175081a9b1bc",
+          "jobs": [
+            "integration-policy"
+          ]
+        }
+      }
+    }
+  },
+  "packwiz_targets": [],
+  "publishers": [
+    "heatwaveqc"
+  ],
+  "queue_workflow": "integration-queue.yml",
+  "receipt_policy": {
+    "main": {
+      "fields": [
+        "identity",
+        "freshness"
+      ],
+      "job": "integration-policy",
+      "steps": [
+        "Checkout exact candidate",
+        "Run canonical policy fixtures"
+      ]
+    }
+  },
+  "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+  "schema": 1,
+  "targets": [
+    "main"
+  ]
+}

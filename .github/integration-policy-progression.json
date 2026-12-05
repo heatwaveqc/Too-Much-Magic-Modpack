@@ -1,0 +1,58 @@
+{
+  "candidate_targets": [
+    "dev/progression"
+  ],
+  "candidate_workflow": "verify.yml",
+  "dashboard_issue": 975,
+  "default_branch": "main",
+  "ledger_issue": 1042,
+  "ordinary_policy": {
+    "dev/progression": {
+      "scope": "production-v1",
+      "workflows": {
+        "progression-core.yml": {
+          "allowed_skipped": [],
+          "blob": "09fe87e4d4d1a2ad6d1128b0fc892b7ebdb77077",
+          "jobs": [
+            "compile-and-test"
+          ]
+        },
+        "verify.yml": {
+          "allowed_skipped": [
+            "loader-server",
+            "modded-server"
+          ],
+          "blob": "ae2777e655e0e2c4925fcc0fb2861e19c41f5103",
+          "jobs": [
+            "metadata"
+          ]
+        }
+      }
+    }
+  },
+  "packwiz_targets": [
+    "dev/progression"
+  ],
+  "publishers": [
+    "heatwaveqc"
+  ],
+  "queue_workflow": "integration-queue.yml",
+  "receipt_policy": {
+    "dev/progression": {
+      "fields": [
+        "identity",
+        "freshness"
+      ],
+      "job": "metadata",
+      "steps": [
+        "Run actions/checkout@v4",
+        "Verify manifest, packwiz hash chain and exclusions"
+      ]
+    }
+  },
+  "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+  "schema": 1,
+  "targets": [
+    "dev/progression"
+  ]
+}

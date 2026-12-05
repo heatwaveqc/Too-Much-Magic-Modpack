@@ -1,0 +1,124 @@
+{
+  "allow_clean_advance": false,
+  "authorization": {
+    "allowed_app_ids": [
+      null,
+      1144995
+    ],
+    "issue_id": 6817405027,
+    "issue_number": 1042,
+    "mode": "issue-comment"
+  },
+  "baseline": {
+    "evidence": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/1019#issuecomment-7445247294",
+    "no_bypass": true,
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "parameters": {
+          "allowed_merge_methods": [
+            "merge",
+            "squash",
+            "rebase"
+          ],
+          "dismiss_stale_reviews_on_push": false,
+          "require_code_owner_review": false,
+          "require_extra_approval_for_unattributed_changes": true,
+          "require_last_push_approval": false,
+          "required_approving_review_count": 0,
+          "required_review_thread_resolution": false,
+          "required_reviewers": []
+        },
+        "type": "pull_request"
+      },
+      {
+        "parameters": {
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "metadata",
+              "integration_id": 15368
+            },
+            {
+              "context": "compile-and-test",
+              "integration_id": 15368
+            }
+          ],
+          "strict_required_status_checks_policy": true
+        },
+        "type": "required_status_checks"
+      }
+    ],
+    "ruleset_id": 28832843,
+    "verified_at": "2026-12-05T20:57:28Z"
+  },
+  "caller": "native-clean-progression.yml",
+  "candidate_workflow_blob": "ae2777e655e0e2c4925fcc0fb2861e19c41f5103",
+  "integrator_ids": [
+    22598785
+  ],
+  "ledger": {
+    "app_ids": [
+      15368
+    ],
+    "issue_id": 6817405027,
+    "issue_number": 1042,
+    "writer_id": 41898282
+  },
+  "mode": "native",
+  "native_profile": {
+    "gates": [
+      {
+        "allowed_skipped_steps": [
+          "Resolve first Modrinth infrastructure pins (no repository writes)",
+          "Fetch frozen integration source refs for read-only preflight",
+          "Integration Preflight \u00e2\u20ac\u201d immutable refs and source ownership"
+        ],
+        "app_id": 15368,
+        "context": "metadata",
+        "identity_format": "checkout-v1",
+        "required_steps": [
+          "Run actions/checkout@v4",
+          "Verify manifest, packwiz hash chain and exclusions"
+        ],
+        "workflow": "verify.yml",
+        "workflow_blob": "ae2777e655e0e2c4925fcc0fb2861e19c41f5103",
+        "workflow_id": 417945036
+      },
+      {
+        "app_id": 15368,
+        "context": "compile-and-test",
+        "identity_format": "checkout-v1",
+        "required_steps": [
+          "Run actions/checkout@v4",
+          "Reject legacy runtime identifiers and dependencies",
+          "Compile and run core tests"
+        ],
+        "workflow": "progression-core.yml",
+        "workflow_blob": "09fe87e4d4d1a2ad6d1128b0fc892b7ebdb77077",
+        "workflow_id": 419436975
+      }
+    ],
+    "nonrequired_skipped": {
+      "verify.yml": [
+        "loader-server",
+        "modded-server"
+      ]
+    },
+    "repository_id": 1457296889
+  },
+  "production_policy": {
+    "excluded_paths": [],
+    "kind": "pack",
+    "schema": 1
+  },
+  "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+  "schema": 2,
+  "target": "dev/progression",
+  "tooling_sha": "a3d02b950e4a28458d606fdf96c8640b732ff215"
+}
