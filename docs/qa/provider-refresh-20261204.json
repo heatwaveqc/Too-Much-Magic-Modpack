@@ -1236,27 +1236,25 @@
     },
     "tmm_safe_spawn": {
       "repository": "heatwaveqc/Tyr-Utilities",
-      "tag": "v0.1.1-dev",
-      "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",
-      "filename": "tmm_safe_spawn-0.1.1-dev.jar",
-      "sha256": "17917331a98dc7af078615974b185a2fa95ffd408fdebde917c6889e5a2cd860",
-      "size": 97676,
-      "release_id": 469991587,
-      "asset_id": 835102988,
+      "tag": "v0.1.2-dev",
+      "source_commit": "4da3141f18d430486af2938ab2a3bded660eee91",
+      "filename": "tmm_safe_spawn-0.1.2-dev.jar",
+      "sha256": "573266333d9d4cba3d1a193e9af10946116a7062983c10d78c56100cba5a4b65",
+      "size": 113126,
+      "release_id": 470681207,
+      "asset_id": 838368715,
       "immutable": true,
-      "main_ci": 47473514703,
-      "staging_run": 47474144549,
-      "staging_artifact": 15912809346,
-      "staging_archive_sha256": "f2e94e82e7da288fe05f1ed023e92c0a7a934f8f1a745d4eae9833223487faf4",
+      "main_ci": 47570994911,
+      "staging_run": 47572786340,
+      "staging_artifact": 15954818039,
+      "staging_archive_sha256": "f126cad6b640d5d1906cb1bc4357cc034868ad02d753e2cfc1bffdf4347a7537",
       "native_minecraft": "[1.21.1]",
       "native_neoforge": "[21.1.265,21.1.266)",
-      "tests": 25,
+      "tests": 29,
       "provider_locks_matched": 16,
-      "worldgen_blobs_identical": 18,
-      "worldgen_blobs_reviewed": 20,
       "worldgen_registry_audit": {
-        "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",
-        "run": 47473514703,
+        "source_commit": "4da3141f18d430486af2938ab2a3bded660eee91",
+        "run": 47570994911,
         "job": "tectonic-registry-check",
         "conclusion": "success",
         "providers": {
@@ -1274,6 +1272,14 @@
         "test_only_infinity_cave": {
           "filename": "infinity_cave-0.7-NeoForge-1.21.1.jar",
           "sha512": "e96cb77cf8fb3ff1fa6af7bd08a57e5cad017be3917b91b3ecec781d5886f7c137d84a3e4f3bb90d2d7500e9ff2d678663dea3060fa803e024a439a26a4125a3"
+        },
+        "job_id": 145833531490,
+        "local_generation": {
+          "source_contract": "e0aba75bee627622614feadfc6fa62dd2c5dd573",
+          "semantic_sha256": "4cce18979a8ffc44339a748e35b6e2079499ec93d2491db89b8aa356d457f878",
+          "native_registry": "success",
+          "scope": "five exact test-only provider archives; no server boot",
+          "runtime_activation": "held pending pack provider/configuration reconciliation"
         }
       },
       "transferred_mixins": [
@@ -1299,13 +1305,28 @@
       ],
       "goety_capability": true,
       "runtime_acceptance": false,
-      "cutover_hold": "Do not merge or assemble with legacy embedded Economy activation. Utilities compatibility switches default false. Reconcile consumer tags/resources and activate approved pack-owned config only after old donors are retired."
+      "cutover_hold": "Do not merge or assemble with legacy embedded Economy activation. Utilities compatibility switches default false. Reconcile consumer tags/resources and activate approved pack-owned config only after old donors are retired.",
+      "previous": {
+        "repository": "heatwaveqc/Tyr-Utilities",
+        "tag": "v0.1.1-dev",
+        "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",
+        "filename": "tmm_safe_spawn-0.1.1-dev.jar",
+        "sha256": "17917331a98dc7af078615974b185a2fa95ffd408fdebde917c6889e5a2cd860",
+        "size": 97676
+      },
+      "public_verification_run": 47573605186,
+      "public_verification_job": 145841799930,
+      "prior_worldgen_source_review": {
+        "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",
+        "identical": 18,
+        "reviewed": 20
+      }
     }
   },
   "library_consumer_hold": "Both current candidate locks match selected v0.2.0 exact digest: Economy #8 7a773ea96bcc8aea60d2ce52f6b71fbd7d0e205c and Progression #13 c209cb359e5937a7947db253b0591e1f09bb07ef. Revalidate actual released JAR native exact dependency, source lock and digest; no duplicate Library or range weakening.",
   "utilities_pack_configuration": {
-    "source_release": "v0.1.1-dev",
-    "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",
+    "source_release": "v0.1.2-dev",
+    "source_commit": "4da3141f18d430486af2938ab2a3bded660eee91",
     "common": {
       "path": "config/tyr-utilities-compatibility.toml",
       "values": {

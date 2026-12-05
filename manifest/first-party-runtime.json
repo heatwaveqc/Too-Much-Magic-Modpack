@@ -50,11 +50,11 @@
       "mod_id": "tmm_safe_spawn",
       "release": {
         "repository": "heatwaveqc/Tyr-Utilities",
-        "tag": "v0.1.1-dev",
-        "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",
-        "filename": "tmm_safe_spawn-0.1.1-dev.jar",
-        "sha256": "17917331a98dc7af078615974b185a2fa95ffd408fdebde917c6889e5a2cd860",
-        "size": 97676
+        "tag": "v0.1.2-dev",
+        "source_commit": "4da3141f18d430486af2938ab2a3bded660eee91",
+        "filename": "tmm_safe_spawn-0.1.2-dev.jar",
+        "sha256": "573266333d9d4cba3d1a193e9af10946116a7062983c10d78c56100cba5a4b65",
+        "size": 113126
       }
     },
     {
