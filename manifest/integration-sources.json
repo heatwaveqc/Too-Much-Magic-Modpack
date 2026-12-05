@@ -23,12 +23,12 @@
       "paths": [
         "compat/worldgen/"
       ],
-      "mode": "compile-and-load",
+      "mode": "pinned-upstream-release",
       "source_commit": "97d0184abe3908ec7a3c4cb1449212e7ef7dd5d2",
       "integrated_into_baseline": true,
       "merged_from": "feature/worldgen-safe-spawn",
       "merged_pr": 851,
-      "note": "Owner-approved #850/#864 source; includes #891 native production Infinity Cave picker correction. tmm_safe_spawn selected in first-party-runtime manifest; test-only provider/audit JARs excluded. Fresh seed/terrain certification, failure mode and C3 paired audit remain pending authorized runtime. No gameplay acceptance."
+      "note": "Owner-approved #850/#864 source; includes #891 native production Infinity Cave picker correction. tmm_safe_spawn selected in first-party-runtime manifest; test-only provider/audit JARs excluded. Fresh seed/terrain certification, failure mode and C3 paired audit remain pending authorized runtime. No gameplay acceptance. Candidate #1036 selects immutable Tyr Utilities v0.1.1-dev, source bd3f3a1fd8d754687d95d75264b70de9f8ada8d1, SHA256 17917331a98dc7af078615974b185a2fa95ffd408fdebde917c6889e5a2cd860. Existing compat/worldgen donor retained as non-selected source/test evidence until workflow retirement; release retains same tmm_safe_spawn native ID. 18/20 original worldgen source/test blobs identical, two changed for compatibility registration and native metadata. The 19 transferred Economy mixins and Goety capability require coordinated donor activation retirement; eight utility switches default false, consumer-owned tags/config must be preserved. No runtime acceptance."
     },
     {
       "name": "ars-complete-quest-pilot",

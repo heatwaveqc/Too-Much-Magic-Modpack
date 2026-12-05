@@ -46,8 +46,16 @@
       }
     },
     {
-      "directory": "compat/worldgen",
-      "mod_id": "tmm_safe_spawn"
+      "directory": "compat/tyr-utilities",
+      "mod_id": "tmm_safe_spawn",
+      "release": {
+        "repository": "heatwaveqc/Tyr-Utilities",
+        "tag": "v0.1.1-dev",
+        "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",
+        "filename": "tmm_safe_spawn-0.1.1-dev.jar",
+        "sha256": "17917331a98dc7af078615974b185a2fa95ffd408fdebde917c6889e5a2cd860",
+        "size": 97676
+      }
     },
     {
       "directory": "compat/tyr-prefab",
