@@ -6,12 +6,14 @@ on:
       - 'scripts/survey_third_party_versions.py'
       - 'tests/test_survey_third_party_versions.py'
       - '.github/workflows/provider-survey-public.yml'
+      - 'scripts/verify_provider_targets.py'
+      - 'docs/qa/provider-targets-20261204.json'
 permissions:
   contents: read
 jobs:
   public-metadata:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -27,5 +29,13 @@ jobs:
         with:
           name: tmm-public-provider-survey
           path: ${{ runner.temp }}/tmm-provider-survey.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Bounded candidate binary audit (no install or execution)
+        run: python3 scripts/verify_provider_targets.py --output "$RUNNER_TEMP/tmm-provider-binary-audit.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tmm-provider-binary-audit
+          path: ${{ runner.temp }}/tmm-provider-binary-audit.json
           if-no-files-found: error
           retention-days: 30
