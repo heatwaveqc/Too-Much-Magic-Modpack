@@ -999,7 +999,7 @@
       },
       "reward": {
         "xp": 5,
-        "coin": 10
+        "coin": 40
       },
       "depends": null,
       "optional": true,
@@ -1020,7 +1020,7 @@
       },
       "reward": {
         "xp": 10,
-        "coin": 35
+        "coin": 140
       },
       "depends": "Sell Copper I — First Trade",
       "optional": true,
@@ -1041,7 +1041,7 @@
       },
       "reward": {
         "xp": 15,
-        "coin": 105
+        "coin": 420
       },
       "depends": "Sell Copper II — Regular Buyer",
       "optional": true,
@@ -1062,7 +1062,7 @@
       },
       "reward": {
         "xp": 1,
-        "coin": 405
+        "coin": 1620
       },
       "depends": "Sell Copper III — Packed Shipment",
       "optional": true,
@@ -1085,7 +1085,7 @@
       },
       "reward": {
         "xp": 5,
-        "coin": 5000
+        "coin": 20000
       },
       "depends": null,
       "optional": true,
@@ -1106,7 +1106,7 @@
       },
       "reward": {
         "xp": 10,
-        "coin": 15000
+        "coin": 60000
       },
       "depends": "Sell Emeralds I — First Trade",
       "optional": true,
@@ -1127,7 +1127,7 @@
       },
       "reward": {
         "xp": 15,
-        "coin": 185000
+        "coin": 740000
       },
       "depends": "Sell Emeralds II — Regular Buyer",
       "optional": true,
@@ -1148,7 +1148,7 @@
       },
       "reward": {
         "xp": 1,
-        "coin": 370000
+        "coin": 1480000
       },
       "depends": "Sell Emeralds III — Packed Shipment",
       "optional": true,
@@ -1171,7 +1171,7 @@
       },
       "reward": {
         "xp": 5,
-        "coin": 1250
+        "coin": 5000
       },
       "depends": null,
       "optional": true,
@@ -1192,7 +1192,7 @@
       },
       "reward": {
         "xp": 10,
-        "coin": 3850
+        "coin": 15400
       },
       "depends": "Sell Diamonds I — First Trade",
       "optional": true,
@@ -1213,7 +1213,7 @@
       },
       "reward": {
         "xp": 15,
-        "coin": 46500
+        "coin": 186000
       },
       "depends": "Sell Diamonds II — Regular Buyer",
       "optional": true,
@@ -1234,7 +1234,7 @@
       },
       "reward": {
         "xp": 1,
-        "coin": 92000
+        "coin": 368000
       },
       "depends": "Sell Diamonds III — Packed Shipment",
       "optional": true,
@@ -1257,7 +1257,7 @@
       },
       "reward": {
         "xp": 5,
-        "coin": 20
+        "coin": 80
       },
       "depends": null,
       "optional": true,
@@ -1278,7 +1278,7 @@
       },
       "reward": {
         "xp": 10,
-        "coin": 70
+        "coin": 280
       },
       "depends": "Sell Iron I — First Trade",
       "optional": true,
@@ -1299,7 +1299,7 @@
       },
       "reward": {
         "xp": 15,
-        "coin": 210
+        "coin": 840
       },
       "depends": "Sell Iron II — Regular Buyer",
       "optional": true,
@@ -1320,7 +1320,7 @@
       },
       "reward": {
         "xp": 1,
-        "coin": 810
+        "coin": 3240
       },
       "depends": "Sell Iron III — Packed Shipment",
       "optional": true,
@@ -3094,8 +3094,8 @@
       "item_reward_id": "544DB43000010000",
       "key": "novice",
       "position": [
-        7,
-        0.64
+        11,
+        0
       ],
       "icon": "ars_nouveau:novice_spell_book",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -3125,8 +3125,8 @@
       "item_reward_id": "544DB43000020000",
       "key": "chamber",
       "position": [
-        7,
-        -2.16
+        11,
+        -4
       ],
       "icon": "ars_nouveau:imbuement_chamber",
       "task_truth": "possession only",
@@ -3156,8 +3156,8 @@
       "item_reward_id": "544DB43000030000",
       "key": "scribe",
       "position": [
-        14,
-        3.12
+        22,
+        4
       ],
       "icon": "ars_nouveau:scribes_table",
       "task_truth": "possession only",
@@ -3187,8 +3187,8 @@
       "item_reward_id": "544DB43000040000",
       "key": "jar",
       "position": [
-        7,
-        -4.96
+        11,
+        -16
       ],
       "icon": "ars_nouveau:source_jar",
       "task_truth": "possession only",
@@ -3218,8 +3218,8 @@
       "item_reward_id": "544DB43000050000",
       "key": "agro",
       "position": [
-        21,
-        -4.64
+        34,
+        -16
       ],
       "icon": "ars_nouveau:agronomic_sourcelink",
       "task_truth": "possession only",
@@ -3250,8 +3250,8 @@
       "item_reward_id": "544DB43000060000",
       "key": "relay",
       "position": [
-        21,
-        -7.44
+        39,
+        -16
       ],
       "icon": "ars_nouveau:relay",
       "task_truth": "possession only",
@@ -3282,8 +3282,8 @@
       "item_reward_id": "544DB43000070000",
       "key": "apparatus",
       "position": [
-        21,
-        0.96
+        34,
+        -4
       ],
       "icon": "ars_nouveau:enchanting_apparatus",
       "task_truth": "possession only",
@@ -3313,8 +3313,8 @@
       "item_reward_id": "544DB43000080000",
       "key": "magebloom",
       "position": [
-        28,
-        0.08
+        45,
+        -4
       ],
       "icon": "ars_nouveau:magebloom_crop",
       "task_truth": "possession only",
@@ -3343,8 +3343,8 @@
       "item_reward_id": "544DB43000090000",
       "key": "mage",
       "position": [
-        14,
-        0.32
+        22,
+        0
       ],
       "icon": "ars_nouveau:apprentice_spell_book",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -3374,8 +3374,8 @@
       "item_reward_id": "544DB430000A0000",
       "key": "brazier",
       "position": [
-        21,
-        12.16
+        34,
+        8
       ],
       "icon": "ars_nouveau:ritual_brazier",
       "task_truth": "possession only",
@@ -3405,8 +3405,8 @@
       "item_reward_id": "544DB430000B0000",
       "key": "summon",
       "position": [
-        28,
-        16.88
+        45,
+        8
       ],
       "icon": "ars_nouveau:ritual_wilden_summon",
       "task_truth": "possession only",
@@ -3435,8 +3435,8 @@
       "item_reward_id": "544DB430000C0000",
       "key": "chimera",
       "position": [
-        35,
-        2.48
+        65,
+        8
       ],
       "icon": "ars_nouveau:wilden_tribute",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -3465,7 +3465,7 @@
       "item_reward_id": "544DB430000D0000",
       "key": "archmage",
       "position": [
-        42,
+        70,
         0
       ],
       "icon": "ars_nouveau:archmage_spell_book",
@@ -3511,8 +3511,8 @@
       "item_reward_id": "544DB430000E0000",
       "key": "robes",
       "position": [
-        35,
-        -3.68
+        56,
+        -24
       ],
       "icon": "ars_nouveau:arcanist_robes",
       "task_truth": "candidate one-of material acquisition; no equip check",
@@ -3542,8 +3542,8 @@
       "item_reward_id": "544DB430000F0000",
       "key": "alteration",
       "position": [
-        42,
-        -9.92
+        67,
+        -24
       ],
       "icon": "ars_nouveau:alteration_table",
       "task_truth": "possession only",
@@ -3572,8 +3572,8 @@
       "item_reward_id": "544DB43000100000",
       "key": "starby",
       "position": [
-        28,
-        19.68
+        45,
+        12
       ],
       "icon": "ars_nouveau:starbuncle_charm",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -3602,8 +3602,8 @@
       "item_reward_id": "544DB43000110000",
       "key": "whirl",
       "position": [
-        35,
-        7.44
+        80,
+        12
       ],
       "icon": "ars_nouveau:whirlisprig_charm",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -3633,8 +3633,8 @@
       "item_reward_id": "544DB43000120000",
       "key": "drygmy",
       "position": [
-        28,
-        22.48
+        50,
+        12
       ],
       "icon": "ars_nouveau:drygmy_charm",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -3664,8 +3664,8 @@
       "item_reward_id": "544DB43000130000",
       "key": "wixie",
       "position": [
-        28,
-        25.28
+        55,
+        12
       ],
       "icon": "ars_nouveau:wixie_charm",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -3696,8 +3696,8 @@
       "item_reward_id": "544DB43000140000",
       "key": "familiar",
       "position": [
-        28,
-        28.08
+        60,
+        12
       ],
       "icon": "ars_nouveau:ritual_binding",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -3726,8 +3726,8 @@
       "item_reward_id": "544DB43000150000",
       "key": "turret",
       "position": [
-        21,
-        17.36
+        34,
+        4
       ],
       "icon": "ars_nouveau:basic_spell_turret",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -3759,8 +3759,8 @@
       "item_reward_id": "544DB43000160000",
       "key": "lectern",
       "position": [
-        28,
-        -2.72
+        45,
+        -12
       ],
       "icon": "ars_nouveau:storage_lectern",
       "task_truth": "possession only",
@@ -3791,8 +3791,8 @@
       "item_reward_id": "544DB43000170000",
       "key": "repository",
       "position": [
-        35,
-        -6.48
+        70,
+        -12
       ],
       "icon": "ars_nouveau:repository",
       "task_truth": "possession only",
@@ -3821,8 +3821,8 @@
       "item_reward_id": "544DB43000180000",
       "key": "warp",
       "position": [
-        35,
-        -12.08
+        56,
+        -8
       ],
       "icon": "ars_nouveau:warp_scroll",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -3853,8 +3853,8 @@
       "item_reward_id": "544DB43000190000",
       "key": "flight",
       "position": [
-        28,
-        11.28
+        50,
+        8
       ],
       "icon": "ars_nouveau:ritual_flight",
       "task_truth": "possession only",
@@ -3885,8 +3885,8 @@
       "item_reward_id": "544DB430001A0000",
       "key": "mirror",
       "position": [
-        28,
-        -13.92
+        49,
+        4
       ],
       "icon": "ars_nouveau:enchanters_mirror",
       "task_truth": "possession only",
@@ -3916,8 +3916,8 @@
       "item_reward_id": "544DB430001B0000",
       "key": "flask",
       "position": [
-        28,
-        -16.72
+        54,
+        4
       ],
       "icon": "ars_nouveau:potion_flask",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -3946,8 +3946,8 @@
       "item_reward_id": "544DB430001C0000",
       "key": "golem",
       "position": [
-        28,
-        39.28
+        65,
+        12
       ],
       "icon": "ars_nouveau:amethyst_golem_charm",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -3978,8 +3978,8 @@
       "item_reward_id": "544DB430001D0000",
       "key": "add_wand",
       "position": [
-        28,
-        2.88
+        50,
+        -12
       ],
       "icon": "ars_additions:advanced_dominion_wand",
       "task_truth": "possession only",
@@ -4010,8 +4010,8 @@
       "item_reward_id": "544DB430001E0000",
       "key": "add_index",
       "position": [
-        35,
-        -9.28
+        75,
+        -12
       ],
       "icon": "ars_additions:warp_index",
       "task_truth": "possession only",
@@ -4042,8 +4042,8 @@
       "item_reward_id": "544DB430001F0000",
       "key": "add_ender",
       "position": [
-        28,
-        5.68
+        49,
+        -16
       ],
       "icon": "ars_additions:ender_source_jar",
       "task_truth": "possession only",
@@ -4074,8 +4074,8 @@
       "item_reward_id": "544DB43000200000",
       "key": "control_remote",
       "position": [
-        28,
-        -22.32
+        54,
+        -16
       ],
       "icon": "ars_controle:remote",
       "task_truth": "possession only",
@@ -4106,8 +4106,8 @@
       "item_reward_id": "544DB43000210000",
       "key": "control_sensor",
       "position": [
-        35,
-        -22
+        64,
+        -16
       ],
       "icon": "ars_controle:temporal_stability_sensor",
       "task_truth": "possession only",
@@ -4137,8 +4137,8 @@
       "item_reward_id": "544DB43000220000",
       "key": "control_brazier",
       "position": [
-        35,
-        -24.8
+        69,
+        -16
       ],
       "icon": "ars_controle:portable_brazier_relay",
       "task_truth": "possession only",
@@ -4173,8 +4173,8 @@
       "xp_reward_id": "544DB33000230000",
       "key": "element_focus",
       "position": [
-        28,
-        -26.96
+        45,
+        -20
       ],
       "icon": "ars_elemental:lesser_fire_focus",
       "task_truth": "candidate OR item acquisition, not wearing/casting; prior exact item task receipt retained",
@@ -4204,8 +4204,8 @@
       "item_reward_id": "544DB43000240000",
       "key": "element_urn",
       "position": [
-        28,
-        -29.76
+        59,
+        -16
       ],
       "icon": "ars_elemental:everfull_urn",
       "task_truth": "possession only",
@@ -4279,8 +4279,8 @@
       "item_reward_id": "544DB43000250000",
       "key": "element_hat",
       "position": [
-        49,
-        -27.28
+        78,
+        -24
       ],
       "icon": "ars_elemental:fire_hat",
       "task_truth": "candidate OR item acquisition, not wearing/casting; prior exact item task receipt retained",
@@ -4321,8 +4321,8 @@
       "item_reward_id": "544DB43000260000",
       "key": "elemancy_essence",
       "position": [
-        35,
-        -32.24
+        56,
+        -20
       ],
       "icon": "ars_elemancy:cinder_essence",
       "task_truth": "candidate OR item acquisition, not wearing/casting; prior exact item task receipt retained",
@@ -4362,8 +4362,8 @@
       "item_reward_id": "544DB43000270000",
       "key": "elemancy_hat",
       "position": [
-        56,
-        -29.44
+        90,
+        -24
       ],
       "icon": "ars_elemancy:cinder_hat",
       "task_truth": "candidate OR item acquisition, not wearing/casting; prior exact item task receipt retained",
@@ -4395,8 +4395,8 @@
       "item_reward_id": "544DB43000280000",
       "key": "ocultas_gem",
       "position": [
-        28,
-        44.88
+        45,
+        16
       ],
       "icon": "occultism:spirit_attuned_gem",
       "task_truth": "possession only",
@@ -4427,8 +4427,8 @@
       "item_reward_id": "544DB43000290000",
       "key": "ocultas_jar",
       "position": [
-        28,
-        47.68
+        50,
+        16
       ],
       "icon": "ars_nouveau:mob_jar",
       "task_truth": "possession only",
@@ -4460,8 +4460,8 @@
       "item_reward_id": "544DB430002A0000",
       "key": "ocultas_altar",
       "position": [
-        35,
-        22.96
+        65,
+        16
       ],
       "icon": "ars_ocultas:altar",
       "task_truth": "possession only",
@@ -4493,8 +4493,8 @@
       "item_reward_id": "544DB430002B0000",
       "key": "ans_loom",
       "position": [
-        14,
-        24.8
+        22,
+        16
       ],
       "icon": "ars_n_spells:spell_loom",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -4523,8 +4523,8 @@
       "item_reward_id": "544DB430002C0000",
       "key": "ans_transcribe",
       "position": [
-        21,
-        24.8
+        34,
+        16
       ],
       "icon": "ars_n_spells:blank_scroll",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -4553,8 +4553,8 @@
       "item_reward_id": "544DB430002D0000",
       "key": "ans_bind",
       "position": [
-        28,
-        50.48
+        55,
+        16
       ],
       "icon": "ars_nouveau:spell_parchment",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -4583,8 +4583,8 @@
       "item_reward_id": "544DB430002E0000",
       "key": "ans_cast",
       "position": [
-        35,
-        28.56
+        70,
+        16
       ],
       "icon": "ars_nouveau:archmage_spell_book",
       "task_truth": "existing native/pilot advancement; exact trigger audit required",
@@ -4614,8 +4614,8 @@
       "item_reward_id": "544DB430002F0000",
       "key": "unify_pumpkin",
       "position": [
-        21,
-        30.4
+        34,
+        20
       ],
       "icon": "farmersdelight:pumpkin_slice",
       "task_truth": "possession only",
@@ -4646,8 +4646,8 @@
       "item_reward_id": "544DB43000300000",
       "key": "unify_cabbage",
       "position": [
-        28,
-        56.08
+        45,
+        20
       ],
       "icon": "farmersdelight:cabbage_leaf",
       "task_truth": "possession only",
@@ -4677,8 +4677,8 @@
       "item_reward_id": "544DB43000310000",
       "key": "source-gem",
       "position": [
-        14,
-        -2.48
+        22,
+        -4
       ],
       "icon": "ars_nouveau:source_gem",
       "task_truth": "possession only",
@@ -4714,8 +4714,8 @@
       "item_reward_id": "544DB43000320000",
       "key": "source-alternatives",
       "position": [
-        21,
-        -1.84
+        44,
+        -16
       ],
       "icon": "ars_nouveau:mycelial_sourcelink",
       "task_truth": "item possession, no operation claim",
@@ -4745,8 +4745,8 @@
       "item_reward_id": "544DB43000330000",
       "key": "spell-utilities",
       "position": [
-        21,
-        9.36
+        39,
+        4
       ],
       "icon": "ars_nouveau:glyph_aoe",
       "task_truth": "manual acknowledgement only",
@@ -4776,7 +4776,7 @@
       "item_reward_id": "544DB43000340000",
       "key": "advanced-spells",
       "position": [
-        49,
+        78,
         0
       ],
       "icon": "ars_nouveau:glyph_blink",
@@ -4808,8 +4808,8 @@
       "item_reward_id": "544DB43000350000",
       "key": "ritual-operations",
       "position": [
-        28,
-        14.08
+        55,
+        8
       ],
       "icon": "ars_nouveau:ritual_harvest",
       "task_truth": "item possession, no operation claim",
@@ -4840,8 +4840,8 @@
       "item_reward_id": "544DB43000360000",
       "key": "warp-portal",
       "position": [
-        42,
-        -14.88
+        67,
+        -8
       ],
       "icon": "ars_nouveau:stable_warp_scroll",
       "task_truth": "item possession, no operation claim",
@@ -4873,8 +4873,8 @@
       "item_reward_id": "544DB43000370000",
       "key": "xp-jar",
       "position": [
-        28,
-        -8.32
+        55,
+        -12
       ],
       "icon": "ars_additions:xp_jar",
       "task_truth": "item possession, no operation claim",
@@ -4903,8 +4903,8 @@
       "item_reward_id": "544DB43000380000",
       "key": "bulk-scribing",
       "position": [
-        21,
-        3.76
+        44,
+        4
       ],
       "icon": "ars_nouveau:spell_parchment",
       "task_truth": "manual acknowledgement only",
@@ -4936,8 +4936,8 @@
       "item_reward_id": "544DB43000390000",
       "key": "source-spawner",
       "position": [
-        42,
-        9.92
+        90,
+        12
       ],
       "icon": "ars_additions:source_spawner",
       "task_truth": "item possession, no operation claim",
@@ -4970,8 +4970,8 @@
       "item_reward_id": "544DB430003A0000",
       "key": "haversack",
       "position": [
-        7,
-        -12.4
+        11,
+        -12
       ],
       "icon": "ars_additions:handy_haversack",
       "task_truth": "item possession, no operation claim",
@@ -5001,8 +5001,8 @@
       "item_reward_id": "544DB430003B0000",
       "key": "linkage",
       "position": [
-        28,
-        -19.52
+        60,
+        -12
       ],
       "icon": "ars_controle:scryers_linkage",
       "task_truth": "item possession, no operation claim",
@@ -5033,8 +5033,8 @@
       "item_reward_id": "544DB430003C0000",
       "key": "wayfinder",
       "position": [
-        28,
-        -5.52
+        45,
+        -8
       ],
       "icon": "ars_additions:wayfinder",
       "task_truth": "item possession, no operation claim",
@@ -5065,8 +5065,8 @@
       "item_reward_id": "544DB430003D0000",
       "key": "scroll-prism",
       "position": [
-        49,
-        -12.08
+        78,
+        -8
       ],
       "icon": "ars_controle:warping_spell_prism",
       "task_truth": "item possession, no operation claim",
@@ -5098,8 +5098,8 @@
       "item_reward_id": "544DB430003E0000",
       "key": "siren",
       "position": [
-        28,
-        42.08
+        70,
+        12
       ],
       "icon": "ars_elemental:siren_charm",
       "task_truth": "item possession, no operation claim",
@@ -5130,8 +5130,8 @@
       "item_reward_id": "544DB430003F0000",
       "key": "elemental-rituals",
       "position": [
-        28,
-        8.48
+        60,
+        8
       ],
       "icon": "ars_elemental:ritual_attraction",
       "task_truth": "item possession, no operation claim",
@@ -5163,8 +5163,8 @@
       "item_reward_id": "544DB43000400000",
       "key": "elemental-mastery",
       "position": [
-        42,
-        -27.28
+        70,
+        -20
       ],
       "icon": "ars_elemental:mark_of_mastery",
       "task_truth": "item possession, no operation claim",
@@ -5192,8 +5192,8 @@
       "xp_reward_id": "544DB33000410000",
       "key": "elemancy-capstone",
       "position": [
-        63,
-        -32.24
+        101,
+        -20
       ],
       "icon": "ars_elemancy:elemancer_focus",
       "task_truth": "item possession, no operation claim",
@@ -5222,8 +5222,8 @@
       "item_reward_id": "544DB43000420000",
       "key": "silver-gold",
       "position": [
-        35,
-        25.76
+        75,
+        16
       ],
       "icon": "occultism:spirit_attuned_gem",
       "task_truth": "manual acknowledgement only",
@@ -5256,8 +5256,8 @@
       "item_reward_id": "544DB43000430000",
       "key": "transcription",
       "position": [
-        28,
-        53.28
+        60,
+        16
       ],
       "icon": "ars_n_spells:spell_transcription",
       "task_truth": "item possession, no operation claim",
@@ -5288,8 +5288,8 @@
       "item_reward_id": "544DB43000440000",
       "key": "crush-bridge",
       "position": [
-        21,
-        27.6
+        39,
+        20
       ],
       "icon": "ars_nouveau:glyph_crush",
       "task_truth": "manual acknowledgement only",
@@ -5319,8 +5319,8 @@
       "item_reward_id": "544DB43000450000",
       "key": "armor-upgrades",
       "position": [
-        42,
-        -7.12
+        72,
+        -24
       ],
       "icon": "ars_nouveau:arcanist_robes",
       "task_truth": "manual acknowledgement only",
@@ -5357,8 +5357,8 @@
       "item_reward_id": "544DB43000460000",
       "key": "spell-bow",
       "position": [
-        28,
-        33.68
+        59,
+        4
       ],
       "icon": "ars_nouveau:spell_bow",
       "task_truth": "item possession, no operation claim",
@@ -5396,8 +5396,8 @@
       "item_reward_id": "544DB43000470000",
       "key": "enchanter-tools",
       "position": [
-        28,
-        30.88
+        64,
+        4
       ],
       "icon": "ars_nouveau:enchanters_gauntlet",
       "task_truth": "item possession, no operation claim",
@@ -5428,8 +5428,8 @@
       "item_reward_id": "544DB43000480000",
       "key": "scrying",
       "position": [
-        35,
-        -14.88
+        61,
+        -8
       ],
       "icon": "ars_nouveau:scryers_crystal",
       "task_truth": "item possession, no operation claim",
@@ -5456,8 +5456,8 @@
       "xp_reward_id": "544DB33000490000",
       "key": "utility-jars",
       "position": [
-        28,
-        -11.12
+        65,
+        -12
       ],
       "icon": "ars_nouveau:void_jar",
       "task_truth": "manual acknowledgement only",
@@ -5487,8 +5487,8 @@
       "item_reward_id": "544DB430004A0000",
       "key": "field-tools",
       "position": [
-        35,
-        17.36
+        69,
+        4
       ],
       "icon": "ars_nouveau:runic_chalk",
       "task_truth": "item possession, no operation claim",
@@ -5520,8 +5520,8 @@
       "item_reward_id": "544DB430004B0000",
       "key": "planarium",
       "position": [
-        49,
-        -14.88
+        83,
+        -8
       ],
       "icon": "ars_nouveau:planarium",
       "task_truth": "item possession, no operation claim",
@@ -5553,8 +5553,8 @@
       "item_reward_id": "544DB430004C0000",
       "key": "alakarkinos",
       "position": [
-        28,
-        36.48
+        75,
+        12
       ],
       "icon": "ars_nouveau:alakarkinos_charm",
       "task_truth": "item possession, no operation claim",
@@ -5584,8 +5584,8 @@
       "item_reward_id": "544DB430004D0000",
       "key": "essences",
       "position": [
-        21,
-        6.56
+        34,
+        -20
       ],
       "icon": "ars_nouveau:conjuration_essence",
       "task_truth": "manual acknowledgement only",
@@ -5620,8 +5620,8 @@
       "xp_reward_id": "544DB330004E0000",
       "key": "greater-focus",
       "position": [
-        49,
-        -24.48
+        78,
+        -20
       ],
       "icon": "ars_elemental:fire_focus",
       "task_truth": "item possession only",
@@ -5661,8 +5661,8 @@
       "item_reward_id": "544DB430004F0000",
       "key": "dual-focus",
       "position": [
-        56,
-        -32.24
+        90,
+        -20
       ],
       "icon": "ars_elemancy:cinder_focus",
       "task_truth": "item possession only",
@@ -5692,8 +5692,8 @@
       "item_reward_id": "544DB43000500000",
       "key": "elemental-devices",
       "position": [
-        56,
-        -24.8
+        95,
+        -20
       ],
       "icon": "ars_elemental:air_turret",
       "task_truth": "manual acknowledgement only",
@@ -5724,8 +5724,8 @@
       "item_reward_id": "544DB43000510000",
       "key": "elemental-companions",
       "position": [
-        35,
-        20.16
+        85,
+        12
       ],
       "icon": "ars_elemental:flashjack_charm",
       "task_truth": "manual acknowledgement only",

@@ -24,7 +24,7 @@
   },
   "chapter_id": "544D203000100000",
   "presentation": {
-    "archetype": "connected left-to-right branching acquisition graph",
+    "archetype": "horizontal progression; twelve thematic parallel lanes",
     "primary_entry": "orientation",
     "positions": {
       "orientation": {
@@ -38,8 +38,8 @@
       },
       "novice": {
         "position": [
-          7,
-          0.64
+          11,
+          0
         ],
         "role": "milestone/entry",
         "size": 1.6,
@@ -47,8 +47,8 @@
       },
       "chamber": {
         "position": [
-          7,
-          -2.16
+          11,
+          -4
         ],
         "role": "lesson",
         "size": 1,
@@ -56,8 +56,8 @@
       },
       "scribe": {
         "position": [
-          14,
-          3.12
+          22,
+          4
         ],
         "role": "lesson",
         "size": 1,
@@ -65,8 +65,8 @@
       },
       "jar": {
         "position": [
-          7,
-          -4.96
+          11,
+          -16
         ],
         "role": "lesson",
         "size": 1,
@@ -74,8 +74,8 @@
       },
       "agro": {
         "position": [
-          21,
-          -4.64
+          34,
+          -16
         ],
         "role": "lesson",
         "size": 1,
@@ -83,8 +83,8 @@
       },
       "relay": {
         "position": [
-          21,
-          -7.44
+          39,
+          -16
         ],
         "role": "lesson",
         "size": 1,
@@ -92,8 +92,8 @@
       },
       "apparatus": {
         "position": [
-          21,
-          0.96
+          34,
+          -4
         ],
         "role": "milestone/entry",
         "size": 1.6,
@@ -101,8 +101,8 @@
       },
       "magebloom": {
         "position": [
-          28,
-          0.08
+          45,
+          -4
         ],
         "role": "lesson",
         "size": 1,
@@ -110,8 +110,8 @@
       },
       "mage": {
         "position": [
-          14,
-          0.32
+          22,
+          0
         ],
         "role": "milestone/entry",
         "size": 1.6,
@@ -119,8 +119,8 @@
       },
       "brazier": {
         "position": [
-          21,
-          12.16
+          34,
+          8
         ],
         "role": "lesson",
         "size": 1,
@@ -128,8 +128,8 @@
       },
       "summon": {
         "position": [
-          28,
-          16.88
+          45,
+          8
         ],
         "role": "lesson",
         "size": 1,
@@ -137,8 +137,8 @@
       },
       "chimera": {
         "position": [
-          35,
-          2.48
+          65,
+          8
         ],
         "role": "milestone/entry",
         "size": 1.6,
@@ -146,7 +146,7 @@
       },
       "archmage": {
         "position": [
-          42,
+          70,
           0
         ],
         "role": "milestone/entry",
@@ -155,8 +155,8 @@
       },
       "robes": {
         "position": [
-          35,
-          -3.68
+          56,
+          -24
         ],
         "role": "lesson",
         "size": 1,
@@ -164,8 +164,8 @@
       },
       "alteration": {
         "position": [
-          42,
-          -9.92
+          67,
+          -24
         ],
         "role": "lesson",
         "size": 1,
@@ -173,8 +173,8 @@
       },
       "starby": {
         "position": [
-          28,
-          19.68
+          45,
+          12
         ],
         "role": "lesson",
         "size": 1,
@@ -182,8 +182,8 @@
       },
       "whirl": {
         "position": [
-          35,
-          7.44
+          80,
+          12
         ],
         "role": "lesson",
         "size": 1,
@@ -191,8 +191,8 @@
       },
       "drygmy": {
         "position": [
-          28,
-          22.48
+          50,
+          12
         ],
         "role": "lesson",
         "size": 1,
@@ -200,8 +200,8 @@
       },
       "wixie": {
         "position": [
-          28,
-          25.28
+          55,
+          12
         ],
         "role": "lesson",
         "size": 1,
@@ -209,8 +209,8 @@
       },
       "familiar": {
         "position": [
-          28,
-          28.08
+          60,
+          12
         ],
         "role": "lesson",
         "size": 1,
@@ -218,8 +218,8 @@
       },
       "turret": {
         "position": [
-          21,
-          17.36
+          34,
+          4
         ],
         "role": "lesson",
         "size": 1,
@@ -227,8 +227,8 @@
       },
       "lectern": {
         "position": [
-          28,
-          -2.72
+          45,
+          -12
         ],
         "role": "lesson",
         "size": 1,
@@ -236,8 +236,8 @@
       },
       "repository": {
         "position": [
-          35,
-          -6.48
+          70,
+          -12
         ],
         "role": "lesson",
         "size": 1,
@@ -245,8 +245,8 @@
       },
       "warp": {
         "position": [
-          35,
-          -12.08
+          56,
+          -8
         ],
         "role": "lesson",
         "size": 1,
@@ -254,8 +254,8 @@
       },
       "flight": {
         "position": [
-          28,
-          11.28
+          50,
+          8
         ],
         "role": "lesson",
         "size": 1,
@@ -263,8 +263,8 @@
       },
       "mirror": {
         "position": [
-          28,
-          -13.92
+          49,
+          4
         ],
         "role": "lesson",
         "size": 1,
@@ -272,8 +272,8 @@
       },
       "flask": {
         "position": [
-          28,
-          -16.72
+          54,
+          4
         ],
         "role": "lesson",
         "size": 1,
@@ -281,8 +281,8 @@
       },
       "golem": {
         "position": [
-          28,
-          39.28
+          65,
+          12
         ],
         "role": "lesson",
         "size": 1,
@@ -290,8 +290,8 @@
       },
       "add_wand": {
         "position": [
-          28,
-          2.88
+          50,
+          -12
         ],
         "role": "lesson",
         "size": 1,
@@ -299,8 +299,8 @@
       },
       "add_index": {
         "position": [
-          35,
-          -9.28
+          75,
+          -12
         ],
         "role": "lesson",
         "size": 1,
@@ -308,8 +308,8 @@
       },
       "add_ender": {
         "position": [
-          28,
-          5.68
+          49,
+          -16
         ],
         "role": "lesson",
         "size": 1,
@@ -317,8 +317,8 @@
       },
       "control_remote": {
         "position": [
-          28,
-          -22.32
+          54,
+          -16
         ],
         "role": "lesson",
         "size": 1,
@@ -326,8 +326,8 @@
       },
       "control_sensor": {
         "position": [
-          35,
-          -22
+          64,
+          -16
         ],
         "role": "lesson",
         "size": 1,
@@ -335,8 +335,8 @@
       },
       "control_brazier": {
         "position": [
-          35,
-          -24.8
+          69,
+          -16
         ],
         "role": "lesson",
         "size": 1,
@@ -344,8 +344,8 @@
       },
       "element_focus": {
         "position": [
-          28,
-          -26.96
+          45,
+          -20
         ],
         "role": "lesson",
         "size": 1,
@@ -353,8 +353,8 @@
       },
       "element_urn": {
         "position": [
-          28,
-          -29.76
+          59,
+          -16
         ],
         "role": "lesson",
         "size": 1,
@@ -362,8 +362,8 @@
       },
       "element_hat": {
         "position": [
-          49,
-          -27.28
+          78,
+          -24
         ],
         "role": "lesson",
         "size": 1,
@@ -371,8 +371,8 @@
       },
       "elemancy_essence": {
         "position": [
-          35,
-          -32.24
+          56,
+          -20
         ],
         "role": "lesson",
         "size": 1,
@@ -380,8 +380,8 @@
       },
       "elemancy_hat": {
         "position": [
-          56,
-          -29.44
+          90,
+          -24
         ],
         "role": "lesson",
         "size": 1,
@@ -389,8 +389,8 @@
       },
       "ocultas_gem": {
         "position": [
-          28,
-          44.88
+          45,
+          16
         ],
         "role": "lesson",
         "size": 1,
@@ -398,8 +398,8 @@
       },
       "ocultas_jar": {
         "position": [
-          28,
-          47.68
+          50,
+          16
         ],
         "role": "lesson",
         "size": 1,
@@ -407,8 +407,8 @@
       },
       "ocultas_altar": {
         "position": [
-          35,
-          22.96
+          65,
+          16
         ],
         "role": "lesson",
         "size": 1,
@@ -416,8 +416,8 @@
       },
       "ans_loom": {
         "position": [
-          14,
-          24.8
+          22,
+          16
         ],
         "role": "lesson",
         "size": 1,
@@ -425,8 +425,8 @@
       },
       "ans_transcribe": {
         "position": [
-          21,
-          24.8
+          34,
+          16
         ],
         "role": "lesson",
         "size": 1,
@@ -434,8 +434,8 @@
       },
       "ans_bind": {
         "position": [
-          28,
-          50.48
+          55,
+          16
         ],
         "role": "lesson",
         "size": 1,
@@ -443,8 +443,8 @@
       },
       "ans_cast": {
         "position": [
-          35,
-          28.56
+          70,
+          16
         ],
         "role": "lesson",
         "size": 1,
@@ -452,8 +452,8 @@
       },
       "unify_pumpkin": {
         "position": [
-          21,
-          30.4
+          34,
+          20
         ],
         "role": "lesson",
         "size": 1,
@@ -461,8 +461,8 @@
       },
       "unify_cabbage": {
         "position": [
-          28,
-          56.08
+          45,
+          20
         ],
         "role": "lesson",
         "size": 1,
@@ -470,8 +470,8 @@
       },
       "source-gem": {
         "position": [
-          14,
-          -2.48
+          22,
+          -4
         ],
         "role": "milestone/entry",
         "size": 1.6,
@@ -479,8 +479,8 @@
       },
       "source-alternatives": {
         "position": [
-          21,
-          -1.84
+          44,
+          -16
         ],
         "role": "lesson",
         "size": 1,
@@ -488,8 +488,8 @@
       },
       "spell-utilities": {
         "position": [
-          21,
-          9.36
+          39,
+          4
         ],
         "role": "lesson",
         "size": 1,
@@ -497,7 +497,7 @@
       },
       "advanced-spells": {
         "position": [
-          49,
+          78,
           0
         ],
         "role": "lesson",
@@ -506,8 +506,8 @@
       },
       "ritual-operations": {
         "position": [
-          28,
-          14.08
+          55,
+          8
         ],
         "role": "lesson",
         "size": 1,
@@ -515,8 +515,8 @@
       },
       "warp-portal": {
         "position": [
-          42,
-          -14.88
+          67,
+          -8
         ],
         "role": "lesson",
         "size": 1,
@@ -524,8 +524,8 @@
       },
       "xp-jar": {
         "position": [
-          28,
-          -8.32
+          55,
+          -12
         ],
         "role": "lesson",
         "size": 1,
@@ -533,8 +533,8 @@
       },
       "bulk-scribing": {
         "position": [
-          21,
-          3.76
+          44,
+          4
         ],
         "role": "lesson",
         "size": 1,
@@ -542,8 +542,8 @@
       },
       "source-spawner": {
         "position": [
-          42,
-          9.92
+          90,
+          12
         ],
         "role": "lesson",
         "size": 1,
@@ -551,8 +551,8 @@
       },
       "haversack": {
         "position": [
-          7,
-          -12.4
+          11,
+          -12
         ],
         "role": "lesson",
         "size": 1,
@@ -560,8 +560,8 @@
       },
       "linkage": {
         "position": [
-          28,
-          -19.52
+          60,
+          -12
         ],
         "role": "lesson",
         "size": 1,
@@ -569,8 +569,8 @@
       },
       "wayfinder": {
         "position": [
-          28,
-          -5.52
+          45,
+          -8
         ],
         "role": "lesson",
         "size": 1,
@@ -578,8 +578,8 @@
       },
       "scroll-prism": {
         "position": [
-          49,
-          -12.08
+          78,
+          -8
         ],
         "role": "lesson",
         "size": 1,
@@ -587,8 +587,8 @@
       },
       "siren": {
         "position": [
-          28,
-          42.08
+          70,
+          12
         ],
         "role": "lesson",
         "size": 1,
@@ -596,8 +596,8 @@
       },
       "elemental-rituals": {
         "position": [
-          28,
-          8.48
+          60,
+          8
         ],
         "role": "lesson",
         "size": 1,
@@ -605,8 +605,8 @@
       },
       "elemental-mastery": {
         "position": [
-          42,
-          -27.28
+          70,
+          -20
         ],
         "role": "milestone/entry",
         "size": 1.6,
@@ -614,8 +614,8 @@
       },
       "elemancy-capstone": {
         "position": [
-          63,
-          -32.24
+          101,
+          -20
         ],
         "role": "milestone/entry",
         "size": 1.6,
@@ -623,8 +623,8 @@
       },
       "silver-gold": {
         "position": [
-          35,
-          25.76
+          75,
+          16
         ],
         "role": "lesson",
         "size": 1,
@@ -632,8 +632,8 @@
       },
       "transcription": {
         "position": [
-          28,
-          53.28
+          60,
+          16
         ],
         "role": "lesson",
         "size": 1,
@@ -641,8 +641,8 @@
       },
       "crush-bridge": {
         "position": [
-          21,
-          27.6
+          39,
+          20
         ],
         "role": "lesson",
         "size": 1,
@@ -650,8 +650,8 @@
       },
       "armor-upgrades": {
         "position": [
-          42,
-          -7.12
+          72,
+          -24
         ],
         "role": "lesson",
         "size": 1,
@@ -659,8 +659,8 @@
       },
       "spell-bow": {
         "position": [
-          28,
-          33.68
+          59,
+          4
         ],
         "role": "lesson",
         "size": 1,
@@ -668,8 +668,8 @@
       },
       "enchanter-tools": {
         "position": [
-          28,
-          30.88
+          64,
+          4
         ],
         "role": "lesson",
         "size": 1,
@@ -677,8 +677,8 @@
       },
       "scrying": {
         "position": [
-          35,
-          -14.88
+          61,
+          -8
         ],
         "role": "lesson",
         "size": 1,
@@ -686,8 +686,8 @@
       },
       "utility-jars": {
         "position": [
-          28,
-          -11.12
+          65,
+          -12
         ],
         "role": "lesson",
         "size": 1,
@@ -695,8 +695,8 @@
       },
       "field-tools": {
         "position": [
-          35,
-          17.36
+          69,
+          4
         ],
         "role": "lesson",
         "size": 1,
@@ -704,8 +704,8 @@
       },
       "planarium": {
         "position": [
-          49,
-          -14.88
+          83,
+          -8
         ],
         "role": "lesson",
         "size": 1,
@@ -713,8 +713,8 @@
       },
       "alakarkinos": {
         "position": [
-          28,
-          36.48
+          75,
+          12
         ],
         "role": "lesson",
         "size": 1,
@@ -722,8 +722,8 @@
       },
       "essences": {
         "position": [
-          21,
-          6.56
+          34,
+          -20
         ],
         "role": "lesson",
         "size": 1,
@@ -731,8 +731,8 @@
       },
       "greater-focus": {
         "position": [
-          49,
-          -24.48
+          78,
+          -20
         ],
         "role": "milestone/entry",
         "size": 1.6,
@@ -740,8 +740,8 @@
       },
       "dual-focus": {
         "position": [
-          56,
-          -32.24
+          90,
+          -20
         ],
         "role": "milestone/entry",
         "size": 1.6,
@@ -749,8 +749,8 @@
       },
       "elemental-devices": {
         "position": [
-          56,
-          -24.8
+          95,
+          -20
         ],
         "role": "lesson",
         "size": 1,
@@ -758,8 +758,8 @@
       },
       "elemental-companions": {
         "position": [
-          35,
-          20.16
+          85,
+          12
         ],
         "role": "lesson",
         "size": 1,
@@ -1732,11 +1732,17 @@
             176
           ],
           "position": [
-            31.5,
-            -41.24
+            21,
+            -31
           ],
-          "width": 50.400000000000006,
-          "height": 8.662500000000001
+          "width": 44,
+          "height": 7.5625,
+          "resource": "tmm:textures/questpics/ars_nouveau/title.png",
+          "sha256": "50276d5db221bf0794a1c328cc91174230d94a4c10f5bd00391f7eeff15944dd",
+          "pixel_dimensions": [
+            512,
+            88
+          ]
         },
         {
           "key": "workshop",
@@ -1747,11 +1753,17 @@
             320
           ],
           "position": [
-            11.34,
-            65.08
+            50,
+            -33
           ],
-          "width": 13,
-          "height": 13
+          "width": 12,
+          "height": 12,
+          "resource": "tmm:textures/questpics/ars_nouveau/workshop.png",
+          "sha256": "b5dfd06ee9f87afd47b52c5356b6ef321339e0a3a9a341079eb6760ef5bffb6f",
+          "pixel_dimensions": [
+            192,
+            192
+          ]
         },
         {
           "key": "grove",
@@ -1762,11 +1774,17 @@
             320
           ],
           "position": [
-            31.5,
-            65.08
+            72,
+            29
           ],
-          "width": 13,
-          "height": 13
+          "width": 12,
+          "height": 12,
+          "resource": "tmm:textures/questpics/ars_nouveau/grove.png",
+          "sha256": "e86c48b3e05e9f5612cd5c88cdf1533969d7bdbeac0f1a777f8f52c1082f34e2",
+          "pixel_dimensions": [
+            192,
+            192
+          ]
         },
         {
           "key": "elemental",
@@ -1777,14 +1795,21 @@
             320
           ],
           "position": [
-            51.66,
-            65.08
+            90,
+            -33
           ],
-          "width": 13,
-          "height": 13
+          "width": 12,
+          "height": 12,
+          "resource": "tmm:textures/questpics/ars_nouveau/elemental.png",
+          "sha256": "a16a90f463b11a1c899bc289e4d411093117c1dac5ab4399e44fa16ef4873b19",
+          "pixel_dimensions": [
+            192,
+            192
+          ]
         }
       ],
-      "layer": "reserve noninteractive space outside node bounds; verify raster crop/FTB images placement, actual packaged PNG paths and client zoom. No runtime textures shipped yet."
+      "layer": "Four noninteractive packaged PNG panels, placed outside quest node bounds; client texture rendering and zoom pending.",
+      "raster_method": "CairoSVG 2.8.2 from exact original SVG blob, Pillow 12.3 crop/resize and 16-color quantization; original title lettering rendered using DejaVu Serif Bold, 54px at original atlas scale. No third-party artwork."
     }
   },
   "atlas_coverage": {

@@ -15,7 +15,8 @@ mod=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
 policy=json.loads((ROOT/"manifest/emc-coverage-policy.json").read_text(encoding="utf-8"))
-exceptions=set(policy["explicitly_tiny_exceptions"])
+exceptions=mod.policy_exclusions(policy)
+protected=mod.non_transmutable_exclusions(policy)
 assert "minecraft:glass_pane" in exceptions
 registry={"minecraft:glass_pane","minecraft:stick","ars_nouveau:wilden_tribute","neovitae:mine_key"}
 data={"item|minecraft:stick":{"emc":4},
@@ -26,7 +27,7 @@ with tempfile.TemporaryDirectory(prefix="emc-audit-fixture-") as temp:
     items=root/"items.json"; emc=root/"emc.json"
     items.write_text(json.dumps({"items":sorted(registry)}),encoding="utf-8")
     emc.write_text(json.dumps({"entries":data}),encoding="utf-8")
-    result=mod.analyze(mod.items(items),mod.emc_values(emc),exceptions)
+    result=mod.analyze(mod.items(items),mod.emc_values(emc),exceptions,protected)
     assert result["registry_items"]==4
     assert result["applicable_items"]==3
     assert result["approved_exceptions_in_registry"]==1
@@ -34,13 +35,27 @@ with tempfile.TemporaryDirectory(prefix="emc-audit-fixture-") as temp:
     assert result["complete"]
     data.pop("neovitae:mine_key")
     emc.write_text(json.dumps({"entries":data}),encoding="utf-8")
-    missing=mod.analyze(mod.items(items),mod.emc_values(emc),exceptions)
+    missing=mod.analyze(mod.items(items),mod.emc_values(emc),exceptions,protected)
     assert missing["missing_ids"]==["neovitae:mine_key"]
     assert not missing["complete"]
     data["neovitae:mine_key"]={"emc":0}
     emc.write_text(json.dumps({"entries":data}),encoding="utf-8")
-    zeros=mod.analyze(mod.items(items),mod.emc_values(emc),exceptions)
+    zeros=mod.analyze(mod.items(items),mod.emc_values(emc),exceptions,protected)
     assert zeros["missing_ids"]==["neovitae:mine_key"]
     assert not zeros["complete"]
     assert policy["coverage_target"].startswith("100%")
-print("PASS: 100% EMC requires real positive EMC for each exported item except explicitly approved cheap glass panes")
+scrolls=set(policy["non_transmutable_entitlement_exceptions"])
+assert len(scrolls)==21 and scrolls <= protected
+assert "tyr_progression:curious_scroll_spellbook" not in exceptions
+custom=json.loads((ROOT/"config/ProjectE/custom_emc.json").read_text(encoding="utf-8"))
+overrides={row["id"]:row["emc"] for row in custom["entries"]}
+assert all(overrides[id]==0 for id in scrolls)
+assert overrides["tmm:coin"]==16 and overrides["tmm:penny"]==1
+for scroll in scrolls:
+    assert mod.analyze({scroll,"minecraft:stick"},{"minecraft:stick":4},exceptions,protected)["complete"]
+    bad=mod.analyze({scroll,"minecraft:stick"},{scroll:1,"minecraft:stick":4},exceptions,protected)
+    assert not bad["complete"] and bad["positive_non_transmutable_exception_ids"]==[scroll]
+assert not mod.analyze({"tyr_progression:curious_scroll_spellbook"},{},exceptions,protected)["complete"]
+for document in policy["non_transmutable_document_exceptions"]:
+    assert not mod.analyze({document},{document:1},exceptions,protected)["complete"]
+print("PASS: all ordinary items require positive EMC; exact protected documents/entitlements must have zero or absent EMC")

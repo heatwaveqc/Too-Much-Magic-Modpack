@@ -6,7 +6,7 @@ hash = "31b265abd7050635d86e54d59c87bb07d78fd08f5f25aeb3bd49c10d554aae4b"
 
 [[files]]
 file = "config/ProjectE/custom_emc.json"
-hash = "38b5bad25fbf30b225f25453cae0a101ef2fe1973da35c837cab63469b61f59d"
+hash = "f6b0fd52edf58498e57bc9fe8fdb41f9d5582ba22b021cefd56a4cc840bd0491"
 
 [[files]]
 file = "config/alexscaves_biome_generation/forlorn_hollows.json"
@@ -62,7 +62,7 @@ hash = "8413101a4b511ab0af58764c910949dca676df92638be5f011cc39e1dc41a53e"
 
 [[files]]
 file = "config/bountiful/bounty_pools/tmm_culinary_rews.json"
-hash = "17852af198534521f32387b0b4cb23067581d2beb707a0b9d41b3db71fb7bcc6"
+hash = "d6e170830db42525a39cc7fb282ad8d7b82f083671106aa2a2ac5b647977ed85"
 
 [[files]]
 file = "config/bountiful/bounty_pools/tmm_fishing_objs.json"
@@ -70,7 +70,7 @@ hash = "175ba2d16f255fd61d2790dd9ad5acce2b3dc5b1060f1de7b574fdb0eb760032"
 
 [[files]]
 file = "config/bountiful/bounty_pools/tmm_fishing_rews.json"
-hash = "d0ee0dca6894eea6d7bfd79f1e5b5745c91597303da118dada9f61f9cd88ab39"
+hash = "c66b3571d0134d217ac394ad088d865a28b1cc81d59d33ea3ced2f5fa3e7b09b"
 
 [[files]]
 file = "config/bountiful/bounty_pools/tmm_hunting_objs.json"
@@ -78,7 +78,7 @@ hash = "72a02f7f8a3736d613fc5e42e494c4cdaa7833ab60c64138c381678c7cf58e88"
 
 [[files]]
 file = "config/bountiful/bounty_pools/tmm_hunting_rews.json"
-hash = "e27af478bc2788d2dd9fdf679e746a49b32d7a7ce3c9519198db1c3b03776188"
+hash = "9800a5c49af7bef50b244a929df0d526eadd1e1cce48c1112ad0706c9a27977e"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
@@ -122,7 +122,7 @@ hash = "c9bbff2c864c6fdb80334c157523f8ae377408c9aab665064f385ebf9b9e007f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ars_nouveau.snbt"
-hash = "e540ccd37a31e509501eb78e24cc9c9602a04f79654d9efb6ed8f691b28c9993"
+hash = "1c15f6e0d6348e270090f932003e5b216966200c65c670e7064075e194117ec5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/artifacts.snbt"
@@ -134,7 +134,7 @@ hash = "e3dff7a80366d7df2a370626bd3278763ef1ed7c3be7967d536c739d3382b187"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/basic_progression.snbt"
-hash = "dd6c1b7073e10e9e27397a0546a800d4fa6240d7d4342d10b8ea360f26b0dbf6"
+hash = "a430c26b91b68a744a5bad9502adc4143e3f84f9d221b1164d98df0e4a5a82e6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botania_revived.snbt"
@@ -290,7 +290,7 @@ hash = "33d8c6b1f48c0df711adf6fb53e7fa39ccaaa4c0f0218eb0fb31cdf58bfeded9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "0ab22fd11384f0dd5e8db04bf9cee18562c12d9bbc65ed83aed04911f79b6b10"
+hash = "e2538cd3855a36016f5b7fbcd0bf2ead4c7977f65e793e7688b4fb760e477972"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/starter_homes.snbt"
@@ -318,7 +318,7 @@ hash = "7fc38f1cf0430f89b8a8b4f1c753f0ebcad25c10a77feddfe5839dbbfeaab63b"
 
 [[files]]
 file = "config/qshop/shops/tmm.json"
-hash = "144dac606132d1c0c13488acdadf2e3306a9a393a5cf764bab7acb5cb0c8a8e4"
+hash = "d696c05a834c88c0834c34a81e27ffd6cda86ce0cb7d9d57fe023c92546dcb68"
 
 [[files]]
 file = "config/relics.yaml"
@@ -507,6 +507,22 @@ hash = "9a3c5190a474f48dd1f8283f6223675718518a5a034425e38c5e78577403b92e"
 [[files]]
 file = "kubejs/assets/tmm/textures/item/replica_nugget.png"
 hash = "a8620f2e2e7a6f777085ff36f9bba5969d950599820be5b1ca37e5009ee6064c"
+
+[[files]]
+file = "kubejs/assets/tmm/textures/questpics/ars_nouveau/elemental.png"
+hash = "a16a90f463b11a1c899bc289e4d411093117c1dac5ab4399e44fa16ef4873b19"
+
+[[files]]
+file = "kubejs/assets/tmm/textures/questpics/ars_nouveau/grove.png"
+hash = "e86c48b3e05e9f5612cd5c88cdf1533969d7bdbeac0f1a777f8f52c1082f34e2"
+
+[[files]]
+file = "kubejs/assets/tmm/textures/questpics/ars_nouveau/title.png"
+hash = "50276d5db221bf0794a1c328cc91174230d94a4c10f5bd00391f7eeff15944dd"
+
+[[files]]
+file = "kubejs/assets/tmm/textures/questpics/ars_nouveau/workshop.png"
+hash = "b5dfd06ee9f87afd47b52c5356b6ef321339e0a3a9a341079eb6760ef5bffb6f"
 
 [[files]]
 file = "kubejs/assets/tmm/textures/questpics/friendship_is_magic/background.png"
@@ -1725,6 +1741,18 @@ file = "kubejs/data/replication/neoforge/biome_modifier/replica_ore.json"
 hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
 
 [[files]]
+file = "kubejs/data/replication/tags/item/cant_be_disintegrated.json"
+hash = "bd5f2ecc2640bf973709e257a526e29eb2c73cb9d259425ae617eec68ece662d"
+
+[[files]]
+file = "kubejs/data/replication/tags/item/cant_be_scanned.json"
+hash = "bd5f2ecc2640bf973709e257a526e29eb2c73cb9d259425ae617eec68ece662d"
+
+[[files]]
+file = "kubejs/data/replication/tags/item/skip_calculation.json"
+hash = "bd5f2ecc2640bf973709e257a526e29eb2c73cb9d259425ae617eec68ece662d"
+
+[[files]]
 file = "kubejs/data/smart_keep_inventory/smart_keep_inventory/condition/bosses.json"
 hash = "d2753cb830c8b5a8bd4e8651c07c1153ab864ca28e4c13675e176ace12a71af5"
 
@@ -2318,7 +2346,7 @@ hash = "bad53a8978f03e47c1bbd30b282e9c5085cd1f6553bea0eaf9d197a9af09b46e"
 
 [[files]]
 file = "kubejs/data/tmm/recipe/matter_values/adventurer_coin.json"
-hash = "bc09fc07b8a1f88186f02b532d218b83e62b5af211d67cbabb1b111c1c3be5d5"
+hash = "49a0eac56084048825c7e8da1018e7e884a79d7c3a7f63d1fe2faca3149f11b7"
 
 [[files]]
 file = "kubejs/data/tmm/recipe/miner/draconium_ore_eldritch.json"
@@ -2626,7 +2654,7 @@ hash = "ca24abbb4ce289f4906a30cc766ee60c5c1f5eaf02eb9414b4e67a1bcc04e957"
 
 [[files]]
 file = "kubejs/server_scripts/bootstrap.js"
-hash = "49014fad5b1660e0b16c591495b77dc5d18103e27f4fafd71b75dd09d672fe1f"
+hash = "2f3d6e1f60494fc691abe31dcaf18bb15244983af4301e8ec3cee509d19b97a0"
 
 [[files]]
 file = "kubejs/server_scripts/caerbannog_boss.js"
@@ -2674,7 +2702,7 @@ hash = "0dc626dfc7c73a1b6b9f9eedd384d3dbba8543a7a523bf8a19befcdecfbd9083"
 
 [[files]]
 file = "kubejs/startup_scripts/adventurer_coin.js"
-hash = "33467fceaccc80fffa6e5758854d65330852b42ab79ba7694b2537ad31792e54"
+hash = "a85fe93c95533268340f9ac163f7527bdd957527cf8627c40a05b1a31a3a524c"
 
 [[files]]
 file = "kubejs/startup_scripts/bootstrap.js"

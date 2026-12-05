@@ -1560,10 +1560,34 @@
       "status": "reference only, no runtime loader yet; await Economy schema"
     },
     "coin": {
-      "current": 64,
+      "current": 16,
       "approved_target": 16,
       "donor_pr": 890,
-      "status": "coordinated pack-only residual; preserve writer, no isolated reprice"
+      "status": "staged base denomination from exact #890 donor; effective x100 activation and native acceptance pending",
+      "donor_head": "d45891eaba9ba100bcb5f67fc825054162965830",
+      "scroll_ids": [
+        "tyr_progression:curious_scroll_an_focus",
+        "tyr_progression:curious_scroll_back",
+        "tyr_progression:curious_scroll_belt",
+        "tyr_progression:curious_scroll_body",
+        "tyr_progression:curious_scroll_bracelet",
+        "tyr_progression:curious_scroll_brooch",
+        "tyr_progression:curious_scroll_bundle",
+        "tyr_progression:curious_scroll_charm",
+        "tyr_progression:curious_scroll_curio",
+        "tyr_progression:curious_scroll_face",
+        "tyr_progression:curious_scroll_feet",
+        "tyr_progression:curious_scroll_hands",
+        "tyr_progression:curious_scroll_head",
+        "tyr_progression:curious_scroll_klein_star",
+        "tyr_progression:curious_scroll_mount",
+        "tyr_progression:curious_scroll_necklace",
+        "tyr_progression:curious_scroll_pigment_palette",
+        "tyr_progression:curious_scroll_pin",
+        "tyr_progression:curious_scroll_poppet",
+        "tyr_progression:curious_scroll_ring",
+        "tyr_progression:curious_scroll_transmutation_tablet"
+      ]
     },
     "shop_tags": "17/17 copied byte-identical additive tags; final release must reconcile any upstream duplicate contributions; no pricing change or active feature donor merge.",
     "emc_residual": "#954 retained pack-only donor; reconcile with current exact owner scope",
