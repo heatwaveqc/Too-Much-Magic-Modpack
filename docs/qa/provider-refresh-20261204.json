@@ -1337,5 +1337,189 @@
       }
     ],
     "activation_hold": "Strict QA must reject legacy embedded Economy selection while Utilities compatibility flags are enabled. Released Economy and Progression donor ownership must also be verified before assembly; no game acceptance."
+  },
+  "progression_pack_configuration": {
+    "upstream_source": "759265105c35c8511fe7fefb68b4f9b8a1f1393d",
+    "status": "provisional; verify final published config registration and provider compatibility",
+    "common": {
+      "ars_initial_mana": 100,
+      "irons_initial_mana": 100,
+      "botania_portable_initial_mana": 500000,
+      "neovitae_ev_network_initial": 5000,
+      "jawr_initial_blood": 900,
+      "psi_initial_pool": 5000,
+      "hexcasting_emc_media_reference": 1562500,
+      "evilcraft_portable_blood_reference": 5000,
+      "roots_initial_terra": 40,
+      "embers_initial_jar": 2000,
+      "goety_soul_reference": 500,
+      "primal_centimana_reference": 50000,
+      "mahou_initial_pool": 100
+    },
+    "dyed_emc": {
+      "black": 1,
+      "blue": 1,
+      "brown": 1,
+      "cyan": 1,
+      "gray": 1,
+      "green": 1,
+      "light_blue": 1,
+      "light_gray": 1,
+      "lime": 1,
+      "magenta": 1,
+      "orange": 1,
+      "pink": 1,
+      "purple": 1,
+      "red": 1,
+      "white": 1,
+      "yellow": 1
+    },
+    "server": {
+      "progression": {
+        "growth_factor": 1.02
+      },
+      "boss_rewards": {
+        "standard_repeat": 1000,
+        "miniboss_repeat": 250,
+        "apotheosis_base": 10,
+        "credit_window_ticks": 100
+      }
+    },
+    "newbie_allowed_dimensions": [
+      "minecraft:overworld",
+      "aether:the_aether",
+      "the_bumblezone:the_bumblezone",
+      "twilightforest:twilight_forest",
+      "theaurorian:the_aurorian",
+      "eternal_starlight:starlight",
+      "unicornacademy:unicorn_island"
+    ],
+    "archlich_priority": true,
+    "files": [
+      {
+        "path": "config/tyr_progression-common.toml",
+        "sha256": "eb725070a7697c64dd4bcbdd3686e582bbe068ac4d95688a6022335665d6751e"
+      },
+      {
+        "path": "config/tyr_progression-server.toml",
+        "sha256": "08447112986a382507d957b1b6b288747d0d2f1b84f6104b99c2f5c45f918fb4"
+      },
+      {
+        "path": "defaultconfigs/tyr_progression-server.toml",
+        "sha256": "08447112986a382507d957b1b6b288747d0d2f1b84f6104b99c2f5c45f918fb4"
+      },
+      {
+        "path": "config/tyr_progression-newbie-server.toml",
+        "sha256": "2a7215990be4c2f1cab5869137589bd6eac1ed77df00005e33675654bfff39cf"
+      },
+      {
+        "path": "defaultconfigs/tyr_progression-newbie-server.toml",
+        "sha256": "2a7215990be4c2f1cab5869137589bd6eac1ed77df00005e33675654bfff39cf"
+      },
+      {
+        "path": "config/tyr_progression-archlich-server.toml",
+        "sha256": "382542f1c845b71f8bb82d5313dc137bcc689c4c8c5ac20977a45f85346e4d10"
+      },
+      {
+        "path": "defaultconfigs/tyr_progression-archlich-server.toml",
+        "sha256": "382542f1c845b71f8bb82d5313dc137bcc689c4c8c5ac20977a45f85346e4d10"
+      }
+    ],
+    "path_defaults": "Retain upstream standard paths; no duplicate pack definitions. Existing exact economy.json matches upstream; authoritative MXP policy remains data-driven.",
+    "portable_enchanting": {
+      "mode": "RAVEN_ONLY",
+      "filename": "tyr_progression-portable-enchanting-server.toml",
+      "status": "held until EnchantingModule wired in released host; no active config yet"
+    }
+  },
+  "economy_pack_configuration": {
+    "upstream_source": "d6b90875c77765eb9bb7321c7381607bdfea06e9",
+    "native_capture_bridges": [
+      {
+        "path": "kubejs/data/ars_nouveau/tags/entity_type/drygmy_blacklist.json",
+        "donor": "compat/economy/src/main/resources/data/ars_nouveau/tags/entity_type/drygmy_blacklist.json",
+        "blob": "d5f8c9d72863771ebc14ee921ee1a6d9ed808e77",
+        "hash": "39cd499071cbd48a78684527dd6891e1f7029de6846052af59152750937626da",
+        "values": [
+          "#tmm:replication_blacklist"
+        ]
+      },
+      {
+        "path": "kubejs/data/ars_nouveau/tags/entity_type/jar_blacklist.json",
+        "donor": "compat/economy/src/main/resources/data/ars_nouveau/tags/entity_type/jar_blacklist.json",
+        "blob": "8f237f213fc0e3faad2767178aa98560ef1929a5",
+        "hash": "5d89ce3a594849eb06851bda3eae275fce9d6d3e0cbf63969172c28e290e88a7",
+        "values": [
+          "#tmm:capture_blacklist"
+        ]
+      },
+      {
+        "path": "kubejs/data/forbidden_arcanus/tags/entity_type/quantum_catcher_blacklisted.json",
+        "donor": "compat/economy/src/main/resources/data/forbidden_arcanus/tags/entity_type/quantum_catcher_blacklisted.json",
+        "blob": "8f237f213fc0e3faad2767178aa98560ef1929a5",
+        "hash": "5d89ce3a594849eb06851bda3eae275fce9d6d3e0cbf63969172c28e290e88a7",
+        "values": [
+          "#tmm:capture_blacklist"
+        ]
+      },
+      {
+        "path": "kubejs/data/neovitae/tags/entity_type/deny_imprisonment.json",
+        "donor": "compat/economy/src/main/resources/data/neovitae/tags/entity_type/deny_imprisonment.json",
+        "blob": "a28188e43ec1db661e8c059ee7b11f4276646150",
+        "hash": "ad0a24b37bbaa1dea8760994e8db4e1f392d2a5dec357064108224b4a00bb653",
+        "values": [
+          {
+            "id": "#apothic_spawners:blacklisted_from_spawners",
+            "required": false
+          }
+        ]
+      },
+      {
+        "path": "kubejs/data/occultism/tags/entity_type/fragile_soul_gem_deny_list.json",
+        "donor": "compat/economy/src/main/resources/data/occultism/tags/entity_type/fragile_soul_gem_deny_list.json",
+        "blob": "8f237f213fc0e3faad2767178aa98560ef1929a5",
+        "hash": "5d89ce3a594849eb06851bda3eae275fce9d6d3e0cbf63969172c28e290e88a7",
+        "values": [
+          "#tmm:capture_blacklist"
+        ]
+      },
+      {
+        "path": "kubejs/data/occultism/tags/entity_type/soul_gem_deny_list.json",
+        "donor": "compat/economy/src/main/resources/data/occultism/tags/entity_type/soul_gem_deny_list.json",
+        "blob": "8f237f213fc0e3faad2767178aa98560ef1929a5",
+        "hash": "5d89ce3a594849eb06851bda3eae275fce9d6d3e0cbf63969172c28e290e88a7",
+        "values": [
+          "#tmm:capture_blacklist"
+        ]
+      }
+    ],
+    "resource_rates": {
+      "unit": "projecte:emc",
+      "profile": "tmm:legacy_resource_emc",
+      "settings": {
+        "tmm:mana": "1/20",
+        "tmm:fe": "1/200",
+        "tmm:blood_mb": "1/5",
+        "tmm:raw_spiritus": "1/1",
+        "tmm:aspected_spiritus": "2/1",
+        "tmm:soul": "32/1",
+        "tmm:xp_point": "5/1",
+        "tmm:xp_mb": "1/4",
+        "tmm:ember": "1/2",
+        "tmm:psi": "1/10",
+        "tmm:source": "3/4",
+        "tmm:goety_soul_energy": "2/1",
+        "tmm:primal_centimana": "1/50"
+      },
+      "status": "reference only, no runtime loader yet; await Economy schema"
+    },
+    "coin": {
+      "current": 64,
+      "approved_target": 16,
+      "donor_pr": 890,
+      "status": "coordinated pack-only residual; preserve writer, no isolated reprice"
+    },
+    "shop_tags": "17 legacy native shop tags still match upstream source; prepare exact ownership transfer after verifying additive merge, final upstream resource contract and #890 writer",
+    "emc_residual": "#954 retained pack-only donor; reconcile with current exact owner scope"
   }
 }

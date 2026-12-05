@@ -429,6 +429,22 @@ file = "config/tyr_prefab/wizards_tower.gz"
 hash = "b09464f4fb6de5d64c0998184e4540d7e79f565e9755e4239ae80aa158222838"
 
 [[files]]
+file = "config/tyr_progression-archlich-server.toml"
+hash = "382542f1c845b71f8bb82d5313dc137bcc689c4c8c5ac20977a45f85346e4d10"
+
+[[files]]
+file = "config/tyr_progression-common.toml"
+hash = "eb725070a7697c64dd4bcbdd3686e582bbe068ac4d95688a6022335665d6751e"
+
+[[files]]
+file = "config/tyr_progression-newbie-server.toml"
+hash = "2a7215990be4c2f1cab5869137589bd6eac1ed77df00005e33675654bfff39cf"
+
+[[files]]
+file = "config/tyr_progression-server.toml"
+hash = "08447112986a382507d957b1b6b288747d0d2f1b84f6104b99c2f5c45f918fb4"
+
+[[files]]
 file = "config/wover/client.json"
 hash = "ab52947f0f8bc795e2e52f3fa874fb3ab7627afb061efb1a7e9d73e1646faf12"
 
@@ -455,6 +471,18 @@ hash = "e0d929ffd97c4f896a06de76ac1f2e891d8b111f761565c0192f947d7fb7cbd8"
 [[files]]
 file = "defaultconfigs/tmm-safe-spawn-server.toml"
 hash = "6cc75456252738b1d679ffdcf673fa46fbb1485b453baff3d7ac40b1fb0cab6c"
+
+[[files]]
+file = "defaultconfigs/tyr_progression-archlich-server.toml"
+hash = "382542f1c845b71f8bb82d5313dc137bcc689c4c8c5ac20977a45f85346e4d10"
+
+[[files]]
+file = "defaultconfigs/tyr_progression-newbie-server.toml"
+hash = "2a7215990be4c2f1cab5869137589bd6eac1ed77df00005e33675654bfff39cf"
+
+[[files]]
+file = "defaultconfigs/tyr_progression-server.toml"
+hash = "08447112986a382507d957b1b6b288747d0d2f1b84f6104b99c2f5c45f918fb4"
 
 [[files]]
 file = "kubejs/assets/bountiful/lang/en_us.json"
@@ -523,6 +551,14 @@ hash = "a5c86bdc2897c7f9fb13373c1465c5fd19e96940a6a5e91b46ff76d6b1b73090"
 [[files]]
 file = "kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json"
 hash = "1ded0512fdbcbf6e73339a4957879ab63a0e4ea138baeb6c4af256fea275198f"
+
+[[files]]
+file = "kubejs/data/ars_nouveau/tags/entity_type/drygmy_blacklist.json"
+hash = "39cd499071cbd48a78684527dd6891e1f7029de6846052af59152750937626da"
+
+[[files]]
+file = "kubejs/data/ars_nouveau/tags/entity_type/jar_blacklist.json"
+hash = "5d89ce3a594849eb06851bda3eae275fce9d6d3e0cbf63969172c28e290e88a7"
 
 [[files]]
 file = "kubejs/data/astralsorcery/worldgen/structure_set/column_structures.json"
@@ -913,6 +949,10 @@ file = "kubejs/data/forbidden_arcanus/neoforge/biome_modifier/add_lost_soul_over
 hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
 
 [[files]]
+file = "kubejs/data/forbidden_arcanus/tags/entity_type/quantum_catcher_blacklisted.json"
+hash = "5d89ce3a594849eb06851bda3eae275fce9d6d3e0cbf63969172c28e290e88a7"
+
+[[files]]
 file = "kubejs/data/goety/tags/worldgen/biome/has_structure/final_terminal.json"
 hash = "ec107e55f6a81c22e5f7df1056c73707bf6fd10dd214ab31a8b9cda6a247cb6a"
 
@@ -1125,6 +1165,10 @@ file = "kubejs/data/neovitae/recipe/meteor/stone.json"
 hash = "c27f763b089fd4eca19684d718ecfb7c9cd1a2cc41f49a42dbec4e4519b3a850"
 
 [[files]]
+file = "kubejs/data/neovitae/tags/entity_type/deny_imprisonment.json"
+hash = "ad0a24b37bbaa1dea8760994e8db4e1f392d2a5dec357064108224b4a00bb653"
+
+[[files]]
 file = "kubejs/data/neovitae/tags/fluid/essentia_vitae.json"
 hash = "7ac5ee77a38bd4ff3602e7770bffd3905eeb414f7b82e79e2d27b77aaf3c8677"
 
@@ -1263,6 +1307,14 @@ hash = "a858323669c22d2a88a75b6cb65c324022715b870da5328705b53e1868b1ccbf"
 [[files]]
 file = "kubejs/data/occultism/recipe/ritual/misc_miner_ancient_eldritch.json"
 hash = "9c339a4350b2cfd09d4646d296bd3d101ca447958dd9f6225ae263e9b646dede"
+
+[[files]]
+file = "kubejs/data/occultism/tags/entity_type/fragile_soul_gem_deny_list.json"
+hash = "5d89ce3a594849eb06851bda3eae275fce9d6d3e0cbf63969172c28e290e88a7"
+
+[[files]]
+file = "kubejs/data/occultism/tags/entity_type/soul_gem_deny_list.json"
+hash = "5d89ce3a594849eb06851bda3eae275fce9d6d3e0cbf63969172c28e290e88a7"
 
 [[files]]
 file = "kubejs/data/pastel/recipe/mod_integration/botania/pedestal/floral_fertilizer.json"
