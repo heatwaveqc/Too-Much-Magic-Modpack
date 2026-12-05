@@ -1,5 +1,6 @@
 """Offline regression for selected Safe Spawn authority and release evidence."""
 import copy
+import shutil
 import json
 from pathlib import Path
 import sys
@@ -37,6 +38,12 @@ class SafeSpawnReleaseTest(unittest.TestCase):
             (root / "mods").mkdir()
             for name in ("tectonic.pw.toml", "lithostitched.pw.toml"):
                 (root / "mods" / name).write_bytes((ROOT / "mods" / name).read_bytes())
+            contract = ROOT / "manifest/infinity-compat.json"
+            if contract.exists():
+                (root / "manifest").mkdir()
+                data = json.loads(contract.read_text())
+                data["enabled"] = False
+                (root / "manifest/infinity-compat.json").write_text(json.dumps(data))
             (root / report_path).write_text(json.dumps(report))
             self.assertGreater(verify_receipt(root, pin), 0)
             wrong = copy.deepcopy(report)
@@ -47,6 +54,32 @@ class SafeSpawnReleaseTest(unittest.TestCase):
             (root / report_path).write_text(json.dumps(report))
             path = root / "mods/tectonic.pw.toml"
             path.write_text(path.read_text().replace("tectonic-3.0.28", "tectonic-9.9.9"))
+            with self.assertRaises(ValueError):
+                verify_receipt(root, pin)
+
+    def test_active_local_generation_and_drift(self):
+        pin = release_pins().get("tmm_safe_spawn")
+        if not pin or pin["tag"] != "v0.1.2-dev":
+            self.skipTest("No local generation release")
+        contract = json.loads((ROOT / "manifest/infinity-compat.json").read_text())
+        if not contract["enabled"]:
+            self.skipTest("Activation preview not installed")
+        self.assertGreater(verify_receipt(ROOT, pin), 0)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for path in ["docs/qa/provider-refresh-20261204.json", "manifest/infinity-compat.json",
+                         "config/tyr-infinity-compat.json", "index.toml",
+                         *["mods/"+row["slug"]+".pw.toml" for row in contract["providers"]]]:
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / path, target)
+            self.assertGreater(verify_receipt(root, pin), 0)
+            (root / "config/tyr-infinity-compat.json").unlink()
+            with self.assertRaises(ValueError):
+                verify_receipt(root, pin)
+            shutil.copyfile(ROOT / "config/tyr-infinity-compat.json", root / "config/tyr-infinity-compat.json")
+            path = root / "mods/alexs-caves-continued.pw.toml"
+            path.write_text(path.read_text().replace("side = \"both\"", "side = \"client\""))
             with self.assertRaises(ValueError):
                 verify_receipt(root, pin)
 

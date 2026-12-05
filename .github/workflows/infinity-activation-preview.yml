@@ -1,0 +1,27 @@
+name: Infinity Cave production pin preview (NO GAME BOOT)
+on:
+  pull_request:
+    branches: [test/full-integration]
+    paths:
+      - 'scripts/preview_infinity_activation.py'
+      - '.github/workflows/infinity-activation-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 1036
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch trusted exact lock helper
+        run: git fetch --no-tags origin 272dd597661cc6396b7f108779482e6c40f17a20
+      - name: Native lock preview and offline tests
+        run: python3 scripts/preview_infinity_activation.py
