@@ -21,6 +21,13 @@ except ModuleNotFoundError as exc:
         raise
     from build_friendship_quest import check as check_friendship
 
+try:
+    from scripts.verify_ftb_filter_pin import validate_ftb_filter_pin
+except ModuleNotFoundError as exc:
+    if exc.name != "scripts":
+        raise
+    from verify_ftb_filter_pin import validate_ftb_filter_pin
+
 ROOT = Path(__file__).resolve().parents[1]
 QUESTS = ROOT / "config" / "ftbquests" / "quests"
 EXPECTED = {"Introduction": 4, "Progression": 5, "Magic": 25, "Exploration & Combat": 8, "Endgame": 3}
@@ -443,12 +450,7 @@ def main() -> None:
     ensure("tmm:first_log" not in "\n".join(all_blocks.values()),
            "No FTB quest may reference the removed hidden advancement")
     pin = (ROOT / "mods/ftb-filter-system.pw.toml").read_text(encoding="utf-8")
-    # Exact new release bytes verified in #1036 run 47471300989.
-    ensure('filename = "ftb-filter-system-neoforge-21.1.5.jar"' in pin
-           and 'hash-format = "sha512"' in pin
-           and 'hash = "09365e6505b02c314f5239dc62af427eb85f01cedf44e4977d45b72ac68a067015d0eff4e032aeb1873a9b8abdd78218be36135e20071ed21b48533d042eef4e"' in pin
-           and "file-id = 9698388" in pin and "project-id = 943925" in pin,
-           "Missing FTB Filter System 1.21.1 NeoForge pin")
+    validate_ftb_filter_pin(pin)
     ars = json.loads((ROOT / "kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json").read_text(encoding="utf-8"))
     # #16 supersedes the blanket portable-bag ban: only embedded recursion risks
     # belong in this additive native blacklist; reference-backed handles stay usable.
