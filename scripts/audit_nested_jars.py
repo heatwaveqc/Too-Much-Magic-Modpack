@@ -50,20 +50,30 @@ def scan(archives):
                     if names.count(name) != 1 or z.getinfo(name).file_size > cap:
                         raise ValueError("duplicate or oversized member: " + name)
                     return z.read(name)
-                if len(locations) > 1:
-                    issue(owner, "ambiguous_mod_metadata", sorted(locations))
-                elif locations:
+                # Record both metadata formats. NeoForge candidates come from
+                # the NeoForge-specific declaration when present; this is an
+                # inventory convention, not proof of actual loader admission.
+                candidates = {}
+                for location in sorted(locations):
                     try:
-                        metadata = tomllib.loads(read(next(iter(locations)), 2 * 1024 * 1024).decode())
+                        metadata = tomllib.loads(read(location, 2 * 1024 * 1024).decode())
+                        mods = []
                         for mod in metadata["mods"]:
                             version = mod.get("version")
                             if version == "$" + "{file.jarVersion}":
                                 version = manifest_main(read("META-INF/MANIFEST.MF", 1024 * 1024)).get("Implementation-Version")
-                            node["mods"].append(dict(id=mod["modId"], version=version))
+                            mods.append(dict(id=mod["modId"], version=version))
                             if not isinstance(version, str) or "$" in version:
                                 issue(owner, "unresolved_native_version", mod["modId"])
+                        candidates[location] = mods
                     except (KeyError, TypeError, ValueError, UnicodeError) as exc:
-                        issue(owner, "invalid_mod_metadata", str(exc))
+                        issue(owner, "invalid_mod_metadata", dict(location=location,error=str(exc)))
+                if locations:
+                    node["metadata_candidates"] = candidates
+                    primary = "META-INF/neoforge.mods.toml" if "META-INF/neoforge.mods.toml" in locations else "META-INF/mods.toml"
+                    node["mods"] = candidates.get(primary, [])
+                if len(locations) > 1 and (len(candidates) != 2 or len({json.dumps(v,sort_keys=True) for v in candidates.values()}) != 1):
+                    issue(owner, "dual_metadata_requires_review", candidates)
                 jar_members = {n for n in nameset if n.startswith("META-INF/jarjar/") and n.lower().endswith(".jar")}
                 declared = set()
                 if META in nameset:
@@ -74,20 +84,23 @@ def scan(archives):
                         for entry in entries:
                             try:
                                 path = entry["path"]
-                                ident, version = entry["identifier"], entry["version"]
-                                group, artifact = ident["group"], ident["artifact"]
-                                requested, actual = version["range"], version["artifactVersion"]
-                                if not all(isinstance(x, str) and x for x in (path, group, artifact, requested, actual)):
-                                    raise ValueError("invalid JarJar fields")
-                                if (PurePosixPath(path).is_absolute() or ".." in PurePosixPath(path).parts
+                                if (not isinstance(path, str) or PurePosixPath(path).is_absolute() or ".." in PurePosixPath(path).parts
                                         or "\\" in path or not path.lower().endswith(".jar")
                                         or path in declared):
-                                    raise ValueError("unsafe or duplicate declared path: " + path)
+                                    raise ValueError("unsafe or duplicate declared path: " + str(path))
                                 declared.add(path)
                                 child = owner + "!/" + path
                                 nested = read(path)
-                                edges.append(dict(owner=owner, child=child, side=side, coordinate=group+":"+artifact,
-                                                  requested=requested, version=actual, sha256=sha(nested)))
+                                try:
+                                    ident, version = entry["identifier"], entry["version"]
+                                    group, artifact = ident["group"], ident["artifact"]
+                                    requested, actual = version["range"], version["artifactVersion"]
+                                    if not all(isinstance(x, str) and x for x in (group, artifact, requested, actual)):
+                                        raise ValueError("invalid JarJar coordinate/version fields")
+                                    edges.append(dict(owner=owner, child=child, side=side, coordinate=group+":"+artifact,
+                                                      requested=requested, version=actual, sha256=sha(nested)))
+                                except (KeyError, TypeError, ValueError) as exc:
+                                    issue(owner, "invalid_jarjar_coordinate", dict(error=str(exc),entry=entry,sha256=sha(nested)))
                                 visit(nested, child, side, depth+1, budget, owner)
                             except (KeyError, TypeError, ValueError, UnicodeError, RuntimeError, zipfile.BadZipFile) as exc:
                                 issue(owner, "invalid_jarjar_entry", str(exc))

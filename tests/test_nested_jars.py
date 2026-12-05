@@ -50,6 +50,21 @@ class NestedJarTest(unittest.TestCase):
         self.assertEqual(scan([("a","both",container),("b","server",lib)])["native_overlaps"][0]["status"],"top_level_nested_overlap")
         self.assertEqual(scan([("a","server",lib),("b","server",lib)])["native_overlaps"][0]["status"],"duplicate_top_level")
 
+    def test_dual_metadata_and_invalid_coordinate(self):
+        metadata='[[mods]]\nmodId="shared"\nversion="1"\n'
+        dual=jar("shared",extra=[("META-INF/mods.toml",metadata)])
+        result=scan([("dual","server",dual)])
+        self.assertEqual(len(result["nodes"][0]["metadata_candidates"]),2)
+        self.assertEqual(result["issues"],[])
+        alternate=jar("shared",extra=[("META-INF/mods.toml",metadata.replace("shared","other"))])
+        self.assertEqual(scan([("alternate","server",alternate)])["issues"][0]["kind"],"dual_metadata_requires_review")
+        entry={"identifier":{"group":"g","artifact":""},"version":{"range":"[1,)","artifactVersion":"1"},"path":"META-INF/jarjar/lib.jar"}
+        wrapper=jar(extra=[("META-INF/jarjar/lib.jar",dual),("META-INF/jarjar/metadata.json",json.dumps({"jars":[entry]}))])
+        result=scan([("wrapper","server",wrapper)])
+        self.assertEqual([x["kind"] for x in result["issues"]],["invalid_jarjar_coordinate"])
+        self.assertEqual(result["issues"][0]["detail"]["entry"],entry)
+        self.assertEqual(len(result["nodes"]),2)
+
     def test_undeclared_missing_and_invalid(self):
         bad=jar(extra=[("META-INF/jarjar/bad.jar",b"not zip")])
         result=scan([("bad","both",bad)])

@@ -13,6 +13,15 @@ on:
       - 'mods/neovitae.pw.toml'
       - 'mods/kotlin-for-forge.pw.toml'
       - 'mods/geckolib.pw.toml'
+      - 'mods/architectury-api.pw.toml'
+      - 'mods/ars-elemental.pw.toml'
+      - 'mods/curios.pw.toml'
+      - 'mods/extra-botany-revived.pw.toml'
+      - 'mods/ftb-library-forge.pw.toml'
+      - 'mods/ldlib2.pw.toml'
+      - 'mods/project-expansion.pw.toml'
+      - 'mods/projecte-energy-converters.pw.toml'
+      - 'mods/projecte.pw.toml'
       - '.github/workflows/targeted-jarjar-audit.yml'
 permissions:
   contents: read
@@ -29,11 +38,13 @@ jobs:
           python-version: '3.12'
       - name: Synthetic nested archive regression
         run: python3 -m unittest discover -s tests -p test_nested_jars.py -v
-      - name: Audit eight exact provider archives only, no installation or assembly
+      - name: Audit seventeen exact provider archives only, no installation or assembly
         run: |
           python3 scripts/audit_nested_jars.py \
             --slug ars-n-spells --slug ars-nouveau --slug irons-spells-n-spellbooks --slug irons-lib \
             --slug botania-revived --slug neovitae --slug kotlin-for-forge --slug geckolib \
+            --slug architectury-api --slug ars-elemental --slug curios --slug extra-botany-revived \
+            --slug ftb-library-forge --slug ldlib2 --slug project-expansion --slug projecte-energy-converters --slug projecte \
             --output "$RUNNER_TEMP/tmm-jarjar-inventory.json"
       - uses: actions/upload-artifact@v4
         if: always()
