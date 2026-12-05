@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import tomllib
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,6 +104,45 @@ def for_side(rows, side, extras=()):
     return sorted(result, key=lambda x: x["filename"].casefold())
 
 
+def verify_unique_native_ids(paths):
+    """Reject duplicate top-level native mod providers, not shared embedded libraries.
+
+    Jar-in-jar containers may legitimately have no top-level mod declaration.
+    Report these and nested archive owners for explicit loader/closure review.
+    """
+    owners, containers, nested = {}, [], []
+    for path in sorted(paths, key=lambda p: p.name.casefold()):
+        if not zipfile.is_zipfile(path):
+            raise ValueError("Installed artifact is not a JAR: " + path.name)
+        with zipfile.ZipFile(path) as jar:
+            names = jar.namelist()
+            locations = [n for n in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml") if n in names]
+            if any(n.startswith("META-INF/jarjar/") and n.endswith(".jar") for n in names):
+                nested.append(path.name)
+            if not locations:
+                containers.append(path.name)
+                continue
+            if len(locations) != 1 or names.count(locations[0]) != 1:
+                raise ValueError("Ambiguous native metadata: " + path.name)
+            if jar.getinfo(locations[0]).file_size > 2 * 1024 * 1024:
+                raise ValueError("Oversized native metadata: " + path.name)
+            info = tomllib.loads(jar.read(locations[0]).decode("utf-8"))
+            mods = info.get("mods")
+            if not isinstance(mods, list) or not mods:
+                raise ValueError("No native mod identities in declared metadata: " + path.name)
+            for row in mods:
+                mod_id = row.get("modId")
+                if not isinstance(mod_id, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", mod_id):
+                    raise ValueError("Invalid native mod identity: " + path.name)
+                if mod_id in owners:
+                    raise ValueError(f"Duplicate native mod provider {mod_id}: {owners[mod_id]} and {path.name}")
+                owners[mod_id] = path.name
+    print("PASS: unique top-level native mod IDs (%d)" % len(owners))
+    print("NATIVE_INVENTORY " + json.dumps({"native_ids": owners, "no_top_level_metadata": containers,
+                                            "nested_archive_owners": nested}, sort_keys=True))
+    return {"native_ids": owners, "no_top_level_metadata": containers, "nested_archive_owners": nested}
+
+
 def verify_directory(directory, rows):
     expected = {x["filename"]: x for x in rows}
     if len(expected) != len(rows) or not expected:
@@ -114,6 +154,7 @@ def verify_directory(directory, rows):
     for name, row in expected.items():
         if digest(actual[name], row["algorithm"]) != row["hash"]:
             raise ValueError("Installed JAR bytes differ: " + name)
+    verify_unique_native_ids(actual.values())
     print("PASS: exact installed JAR inventory and hashes (%d)" % len(expected))
 
 
