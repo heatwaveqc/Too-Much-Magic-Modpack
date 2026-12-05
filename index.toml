@@ -2541,6 +2541,38 @@ file = "kubejs/data/tmm/tags/item/ritual_of_equivalent_exchange/titans_of_destru
 hash = "ff9b1849b5c61c8f0e2cba43f97fc779838fd19cbe5c5f795934a6acf866cc1b"
 
 [[files]]
+file = "kubejs/data/tmm/tags/item/shop/buy/artifacts.json"
+hash = "aca943c1af4e58aa13a58285a1df350e6d46a16ffb27d9f73507b88aadc413a5"
+
+[[files]]
+file = "kubejs/data/tmm/tags/item/shop/buy/excluded.json"
+hash = "136daaeb9724eded2bbe3231fcb25bf1e47e970ccd06a69c2e1960a2fee89612"
+
+[[files]]
+file = "kubejs/data/tmm/tags/item/shop/buy/food.json"
+hash = "675de5d04db38e87e105bf15bbf46ea06e439c8f821c723bb8a814f7472981de"
+
+[[files]]
+file = "kubejs/data/tmm/tags/item/shop/buy/iron_gear.json"
+hash = "457172906ae1cc66916adf606ebd11a0c94025e206f4f59524f430886056954b"
+
+[[files]]
+file = "kubejs/data/tmm/tags/item/shop/buy/ores.json"
+hash = "d9f41b802a74f7babad916c4cda8393bc9a6d07250ed0201b4742a83447e12fb"
+
+[[files]]
+file = "kubejs/data/tmm/tags/item/shop/buy/progression_excluded.json"
+hash = "132d8a828fa92784841927f8b43623534cc189641d7794a47d184e1a5124d6d7"
+
+[[files]]
+file = "kubejs/data/tmm/tags/item/shop/buy/raw_materials.json"
+hash = "cde87ae473e24b588188eda106642895e5740846849f956d08057d6feb541c3f"
+
+[[files]]
+file = "kubejs/data/tmm/tags/item/shop/buy/relics.json"
+hash = "6c292f38e1691b18da70aec2656c2a392e6c55b20320e64ad6b673b6fd904b55"
+
+[[files]]
 file = "kubejs/data/witchery/worldgen/structure_set/hobgoblin_hut.json"
 hash = "05a5add91fb997346f8a28d37871c141a012375c77c98d22fe2540957420f7d9"
 

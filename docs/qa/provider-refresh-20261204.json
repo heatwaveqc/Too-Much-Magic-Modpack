@@ -1519,7 +1519,65 @@
       "donor_pr": 890,
       "status": "coordinated pack-only residual; preserve writer, no isolated reprice"
     },
-    "shop_tags": "17 legacy native shop tags still match upstream source; prepare exact ownership transfer after verifying additive merge, final upstream resource contract and #890 writer",
-    "emc_residual": "#954 retained pack-only donor; reconcile with current exact owner scope"
+    "shop_tags": "8/17 copied exact additive tags; final release must reconcile any upstream duplicate contributions; no pricing change or active feature donor merge.",
+    "emc_residual": "#954 retained pack-only donor; reconcile with current exact owner scope",
+    "shop_tag_receipts": [
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/buy/artifacts.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/buy/artifacts.json",
+        "blob": "fd98c5afff3fb35e7029837dcfe4ad94dad3169f",
+        "hash": "aca943c1af4e58aa13a58285a1df350e6d46a16ffb27d9f73507b88aadc413a5",
+        "entries": 48
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/buy/excluded.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/buy/excluded.json",
+        "blob": "c30010802e38e43329908bb9f7575c3439d42903",
+        "hash": "136daaeb9724eded2bbe3231fcb25bf1e47e970ccd06a69c2e1960a2fee89612",
+        "entries": 4
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/buy/food.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/buy/food.json",
+        "blob": "645a58d8ec17571049a6138f6ef489166388d5a4",
+        "hash": "675de5d04db38e87e105bf15bbf46ea06e439c8f821c723bb8a814f7472981de",
+        "entries": 36
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/buy/iron_gear.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/buy/iron_gear.json",
+        "blob": "15da1bc393771c70ffe931bb5d9f48ce5b16979b",
+        "hash": "457172906ae1cc66916adf606ebd11a0c94025e206f4f59524f430886056954b",
+        "entries": 7
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/buy/ores.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/buy/ores.json",
+        "blob": "9cd0aeca4c631bd09bec19ac2b709d0c4b6e67d8",
+        "hash": "d9f41b802a74f7babad916c4cda8393bc9a6d07250ed0201b4742a83447e12fb",
+        "entries": 46
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/buy/progression_excluded.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/buy/progression_excluded.json",
+        "blob": "8a28ceebc22c5c42babebf6ba3fcc29c6036b08a",
+        "hash": "132d8a828fa92784841927f8b43623534cc189641d7794a47d184e1a5124d6d7",
+        "entries": 13
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/buy/raw_materials.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/buy/raw_materials.json",
+        "blob": "5c3b7b79256e55f69bec22c07be52191497f74de",
+        "hash": "cde87ae473e24b588188eda106642895e5740846849f956d08057d6feb541c3f",
+        "entries": 24
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/buy/relics.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/buy/relics.json",
+        "blob": "c27aff454cf5e28fb8894ebab1a37641e597d80e",
+        "hash": "6c292f38e1691b18da70aec2656c2a392e6c55b20320e64ad6b673b6fd904b55",
+        "entries": 19
+      }
+    ]
   }
 }
