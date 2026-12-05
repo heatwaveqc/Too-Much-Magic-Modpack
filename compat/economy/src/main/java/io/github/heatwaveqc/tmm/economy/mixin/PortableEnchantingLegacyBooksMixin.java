@@ -23,8 +23,13 @@ public abstract class PortableEnchantingLegacyBooksMixin implements PortableEnch
     private void tmm$disableOldBookPower(Player clicker, int button, CallbackInfoReturnable<Boolean> cir) {
         if (!(clicker instanceof ServerPlayer owner)) return;
         AbstractContainerMenu self = (AbstractContainerMenu) (Object) this;
-        cir.setReturnValue(owner.containerMenu == self && button == 1
-            && self.getCarried().isEmpty() && VirtualShelfMenus.openFromNative(owner, false));
+        if (owner.containerMenu != self) { cir.setReturnValue(false); return; }
+        if (button == 1) {
+            cir.setReturnValue(self.getCarried().isEmpty() && VirtualShelfMenus.openFromNative(owner, false));
+            return;
+        }
+        if (io.github.heatwaveqc.tmm.economy.runtime.enchanting.PortableRavenMenus.legacyAllowed(owner)) return;
+        cir.setReturnValue(false);
     }
 
     @Inject(method = "lambda$removed$2(Lnet/minecraft/world/entity/player/Player;)V",

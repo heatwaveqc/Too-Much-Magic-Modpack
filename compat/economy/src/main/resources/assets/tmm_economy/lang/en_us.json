@@ -63,5 +63,13 @@
   "menu.tmm_economy.portable_iesnium_anvil": "Portable Iesnium Anvil",
   "menu.tmm_economy.portable_anvil_install": "Install Iesnium Anvil permanently",
   "menu.tmm_economy.portable_anvil_install_hint": "Place an Iesnium Anvil in the first input slot. Leave other slots and the cursor empty. Consumes one anvil permanently.",
-  "message.tmm_economy.portable_iesnium_installed": "Portable Iesnium Anvil installed permanently."
+  "message.tmm_economy.portable_iesnium_installed": "Portable Iesnium Anvil installed permanently.",
+  "menu.tmm_economy.portable_enchanting_setup": "Portable Enchanter Setup",
+  "menu.tmm_economy.portable_raven": "Portable Enchanting Table of the Raven",
+  "menu.tmm_economy.native_books": "Books",
+  "menu.tmm_economy.install_raven": "Install Raven",
+  "menu.tmm_economy.install_raven_hint": "Permanently consumes one Enchanting Table of the Raven from your inventory and refunds stored shelves and books.",
+  "message.tmm_economy.raven_missing": "You need an Enchanting Table of the Raven in your inventory.",
+  "message.tmm_economy.raven_refund_space": "Free inventory slots for all stored shelves and books, then retry.",
+  "message.tmm_economy.raven_installed": "Portable Raven enchanting permanently installed."
 }

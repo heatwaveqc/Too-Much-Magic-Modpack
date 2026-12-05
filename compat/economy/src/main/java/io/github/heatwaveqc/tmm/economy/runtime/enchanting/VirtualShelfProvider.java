@@ -72,6 +72,21 @@ public final class VirtualShelfProvider {
             // For any data-backed block, only the three special callbacks can
             // add state/world-dependent effects beyond the live numeric record.
             // Permit inherited native defaults; deliberately exclude custom stateful overrides.
+            // Vanilla bookshelf power is a context-free NeoForge tag fallback,
+            // not necessarily a datapack statsPerBlock entry. Resolve only the
+            // exact vanilla block this way; arbitrary modded providers remain
+            // excluded unless explicitly data-backed or verified above.
+            if (block == net.minecraft.world.level.block.Blocks.BOOKSHELF) {
+                var state = block.defaultBlockState();
+                var shelfStats = value instanceof EnchantingStatRegistry.Stats override ? override
+                    : new EnchantingStatRegistry.Stats(
+                        EnchantingStatRegistry.getMaxEterna(state, null, null),
+                        EnchantingStatRegistry.getEterna(state, null, null),
+                        EnchantingStatRegistry.getQuanta(state, null, null),
+                        EnchantingStatRegistry.getArcana(state, null, null),
+                        EnchantingStatRegistry.getBonusClues(state, null, null));
+                return eligible(shelfStats);
+            }
             if (!(value instanceof EnchantingStatRegistry.Stats stats)) return Optional.empty();
             if (!defaultCallback(block, "getBlacklistedEnchantments")
                 || !defaultCallback(block, "allowsTreasure")

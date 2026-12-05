@@ -22,7 +22,12 @@ public abstract class PortableEnchantingLegacyMenuMixin implements PortableEncha
     private void tmm$redirectOldMenu(Player clicker, int button, CallbackInfoReturnable<Boolean> cir) {
         if (!(clicker instanceof ServerPlayer owner)) return;
         AbstractContainerMenu self = (AbstractContainerMenu) (Object) this;
-        cir.setReturnValue(owner.containerMenu == self && button == PortableApothicMenu.SHELF_SETTINGS
-            && self.getCarried().isEmpty() && VirtualShelfMenus.openFromNative(owner, true));
+        if (owner.containerMenu != self) { cir.setReturnValue(false); return; }
+        if (button == PortableApothicMenu.SHELF_SETTINGS) {
+            cir.setReturnValue(self.getCarried().isEmpty() && VirtualShelfMenus.openFromNative(owner, true));
+            return;
+        }
+        if (io.github.heatwaveqc.tmm.economy.runtime.enchanting.PortableRavenMenus.legacyAllowed(owner)) return;
+        cir.setReturnValue(false);
     }
 }

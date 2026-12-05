@@ -73,6 +73,63 @@ public final class VirtualShelfService {
         return true;
     }
 
+    /** Re-enable native book credits without discarding any stored shelf escrow. */
+    public static boolean resumeLegacyBooks(ServerPlayer owner) {
+        if (!PortableEnchantingCutover.ready() || PortableRavenMenus.route(owner) != PortableEnchantingPolicy.Route.NATIVE) return false;
+        var resolved = access(owner);
+        if (resolved.isEmpty()) return false;
+        var a = resolved.get();
+        var count = VirtualShelfLayout.legacyBooks(a.data().enchantPower);
+        if (count.isEmpty()) return false;
+        if (!a.retired()) return true;
+        if (count.getAsInt() != 0) return false;
+        var saved = encode(a, a.state(), false);
+        if (saved.isEmpty()) return false;
+        a.data().persistedData.put(KEY, saved.get());
+        return true;
+    }
+
+    public static boolean legacyReady(ServerPlayer owner) {
+        return PortableEnchantingCutover.ready() && access(owner).filter(a -> !a.retired()
+            && VirtualShelfLayout.legacyBooks(a.data().enchantPower).isPresent()).isPresent();
+    }
+
+    public static List<ItemStack> recoveryItems(ServerPlayer owner) {
+        return PortableEnchantingCutover.ready() ? access(owner).map(a -> a.state().items()).orElse(List.of()) : List.of();
+    }
+
+    /** All-or-nothing on the server thread. Preserve every exact stack/component.
+     * Require separate free inventory slots rather than simulate partial merges or drop items.
+     */
+    public static boolean refundAndRetireForRaven(ServerPlayer owner) {
+        if (!PortableEnchantingCutover.ready()) return false;
+        var resolved = access(owner);
+        if (resolved.isEmpty()) return false;
+        var a = resolved.get();
+        var books = VirtualShelfLayout.legacyBooks(a.data().enchantPower);
+        if (books.isEmpty() || (a.retired() && books.getAsInt() != 0)) return false;
+        var refunds = new java.util.ArrayList<ItemStack>();
+        var next = a.state();
+        if (books.getAsInt() > 0) refunds.add(new ItemStack(Items.BOOK, books.getAsInt()));
+        for (int i = 0; i < VirtualShelfState.SLOTS; i++) {
+            var stack = next.item(i);
+            if (!stack.isEmpty()) { refunds.add(stack); next = next.remove(i); }
+        }
+        if (refunds.isEmpty() && a.retired()) return true;
+        var free = new java.util.ArrayList<Integer>();
+        for (int i = 0; i < 36; i++) if (owner.getInventory().getItem(i).isEmpty()) free.add(i);
+        if (free.size() < refunds.size()) return false;
+        var saved = encode(a, next, true);
+        if (saved.isEmpty()) return false;
+        for (int i = 0; i < refunds.size(); i++) owner.getInventory().setItem(free.get(i), refunds.get(i));
+        a.data().enchantPower = 0;
+        a.data().persistedData.put(KEY, saved.get());
+        a.data().sync();
+        owner.getInventory().setChanged();
+        owner.containerMenu.broadcastChanges();
+        return true;
+    }
+
     private static Optional<Access> active(ServerPlayer owner) {
         return PortableEnchantingCutover.ready() ? access(owner).filter(a -> a.retired() && a.data().enchantPower == 0) : Optional.empty();
     }
@@ -83,7 +140,8 @@ public final class VirtualShelfService {
 
     public static boolean deposit(ServerPlayer owner, int sourceSlot) {
         var resolved = active(owner);
-        if (resolved.isEmpty() || sourceSlot < 0 || sourceSlot >= 36) return false;
+        if (PortableRavenMenus.route(owner) != PortableEnchantingPolicy.Route.VIRTUAL
+            || resolved.isEmpty() || sourceSlot < 0 || sourceSlot >= 36) return false;
         var a = resolved.get();
         ItemStack original = owner.getInventory().getItem(sourceSlot);
         if (original.isEmpty() || VirtualShelfProvider.resolve(original.copyWithCount(1)).isEmpty()) return false;
@@ -100,13 +158,13 @@ public final class VirtualShelfService {
 
     /** Refund the actual whole cluster, even if its stats are no longer available after reload. */
     public static boolean withdraw(ServerPlayer owner, int position) {
-        var resolved = active(owner);
+        var resolved = PortableEnchantingCutover.ready() ? access(owner) : Optional.<Access>empty();
         if (resolved.isEmpty() || position < 0 || position >= VirtualShelfState.SLOTS) return false;
         var a = resolved.get();
         ItemStack stored = a.state().item(position);
         int free = owner.getInventory().getFreeSlot();
         if (stored.isEmpty() || free < 0) return false;
-        var encoded = encode(a, a.state().remove(position), true);
+        var encoded = encode(a, a.state().remove(position), a.retired());
         if (encoded.isEmpty()) return false;
         owner.getInventory().setItem(free, stored);
         a.data().persistedData.put(KEY, encoded.get());
@@ -118,7 +176,7 @@ public final class VirtualShelfService {
     /** Re-resolve live stats each time. Unrepresentable occupied positions fail closed. */
     public static Optional<dev.shadowsoffire.apothic_enchanting.table.EnchantmentTableStats> stats(ServerPlayer owner) {
         var resolved = active(owner);
-        if (resolved.isEmpty()) return Optional.empty();
+        if (resolved.isEmpty() || PortableRavenMenus.route(owner) != PortableEnchantingPolicy.Route.VIRTUAL) return Optional.empty();
         var positions = new java.util.ArrayList<VirtualShelfStats.Position>();
         for (ItemStack stack : resolved.get().state().items()) {
             if (stack.isEmpty()) continue;

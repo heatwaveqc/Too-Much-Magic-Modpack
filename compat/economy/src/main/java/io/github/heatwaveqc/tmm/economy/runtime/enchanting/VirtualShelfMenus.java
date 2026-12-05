@@ -30,24 +30,33 @@ public final class VirtualShelfMenus {
      * Migration remains unreachable until all old power routes are replaced together.
      */
     public static boolean openFromNative(ServerPlayer owner, boolean shelves) {
-        if (!PortableEnchantingCutover.ready() || !VirtualShelfService.retireLegacyBooks(owner)) {
-            owner.displayClientMessage(Component.translatable("menu.tmm_economy.virtual_shelves.unavailable"), true);
-            return false;
-        }
-        return openRetired(owner, shelves);
+        if (!PortableEnchantingCutover.ready()) return false;
+        if (shelves) return openSetup(owner);
+        return openRetired(owner, false);
     }
 
     /** Navigation of an already migrated, server-owned menu; never performs migration. */
     public static boolean openRetired(ServerPlayer owner, boolean shelves) {
-        if (!PortableEnchantingCutover.ready() ||
-            VirtualShelfService.items(owner).size() != VirtualShelfLayout.CAPACITY) return false;
-        if (shelves) {
-            return owner.openMenu(new SimpleMenuProvider(
-                (id, inventory, player) -> new VirtualShelfMenu(id, inventory),
-                Component.translatable("menu.tmm_economy.virtual_shelves"))).isPresent();
+        if (!PortableEnchantingCutover.ready()) return false;
+        if (shelves) return openSetup(owner);
+        var route = PortableRavenMenus.route(owner);
+        if (route == PortableEnchantingPolicy.Route.NATIVE) return PortableRavenMenus.openLegacy(owner, false);
+        if (route == PortableEnchantingPolicy.Route.RAVEN) return PortableRavenMenus.openRaven(owner);
+        if (route != PortableEnchantingPolicy.Route.VIRTUAL || !VirtualShelfService.retireLegacyBooks(owner)) {
+            owner.displayClientMessage(Component.translatable("menu.tmm_economy.virtual_shelves.unavailable"), true);
+            return false;
         }
         return owner.openMenu(new SimpleMenuProvider(
             (id, inventory, player) -> new PortableApothicMenu(id, inventory),
             Component.translatable("container.enchant"))).isPresent();
+    }
+    public static boolean openSetup(ServerPlayer owner) {
+        var route = PortableRavenMenus.route(owner);
+        if (route == PortableEnchantingPolicy.Route.INVALID) return false;
+        if (route == PortableEnchantingPolicy.Route.VIRTUAL && !VirtualShelfService.retireLegacyBooks(owner)) return false;
+        if (VirtualShelfService.recoveryItems(owner).size() != VirtualShelfLayout.CAPACITY) return false;
+        return owner.openMenu(new SimpleMenuProvider(
+            (id, inventory, player) -> new VirtualShelfMenu(id, inventory),
+            Component.translatable("menu.tmm_economy.portable_enchanting_setup"))).isPresent();
     }
 }

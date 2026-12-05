@@ -43,7 +43,8 @@ public final class PortableApothicMenu extends ApothEnchantmentMenu {
     @Override public boolean stillValid(Player owner) {
         if (owner != player || !owner.isAlive() || owner.isSpectator()) return false;
         return !(owner instanceof ServerPlayer server) ||
-            VirtualShelfService.items(server).size() == VirtualShelfLayout.CAPACITY;
+            PortableRavenMenus.route(server) == PortableEnchantingPolicy.Route.VIRTUAL
+                && VirtualShelfService.items(server).size() == VirtualShelfLayout.CAPACITY;
     }
 
     @Override public void gatherStats() {
