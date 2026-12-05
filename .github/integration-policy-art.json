@@ -1,0 +1,47 @@
+{
+  "candidate_targets": [
+    "dev/art"
+  ],
+  "candidate_workflow": "art-checks.yml",
+  "dashboard_issue": 975,
+  "default_branch": "main",
+  "ledger_issue": 1043,
+  "ordinary_policy": {
+    "dev/art": {
+      "scope": "production-v1",
+      "workflows": {
+        "art-checks.yml": {
+          "allowed_skipped": [],
+          "blob": "73f8b22d8cb076773dcf47e9896f04123780b588",
+          "jobs": [
+            "art-static"
+          ]
+        }
+      }
+    }
+  },
+  "packwiz_targets": [],
+  "publishers": [
+    "heatwaveqc"
+  ],
+  "queue_workflow": "integration-queue.yml",
+  "receipt_policy": {
+    "dev/art": {
+      "fields": [
+        "identity",
+        "freshness"
+      ],
+      "job": "art-static",
+      "steps": [
+        "Run actions/checkout@v4",
+        "Synthetic unit tests",
+        "Validate registry and production file structure"
+      ]
+    }
+  },
+  "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+  "schema": 1,
+  "targets": [
+    "dev/art"
+  ]
+}

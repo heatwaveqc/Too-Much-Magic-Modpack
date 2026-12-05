@@ -84,7 +84,7 @@ retagging, draft conversion, conflict resolution or merging.
 
 ## Automated inventory and candidate evidence
 
-On main, **Integration queue** runs every 30 minutes and on manual dispatch.
+On main, **Integration queue** runs daily, on relevant events and on manual dispatch.
 It calls the immutable Tyr workflow, with read-only token permissions. Its
 summary and `integration-queue` JSON artifact contain live open PRs (including
 legacy and stacked work), statuses, exact head checks, same-target changed
@@ -118,9 +118,7 @@ writer or baseline maintainer; do not repeatedly retry stale or failed pairs.
 
 A merge still requires the designated writer, exact current target/head,
 scope approval, semantic review, dependencies/provenance and required
-checks. Only that writer may merge through normal PR operations. No
-unattended merge is enabled; native GitHub merge queue eligibility and
-enforceable rulesets have not been verified. No assembly, game boot, launcher
+checks. Only that writer may merge through normal PR operations. Owner Standards #103 authorizes the reviewed native executor on the four permanent targets, using target-specific ledgers, strict native protection and exact candidate receipts. No GitHub merge queue is claimed. No assembly, game boot, launcher
 package or publication is performed by these workflows.
 
 ## Connector-readable status bridge
@@ -136,7 +134,7 @@ tree/parents, actual required job-step outcomes and live target/head. Missing,
 invalid, canceled or stale evidence is not current PASS.
 
 It updates after workflow completion, on installation/update and on a separate
-twice-hourly schedule (minutes 5 and 35), plus manual dispatch from main.
+daily recovery schedule (07:35 UTC), plus manual dispatch from main.
 The independent schedule covers missed or suppressed completion events.
 The write-capable job checks out trusted workflow code only, reads artifacts
 as bounded JSON without extraction or execution, and replaces only the
@@ -354,3 +352,7 @@ Reviewed selector delta from Standards `a9bc0c3964e2560493c2d8fdd066dc743d418057
     /integration-check HEAD_SHA BASE_SHA
 
 Use full live head and target SHA; an open non-draft same-repo PR and actual ordered prospective parents are mandatory. Only the configured heatwaveqc owner comment from the trusted main workflow is allowed; selector independently checks actor/sender/event/default branch and exact leases. Explicit requests bypass automatic dedup only; all existing quick checkout, module/preflight, freshness, receipts, ordinary required-check and merge gates remain. No write, build authorization or new permissions. Automatic skips now log bounded attempt artifact/run IDs (not PASS), inventory blockers, moved snapshots and approved ordinary coverage. Review an unsuccessful attempt before deliberately retrying; no blind loop. Use #1029 for first valid live quick check; denied event/lease cases are tested offline. No full assembly, boot or packaging.
+
+## Production executor (#103)
+
+Default-branch `native-clean-main.yml`, `native-clean-integration.yml`, `native-clean-progression.yml` and `native-clean-art.yml` are thin immutable shared callers. Their matching suffixed config/policy files bind literal target, local ledger and separate concurrency. No per-file allowlist or static per-issue QA map; central production risk and QA rules cover ordinary new and existing paths. Sensitive control changes need heightened integrator/admin review. The shared installation contract defines authenticated `tyr-integration-control:v1`, refresh/execute/revoke commands; agents generate bindings from actual verified state, not owner-transcribed hashes. Source-ready/green alone is never authority. Existing #975 inventory/publisher/candidate and #431 acceptance remain; these callers do not assemble or boot anything. Occasional stale PRs are reconciled by the coder/integrator with current candidate CI and refreshed grants.
