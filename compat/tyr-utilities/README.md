@@ -5,3 +5,7 @@ TMM #1036 selects [v0.1.1-dev](https://github.com/heatwaveqc/Tyr-Utilities/relea
 ## Coordinated Economy cutover — HOLD
 
 Do not merge/assemble the candidate until overlapping legacy Economy hooks are retired and pack-owned tags/config are accounted for. All eight compatibility flags default false; the release has no consumer data tags. Preserve native capture/replication blacklists, embedded/reference storage tags, localization and native bag bridge, and enable approved existing behavior only alongside donor retirement. Confirm one provider for all 19 transferred mixins and Goety capability, retain existing Safe Spawn configuration and exact Infinity Cave picker behavior. No game acceptance.
+
+## TMM pack-owned defaults
+
+The candidate ships `config/tyr-utilities-compatibility.toml` (all eight previously active features enabled) and `defaultconfigs/tmm-safe-spawn-server.toml` (unchanged reviewed spawn policy). Six additive data tags are now Packwiz-indexed under `kubejs/data/`, five copied byte-for-byte from the frozen Economy donor and one existing identical Ars bridge. The strict QA target gate rejects embedded Economy while these features are enabled. Final release donor/ABI and runtime acceptance remain mandatory.

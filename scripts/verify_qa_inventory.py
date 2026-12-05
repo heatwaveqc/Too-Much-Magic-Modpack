@@ -71,6 +71,48 @@ def inventory(root=ROOT):
     return sorted(result, key=lambda row: row["filename"].casefold())
 
 
+def verify_utilities_defaults(root, modules):
+    """Source configuration parity for selected standalone Utilities.
+
+    Ordinary CI reports a held cutover. Strict QA refuses active duplicate
+    legacy Economy ownership before authorized assembly.
+    """
+    util = next((m for m in modules if m.get("mod_id") == "tmm_safe_spawn"
+                 and m.get("release", {}).get("repository") == "heatwaveqc/Tyr-Utilities"), None)
+    if not util:
+        return []
+    expected_flags = ["charmRecipe","charmRepair","evilcraftCapture","reliquaryCapture","goetySoulAbsorber","storageSafety","flaskProtection","qshopRegistryCodec"]
+    expected_spawn = {
+        "enabled": True, "exclusions": ["minecraft:frozen_ocean=1500", "minecraft:deep_frozen_ocean=1500"],
+        "searchRadius": 10000, "candidateStep": 256, "maxTileProbes": 8000000,
+        "maxNoiseSamples": 60000000, "maxCachedColumns": 700000, "maxTerrainCandidates": 32,
+        "optimizedFrozenOceans": True, "strict": False,
+    }
+    common = "config/tyr-utilities-compatibility.toml"
+    server = "defaultconfigs/tmm-safe-spawn-server.toml"
+    tags = ["kubejs/data/apothic_spawners/tags/entity_type/blacklisted_from_spawners.json","kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json","kubejs/data/tmm/tags/entity_type/capture_blacklist.json","kubejs/data/tmm/tags/entity_type/replication_blacklist.json","kubejs/data/tmm/tags/item/non_nestable_embedded_containers.json","kubejs/data/tmm/tags/item/reference_backed_storage.json"]
+    files = [common, server, *tags]
+    index = tomllib.loads((root / "index.toml").read_text(encoding="utf-8"))
+    for name in files:
+        rows = [row for row in index["files"] if row["file"] == name]
+        path = root / name
+        if len(rows) != 1 or rows[0].get("metafile") or not path.is_file() or digest(path, "sha256") != rows[0]["hash"]:
+            raise ValueError("Missing/stale Utilities pack resource: " + name)
+    flags = tomllib.loads((root / common).read_text(encoding="utf-8"))
+    if set(flags) != set(expected_flags) or any(flags[k] is not True for k in expected_flags):
+        raise ValueError("Utilities compatibility defaults do not preserve approved features")
+    spawn = tomllib.loads((root / server).read_text(encoding="utf-8"))
+    if spawn != expected_spawn:
+        raise ValueError("Safe Spawn defaults differ from approved policy")
+    for name in tags:
+        data = read_json(root / name)
+        if data.get("replace") is not False or not isinstance(data.get("values"), list) or not data["values"]:
+            raise ValueError("Invalid additive Utilities tag: " + name)
+    if any(m.get("mod_id") == "tmm_economy" and not m.get("release") for m in modules):
+        return ["Utilities compatibility enabled while embedded Economy remains selected; retire overlapping hooks first"]
+    return []
+
+
 def target_report(root=ROOT, strict=False):
     rows = inventory(root)
     target = read_json(root / "manifest/next-qa-target.json")
@@ -82,12 +124,18 @@ def target_report(root=ROOT, strict=False):
         raise ValueError("Target includes undeclared/unapproved mod")
     active = {x["mod_id"] for x in rows}
     required_modules = set(target["required_first_party_mod_ids"])
-    actual_modules = {m["mod_id"] for m in read_json(root / "manifest/first-party-runtime.json")["modules"]}
+    modules = read_json(root / "manifest/first-party-runtime.json")["modules"]
+    actual_modules = {m["mod_id"] for m in modules}
+    utilities_holds = verify_utilities_defaults(root, modules)
     report = {"target": len(required), "pinned": len(active), "missing": sorted(set(required) - active),
               "unreviewed_additions": sorted(active - set(required)),
               "missing_first_party": sorted(required_modules - actual_modules),
               "unreviewed_first_party": sorted(actual_modules - required_modules)}
+    if utilities_holds:
+        report["utilities_cutover_holds"] = utilities_holds
     print(json.dumps(report, indent=2))
+    if strict and utilities_holds:
+        raise ValueError("Utilities cutover blocked: " + "; ".join(utilities_holds))
     if strict and any(report[k] for k in ("missing", "unreviewed_additions", "missing_first_party", "unreviewed_first_party")):
         raise ValueError("QA inclusion target incomplete; reconcile pins/dependencies or record explicit owner scope change")
     return report

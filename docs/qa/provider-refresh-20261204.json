@@ -1256,5 +1256,85 @@
       "cutover_hold": "Do not merge or assemble with legacy embedded Economy activation. Utilities compatibility switches default false. Reconcile consumer tags/resources and activate approved pack-owned config only after old donors are retired."
     }
   },
-  "library_consumer_hold": "Tyr-Progression main pins v0.2.0 exact digest; Tyr-Economy main still pins v0.1.0, must align reviewed next release to v0.2.0. No duplicate Library or range weakening."
+  "library_consumer_hold": "Tyr-Progression main pins v0.2.0 exact digest; Tyr-Economy main still pins v0.1.0, must align reviewed next release to v0.2.0. No duplicate Library or range weakening.",
+  "utilities_pack_configuration": {
+    "source_release": "v0.1.1-dev",
+    "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",
+    "common": {
+      "path": "config/tyr-utilities-compatibility.toml",
+      "values": {
+        "charmRecipe": true,
+        "charmRepair": true,
+        "evilcraftCapture": true,
+        "reliquaryCapture": true,
+        "goetySoulAbsorber": true,
+        "storageSafety": true,
+        "flaskProtection": true,
+        "qshopRegistryCodec": true
+      }
+    },
+    "safe_spawn": {
+      "path": "defaultconfigs/tmm-safe-spawn-server.toml",
+      "values": {
+        "enabled": true,
+        "exclusions": [
+          "minecraft:frozen_ocean=1500",
+          "minecraft:deep_frozen_ocean=1500"
+        ],
+        "searchRadius": 10000,
+        "candidateStep": 256,
+        "maxTileProbes": 8000000,
+        "maxNoiseSamples": 60000000,
+        "maxCachedColumns": 700000,
+        "maxTerrainCandidates": 32,
+        "optimizedFrozenOceans": true,
+        "strict": false
+      }
+    },
+    "data_tags": [
+      {
+        "path": "kubejs/data/apothic_spawners/tags/entity_type/blacklisted_from_spawners.json",
+        "donor": "compat/economy/src/main/resources/data/apothic_spawners/tags/entity_type/blacklisted_from_spawners.json",
+        "hash": "39cd499071cbd48a78684527dd6891e1f7029de6846052af59152750937626da",
+        "blob": "d5f8c9d72863771ebc14ee921ee1a6d9ed808e77",
+        "entries": 1
+      },
+      {
+        "path": "kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json",
+        "donor": "compat/economy/src/main/resources/data/ars_elemental/tags/item/blacklist_bag_item.json",
+        "hash": "1ded0512fdbcbf6e73339a4957879ab63a0e4ea138baeb6c4af256fea275198f",
+        "blob": "4b0859bf2b4ffb72ee36e7f15ee5327fc8e382e9",
+        "entries": 1
+      },
+      {
+        "path": "kubejs/data/tmm/tags/entity_type/capture_blacklist.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/entity_type/capture_blacklist.json",
+        "hash": "0d54a3636da7f162e1b89e508017473e7e744d66942f90c091536cecaed345ad",
+        "blob": "6138c7973ed2359584be2d19d4962f951f71bfcf",
+        "entries": 1196
+      },
+      {
+        "path": "kubejs/data/tmm/tags/entity_type/replication_blacklist.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/entity_type/replication_blacklist.json",
+        "hash": "65fe87ba801aad784ceb15c4b5e687ba3cf1af9f9195209d6a7dedac4abf4087",
+        "blob": "0868fb683f7fcba790002d857e2cee57e8fdc36a",
+        "entries": 5
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/non_nestable_embedded_containers.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/non_nestable_embedded_containers.json",
+        "hash": "655d5e6c29c1b0105191631dca64e4c618ea71202288901598f58dd00d06352b",
+        "blob": "501f97273e54354eb3c33f6712189c8c55ac768b",
+        "entries": 27
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/reference_backed_storage.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/reference_backed_storage.json",
+        "hash": "f186a05b0c78e19ab2a0158b03e17da1ccbb695cb983fb75400c81383c5f7fcf",
+        "blob": "1d6ae4eacc67c65d556679503564ec6be5df774b",
+        "entries": 17
+      }
+    ],
+    "activation_hold": "Strict QA must reject legacy embedded Economy selection while Utilities compatibility flags are enabled. Released Economy and Progression donor ownership must also be verified before assembly; no game acceptance."
+  }
 }
