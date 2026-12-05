@@ -1,0 +1,549 @@
+{
+  "schema_version": "0.1-draft-only",
+  "chapter": "Information",
+  "group": "Welcome!",
+  "status": "first content draft; not runtime",
+  "source": [
+    {
+      "path": "manifest/quest_content_resolved.json",
+      "blob": "e0a90e865627b88d44f9dd96d0f9c3a128dd6c17",
+      "ref": "test/full-integration"
+    },
+    {
+      "path": "manifest/starter_home_choices.json",
+      "blob": "d085e42cb42ffbc400ebe8c2863f27be72d66a63",
+      "ref": "test/full-integration"
+    },
+    {
+      "path": "kubejs/data/tmm/function/rewards/starter_kit.mcfunction",
+      "blob": "cea84f68118cd3ccaebe2e2bf0b98338ed040816",
+      "ref": "test/full-integration"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/intro.snbt",
+      "blob": "7ce8c88e68c4a79c2b5ed56e891bc7f9ff2ef609",
+      "ref": "test/full-integration"
+    },
+    {
+      "path": "manifest/starter_guidebooks.json",
+      "blob": "adb4f127effac02b1d2280496015ac37e82e2f7b",
+      "ref": "test/full-integration"
+    }
+  ],
+  "presentation": {
+    "archetype": "convergent with independent supply branch",
+    "theme": "welcome lodge / adventurer's orientation",
+    "art_status": "header and section art pending; icon candidates require registry check",
+    "layout": "left supplies, left-center pack rules, right economy, center experienced confirmations leading to graduation; separate external Diamond route; no forced read for ordinary graduation"
+  },
+  "quests": [
+    {
+      "key": "welcome",
+      "title": "Welcome to TMM",
+      "section": "welcome",
+      "icon": "enigmaticlegacyplus:unwitnessed_amulet",
+      "description": "Magic first, no required school. The questbook is a guide, not an obligation to complete every branch. Your optional Unwitnessed Amulet and cursed ring are separate from choosing a Path. The Ring of Seven Curses is opt-in Hard Mode: read the warning and inspect the item before equipping; do not equip it just to finish this quest. See Advanced and Enigmatic Legacy+ for details.",
+      "required_for_experienced_route": true,
+      "position": [
+        0,
+        0
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "xp": 5,
+        "items": [
+          {
+            "id": "enigmaticlegacyplus:unwitnessed_amulet",
+            "count": 1,
+            "reward_id": "544D701000100002"
+          },
+          {
+            "id": "enigmaticlegacyplus:cursed_ring",
+            "count": 1,
+            "reward_id": "544D701000100003"
+          }
+        ],
+        "personal": true,
+        "migration": "preserve existing claims and reconcile team flags; never auto-equip"
+      },
+      "existing": {
+        "quest_id": "544D301000100001",
+        "task_id": "544D401000100001",
+        "xp_reward_id": "544D601000100001",
+        "item_reward_id": "544D701000100002"
+      }
+    },
+    {
+      "key": "newbie",
+      "title": "Being a Newbie",
+      "section": "rules",
+      "icon": "minecraft:feather",
+      "description": "You begin as Newbie. Learn the actual protections, permitted home/back/rtp, inventory and XP retention, and how to glide. Newbie travel is restricted to the seven approved dimensions: Overworld, Aether, Bumblezone, Twilight Forest, Aurorian, Eternal Starlight and Unicorn Island. Nether and End require personal graduation. This is the latest #928/#929 owner policy; verify the integrated build before claiming enforcement. Companion-specific access remains supported. Newbie cannot earn normal MXP or enroll in restricted forms. Verify final controls and restrictions against Progression; no promise of immunity.",
+      "required_for_experienced_route": true,
+      "position": [
+        -8,
+        -8
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "status": "pending thematic reward audit",
+        "xp": "positive; exact value pending",
+        "item": "not assigned"
+      }
+    },
+    {
+      "key": "graduation",
+      "title": "Graduation",
+      "section": "graduation",
+      "icon": "prefab:item_house",
+      "description": "When you are ready for normal survival, graduate personally. Graduation removes Newbie protections and opens ordinary progression; it is not enrollment in a specialist Path. Either the Diamond milestone or the experienced-player route qualifies you. Claim your one free home from the existing choice system. Place it safely and find the free first tool inside; never a second house or direct tool reward.",
+      "required_for_experienced_route": false,
+      "position": [
+        0,
+        24
+      ],
+      "criterion": {
+        "type": "personal_opt_in_graduation",
+        "implementation": "engine verifies actor's eligibility before any grant; not shared team task"
+      },
+      "reward": {
+        "xp": 5,
+        "existing_command_reward_id": "544D709000100001",
+        "housing_choice_reward_id": "544D7A0000000001",
+        "housing_table_id": "544D7A0000000002",
+        "choices_manifest": "manifest/starter_home_choices.json",
+        "personal": true,
+        "first_tool": "inside the placed free starter house; exact existing design/tool and all styles to verify; no direct quest tool grant",
+        "implementation": "coordinate #418/#804; preserve one entitlement and reconcile command/choice ordering"
+      },
+      "existing": {
+        "quest_id": "544D309000100001",
+        "task_id": "544D409000100001",
+        "xp_reward_id": "544D609000100001",
+        "item_reward_id": "544D709000100001"
+      },
+      "eligibility": {
+        "any_of": [
+          {
+            "external": "Vanilla/Diamond milestone",
+            "personal": true,
+            "target_id": null
+          },
+          {
+            "key": "ready-to-play",
+            "personal": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "destiny",
+      "title": "Choose Your Destiny",
+      "section": "rules",
+      "icon": "minecraft:experience_bottle",
+      "description": "Learn the distinction between Newbie, Normie, Core, specialist Paths, and native transformations. You may choose later; do not initiate a form or buy a skill merely to read this. See Paths and Transformations for real eligibility, changes and consequences.",
+      "required_for_experienced_route": true,
+      "position": [
+        -8,
+        0
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "status": "pending thematic reward audit",
+        "xp": "positive; exact value pending",
+        "item": "not assigned"
+      }
+    },
+    {
+      "key": "money",
+      "title": "Making Money",
+      "section": "economy",
+      "icon": "minecraft:gold_nugget",
+      "description": "Physical coins and personal wallet exchange are the same currency at parity. Earn money through legitimate contracts and other approved sources, and spend it on supplies or magical conveniences. See Commerce for detailed earning methods; never treat historical coin values as current.",
+      "required_for_experienced_route": true,
+      "position": [
+        8,
+        -12
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "status": "pending thematic reward audit",
+        "xp": "positive; exact value pending",
+        "item": "not assigned"
+      }
+    },
+    {
+      "key": "market",
+      "title": "The Magic Market",
+      "section": "economy",
+      "icon": "minecraft:emerald",
+      "description": "Open the current TMM shop through its verified interface, browse categories, and compare price and usefulness. Explain personal wallet and physical coin exchange using the current shop implementation. Buying is optional, not a graduation condition.",
+      "required_for_experienced_route": true,
+      "position": [
+        8,
+        -4
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "status": "preserve receipt; review existing XP/clock for thematic reward",
+        "current": {
+          "xp": 10,
+          "item": "minecraft:clock",
+          "count": 1
+        }
+      },
+      "existing": {
+        "quest_id": "544D502001000000",
+        "task_id": "544D802001000000",
+        "xp_reward_id": "544D602001000001",
+        "item_reward_id": "544D702001000002"
+      }
+    },
+    {
+      "key": "bounties",
+      "title": "Bounty Boards",
+      "section": "economy",
+      "icon": "minecraft:oak_sign",
+      "description": "Bountiful boards supply contracts selected by decrees. Learn how to obtain or find a board, pick a decree, accept a bounty, fulfill its requirements and redeem it. General hunting bounties are not a Hunter Path enrollment. Follow Commerce for actual catalogue and methods.",
+      "required_for_experienced_route": true,
+      "position": [
+        8,
+        4
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "status": "pending thematic reward audit",
+        "xp": "positive; exact value pending",
+        "item": "not assigned"
+      }
+    },
+    {
+      "key": "curios",
+      "title": "Curious Purchases",
+      "section": "economy",
+      "icon": "minecraft:gold_ingot",
+      "description": "Curio slots are part of character development. Explain the intended zero-slot start, permanent Curious Scroll purchases and native spellbook exception. Buy only slots you want; exact UI, registry names and costs must match the final #881/#882/#523 implementation.",
+      "required_for_experienced_route": true,
+      "position": [
+        8,
+        12
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "status": "existing receipt preserved; thematic reward audit pending",
+        "current": {
+          "xp": 5,
+          "item": "minecraft:torch",
+          "count": 1
+        }
+      },
+      "existing": {
+        "quest_id": "544D502000800000",
+        "task_id": "544D802000800000",
+        "xp_reward_id": "544D602000800001",
+        "item_reward_id": "544D702000800002"
+      }
+    },
+    {
+      "key": "bag",
+      "title": "Your First Bag",
+      "section": "supplies",
+      "icon": "ars_elemental:curio_bag",
+      "description": "Claim one Curio Bag and enough coins to purchase its intended bundle slot. Learn how to buy and equip it; no free slot shortcut or compulsory purchase. Do not put portable bags inside one another.",
+      "required_for_experienced_route": true,
+      "position": [
+        -16,
+        8
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "xp": "positive; exact pending",
+        "items": [
+          {
+            "id": "ars_elemental:curio_bag",
+            "count": 1
+          }
+        ],
+        "coins": "exact current price of the bundle slot, pending #881/#523 catalogue; same personal wallet currency",
+        "personal": true,
+        "migration": {
+          "old_source": {
+            "quest_id": "544D4D1100000001",
+            "task_id": "544D4D1200000001",
+            "xp_reward_id": "544D601000200001",
+            "item_reward_id": "544D701000200003"
+          },
+          "old_item_reward_id": "544D701000200003",
+          "rule": "retain Punch a Tree quest and log criterion/task in Vanilla; split the pouch entitlement to Information with claim-aware migration; never reissue to prior pouch claimants; audit historical first-log advancement and receipt; old tree XP belongs to tutorial, new bag XP pending"
+        }
+      }
+    },
+    {
+      "key": "multiplayer",
+      "title": "Playing Together",
+      "section": "rules",
+      "icon": "minecraft:filled_map",
+      "description": "FTB teams, claims and shared quest progress are useful. Personal starter items, graduation, housing and wallet are not team rewards. Lootr chests and protection rules can vary; see Tips and Tricks for controls and details.",
+      "required_for_experienced_route": true,
+      "position": [
+        -8,
+        8
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "status": "pending thematic reward audit",
+        "xp": "positive; exact value pending",
+        "item": "not assigned"
+      }
+    },
+    {
+      "key": "danger",
+      "title": "A Dangerous World",
+      "section": "rules",
+      "icon": "minecraft:shield",
+      "description": "Learn what TMM's mob protection and Apotheosis world tiers actually do, what changes after graduation, and why stronger mobs are dangerous. Do not claim safety in an area or group unless supported by the implemented spawn and stage rules.",
+      "required_for_experienced_route": true,
+      "position": [
+        -8,
+        -16
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "status": "pending thematic reward audit",
+        "xp": "positive; exact value pending",
+        "item": "not assigned"
+      }
+    },
+    {
+      "key": "physiology",
+      "title": "Food and Physiology",
+      "section": "rules",
+      "icon": "minecraft:apple",
+      "description": "Some transformations change food, equipment or survival rules. Read the relevant Path and native guide; do not assume raw, cooked or magical foods behave identically for every form. Food and Cooking teaches practical meals.",
+      "required_for_experienced_route": true,
+      "position": [
+        -8,
+        16
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "status": "pending thematic reward audit",
+        "xp": "positive; exact value pending",
+        "item": "not assigned"
+      }
+    },
+    {
+      "key": "magic",
+      "title": "Magic Instead",
+      "section": "welcome",
+      "icon": "minecraft:ender_eye",
+      "description": "TMM deliberately omits universal Ultimine, generic backpack/storage and Waystone-style shortcuts for ordinary players. Browse Missing Conveniences in Tips and Tricks to compare magical alternatives; no forced school adoption.",
+      "required_for_experienced_route": true,
+      "position": [
+        0,
+        -8
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "status": "pending thematic reward audit",
+        "xp": "positive; exact value pending",
+        "item": "not assigned"
+      }
+    },
+    {
+      "key": "coach",
+      "title": "Put me in Coach!",
+      "section": "graduation",
+      "icon": "minecraft:written_book",
+      "description": "I understand the pack-specific rules and want to skip the introductory Vanilla route for graduation eligibility. This is not completion of Vanilla or an automatic house claim.",
+      "required_for_experienced_route": false,
+      "position": [
+        0,
+        8
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation"
+      },
+      "reward": {
+        "status": "positive XP and meaningful thematic reward pending; do not create duplicate starter grant"
+      },
+      "dependencies": [
+        "all_required_information_personal_confirmations"
+      ]
+    },
+    {
+      "key": "ready-to-play",
+      "title": "I'm ready to play!",
+      "section": "graduation",
+      "icon": "minecraft:iron_sword",
+      "description": "Confirm you are ready for normal survival. This unlocks the same personal graduation quest as reaching Diamond; it does not graduate you, award the house, or claim any unperformed Vanilla quests.",
+      "required_for_experienced_route": false,
+      "position": [
+        0,
+        16
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation"
+      },
+      "reward": {
+        "status": "positive XP and meaningful thematic reward pending; no house or first tool here"
+      },
+      "dependencies": [
+        "coach"
+      ]
+    },
+    {
+      "key": "supplies",
+      "title": "Claim Your Starter Supplies",
+      "section": "supplies",
+      "icon": "akashictome:tome",
+      "description": "Claim your personal populated Akashic Tome and two ordinary steaks. Open the Tome to select eligible guides; some magic books remain gameplay-gated. This kit is one time and does not contain a house or tool. Sleeping bag color and pouch are separate choices.",
+      "required_for_experienced_route": false,
+      "position": [
+        -16,
+        -8
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "xp": 10,
+        "command_existing": "execute as {p} run function tmm:rewards/starter_kit",
+        "items": [
+          {
+            "id": "akashictome:tome",
+            "count": 1,
+            "components_from": "manifest/starter_guidebooks.json"
+          },
+          {
+            "id": "minecraft:cooked_beef",
+            "count": 2
+          }
+        ],
+        "personal": true,
+        "migration": "split existing function without breaking tmm:starter_kit and tmm:starter_kit_claimed legacy receipts; remove fixed-white sleeping bag only when replacement personal choice is safe; no duplicate Tome or food; use latest reviewed guide payload #306/#878 (12 integrated at inspected blob, 22 staged, not guarantee)"
+      },
+      "existing": {
+        "quest_id": "544D502001500000",
+        "task_id": "544D802001500000",
+        "xp_reward_id": "544D602001500001",
+        "item_reward_id": null
+      }
+    },
+    {
+      "key": "sleep",
+      "title": "Rest Easy",
+      "section": "supplies",
+      "icon": "comforts:sleeping_bag_white",
+      "description": "Choose one sleeping bag in your favorite color. Use it to rest while traveling without replacing your home respawn. It is not a bed-based home teleport or a graduation reward.",
+      "required_for_experienced_route": false,
+      "position": [
+        -16,
+        0
+      ],
+      "criterion": {
+        "type": "personal_read_confirmation",
+        "implementation": "pending actual personal receipt/task support; team checkmark alone insufficient"
+      },
+      "reward": {
+        "xp": "positive; exact pending",
+        "choice": {
+          "count": 1,
+          "colors": [
+            "white",
+            "orange",
+            "magenta",
+            "light_blue",
+            "yellow",
+            "lime",
+            "pink",
+            "gray",
+            "light_gray",
+            "cyan",
+            "purple",
+            "blue",
+            "brown",
+            "green",
+            "red",
+            "black"
+          ],
+          "registry_status": "white existing function ID verified; all 16 exact item IDs/choice ABI require pinned Comforts registry verification"
+        },
+        "personal": true,
+        "migration": "separate guarded sleep claim; existing starter_kit_claimed indicates prior white bag under current function but older claims may predate bag; inspect historical grant receipts and evidence, do not give automatic second bag or deny verified missing entitlement"
+      }
+    }
+  ],
+  "required_reading": [
+    "welcome",
+    "newbie",
+    "destiny",
+    "money",
+    "market",
+    "bounties",
+    "curios",
+    "bag",
+    "multiplayer",
+    "danger",
+    "physiology",
+    "magic"
+  ],
+  "starter_policy": {
+    "owner_approved": "all free starting supplies in Information; sleeping bag color choice; graduation exclusively owns the starter house; free first tool inside that house",
+    "starter_items": "empty first login per #509; all personal once; no gate, no mandatory purchase; maintain silent non-item skill enrollment",
+    "migration": "Do not replace old IDs or reset earned claims, regrant automatically, or confiscate. Separate bag/bed receipts; validate both historical legacy and new sources. No duplicate grant on teams/death/relog/admin re-newbie. Existing welcome cursed ring optional equip; prevent auto-equip. Existing starter house 19 top-level options (native Generic + 18 custom), verify each free house style/variant includes one approved first tool, not an additional loose tool or paid-house reward. Exact tool identity/material/enchantments and current template contents unresolved; do not invent. Preserve approved ordinary native chest contents and optional shaft; don't grant gated materials."
+  },
+  "engineering_dependencies": [
+    "#509 native auto-gift audit",
+    "#306/#878 latest eligible Tome payload",
+    "#881/#882/#523 bundle price and personal reward integration",
+    "#418/#804 housing implementation, #416/#545 templates",
+    "#742 exceptions, personal graduation engine",
+    "FTB personal confirmations, OR gate and reward safety; user approval of proposed exact reading subset and no skip auto-credit",
+    "#928/#929 controlling seven-dimension whitelist; supersedes historical Overworld-only wording"
+  ],
+  "pending_acceptance": [
+    "Empty physical first login; each reward once before graduation, color choice one item, separate receipts and prior claims migration",
+    "Two teammates cannot read or graduate for each other; Diamond alone qualifies; read+two confirmations alone qualifies; neither awards house until graduation; no forced reading for Diamond; no early Nether; no fabricated Vanilla completions",
+    "Exactly one free house; all 19 choice families incl native variants contain approved first tool once; no loose tool; native paid houses unchanged; placement failures/retries safe; no duplicate on replay",
+    "Actual client presentation, choice menu, localized text, icon/art, link targets and final current economic/stage text"
+  ],
+  "runtime_changed": false
+}
