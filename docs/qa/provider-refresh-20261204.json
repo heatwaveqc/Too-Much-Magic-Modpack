@@ -18,8 +18,12 @@
         "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2"
       },
       "url": "https://edge.forgecdn.net/files/9608/861/architectury-13.0.12-neoforge.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
+        "sha512": "286127f99708d1e2723e1dcc9104ebcab258f04db92040fc2394e5b7faf36d731ef3b84e592d94ec0d0f7f899eca84f806b1e012223da4894d4d8af5030ffe0f"
+      }
     },
     {
       "slug": "ars-nouveau",
@@ -210,8 +214,12 @@
         "sha1": "67521cb93afcbc9ec6bee2c89d28eb1776c71629"
       },
       "url": "https://edge.forgecdn.net/files/9947/992/DragonSurvival-1.21.1-v2.0.76-30.11.2026-all.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "67521cb93afcbc9ec6bee2c89d28eb1776c71629",
+        "sha256": "29bd88fda5e6d2404c324e3ff6e8382f70f5e545b5acb31bccd0064d6d244043",
+        "sha512": "0b3922f85f20c41fdd24e2b3fa785655ae81596c1078939b57ba10716613fe8acaef24359455e1dc64e59e34224b3b2921f9822cb0070fe9fb23ab5822f07e1d"
+      }
     },
     {
       "slug": "enemy-echelons",
@@ -225,8 +233,12 @@
         "sha1": "9f071dc7f52ce301b182483a8fb074566ac66b2d"
       },
       "url": "https://edge.forgecdn.net/files/9447/717/eechelonsapi-neoforge-1.21.1-1.1.0.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "9f071dc7f52ce301b182483a8fb074566ac66b2d",
+        "sha256": "bbc3ce8de714375dba5361480dd8992d05697df6b5eca1c5c111673fc534d616",
+        "sha512": "e689649ea9b6e2ec1df89c23aad40cff2edd9915219277fb5d8a4eff4db82443fcab3a7ab6d34ea5055fc3819403687ca36f57fdd62770e462f24a2b3f440fbb"
+      }
     },
     {
       "slug": "entityculling",
@@ -300,8 +312,12 @@
         "sha1": "c3d3cca9723de591ddfba64a5b17f8ad960f86b5"
       },
       "url": "https://edge.forgecdn.net/files/9938/83/fragmentum-5.5.0-1.21.1-neoforge.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "c3d3cca9723de591ddfba64a5b17f8ad960f86b5",
+        "sha256": "39cd62eff870c62040b1c4e4dd880bf83ba1cde6fc63826eda4cfc52f5993c78",
+        "sha512": "6f6ccf3589e02e9897fe03a7cb6546258f31e497b4eea6096415d7f358d1af0e6da9a68d84eb51db39d908c93ee6dfab7070d51cae8917be49baa93277cf0fa8"
+      }
     },
     {
       "slug": "ftb-filter-system",
@@ -315,8 +331,12 @@
         "sha1": "77181915b5850f6e6685f4a3145b0dce84e01f73"
       },
       "url": "https://edge.forgecdn.net/files/9698/388/ftb-filter-system-neoforge-21.1.5.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "77181915b5850f6e6685f4a3145b0dce84e01f73",
+        "sha256": "0d6b9fe2d0d26ed326ed074b18d436d51e2a610042577093b2bba71f895f243b",
+        "sha512": "09365e6505b02c314f5239dc62af427eb85f01cedf44e4977d45b72ac68a067015d0eff4e032aeb1873a9b8abdd78218be36135e20071ed21b48533d042eef4e"
+      }
     },
     {
       "slug": "ftb-library-forge",
@@ -330,8 +350,12 @@
         "sha1": "e5f24391a447754dbc6d37d866981f47d67bb664"
       },
       "url": "https://edge.forgecdn.net/files/9650/381/ftb-library-neoforge-2101.1.40.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "e5f24391a447754dbc6d37d866981f47d67bb664",
+        "sha256": "d97d8ae91b5049406f1bac5634ecbceafe7ff0f00e850047792deef4aec05d50",
+        "sha512": "e8c6b9670b8fbf20b3e7fde910ed7b3b5a6827180a3373bab3041e6f764a32e8048cbfaed66bc3bea8ace0ba8fd6bf60289ec00e68054c6505ab80a0b11168a1"
+      }
     },
     {
       "slug": "ftb-quests-forge",
@@ -345,8 +369,12 @@
         "sha1": "d5a0de6ad0517fd843ea830b49b06287c0686906"
       },
       "url": "https://edge.forgecdn.net/files/9650/792/ftb-quests-neoforge-2101.1.39.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "d5a0de6ad0517fd843ea830b49b06287c0686906",
+        "sha256": "40f9bea7bb96e8129303b0dc1b9e47b38234f52018ff332f967be03df07a466e",
+        "sha512": "7fcb961c60fef951b4c3cbfd33c86fbffb22359a73794e78379398fd2254361dd318984b6311ad67919f4d6a0d049bf8782064c7a939f19fba813dd41d2a4c99"
+      }
     },
     {
       "slug": "fusion-connected-textures",
@@ -380,8 +408,12 @@
         "sha1": "56a92ca535021e7ebcc55c51617500d708416ca0"
       },
       "url": "https://edge.forgecdn.net/files/9939/3/geckolib-neoforge-1.21.1-4.9.6.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "56a92ca535021e7ebcc55c51617500d708416ca0",
+        "sha256": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee",
+        "sha512": "71c0a40068fcaeae30d22aae098de107a50d3584aac38f38e0479bd299e7bc1529c8bbdcf1176a7b92ed95fb841e636f07afeb41ab205a5e9ee857231409cf33"
+      }
     },
     {
       "slug": "ghost",
@@ -415,8 +447,12 @@
         "sha1": "2240a643f81e1c949042a4558fa7671c1b24284c"
       },
       "url": "https://edge.forgecdn.net/files/9510/292/gottschcore-neoforge-1.21.1-2.10.0.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "2240a643f81e1c949042a4558fa7671c1b24284c",
+        "sha256": "0e898c35ea0767f21de9bdb897d3b75afc779ca51bc12291bbcc13f3407dd029",
+        "sha512": "cfd00f0223dc9cca2ca73474301deb730ca26c031f3f3aabd4de04e7d231744579073adf29f1772e8cff582b78f9ca1722bafbbb79b3f8c9d603fe957d39e208"
+      }
     },
     {
       "slug": "hammer-lib",
@@ -430,8 +466,12 @@
         "sha1": "b216835350ce9ea48b3eeda99cd9678e3ac4c6d3"
       },
       "url": "https://edge.forgecdn.net/files/9935/312/HammerLib-1.21.1-21.1.32.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "b216835350ce9ea48b3eeda99cd9678e3ac4c6d3",
+        "sha256": "dbdc1c267f3ea9136a3d6d5839992f30ea0c69e9492e5faf7b4c2eb25e270bb0",
+        "sha512": "f86ba01a2c05648d1ab0a7df46008ac45b9db1cf65728a4e60edf7f944959b399ff32b1d4fea91076ed4319dc45b230b8eb47446dfd0ca4e9ac4df3c33f14c47"
+      }
     },
     {
       "slug": "inventory-tweaks-refoxed",
@@ -445,8 +485,12 @@
         "sha1": "26104f9735ead0d4defd09aa26110eca852d1610"
       },
       "url": "https://edge.forgecdn.net/files/9488/21/invtweaks-1.21.1-1.4.0.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "26104f9735ead0d4defd09aa26110eca852d1610",
+        "sha256": "1a3b54d390c784daab0548fdf0273a1a88c8259e0d6b236630546d24f869fc95",
+        "sha512": "907bace942aa3e9ad898a7700668936ed36bcd874798179099e42eebd322c4c0541bb6e445b99308a59789240e882fd2ec6da1825ec7ba7ee2ff6ffae6327bbc"
+      }
     },
     {
       "slug": "irons-lib",
@@ -540,8 +584,9 @@
         "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237"
       },
       "url": "https://edge.forgecdn.net/files/9641/139/kotlinforforge-5.13.0-all.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "held",
+      "verified_hashes": null,
+      "reason": "Byte digest checked by audit prior to native-metadata layout rejection; Kotlin library packaging requires dedicated inspection; retain baseline"
     },
     {
       "slug": "ldlib2",
@@ -555,8 +600,12 @@
         "sha1": "1996ca1f77bd9cf379972316e421067217c6ffa4"
       },
       "url": "https://edge.forgecdn.net/files/9866/424/ldlib2-neoforge-1.21.1-2.2.48-all.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "1996ca1f77bd9cf379972316e421067217c6ffa4",
+        "sha256": "94bd08c957c636b677af7949ca1e922d9cd65b56399ae65701cedeb97222f83a",
+        "sha512": "91c52a642c283ec2f473700fa7f891610330340a765ce7b1b745a86774cf9913ec193933809574888af6a3dde7056a5106a418517010b560e59a7c742193c72b"
+      }
     },
     {
       "slug": "lets-do-brewery",
@@ -570,8 +619,12 @@
         "sha1": "5ea87ac890410b08046d3e003ee8564759d4ccb7"
       },
       "url": "https://edge.forgecdn.net/files/9747/405/letsdo-brewery-neoforge-2.1.14.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "5ea87ac890410b08046d3e003ee8564759d4ccb7",
+        "sha256": "334c3e5dbb2a928fa072794915faa183864cd85eb004311d202b83a1516a16fa",
+        "sha512": "d4a82f29d107c64eac3efadd8d604f4d388ff0b18102bb4d3ebd49745cc4765be21f74550071d01c97568a87f0574ea348655f74faba7feaf5a8a497520d3bb9"
+      }
     },
     {
       "slug": "lets-do-farm-and-charm",
@@ -585,8 +638,12 @@
         "sha1": "b9682783eba4ce1384b259497970e45095458056"
       },
       "url": "https://edge.forgecdn.net/files/9747/393/letsdo-farm_and_charm-neoforge-1.1.30.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "b9682783eba4ce1384b259497970e45095458056",
+        "sha256": "4348494ee4b746952eb2b5d835c3f2e83f84b49eb9033ce2f7645107fe3248cd",
+        "sha512": "9d7114d0a4d4dee37de17514f3db87972a2f78d00d3c632e35547200fdbb6f835ea8e704c2046657c82e3cce128bf3660169267743f75b48dd46c4dcb0b6a347"
+      }
     },
     {
       "slug": "modernfix",
@@ -620,8 +677,12 @@
         "sha1": "84d3fdb72ff4abfeb8e06102cc56e1e289f55d1b"
       },
       "url": "https://edge.forgecdn.net/files/9915/764/modonomicon-1.21.1-neoforge-1.123.2.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "84d3fdb72ff4abfeb8e06102cc56e1e289f55d1b",
+        "sha256": "12231538cd67d900655759ee9b5131d7a4e64cf947ff23ccc4bc05c56f45fafe",
+        "sha512": "4185d008edd73eec89797b1fde628f6e775129deac9db92ac77f16e05d095683fec3440a6afa1e2e5bd2401cad5b60605cd022fa6379bf18e55723def3af6889"
+      }
     },
     {
       "slug": "neovitae",
@@ -655,8 +716,12 @@
         "sha1": "73d9a053e2644a8a9ded88376599771777673dc5"
       },
       "url": "https://edge.forgecdn.net/files/9780/58/puffish_attributes-0.8.4-1.21-neoforge.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "73d9a053e2644a8a9ded88376599771777673dc5",
+        "sha256": "537a7db2554dc58b722f7a8ed08aa9b5fe39b48a3fcc7ee621ebf63d78316f82",
+        "sha512": "cbf9c8445238f2cb60b5949708ff30e903f2192e54944f0401bbf62518ee451d9707909fb2a9a5345008d51c5c6038e988b9b22039670b6f4ba6695b6396abc0"
+      }
     },
     {
       "slug": "puzzles-lib",
@@ -710,8 +775,12 @@
         "sha1": "59232e7ac1e970ee59acfcfe293e43d9e4dbbd98"
       },
       "url": "https://edge.forgecdn.net/files/9629/335/Replication-1.21.1-1.2.8.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "59232e7ac1e970ee59acfcfe293e43d9e4dbbd98",
+        "sha256": "1ac7711f806d35b20b76d47e3aa2dc2143a2eb51fddcc553e8565247d9f490fe",
+        "sha512": "a72b1b2a9a9d7f65c7d525e2e49d34297ace3dd216c7c0a9bf200ae80f670bcb0669df2ebccd98960b54d60e941f0662ecf3a689660d66c64dd04134f1a8a91c"
+      }
     },
     {
       "slug": "supermartijn642s-core-lib",
@@ -746,8 +815,12 @@
         "sha512": "5445e929d9a8b42862c19d8ec17831751a363f02b9cf5b57c078bfc8147d8bd0b931e549fbb8ec39f18edb4f0643a95bd305a6685a7922ff2d9cb4f9aeb7a217"
       },
       "url": "https://cdn.modrinth.com/data/38tpSycf/versions/AMCf0ZjG/the_bumblezone-7.20.2%2B1.21.1-neoforge.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "8def797c3a5df97e6ca70db824bb8b90c689b550",
+        "sha256": "648ce5b7d1a28be094ea4876d8f1f4ea1bfc56c0c45c19affb9e8f857548cdd9",
+        "sha512": "5445e929d9a8b42862c19d8ec17831751a363f02b9cf5b57c078bfc8147d8bd0b931e549fbb8ec39f18edb4f0643a95bd305a6685a7922ff2d9cb4f9aeb7a217"
+      }
     },
     {
       "slug": "titanium",
@@ -761,8 +834,12 @@
         "sha1": "b7f6cb784d19ad35236b7aeba72b61d1fdab789e"
       },
       "url": "https://edge.forgecdn.net/files/9627/555/titanium-1.21-4.0.56.jar",
-      "verification": "pending",
-      "verified_hashes": null
+      "verification": "verified",
+      "verified_hashes": {
+        "sha1": "b7f6cb784d19ad35236b7aeba72b61d1fdab789e",
+        "sha256": "1484deb188aa48ce52a321f1dbd08db6b8ae1e604a4bc3148cdf0db460f9bea7",
+        "sha512": "e41f1cbbc04a5aa80ef24c377587e1eca837e1f8e7cfa2526f8f3efd6e9209875e9aa87c9964132c76e2b1d429096c28d03512cac490a52fc0dcbd70a23d8496"
+      }
     },
     {
       "slug": "worldweaver-new-dawn",
@@ -968,8 +1045,15 @@
   },
   "counts": {
     "staged": 7,
-    "byte_verified": 25,
-    "pending": 20,
-    "dependency_holds": 9
+    "byte_verified": 44,
+    "pending": 0,
+    "dependency_holds": 9,
+    "binary_layout_hold": 1
+  },
+  "target_binary_audit": {
+    "run": 47471300989,
+    "job": 145520237192,
+    "artifact": 15911149392,
+    "archive_sha256": "9efd0184882759b4549df3ae021d7dde30b5df4234c0252392f8191bbe2ea2c0"
   }
 }
