@@ -106,6 +106,13 @@ def verify_tags(root=ROOT):
     indexed(config)
     flags=tomllib.loads((root/config).read_text())
     require(flags.get("evilcraftCapture") is True and flags.get("reliquaryCapture") is True,"Utilities capture policy disabled")
+    # Existing explicit vanilla exclusions remain deliberate pack settings;
+    # do not silently adopt a new upstream default tag or add boss IDs
+    # before the owner reviews the full registry census.
+    charm_config="config/reliquary-common.toml"
+    indexed(charm_config)
+    charm=tomllib.loads((root/charm_config).read_text())["items"]["mobCharm"]["entityBlockList"]
+    require(len(charm)==4 and set(charm)=={"minecraft:elder_guardian","minecraft:ender_dragon","minecraft:warden","minecraft:wither"},"Approved explicit Reliquary exclusions changed; review before deployment")
     print("PASS nine exact indexed additive tags; 1196 capture denials, 1200 replication denials, approved native exceptions retained")
 
 def verify_utility_archive(jar,pin):
@@ -167,7 +174,22 @@ def capture_abi(jars):
     failures.extend(abi(apoth, "dev.shadowsoffire.apothic_spawners.block.ApothSpawnerTile$SpawnerLogicExt", ["setEntityId(net.minecraft.world.entity.EntityType", "SpawnData.\"<init>\"", "BaseSpawner.setEntityId", "spawnPotentials"]))
     failures.extend(abi(apoth, "dev.shadowsoffire.apothic_spawners.block.ApothSpawnerBlock", ["setPlacedBy(", "BlockEntity.saveToItem", "CustomData.loadInto"]))
     failures.extend(abi(reliq, "reliquary.item.MobCharmItem", ["onEntityTargetedEvent(", "onLivingUpdate(", "onLivingDeath(", "MobCharmRegistry.getCharmDefinitionFor:(Lnet/minecraft/world/entity/Entity;)Ljava/util/Optional;", "isMobCharmPresent", "pedestalWithCharmInRange"]))
-    failures.extend(abi(reliq, "reliquary.reference.Config$Common$ItemSettings$MobCharmSettings", ["entityBlockList", "isBlockedEntity(net.minecraft.resources.ResourceLocation)", "ResourceLocation.parse", "minecraft:ender_dragon", "minecraft:wither"]))
+    # 2.0.87.1606 moved native blocklist matching to an EntityType/tag
+    # matcher. Exact-byte diagnostic run 47483903127 confirms the method
+    # delegates and default supplier uses NOT_CHARMABLE_TAG. Our two
+    # Utilities injections target registry/recipe methods, not this API.
+    failures.extend(abi(reliq, "reliquary.reference.Config$Common$ItemSettings$MobCharmSettings",
+        ["entityBlockList", "isBlockedEntity(net.minecraft.world.entity.EntityType<?>)",
+         "(Lnet/minecraft/world/entity/EntityType;)Z",
+         "Config$EntityBlockListMatcher.matches:(Lnet/minecraft/world/entity/EntityType;)Z",
+         "NOT_CHARMABLE_TAG", "Config$EntityBlockListMatcher.reset:()V"]))
+    failures.extend(abi(reliq, "reliquary.reference.Config$EntityBlockListMatcher",
+        ["matches(net.minecraft.world.entity.EntityType<?>)", "(Lnet/minecraft/world/entity/EntityType;)Z", "reset()"]))
+    with zipfile.ZipFile(reliq) as z:
+        native_charm_tag=json.loads(z.read("data/reliquary/tags/entity_type/not_charmable.json"))
+        print("Native tag-based default (not the pack override):", json.dumps(native_charm_tag,sort_keys=True))
+        require(isinstance(native_charm_tag.get("values"),list) and native_charm_tag["values"],"Missing native charm denial tag")
+
     failures.extend(abi(reliq, "reliquary.crafting.FragmentRecipeHelper", ["public static java.util.Optional<net.minecraft.resources.ResourceLocation> getRegistryName(net.minecraft.world.item.crafting.CraftingInput)", "(Lnet/minecraft/world/item/crafting/CraftingInput;)Ljava/util/Optional;", "MobCharmFragmentItem.getEntityRegistryName", "SpawnEggItem.byId"]))
     failures.extend(abi(reliq, "reliquary.crafting.FragmentToSpawnEggRecipe", ["(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/world/level/Level;)Z", "(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/world/item/ItemStack;", "FragmentRecipeHelper.hasOnlyOneFragmentType", "FragmentRecipeHelper.getRegistryName"]))
     for neo in (jars["neovitae"],):
