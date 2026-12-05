@@ -1,0 +1,29 @@
+name: TMM bounded provider refresh artifact audit (NO GAME BOOT)
+on:
+  pull_request:
+    branches: [test/full-integration]
+    paths:
+      - 'scripts/audit_provider_refresh_targets.py'
+      - 'docs/qa/provider-refresh-20261204.json'
+      - '.github/workflows/provider-refresh-target-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit-changed-artifacts:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'experiment/provider-refresh-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python3 -B scripts/audit_provider_refresh_targets.py "$RUNNER_TEMP/tmm-provider-refresh-audit.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tmm-provider-refresh-audit
+          path: ${{ runner.temp }}/tmm-provider-refresh-audit.json
+          if-no-files-found: error
+          retention-days: 30
