@@ -64,6 +64,8 @@ def main() -> None:
                 if mod == "tmm_economy":
                     for name in ("ASSET-CREDITS.md", "BOTANIA-ASSET-LICENSE.md"):
                         z.writestr(prefix + name, (directory / name).read_bytes())
+                if mod == "tyr_library":
+                    z.writestr("third_party_licenses/Epiphany.txt", (directory / "third_party_licenses/Epiphany.txt").read_bytes())
                 add_donor_fixture(z, directory)
             addons.append(jar)
         # Synthetic fixtures must satisfy the same pin gate without networking
@@ -106,6 +108,8 @@ def main() -> None:
                     if mod == "tmm_economy":
                         for name in ("ASSET-CREDITS.md", "BOTANIA-ASSET-LICENSE.md"):
                             z.writestr(prefix + name, (directory / name).read_bytes())
+                    if mod == "tyr_library":
+                        z.writestr("third_party_licenses/Epiphany.txt", (directory / "third_party_licenses/Epiphany.txt").read_bytes())
                     add_donor_fixture(z, directory, case)
                 try:
                     validate_jar_license(directory, j)

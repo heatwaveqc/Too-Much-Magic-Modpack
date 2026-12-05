@@ -259,6 +259,7 @@
     "yungs-extras"
   ],
   "required_first_party_mod_ids": [
+    "tyr_library",
     "tyr_progression",
     "traders_vengeance",
     "tmm_economy",
