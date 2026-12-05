@@ -1230,6 +1230,28 @@
       "provider_locks_matched": 16,
       "worldgen_blobs_identical": 18,
       "worldgen_blobs_reviewed": 20,
+      "worldgen_registry_audit": {
+        "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",
+        "run": 47473514703,
+        "job": "tectonic-registry-check",
+        "conclusion": "success",
+        "providers": {
+          "mods/tectonic.pw.toml": {
+            "filename": "tectonic-3.0.28-neoforge-21.1.jar",
+            "hash-format": "sha512",
+            "hash": "e07b9cb54f078b7bf74c925c5cebd6643f0b4c210b8f94474e68659b69468ece7d61432f70eafe7abaa1dfa798e4638aad297987c121dc127588c2623b7f7a81"
+          },
+          "mods/lithostitched.pw.toml": {
+            "filename": "lithostitched-1.8.1-neoforge-21.1.jar",
+            "hash-format": "sha512",
+            "hash": "6c02b8b269269d5aa84cb03bf824a1b5d52838e806c2fec8727eb4049925592dac9bb65c996858751fbb722f22ac59c4be09860e1f01e8f7b97c95be3faf7a57"
+          }
+        },
+        "test_only_infinity_cave": {
+          "filename": "infinity_cave-0.7-NeoForge-1.21.1.jar",
+          "sha512": "e96cb77cf8fb3ff1fa6af7bd08a57e5cad017be3917b91b3ecec781d5886f7c137d84a3e4f3bb90d2d7500e9ff2d678663dea3060fa803e024a439a26a4125a3"
+        }
+      },
       "transferred_mixins": [
         "ApotheosisPotionCharmEligibilityMixin",
         "ApotheosisPotionCharmRecipeMixin",
