@@ -96,12 +96,13 @@
         "sha512": "0b523c2d53a56676286ddd13adbe65b1a24f5af6040dbec6af9a38cc535b7ba2531a1879afb7a496c407683eacbfbed22701053861a5fd12271b08ac93239db4"
       },
       "url": "https://cdn.modrinth.com/data/VsM5EDoI/versions/FHOjk8Ez/blueprint-1.21.1-8.2.0.jar",
-      "verification": "verified",
+      "verification": "verified_but_held",
       "verified_hashes": {
         "sha1": "b947d5faef872a3f4c856a814c994d70f2065666",
         "sha256": "698b2e901e371202a583c1057fa50bb7b2415a359263b37dc8e62d3b73ea8a74",
         "sha512": "0b523c2d53a56676286ddd13adbe65b1a24f5af6040dbec6af9a38cc535b7ba2531a1879afb7a496c407683eacbfbed22701053861a5fd12271b08ac93239db4"
-      }
+      },
+      "decision": "retain exact baseline: Creature Feature 1.3.0 Modrinth required version ID 5JOCYuQM; reverse-dependency guard"
     },
     {
       "slug": "botania-revived",
@@ -1044,16 +1045,18 @@
     ]
   },
   "counts": {
-    "staged": 44,
+    "staged": 43,
     "byte_verified": 44,
     "pending": 0,
     "dependency_holds": 9,
-    "binary_layout_hold": 1
+    "binary_layout_hold": 1,
+    "reverse_dependency_holds": 1
   },
   "target_binary_audit": {
     "run": 47471300989,
     "job": 145520237192,
     "artifact": 15911149392,
     "archive_sha256": "9efd0184882759b4549df3ae021d7dde30b5df4234c0252392f8191bbe2ea2c0"
-  }
+  },
+  "reconciled_base": "b64165c76eb862415c0797eaa7a0039c3ef2070e"
 }
