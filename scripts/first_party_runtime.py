@@ -195,6 +195,8 @@ def main():
     rows = selected()
     pins = release_pins()
     if args.action == "build":
+        from verify_extracted_products import mode, verify_receipts, verify_product_jar
+        extracted_pins = verify_receipts() if mode() == "release" else None
         # All provider archives are first verified against their selected
         # Packwiz hashes. Keep them until *all* first-party JARs are built, so
         # one common gate can inspect every compiled dependency declaration.
@@ -203,6 +205,8 @@ def main():
             for directory, mod, jar in rows:
                 if mod in pins:
                     fetch_release_jar(directory, mod, jar, pins[mod])
+                    if extracted_pins and mod in {"tmm_economy", "tyr_progression"}:
+                        verify_product_jar(jar, mod, extracted_pins)
                 elif mod == "tmm_economy":
                     subprocess.run([sys.executable, "-m", "unittest", "discover",
                                     "-s", str(directory / "tools"),

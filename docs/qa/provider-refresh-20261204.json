@@ -1302,7 +1302,7 @@
       "cutover_hold": "Do not merge or assemble with legacy embedded Economy activation. Utilities compatibility switches default false. Reconcile consumer tags/resources and activate approved pack-owned config only after old donors are retired."
     }
   },
-  "library_consumer_hold": "Tyr-Progression main pins v0.2.0 exact digest; Tyr-Economy main still pins v0.1.0, must align reviewed next release to v0.2.0. No duplicate Library or range weakening.",
+  "library_consumer_hold": "Both current candidate locks match selected v0.2.0 exact digest: Economy #8 7a773ea96bcc8aea60d2ce52f6b71fbd7d0e205c and Progression #13 c209cb359e5937a7947db253b0591e1f09bb07ef. Revalidate actual released JAR native exact dependency, source lock and digest; no duplicate Library or range weakening.",
   "utilities_pack_configuration": {
     "source_release": "v0.1.1-dev",
     "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",

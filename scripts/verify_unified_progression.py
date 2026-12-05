@@ -19,6 +19,11 @@ def verify_selection(root=ROOT, manifest=None):
                  "mods/tmm-mxp.pw.toml", "config/tyzs_skills", "config/tyzs_skills-common.toml",
                  "config/tyzs_skills-client.toml", "kubejs/server_scripts/tmm_magic_core_thrift.js"):
         assert not (root / path).exists(), "Retired XP runtime residue: " + path
+    from verify_extracted_products import mode, verify_receipts
+    if mode(root) == "release":
+        verify_receipts(root)
+        print("PASS: unified Progression release selected; exact archive checked by released-product CI. Native gameplay untested.")
+        return
     base = root / "compat/progression/src/main"
     metadata = (base / "templates/META-INF/neoforge.mods.toml").read_text(encoding="utf-8")
     assert 'config="tyr_progression_mxp.mixins.json"' in metadata
