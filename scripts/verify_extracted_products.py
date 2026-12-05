@@ -80,6 +80,8 @@ def verify_product_jar(jar, mod, pins):
         if any(n.startswith("io/github/heatwaveqc/tyr/library/") and n.endswith(".class") for n in z.namelist()):
             raise ValueError("Bundled duplicate Library classes")
         if mod == "tyr_progression":
+            from verify_progression_contracts import verify_archive
+            verify_archive(z)
             checked_mixins(z,metadata,"tyr_progression_mxp.mixins.json",CORE)
             checked_mixins(z,metadata,"tyr_progression.mixins.json",NEWBIE)
             cfg=checked_mixins(z,metadata,"tmm_transformations.mixins.json",FORMS,

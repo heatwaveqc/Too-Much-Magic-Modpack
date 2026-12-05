@@ -6,6 +6,9 @@ on:
       - 'compat/progression/**'
       - 'manifest/first-party-runtime.json'
       - 'scripts/verify_extracted_products.py'
+      - 'scripts/verify_progression_contracts.py'
+      - 'tests/test_extracted_products.py'
+      - 'tests/fixtures/classic-monk-cutover-reference.json'
       - 'docs/qa/provider-refresh-20261204.json'
       - '.github/workflows/progression-core.yml'
   pull_request:
@@ -13,6 +16,9 @@ on:
       - 'compat/progression/**'
       - 'manifest/first-party-runtime.json'
       - 'scripts/verify_extracted_products.py'
+      - 'scripts/verify_progression_contracts.py'
+      - 'tests/test_extracted_products.py'
+      - 'tests/fixtures/classic-monk-cutover-reference.json'
       - 'docs/qa/provider-refresh-20261204.json'
       - '.github/workflows/progression-core.yml'
   workflow_dispatch:

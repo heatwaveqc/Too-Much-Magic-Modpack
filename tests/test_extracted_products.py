@@ -9,6 +9,7 @@ from unittest.mock import patch
 import zipfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from verify_extracted_products import mode, verify_product_jar, verify_receipts, CORE, NEWBIE, FORMS, ENCHANTING
+from verify_progression_contracts import MONK_RESOURCE, BLOOD, BLOOD_POLICY, BLOOD_PROBE, TRANSFORM
 
 class ExtractedProductsTest(unittest.TestCase):
     def test_atomic_pair(self):
@@ -45,7 +46,7 @@ class ExtractedProductsTest(unittest.TestCase):
     def test_progression_archive_coverage(self):
         with tempfile.TemporaryDirectory() as tmp:
             jar=Path(tmp)/"progression.jar"
-            for case in ("valid","missing_recipe","missing_mixin_class"):
+            for case in ("valid","missing_recipe","missing_mixin_class","missing_monk","wrong_mxp","missing_blood","unsafe_blood"):
                 with zipfile.ZipFile(jar,"w") as z:
                     header='[[mods]]\nmodId="tyr_progression"\n[[dependencies.tyr_progression]]\nmodId="tyr_library"\ntype="required"\nside="BOTH"\nversionRange="[0.2.0]"\n'
                     for k,(name,mixins,client,plugin) in enumerate((
@@ -60,6 +61,16 @@ class ExtractedProductsTest(unittest.TestCase):
                             if case=="missing_mixin_class" and m=="PortableAnvilOpenMixin": continue
                             z.writestr("test/mixin"+str(k)+"/"+m+".class",b"fixture")
                     z.writestr("META-INF/neoforge.mods.toml",header)
+                    monk=json.loads((Path(__file__).parent/"fixtures/classic-monk-cutover-reference.json").read_text())
+                    if case=="wrong_mxp": monk["training_mxp"]["system"]="tmm_mxp:legacy"
+                    if case!="missing_monk": z.writestr(MONK_RESOURCE,json.dumps(monk))
+                    if case!="missing_blood":
+                        markers=" ".join((BLOOD_POLICY,BLOOD_PROBE,"PRESENT","isOrdinary","getCHICKEN_BLOOD","getVAMPIRE_BLOOD"))
+                        if case=="unsafe_blood": markers+=" MxpService"
+                        z.writestr(BLOOD+".class",markers.encode())
+                    z.writestr(BLOOD_POLICY+".class",b"fixture")
+                    z.writestr(BLOOD_PROBE+".class",b"fixture")
+                    z.writestr(TRANSFORM+"TransformationsMod.class",BLOOD.encode())
                     z.writestr("io/github/heatwaveqc/tyr/progression/enchanting/EnchantingModule.class",b"fixture")
                     z.writestr("io/github/heatwaveqc/tyr/progression/core/ProgressionApi.class",b"fixture")
                     if case!="missing_recipe": z.writestr("data/tmm_economy/recipe/arcane_discrimination.json","{}")
