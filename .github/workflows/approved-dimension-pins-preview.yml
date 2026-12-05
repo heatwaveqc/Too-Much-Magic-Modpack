@@ -1,0 +1,27 @@
+name: Approved dimension pins native preview (NO GAME BOOT)
+on:
+  pull_request:
+    branches: [test/full-integration]
+    paths:
+      - 'scripts/preview_approved_dimension_pins.py'
+      - '.github/workflows/approved-dimension-pins-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 1036
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch trusted exact lock helper
+        run: git fetch --no-tags origin a4356c75168990844a667995d4b3ef162c294c08
+      - name: Native preview of exactly two approved pins
+        run: python3 scripts/preview_approved_dimension_pins.py
