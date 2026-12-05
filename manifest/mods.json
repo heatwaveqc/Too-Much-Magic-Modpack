@@ -3424,11 +3424,12 @@
       "category": "adventure",
       "desired": true,
       "version": "0.7",
-      "release_status": "experimental_release",
+      "release_status": "verified_release",
       "source": "https://modrinth.com/mod/infinity-cave/version/6XJT5mi4",
-      "enabled_in_pack": false,
-      "dependencies_verified": false,
-      "note": "Owner approved installation 2026-11-27 #830. 0.7 beta has upstream worldgen and spawn performance improvements over 0.61. Exact pin resolver and Tectonic coexistence audit pending; no runtime claim. BLOCKED: exact publisher JAR native Minecraft range [1.21,1.21.1) excludes target 1.21.1 despite provider listing; Actions 46099818625. Investigate earlier compatible build or author fix; no bypass. Worldgen metadata lists separate builtin packs and min_y=-128, height=448 dimension vs height=384 noise; Tectonic coexistence still unproven. Owner-uploaded 0.7 independently CRC and SHA512 matched exact publisher artifact; fallback 0.61 also rejects 1.21.1 (Actions 46099893800). Normalized registry keys reveal differing Tectonic/Infinity Cave Terralith compatibility pack overrides. Investigate metadata correction and dedicated Tectonic compatibility before activation."
+      "enabled_in_pack": true,
+      "dependencies_verified": true,
+      "note": "Owner-approved original publisher pin #830. Static native range anomalous; #833 C0 run 46107620393 and C3 run 46548452453 loaded unmodified original on 1.21.1/21.1.265. No metadata override. Utilities 0.1.2-dev exact five-provider C3 native registry audit 47570994911 and immutable public verification 47573605186. Generate locally in memory, no distributed derived router. Full-roster fresh-world/client/server acceptance still pending.",
+      "packwiz_slug": "infinity-cave"
     },
     {
       "id": "stronger-mobs-below",

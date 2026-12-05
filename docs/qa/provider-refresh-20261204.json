@@ -1279,7 +1279,7 @@
           "semantic_sha256": "4cce18979a8ffc44339a748e35b6e2079499ec93d2491db89b8aa356d457f878",
           "native_registry": "success",
           "scope": "five exact test-only provider archives; no server boot",
-          "runtime_activation": "held pending pack provider/configuration reconciliation"
+          "runtime_activation": "selected original five pins and indexed both-side config; full-roster acceptance pending"
         }
       },
       "transferred_mixins": [
@@ -1403,7 +1403,13 @@
         "entries": 17
       }
     ],
-    "activation_hold": "Strict QA must reject legacy embedded Economy selection while Utilities compatibility flags are enabled. Released Economy and Progression donor ownership must also be verified before assembly; no game acceptance."
+    "activation_hold": "Strict QA must reject legacy embedded Economy selection while Utilities compatibility flags are enabled. Released Economy and Progression donor ownership must also be verified before assembly; no game acceptance.",
+    "infinity_cave": {
+      "config": "config/tyr-infinity-compat.json",
+      "semantic_sha256": "4cce18979a8ffc44339a748e35b6e2079499ec93d2491db89b8aa356d457f878",
+      "upstream_native_run": 47570994911,
+      "original_loader_run": 46107620393
+    }
   },
   "progression_pack_configuration": {
     "upstream_source": "759265105c35c8511fe7fefb68b4f9b8a1f1393d",
@@ -1732,6 +1738,12 @@
         "hash": "d34083edf46c2b8c7925243ab1214e00e341f8a6269fc52918bc02acbc1754e1",
         "entries": 14
       }
-    ]
+    ],
+    "curious_layout": {
+      "config": "config/tmm-curious-layout.json",
+      "schema": 1,
+      "enabled": true,
+      "hold": "Paired immutable Progression and Economy runtime selection required; no mixed installation."
+    }
   }
 }

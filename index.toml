@@ -333,12 +333,20 @@ file = "config/reliquary-common.toml"
 hash = "1a506c651bb81a5cc3edf0bf5f59bc91203af4a95f4027b3a38548c2d583b574"
 
 [[files]]
+file = "config/tmm-curious-layout.json"
+hash = "be6af8994eddc144ddde302f07dc31346b6e82a9a2ece39ebeee39e2cbc4162a"
+
+[[files]]
 file = "config/tmm-safe-spawn-server.toml"
 hash = "6cc75456252738b1d679ffdcf673fa46fbb1485b453baff3d7ac40b1fb0cab6c"
 
 [[files]]
 file = "config/twilightforest-common.toml"
 hash = "d49610ac61a0f601a0a4745e5f1a5e0018dc5181522d5057536382ccefe357e6"
+
+[[files]]
+file = "config/tyr-infinity-compat.json"
+hash = "536ef4f1d5073a20c0b0d96fda664d96881d5bb0d413fb55c2443f1736aa2094"
 
 [[files]]
 file = "config/tyr-utilities-compatibility.toml"
@@ -3335,6 +3343,11 @@ metafile = true
 [[files]]
 file = "mods/improvable-skills.pw.toml"
 hash = "9bdb65981e4b9a93c82021d509ae02a3dcd18402ba9f579571fa44974b27d118"
+metafile = true
+
+[[files]]
+file = "mods/infinity-cave.pw.toml"
+hash = "871f39cd78fb73f0ce19cd1ae85f28fb592e35b4d161c537b0ef37183fc62950"
 metafile = true
 
 [[files]]

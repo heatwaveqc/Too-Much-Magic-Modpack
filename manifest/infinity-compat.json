@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "enabled": false,
+  "enabled": true,
   "source_audit": "2be530861eb1c329c1758286b48d79a792e8e327",
   "c3_run": 46548452453,
   "c3_artifact": 15439477494,
@@ -48,5 +48,6 @@
     "terralith",
     "mr_clifftree",
     "clifftree"
-  ]
+  ],
+  "expected_semantic_sha256": "4cce18979a8ffc44339a748e35b6e2079499ec93d2491db89b8aa356d457f878"
 }
