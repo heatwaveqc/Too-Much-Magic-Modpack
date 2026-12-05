@@ -2,6 +2,18 @@
   "schema": 1,
   "modules": [
     {
+      "directory": "compat/tyr-library",
+      "mod_id": "tyr_library",
+      "release": {
+        "repository": "heatwaveqc/Tyr-Library",
+        "tag": "v0.2.0",
+        "source_commit": "6dbd2a7bca4f67ca70c67070c1e9e5116b769674",
+        "filename": "tyr_library-0.2.0.jar",
+        "sha256": "f2f7d8d5a9d7a6a175090c70e74826ceec0f55e9197a5ee0178aecac5eed03b1",
+        "size": 100033
+      }
+    },
+    {
       "directory": "compat/progression",
       "mod_id": "tyr_progression"
     },
@@ -10,11 +22,11 @@
       "mod_id": "traders_vengeance",
       "release": {
         "repository": "heatwaveqc/Traders-Vengeance",
-        "tag": "v0.1.0-dev",
-        "source_commit": "6c1de8f0e8384c12ea5ec516ec6899415bc5dbb9",
-        "filename": "traders_vengeance-0.1.0-dev.jar",
-        "sha256": "723299805921111aa402765da394275ca52f9ea76a82cece11795e7c4f59418c",
-        "size": 305585
+        "tag": "v0.1.1-dev",
+        "source_commit": "69f2f2465947c48405bc974891d866f3ca46483f",
+        "filename": "traders_vengeance-0.1.1-dev.jar",
+        "sha256": "0cc4f741a63876c5d22ce6ba9632b7668ad4676b56479271143f24acfb224209",
+        "size": 305586
       }
     },
     {
@@ -34,8 +46,16 @@
       }
     },
     {
-      "directory": "compat/worldgen",
-      "mod_id": "tmm_safe_spawn"
+      "directory": "compat/tyr-utilities",
+      "mod_id": "tmm_safe_spawn",
+      "release": {
+        "repository": "heatwaveqc/Tyr-Utilities",
+        "tag": "v0.1.1-dev",
+        "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",
+        "filename": "tmm_safe_spawn-0.1.1-dev.jar",
+        "sha256": "17917331a98dc7af078615974b185a2fa95ffd408fdebde917c6889e5a2cd860",
+        "size": 97676
+      }
     },
     {
       "directory": "compat/tyr-prefab",

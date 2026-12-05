@@ -133,6 +133,8 @@ def validate_jar_license(directory, jar):
         economy = directory.name == "economy"
         prefix = "META-INF/" if economy else ""
         names = ("LICENSE", "THIRD_PARTY_NOTICES.md")
+        if directory.name == "tyr-library":
+            names += ("third_party_licenses/Epiphany.txt",)
         if economy:
             names += ("ASSET-CREDITS.md", "BOTANIA-ASSET-LICENSE.md")
         for name in names:
@@ -193,6 +195,8 @@ def main():
     rows = selected()
     pins = release_pins()
     if args.action == "build":
+        from verify_extracted_products import mode, verify_receipts, verify_product_jar
+        extracted_pins = verify_receipts() if mode() == "release" else None
         # All provider archives are first verified against their selected
         # Packwiz hashes. Keep them until *all* first-party JARs are built, so
         # one common gate can inspect every compiled dependency declaration.
@@ -201,6 +205,8 @@ def main():
             for directory, mod, jar in rows:
                 if mod in pins:
                     fetch_release_jar(directory, mod, jar, pins[mod])
+                    if extracted_pins and mod in {"tmm_economy", "tyr_progression"}:
+                        verify_product_jar(jar, mod, extracted_pins)
                 elif mod == "tmm_economy":
                     subprocess.run([sys.executable, "-m", "unittest", "discover",
                                     "-s", str(directory / "tools"),
@@ -238,7 +244,7 @@ def main():
             pairs = Path(temp) / "native-dependencies.tsv"
             subprocess.run([sys.executable,
                             str(ROOT / "scripts/verify_first_party_dependency_closure.py"),
-                            "--providers-dir", str(mods), "--pairs-out", str(pairs)],
+                            "--providers-dir", str(mods), "--pairs-out", str(pairs), "--fetch-missing"],
                            cwd=ROOT, check=True)
             environment = dict(os.environ, TMM_DEPENDENCY_PAIRS=str(pairs))
             subprocess.run(["gradle", "--no-daemon", "-p",
@@ -252,7 +258,7 @@ def main():
         if args.mods_dir is None:
             p.error("--mods-dir required")
         expected = {jar.name for _, _, jar in rows}
-        actual = {j.name for j in args.mods_dir.glob("*.jar") if j.name.startswith("tmm_") or j.name.startswith(("traders_vengeance-", "traders_vengence-")) or j.name in expected}
+        actual = {j.name for j in args.mods_dir.glob("*.jar") if j.name.startswith(("tmm_", "tyr_")) or j.name.startswith(("traders_vengeance-", "traders_vengence-")) or j.name in expected}
         if actual != expected:
             raise ValueError(f"Smoke custom JAR mismatch: missing={expected-actual}, extra={actual-expected}")
         for directory, mod, jar in rows:

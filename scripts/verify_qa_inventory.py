@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import tomllib
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +71,49 @@ def inventory(root=ROOT):
     return sorted(result, key=lambda row: row["filename"].casefold())
 
 
+def verify_utilities_defaults(root, modules):
+    """Source configuration parity for selected standalone Utilities.
+
+    Ordinary CI reports a held cutover. Strict QA refuses active duplicate
+    legacy Economy ownership before authorized assembly.
+    """
+    util = next((m for m in modules if m.get("mod_id") == "tmm_safe_spawn"
+                 and m.get("release", {}).get("repository") == "heatwaveqc/Tyr-Utilities"), None)
+    if not util:
+        return []
+    expected_flags = ["charmRecipe","charmRepair","evilcraftCapture","reliquaryCapture","goetySoulAbsorber","storageSafety","flaskProtection","qshopRegistryCodec"]
+    expected_spawn = {
+        "enabled": True, "exclusions": ["minecraft:frozen_ocean=1500", "minecraft:deep_frozen_ocean=1500"],
+        "searchRadius": 10000, "candidateStep": 256, "maxTileProbes": 8000000,
+        "maxNoiseSamples": 60000000, "maxCachedColumns": 700000, "maxTerrainCandidates": 32,
+        "optimizedFrozenOceans": True, "strict": False,
+    }
+    common = "config/tyr-utilities-compatibility.toml"
+    server = "defaultconfigs/tmm-safe-spawn-server.toml"
+    tags = ["kubejs/data/apothic_spawners/tags/entity_type/blacklisted_from_spawners.json","kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json","kubejs/data/tmm/tags/entity_type/capture_blacklist.json","kubejs/data/tmm/tags/entity_type/replication_blacklist.json","kubejs/data/tmm/tags/item/non_nestable_embedded_containers.json","kubejs/data/tmm/tags/item/reference_backed_storage.json"]
+    global_server = "config/tmm-safe-spawn-server.toml"
+    files = [common, server, global_server, *tags]
+    index = tomllib.loads((root / "index.toml").read_text(encoding="utf-8"))
+    for name in files:
+        rows = [row for row in index["files"] if row["file"] == name]
+        path = root / name
+        if len(rows) != 1 or rows[0].get("metafile") or not path.is_file() or digest(path, "sha256") != rows[0]["hash"]:
+            raise ValueError("Missing/stale Utilities pack resource: " + name)
+    flags = tomllib.loads((root / common).read_text(encoding="utf-8"))
+    if set(flags) != set(expected_flags) or any(flags[k] is not True for k in expected_flags):
+        raise ValueError("Utilities compatibility defaults do not preserve approved features")
+    spawn = tomllib.loads((root / server).read_text(encoding="utf-8"))
+    if spawn != expected_spawn or tomllib.loads((root / global_server).read_text(encoding="utf-8")) != expected_spawn:
+        raise ValueError("Safe Spawn defaults differ from approved policy")
+    for name in tags:
+        data = read_json(root / name)
+        if data.get("replace") is not False or not isinstance(data.get("values"), list) or not data["values"]:
+            raise ValueError("Invalid additive Utilities tag: " + name)
+    if any(m.get("mod_id") == "tmm_economy" and not m.get("release") for m in modules):
+        return ["Utilities compatibility enabled while embedded Economy remains selected; retire overlapping hooks first"]
+    return []
+
+
 def target_report(root=ROOT, strict=False):
     rows = inventory(root)
     target = read_json(root / "manifest/next-qa-target.json")
@@ -81,12 +125,18 @@ def target_report(root=ROOT, strict=False):
         raise ValueError("Target includes undeclared/unapproved mod")
     active = {x["mod_id"] for x in rows}
     required_modules = set(target["required_first_party_mod_ids"])
-    actual_modules = {m["mod_id"] for m in read_json(root / "manifest/first-party-runtime.json")["modules"]}
+    modules = read_json(root / "manifest/first-party-runtime.json")["modules"]
+    actual_modules = {m["mod_id"] for m in modules}
+    utilities_holds = verify_utilities_defaults(root, modules)
     report = {"target": len(required), "pinned": len(active), "missing": sorted(set(required) - active),
               "unreviewed_additions": sorted(active - set(required)),
               "missing_first_party": sorted(required_modules - actual_modules),
               "unreviewed_first_party": sorted(actual_modules - required_modules)}
+    if utilities_holds:
+        report["utilities_cutover_holds"] = utilities_holds
     print(json.dumps(report, indent=2))
+    if strict and utilities_holds:
+        raise ValueError("Utilities cutover blocked: " + "; ".join(utilities_holds))
     if strict and any(report[k] for k in ("missing", "unreviewed_additions", "missing_first_party", "unreviewed_first_party")):
         raise ValueError("QA inclusion target incomplete; reconcile pins/dependencies or record explicit owner scope change")
     return report
@@ -103,6 +153,45 @@ def for_side(rows, side, extras=()):
     return sorted(result, key=lambda x: x["filename"].casefold())
 
 
+def verify_unique_native_ids(paths):
+    """Reject duplicate top-level native mod providers, not shared embedded libraries.
+
+    Jar-in-jar containers may legitimately have no top-level mod declaration.
+    Report these and nested archive owners for explicit loader/closure review.
+    """
+    owners, containers, nested = {}, [], []
+    for path in sorted(paths, key=lambda p: p.name.casefold()):
+        if not zipfile.is_zipfile(path):
+            raise ValueError("Installed artifact is not a JAR: " + path.name)
+        with zipfile.ZipFile(path) as jar:
+            names = jar.namelist()
+            locations = [n for n in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml") if n in names]
+            if any(n.startswith("META-INF/jarjar/") and n.endswith(".jar") for n in names):
+                nested.append(path.name)
+            if not locations:
+                containers.append(path.name)
+                continue
+            if len(locations) != 1 or names.count(locations[0]) != 1:
+                raise ValueError("Ambiguous native metadata: " + path.name)
+            if jar.getinfo(locations[0]).file_size > 2 * 1024 * 1024:
+                raise ValueError("Oversized native metadata: " + path.name)
+            info = tomllib.loads(jar.read(locations[0]).decode("utf-8"))
+            mods = info.get("mods")
+            if not isinstance(mods, list) or not mods:
+                raise ValueError("No native mod identities in declared metadata: " + path.name)
+            for row in mods:
+                mod_id = row.get("modId")
+                if not isinstance(mod_id, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", mod_id):
+                    raise ValueError("Invalid native mod identity: " + path.name)
+                if mod_id in owners:
+                    raise ValueError(f"Duplicate native mod provider {mod_id}: {owners[mod_id]} and {path.name}")
+                owners[mod_id] = path.name
+    print("PASS: unique top-level native mod IDs (%d)" % len(owners))
+    print("NATIVE_INVENTORY " + json.dumps({"native_ids": owners, "no_top_level_metadata": containers,
+                                            "nested_archive_owners": nested}, sort_keys=True))
+    return {"native_ids": owners, "no_top_level_metadata": containers, "nested_archive_owners": nested}
+
+
 def verify_directory(directory, rows):
     expected = {x["filename"]: x for x in rows}
     if len(expected) != len(rows) or not expected:
@@ -114,6 +203,7 @@ def verify_directory(directory, rows):
     for name, row in expected.items():
         if digest(actual[name], row["algorithm"]) != row["hash"]:
             raise ValueError("Installed JAR bytes differ: " + name)
+    verify_unique_native_ids(actual.values())
     print("PASS: exact installed JAR inventory and hashes (%d)" % len(expected))
 
 

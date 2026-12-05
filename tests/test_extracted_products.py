@@ -1,0 +1,88 @@
+"""Offline transition invariants; synthetic release identity never claims real acceptance."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from verify_extracted_products import mode, verify_product_jar, verify_receipts, CORE, NEWBIE, FORMS, ENCHANTING
+from verify_progression_contracts import MONK_RESOURCE, BLOOD, BLOOD_POLICY, BLOOD_PROBE, TRANSFORM, TRANSFORMATION_CLASSES
+
+class ExtractedProductsTest(unittest.TestCase):
+    def test_atomic_pair(self):
+        with patch("verify_extracted_products.release_pins",return_value={}):
+            self.assertEqual(mode(),"legacy")
+        with patch("verify_extracted_products.release_pins",return_value={"tmm_economy":{"repository":"heatwaveqc/Tyr-Economy"}}):
+            with self.assertRaisesRegex(ValueError,"reviewed pair"):
+                mode()
+        with patch("verify_extracted_products.release_pins",return_value={"tmm_economy":{"repository":"heatwaveqc/Tyr-Economy"},"tyr_progression":{"repository":"heatwaveqc/Tyr-Progression"}}):
+            self.assertEqual(mode(),"release")
+        with self.assertRaises(ValueError):
+            # Current legacy fixture must never be accepted as reviewed releases.
+            with patch("verify_extracted_products.mode",return_value="legacy"):
+                verify_receipts()
+
+    def test_economy_archive_ownership(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            jar=Path(tmp)/"economy.jar"
+            for case in ("valid","wrong_library","duplicate_recipe","transferred_mixin","bundled_library"):
+                with zipfile.ZipFile(jar,"w") as z:
+                    version="0.1.0" if case=="wrong_library" else "0.2.0"
+                    z.writestr("META-INF/neoforge.mods.toml",'[[mods]]\nmodId="tmm_economy"\n[[dependencies.tmm_economy]]\nmodId="tyr_library"\ntype="required"\nside="BOTH"\nversionRange="['+version+']"\n[[mixins]]\nconfig="tmm_economy.mixins.json"\n')
+                    names=["StoredResourceGuardMixin"]
+                    if case=="transferred_mixin": names.append("PortableAnvilOpenMixin")
+                    z.writestr("tmm_economy.mixins.json",json.dumps({"package":"test.mixin","mixins":names,"plugin":"io.github.heatwaveqc.tmm.economy.mixin.EconomyEnchantingMixinPlugin"}))
+                    z.writestr("test/mixin/StoredResourceGuardMixin.class",b"fixture")
+                    if case=="duplicate_recipe": z.writestr("data/tmm_economy/recipe/arcane_discrimination.json","{}")
+                    if case=="bundled_library": z.writestr("io/github/heatwaveqc/tyr/library/Duplicate.class",b"fixture")
+                pins={"tyr_library":{"tag":"v0.2.0"},"tmm_economy":{"filename":jar.name,"size":jar.stat().st_size,"sha256":hashlib.sha256(jar.read_bytes()).hexdigest()}}
+                if case=="valid": verify_product_jar(jar,"tmm_economy",pins)
+                else:
+                    with self.assertRaises(ValueError): verify_product_jar(jar,"tmm_economy",pins)
+
+    def test_progression_archive_coverage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            jar=Path(tmp)/"progression.jar"
+            for case in ("valid","missing_recipe","missing_mixin_class","missing_monk","wrong_mxp","missing_blood","unsafe_blood","missing_transform","active_preview"):
+                with zipfile.ZipFile(jar,"w") as z:
+                    header='[[mods]]\nmodId="tyr_progression"\n[[dependencies.tyr_progression]]\nmodId="tyr_library"\ntype="required"\nside="BOTH"\nversionRange="[0.2.0]"\n'
+                    for k,(name,mixins,client,plugin) in enumerate((
+                        ("tyr_progression_mxp.mixins.json",CORE,set(),None),
+                        ("tyr_progression.mixins.json",NEWBIE,set(),None),
+                        ("tmm_transformations.mixins.json",FORMS,{"DracolichModelLoadMixin","DracolichDragonModelMixin","DracolichGlowLayerMixin","DracolichArmorLayerMixin"},"io.github.heatwaveqc.tmm.transformations.mixin.DracolichMixinPlugin"),
+                        ("tyr_progression_enchanting.mixins.json",ENCHANTING,set(),None))):
+                        header+='[[mixins]]\nconfig="'+name+'"\n'
+                        cfg={"package":"test.mixin"+str(k),"mixins":sorted(mixins),"client":sorted(client),"plugin":plugin}
+                        z.writestr(name,json.dumps(cfg))
+                        for m in mixins | client:
+                            if case=="missing_mixin_class" and m=="PortableAnvilOpenMixin": continue
+                            z.writestr("test/mixin"+str(k)+"/"+m+".class",b"fixture")
+                    z.writestr("META-INF/neoforge.mods.toml",header)
+                    monk=json.loads((Path(__file__).parent/"fixtures/classic-monk-cutover-reference.json").read_text())
+                    if case=="wrong_mxp": monk["training_mxp"]["system"]="tmm_mxp:legacy"
+                    if case!="missing_monk": z.writestr(MONK_RESOURCE,json.dumps(monk))
+                    if case!="missing_blood":
+                        markers=" ".join((BLOOD_POLICY,BLOOD_PROBE,"PRESENT","isOrdinary","getCHICKEN_BLOOD","getVAMPIRE_BLOOD"))
+                        if case=="unsafe_blood": markers+=" MxpService"
+                        z.writestr(BLOOD+".class",markers.encode())
+                    z.writestr(BLOOD_POLICY+".class",b"fixture")
+                    z.writestr(BLOOD_PROBE+".class",b"fixture")
+                    z.writestr(TRANSFORM+"TransformationsMod.class",BLOOD.encode())
+                    for name in TRANSFORMATION_CLASSES:
+                        if case=="missing_transform" and name.endswith("/TransitionPolicy"): continue
+                        z.writestr(name+".class",b"fixture")
+                    catalog={"status":"source_ready_not_active","skillCount":37,
+                             "skills":[{"id":str(i),"active":case=="active_preview" and i==0} for i in range(37)]}
+                    z.writestr("tyr-form-skills.json",json.dumps(catalog))
+                    z.writestr("io/github/heatwaveqc/tyr/progression/enchanting/EnchantingModule.class",b"fixture")
+                    z.writestr("io/github/heatwaveqc/tyr/progression/core/ProgressionApi.class",b"fixture")
+                    if case!="missing_recipe": z.writestr("data/tmm_economy/recipe/arcane_discrimination.json","{}")
+                pins={"tyr_library":{"tag":"v0.2.0"},"tyr_progression":{"filename":jar.name,"size":jar.stat().st_size,"sha256":hashlib.sha256(jar.read_bytes()).hexdigest()}}
+                if case=="valid": verify_product_jar(jar,"tyr_progression",pins)
+                else:
+                    with self.assertRaises(ValueError): verify_product_jar(jar,"tyr_progression",pins)
+
+if __name__=="__main__": unittest.main()

@@ -29,7 +29,7 @@ class TestBountifulDistribution(unittest.TestCase):
     def test_shop(self):
         cat=json.loads((ROOT/"manifest/quest_shop_catalog.json").read_text())
         listed=[(c["id"],x) for c in cat["categories"] for x in c["entries"] if x[0]=="bountiful:bountyboard"]
-        self.assertEqual(listed,[("supplies",["bountiful:bountyboard",1,5])])
+        self.assertEqual(listed,[("supplies",["bountiful:bountyboard",1,20])])
         shop=json.loads((ROOT/"config/qshop/shops/tmm.json").read_text())
         self.assertEqual(shop["id"],"tmm")
         self.assertEqual(shop["currency"],"coins")
@@ -37,11 +37,16 @@ class TestBountifulDistribution(unittest.TestCase):
         entries=[x for x in supplies["entries"] if x["item"]["item"]=="bountiful:bountyboard"]
         self.assertEqual(len(entries),1)
         self.assertEqual(entries[0]["item"]["count"],1)
-        self.assertEqual(entries[0]["price"],5)
+        self.assertEqual(entries[0]["price"],20)
         self.assertEqual(entries[0]["currency"],"coins")
     def test_emc_document_exclusions(self):
         contents=json.loads((ROOT/"config/ProjectE/custom_emc.json").read_text())
-        self.assertEqual({x["id"]:x["emc"] for x in contents["entries"]},{"bountiful:decree":0,"bountiful:bounty":0,"tmm:coin":64})
+        values={x["id"]:x["emc"] for x in contents["entries"]}
+        self.assertEqual(len(values),len(contents["entries"]))
+        self.assertEqual({k:values[k] for k in ("bountiful:decree","bountiful:bounty","tmm:coin","tmm:penny")},{"bountiful:decree":0,"bountiful:bounty":0,"tmm:coin":16,"tmm:penny":1})
+        policy=json.loads((ROOT/"manifest/emc-coverage-policy.json").read_text())
+        self.assertEqual(len(policy["non_transmutable_entitlement_exceptions"]),21)
+        self.assertTrue(all(values.get(k)==0 for k in policy["non_transmutable_entitlement_exceptions"]))
         self.assertNotIn("bountiful:bountyboard",{x["id"] for x in contents["entries"]})
         self.assertEqual(json.loads((ROOT/"config/bountiful/bountiful.json").read_text())["board"]["villageGenFrequency"],0)
         pol=json.loads((ROOT/"manifest/emc-coverage-policy.json").read_text())

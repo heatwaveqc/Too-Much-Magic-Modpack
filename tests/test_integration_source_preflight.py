@@ -87,6 +87,48 @@ class IntegrationPreflightTests(unittest.TestCase):
         self.assertNotIn(("git", "push"), calls)
 
 
+class ReleaseSourceTransitionTests(unittest.TestCase):
+    def test_legacy_retains_selectors_and_release_filters_only_owned_donors(self):
+        import integration_release_sources as transition
+        import copy
+        from unittest.mock import patch
+        rows = []
+        for name,rule in transition.RULES.items():
+            paths=[rule["legacy_selector"]]
+            if name=="economy-native-module":
+                paths.append("kubejs/assets/projecte_energy/lang/en_us.json")
+            rows.append({"name":name,"branch":"test/full-integration","integrated_into_baseline":True,
+                         "paths":paths,"mode":"historical","release_transition":copy.deepcopy(rule)})
+        cfg={"streams":rows}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"manifest").mkdir()
+            (root/"manifest/first-party-runtime.json").touch()
+            with patch.object(transition,"release_pins",return_value={}):
+                actual,retired=transition.effective_sources(cfg,root)
+                self.assertEqual(actual,cfg)
+                self.assertEqual(retired,())
+            pins={mod:{"repository":repo,"tag":"v0.1","source_commit":PIN,"sha256":"c"*64}
+                  for mod,repo in transition.REPOS.items()}
+            with patch.object(transition,"release_pins",return_value=pins), patch.object(transition,"mode"), patch.object(transition,"verify_receipts"), patch.object(transition,"verify_receipt"):
+                actual,retired=transition.effective_sources(cfg,root)
+                self.assertEqual(len(retired),4)
+                self.assertEqual(actual["streams"][0]["paths"],["compat/tyr-utilities/"])
+                self.assertEqual(actual["streams"][1]["paths"],[])
+                self.assertEqual(actual["streams"][2]["paths"],[])
+                self.assertEqual(actual["streams"][3]["paths"],["kubejs/assets/projecte_energy/lang/en_us.json"])
+                self.assertEqual(cfg["streams"][1]["paths"],["compat/progression/"])
+                with self.assertRaisesRegex(ValueError,"retired donor"):
+                    transition.verify_selected_path("compat/progression/src/Old.java",retired)
+                altered=copy.deepcopy(cfg)
+                altered["streams"].append({"name":"stale-donor","paths":["compat/economy/src/"]})
+                with self.assertRaisesRegex(ValueError,"retired donor"):
+                    transition.effective_sources(altered,root)
+                altered=copy.deepcopy(cfg)
+                del altered["streams"][1]["release_transition"]
+                with self.assertRaisesRegex(ValueError,"Unreviewed"):
+                    transition.effective_sources(altered,root)
+
 class RetirementQuestTests(unittest.TestCase):
     def test_retirement_preserves_canonical_quest_contract(self):
         import retire_teamlapen as retirement

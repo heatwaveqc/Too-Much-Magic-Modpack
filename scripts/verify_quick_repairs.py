@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+from verify_ftb_filter_pin import validate_ftb_filter_pin
 
 ROOT = Path(__file__).resolve().parents[1]
 def read(p): return (ROOT / p).read_text(encoding="utf-8")
@@ -28,7 +29,7 @@ def main():
     assert 'item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(minecraft:logs)" }, count: 1, id: "ftbfiltersystem:smart_filter" }' in log_quest
     assert 'task.544D4D1200000001.title: "Any Log or Stem"' in read("config/ftbquests/quests/lang/en_us.snbt")
     pin = read("mods/ftb-filter-system.pw.toml")
-    assert "file-id = 7429011" in pin and "project-id = 943925" in pin
+    validate_ftb_filter_pin(pin)
     authored = json.loads(read("manifest/quest_content.json"))["quests"]
     resolved = json.loads(read("manifest/quest_content_resolved.json"))["quests"]
     for records in (authored, resolved):
