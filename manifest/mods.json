@@ -3492,6 +3492,36 @@
       "release_status": "verified_release",
       "note": "Required for Stronger Mobs Below #830; matching August 2025 release family, exact JAR/range verification pending. Exact publisher JAR verified in Actions run 46099818625; native required dependencies and version ranges match NeoForge 21.1.265, Minecraft 1.21.1 and this three-file group. Source pin only, gameplay untested.",
       "packwiz_slug": "gottschcore"
+    },
+    {
+      "id": "inkbound",
+      "name": "Inkbound: A Mystcraft Remake",
+      "category": "magic",
+      "desired": true,
+      "version": "1.0.2",
+      "release_status": "verified_release",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/inkbound-a-mystcraft-remake/files/9829878",
+      "enabled_in_pack": true,
+      "dependencies_verified": true,
+      "curseforge_project_id": 1715082,
+      "candidate_file_id": 9829878,
+      "packwiz_slug": "inkbound",
+      "note": "Owner approved #905. Exact JAR audit 47547832579: MC [1.21.1,1.21.2), NeoForge [21.1.100,), Modonomicon [1.120.7,), optional client JEI [19.0,). No new dependency or JEI installation; existing Modonomicon 1.123.2. #906 Age persistence, new author deletion, limits, travel, material exclusions and EMI QA pending. Publisher reference only; All Rights Reserved; no JAR bytes redistributed."
+    },
+    {
+      "id": "einsargen",
+      "name": "Einsargen",
+      "category": "magic",
+      "desired": true,
+      "version": "1.1.9",
+      "release_status": "verified_release",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/einsargen/files/9746090",
+      "enabled_in_pack": true,
+      "dependencies_verified": true,
+      "curseforge_project_id": 1748434,
+      "candidate_file_id": 9746090,
+      "packwiz_slug": "einsargen",
+      "note": "Owner approved #898. Exact JAR audit 47547832579: publisher file 1.1.9 declares native 1.1.8; preserve actual original bytes. MC [1.21.1,1.22), NeoForge [21.1,), no additional declared dependencies or JarJar. Native accessory, blood, dimensions, minions, boss, EMC and multiplayer QA pending. No duplicate standalone Necronomicon. Publisher reference only; All Rights Reserved; no JAR bytes redistributed."
     }
   ],
   "excluded": [

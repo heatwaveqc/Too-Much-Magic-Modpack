@@ -3098,6 +3098,11 @@ hash = "bce399d16a050d07d810aff857172b861a23903b5393ec40d9244d9eeaf48bd5"
 metafile = true
 
 [[files]]
+file = "mods/einsargen.pw.toml"
+hash = "e17d16cbd58472bc08b0f1864439b603e4f8e37cd936432016f2be66204b8c00"
+metafile = true
+
+[[files]]
 file = "mods/embers-re-ignited.pw.toml"
 hash = "ca8d4b29f55c79a5b5534e7542e908fb77e0d66c9c68a10a6bfd91a8c08b149d"
 metafile = true
@@ -3330,6 +3335,11 @@ metafile = true
 [[files]]
 file = "mods/improvable-skills.pw.toml"
 hash = "9bdb65981e4b9a93c82021d509ae02a3dcd18402ba9f579571fa44974b27d118"
+metafile = true
+
+[[files]]
+file = "mods/inkbound.pw.toml"
+hash = "f3d7e9e565263756197202fb6e828da17ae6b63418104ad5eff91d1d119d1922"
 metafile = true
 
 [[files]]
