@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "pack_head": "f06abcf994c7f94cc16442e545db6a4bcd0afd81",
+  "governance": "2b44a57ad6003b194271b6b35806fca9029e74dc",
+  "status": "verified receiver; paired runtime activation held",
+  "economy_release": {
+    "repository": "heatwaveqc/Tyr-Economy",
+    "tag": "v0.1.0-dev",
+    "source_commit": "30f2601b832d8c9fb715c3423854d86943109404",
+    "filename": "tmm_economy-0.1.0-dev.jar",
+    "sha256": "360d942fa78361572e9d511427ee3e506061292b445d9c4017726960beedfaa1",
+    "size": 651518,
+    "release_id": 470570304,
+    "asset_id": 837802805,
+    "immutable": true,
+    "main_ci": 47554378050,
+    "staging_run": 47554949876,
+    "public_verification_run": 47567939132,
+    "library_sha256": "f2f7d8d5a9d7a6a175090c70e74826ceec0f55e9197a5ee0178aecac5eed03b1"
+  },
+  "provider_lock_review": {
+    "source_prefix": "dependencies/economy-source/mods/",
+    "count": 66,
+    "identical_git_blobs": 65,
+    "dual_hash_match": {
+      "slug": "botania-revived",
+      "project_id": 1725641,
+      "file_id": 10043802,
+      "filename": "Botania-Revived-1.21.1-3.0.1-NeoForge.jar",
+      "sha1": "38f496e47649a026ca564f08518ac5b53d53e0af",
+      "sha512": "ea483d66e919982902f64fcba4d9f3dd3694ca659a141b73fe9a4fa8f31b66e5edc1c868cae5e01aa3c00f008476fa90832aeb6f3aaf150aaf85d5e4f8057150",
+      "pack_binary_audit": 47471300989
+    },
+    "limitations": "source lock identity; final installed native dependency and runtime activation still required"
+  },
+  "resource_rate_config": {
+    "target": "config/tyr-economy-resource-rates.json",
+    "content": {
+      "profile": "tmm:legacy_resource_emc",
+      "unit": "projecte:emc",
+      "denomination_multiplier": 100,
+      "settings": {
+        "tmm:mana": "1/20",
+        "tmm:fe": "1/200",
+        "tmm:blood_mb": "1/5",
+        "tmm:raw_spiritus": "1/1",
+        "tmm:aspected_spiritus": "2/1",
+        "tmm:soul": "32/1",
+        "tmm:xp_point": "5/1",
+        "tmm:xp_mb": "1/4",
+        "tmm:ember": "1/2",
+        "tmm:psi": "1/10",
+        "tmm:source": "3/4",
+        "tmm:goety_soul_energy": "2/1",
+        "tmm:primal_centimana": "1/50"
+      }
+    },
+    "activate_only_with_pair": true,
+    "owner_scope": "Tyr-Economy #12; design/EMC-DENOMINATION.md final section on exact source; fresh worlds only, multiplier 100"
+  },
+  "curious_layout": {
+    "target": "config/tmm-curious-layout.json",
+    "content": {
+      "schema": 1,
+      "enabled": true
+    },
+    "expected_slots": [
+      "an_focus",
+      "back",
+      "belt",
+      "body",
+      "bracelet",
+      "brooch",
+      "bundle",
+      "charm",
+      "curio",
+      "face",
+      "feet",
+      "hands",
+      "head",
+      "klein_star",
+      "mount",
+      "necklace",
+      "pigment_palette",
+      "pin",
+      "poppet",
+      "ring",
+      "transmutation_tablet"
+    ],
+    "base_coin_emc": 16
+  },
+  "pending": [
+    "Progression immutable release and public verification",
+    "Exact donor resource/mixin ownership and retained source ancestry",
+    "Select both artifacts simultaneously; replace donor build authority; install indexed resource-rate config and regenerate lock chain",
+    "Verify released pair and full candidate quick checks; fresh-world-only QA later"
+  ]
+}

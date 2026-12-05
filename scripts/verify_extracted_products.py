@@ -67,6 +67,36 @@ def checked_mixins(z, metadata, name, required, client=()):
             raise ValueError("Missing or duplicate mixin class: "+item)
     return cfg
 
+SCROLL_SLOTS = frozenset(["an_focus","back","belt","body","bracelet","brooch","bundle","charm","curio","face","feet","hands","head","klein_star","mount","necklace","pigment_palette","pin","poppet","ring","transmutation_tablet"])
+
+
+def verify_scroll_ownership(z, metadata, mod):
+    names = z.namelist()
+    catalogue = "tyr_progression/curious_scroll_catalogue.json"
+    marker_classes = {"CuriousScrollRegistration.class", "CuriousPlayerLayout.class", "CuriousScrollItem.class"}
+    if mod == "tyr_progression":
+        if (catalogue in names or any(n.rsplit("/", 1)[-1] in marker_classes for n in names)
+                or any(n.startswith("assets/tyr_progression/models/item/curious_scroll_") for n in names)):
+            raise ValueError("Progression still owns transferred Curious Scroll implementation/resources")
+        return
+    if names.count(catalogue) != 1:
+        raise ValueError("Missing or duplicate Economy Curious Scroll catalogue")
+    data = json.loads(z.read(catalogue))
+    slots = [row["slot"] for row in data["entries"]]
+    if data.get("schema") != 1 or data.get("coin_emc") != 16 or len(slots) != len(SCROLL_SLOTS) or set(slots) != SCROLL_SLOTS:
+        raise ValueError("Curious Scroll catalogue differs from approved 21 slots and base coin")
+    for cls in marker_classes:
+        if names.count("io/github/heatwaveqc/tmm/economy/runtime/curios/" + cls) != 1:
+            raise ValueError("Missing or duplicate Economy scroll class: " + cls)
+    for slot in SCROLL_SLOTS:
+        if names.count("assets/tyr_progression/models/item/curious_scroll_" + slot + ".json") != 1:
+            raise ValueError("Missing or duplicate Economy scroll model: " + slot)
+    cfg = checked_mixins(z, metadata, "tmm_economy_curious_layout.mixins.json",
+                         {"CuriosPlayerDefinitionsMixin", "CataclysmCuriousAliasMixin", "CuriosLegacyInventoryMixin"})
+    if cfg.get("plugin") != "io.github.heatwaveqc.tmm.economy.runtime.curios.mixin.CuriousLayoutMixinPlugin":
+        raise ValueError("Missing exact Economy Curious Layout provider gate")
+
+
 def verify_product_jar(jar, mod, pins):
     verify_release_jar(jar,pins[mod])
     with zipfile.ZipFile(jar) as z:
@@ -79,6 +109,7 @@ def verify_product_jar(jar, mod, pins):
             raise ValueError("Extracted product Library dependency differs from selected release")
         if any(n.startswith("io/github/heatwaveqc/tyr/library/") and n.endswith(".class") for n in z.namelist()):
             raise ValueError("Bundled duplicate Library classes")
+        verify_scroll_ownership(z, metadata, mod)
         if mod == "tyr_progression":
             from verify_progression_contracts import verify_archive
             verify_archive(z)
