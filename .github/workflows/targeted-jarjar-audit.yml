@@ -1,0 +1,43 @@
+name: Targeted JarJar provider inventory (NO GAME BOOT)
+on:
+  pull_request:
+    branches: [test/full-integration]
+    paths:
+      - 'scripts/audit_nested_jars.py'
+      - 'tests/test_nested_jars.py'
+      - 'mods/ars-n-spells.pw.toml'
+      - 'mods/ars-nouveau.pw.toml'
+      - 'mods/irons-spells-n-spellbooks.pw.toml'
+      - 'mods/irons-lib.pw.toml'
+      - 'mods/botania-revived.pw.toml'
+      - 'mods/neovitae.pw.toml'
+      - 'mods/kotlin-for-forge.pw.toml'
+      - 'mods/geckolib.pw.toml'
+      - '.github/workflows/targeted-jarjar-audit.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synthetic nested archive regression
+        run: python3 -m unittest discover -s tests -p test_nested_jars.py -v
+      - name: Audit eight exact provider archives only, no installation or assembly
+        run: |
+          python3 scripts/audit_nested_jars.py \
+            --slug ars-n-spells --slug ars-nouveau --slug irons-spells-n-spellbooks --slug irons-lib \
+            --slug botania-revived --slug neovitae --slug kotlin-for-forge --slug geckolib \
+            --output "$RUNNER_TEMP/tmm-jarjar-inventory.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: targeted-jarjar-inventory
+          path: ${{ runner.temp }}/tmm-jarjar-inventory.json
+          if-no-files-found: warn
