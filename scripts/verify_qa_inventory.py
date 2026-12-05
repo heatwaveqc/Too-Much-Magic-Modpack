@@ -91,7 +91,8 @@ def verify_utilities_defaults(root, modules):
     common = "config/tyr-utilities-compatibility.toml"
     server = "defaultconfigs/tmm-safe-spawn-server.toml"
     tags = ["kubejs/data/apothic_spawners/tags/entity_type/blacklisted_from_spawners.json","kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json","kubejs/data/tmm/tags/entity_type/capture_blacklist.json","kubejs/data/tmm/tags/entity_type/replication_blacklist.json","kubejs/data/tmm/tags/item/non_nestable_embedded_containers.json","kubejs/data/tmm/tags/item/reference_backed_storage.json"]
-    files = [common, server, *tags]
+    global_server = "config/tmm-safe-spawn-server.toml"
+    files = [common, server, global_server, *tags]
     index = tomllib.loads((root / "index.toml").read_text(encoding="utf-8"))
     for name in files:
         rows = [row for row in index["files"] if row["file"] == name]
@@ -102,7 +103,7 @@ def verify_utilities_defaults(root, modules):
     if set(flags) != set(expected_flags) or any(flags[k] is not True for k in expected_flags):
         raise ValueError("Utilities compatibility defaults do not preserve approved features")
     spawn = tomllib.loads((root / server).read_text(encoding="utf-8"))
-    if spawn != expected_spawn:
+    if spawn != expected_spawn or tomllib.loads((root / global_server).read_text(encoding="utf-8")) != expected_spawn:
         raise ValueError("Safe Spawn defaults differ from approved policy")
     for name in tags:
         data = read_json(root / name)

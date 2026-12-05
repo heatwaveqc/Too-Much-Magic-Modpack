@@ -11,7 +11,7 @@ from scripts.verify_qa_inventory import verify_utilities_defaults
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "docs/qa/provider-refresh-20261204.json").read_text())["utilities_pack_configuration"]
-FILES = [DATA["common"]["path"], DATA["safe_spawn"]["path"], *[r["path"] for r in DATA["data_tags"]]]
+FILES = [DATA["common"]["path"], DATA["safe_spawn"]["path"], DATA["safe_spawn"]["global_path"], *[r["path"] for r in DATA["data_tags"]]]
 MOD = {"mod_id": "tmm_safe_spawn", "release": {"repository": "heatwaveqc/Tyr-Utilities"}}
 LEGACY = {"mod_id": "tmm_economy"}
 
@@ -47,6 +47,12 @@ class UtilitiesDefaultsTest(unittest.TestCase):
     def test_safe_spawn_policy_preserved(self):
         p = self.root / FILES[1]
         p.write_text(p.read_text().replace("strict = false", "strict = true"))
+        self.index()
+        with self.assertRaisesRegex(ValueError, "Safe Spawn defaults"):
+            verify_utilities_defaults(self.root, [MOD])
+    def test_global_server_config_must_match_template(self):
+        p = self.root / DATA["safe_spawn"]["global_path"]
+        p.write_text(p.read_text().replace("enabled = true", "enabled = false"))
         self.index()
         with self.assertRaisesRegex(ValueError, "Safe Spawn defaults"):
             verify_utilities_defaults(self.root, [MOD])

@@ -1289,7 +1289,8 @@
         "maxTerrainCandidates": 32,
         "optimizedFrozenOceans": true,
         "strict": false
-      }
+      },
+      "global_path": "config/tmm-safe-spawn-server.toml"
     },
     "data_tags": [
       {

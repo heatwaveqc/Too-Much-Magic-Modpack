@@ -333,6 +333,10 @@ file = "config/reliquary-common.toml"
 hash = "1a506c651bb81a5cc3edf0bf5f59bc91203af4a95f4027b3a38548c2d583b574"
 
 [[files]]
+file = "config/tmm-safe-spawn-server.toml"
+hash = "6cc75456252738b1d679ffdcf673fa46fbb1485b453baff3d7ac40b1fb0cab6c"
+
+[[files]]
 file = "config/twilightforest-common.toml"
 hash = "d49610ac61a0f601a0a4745e5f1a5e0018dc5181522d5057536382ccefe357e6"
 

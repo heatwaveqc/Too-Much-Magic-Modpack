@@ -9,3 +9,5 @@ Do not merge/assemble the candidate until overlapping legacy Economy hooks are r
 ## TMM pack-owned defaults
 
 The candidate ships `config/tyr-utilities-compatibility.toml` (all eight previously active features enabled) and `defaultconfigs/tmm-safe-spawn-server.toml` (unchanged reviewed spawn policy). Six additive data tags are now Packwiz-indexed under `kubejs/data/`, five copied byte-for-byte from the frozen Economy donor and one existing identical Ars bridge. The strict QA target gate rejects embedded Economy while these features are enabled. Final release donor/ABI and runtime acceptance remain mandatory.
+
+NeoForge SERVER config: ship the identical `config/tmm-safe-spawn-server.toml` global default and `defaultconfigs/tmm-safe-spawn-server.toml` world template; an existing world-specific override may take precedence. Fresh-world effective settings remain a runtime check.
