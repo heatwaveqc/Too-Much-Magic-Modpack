@@ -106,6 +106,17 @@ def copy_coin():
         require(blob(COIN,path) is not None,"Missing approved coin source: "+path)
         write(path,show(COIN,path))
         (ROOT/path).chmod(0o755 if git("ls-tree",COIN,"--",path).startswith(b"100755 ") else 0o644)
+    q="scripts/validate_quests.py"
+    patch(q,'len(qshop["tabs"]) == len(shop["categories"]) + 1','len(qshop["tabs"]) == len(shop["categories"]) + 2')
+    patch(q,'{("BUY", "tmm:coin", 1, 1, "coins"), ("SELL", "tmm:coin", 1, 1, "coins")}', '{("BUY", "tmm:coin", 1, 1, "coins"), ("SELL", "tmm:coin", 1, 1, "coins"), ("BUY", "tmm:penny", 16, 1, "coins"), ("SELL", "tmm:penny", 16, 1, "coins")}')
+    patch(q,'    offers = []\n    for category, tab in zip(shop["categories"], qshop["tabs"]):','''    scroll_tab=qshop["tabs"][-2]
+    policy=json.loads((ROOT/"manifest/emc-coverage-policy.json").read_text())
+    expected_scrolls=set(policy["non_transmutable_entitlement_exceptions"])
+    ensure(scroll_tab["uuid"]=="tmm-curious-scrolls" and len(scroll_tab["entries"])==21,"Missing exact entitlement tab")
+    ensure({e["item"]["item"] for e in scroll_tab["entries"]}==expected_scrolls,"Entitlement IDs drift")
+    ensure(all(e["type"]=="BUY" and e["currency"]=="coins" and e["item"]["count"]==1 and 16<=e["price"]<=1024 for e in scroll_tab["entries"]),"Invalid entitlement trade")
+    offers = []
+    for category, tab in zip(shop["categories"], qshop["tabs"]):''')
     # Product Economy already accepts caller's effective currency value; do not
     # overwrite it with the obsolete hard-coded embedded DiamondStockPricing.
     patch("scripts/audit_emc_snapshot.py",
@@ -425,6 +436,7 @@ def main():
         # No strict build hold bypass. Current legacy Economy overlap remains
         # intentionally blocked; check the other target inventory fields.
         subprocess.run([sys.executable,"scripts/validate.py"],check=True)
+        emit(td)
         subprocess.run([sys.executable,"scripts/validate_quests.py"],check=True)
         subprocess.run([sys.executable,"scripts/validate_ars_quest_pilot.py"],check=True)
         subprocess.run([sys.executable,"scripts/build_bountiful_live_pilot.py","--verify","--current-economy"],check=True)
@@ -437,6 +449,5 @@ def main():
         from verify_safe_spawn_release import verify_receipt
         from first_party_runtime import release_pins
         verify_receipt(ROOT,release_pins()["tmm_safe_spawn"])
-        emit(td)
         print("PASS native source proposal only; no repository write, game or full build.",flush=True)
 if __name__=="__main__": main()
