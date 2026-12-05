@@ -9,6 +9,7 @@ import hashlib
 import json
 from unittest.mock import patch
 import pathlib
+import tomllib
 import subprocess
 import sys
 import tempfile
@@ -115,7 +116,11 @@ def main() -> None:
         # Regression against the loader's actual native version, not its short
         # marketing version. Test the old failure, an exact pin and a future ABI.
         trader = folder / "trader-dependency-test.jar"
-        for version, valid in (("[3.16.3,)", False), ("[1.21.1-3.16.3]", True), ("[1.21.1-3.16.4]", False)):
+        irons_pin = tomllib.loads((ROOT / "mods/irons-spells-n-spellbooks.pw.toml").read_text())
+        native = irons_pin["filename"].removeprefix("irons_spellbooks-").removesuffix(".jar")
+        marketing = native.removeprefix("1.21.1-")
+        wrong_native = "1.21.1-3.16.3" if native != "1.21.1-3.16.3" else "1.21.1-3.16.4"
+        for version, valid in ((f"[{marketing},)", False), (f"[{native}]", True), (f"[{wrong_native}]", False)):
             with zipfile.ZipFile(trader, "w") as z:
                 z.writestr("META-INF/neoforge.mods.toml", '[[mods]]\nmodId = "traders_vengeance"\n'
                            '[[dependencies.traders_vengeance]]\nmodId = "irons_spellbooks"\n'

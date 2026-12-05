@@ -443,9 +443,11 @@ def main() -> None:
     ensure("tmm:first_log" not in "\n".join(all_blocks.values()),
            "No FTB quest may reference the removed hidden advancement")
     pin = (ROOT / "mods/ftb-filter-system.pw.toml").read_text(encoding="utf-8")
-    ensure('filename = "ftb-filter-system-neoforge-21.1.4.jar"' in pin
-           and 'hash = "a48e54edeacc59aaba29a1b627799c052112ee0b"' in pin
-           and "file-id = 7429011" in pin and "project-id = 943925" in pin,
+    # Exact new release bytes verified in #1036 run 47471300989.
+    ensure('filename = "ftb-filter-system-neoforge-21.1.5.jar"' in pin
+           and 'hash-format = "sha512"' in pin
+           and 'hash = "09365e6505b02c314f5239dc62af427eb85f01cedf44e4977d45b72ac68a067015d0eff4e032aeb1873a9b8abdd78218be36135e20071ed21b48533d042eef4e"' in pin
+           and "file-id = 9698388" in pin and "project-id = 943925" in pin,
            "Missing FTB Filter System 1.21.1 NeoForge pin")
     ars = json.loads((ROOT / "kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json").read_text(encoding="utf-8"))
     # #16 supersedes the blanket portable-bag ban: only embedded recursion risks
