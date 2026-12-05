@@ -2,13 +2,9 @@ name: Standalone progression core
 
 on:
   push:
-    paths:
-      - 'compat/progression/**'
-      - '.github/workflows/progression-core.yml'
+    branches: ['dev/progression']
   pull_request:
-    paths:
-      - 'compat/progression/**'
-      - '.github/workflows/progression-core.yml'
+    branches: ['dev/progression']
   workflow_dispatch:
 
 permissions:
