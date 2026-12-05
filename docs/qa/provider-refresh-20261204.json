@@ -1519,7 +1519,7 @@
       "donor_pr": 890,
       "status": "coordinated pack-only residual; preserve writer, no isolated reprice"
     },
-    "shop_tags": "8/17 copied exact additive tags; final release must reconcile any upstream duplicate contributions; no pricing change or active feature donor merge.",
+    "shop_tags": "17/17 copied byte-identical additive tags; final release must reconcile any upstream duplicate contributions; no pricing change or active feature donor merge.",
     "emc_residual": "#954 retained pack-only donor; reconcile with current exact owner scope",
     "shop_tag_receipts": [
       {
@@ -1577,6 +1577,69 @@
         "blob": "c27aff454cf5e28fb8894ebab1a37641e597d80e",
         "hash": "6c292f38e1691b18da70aec2656c2a392e6c55b20320e64ad6b673b6fd904b55",
         "entries": 19
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/eligible/end.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/eligible/end.json",
+        "blob": "51f4d10742293615784c079f85298eabfee63507",
+        "hash": "61ef73b8a0089b6a4bf82f0c59cfe4965e116abd9167d7c300c189aab4f98702",
+        "entries": 9
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/eligible/nether.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/eligible/nether.json",
+        "blob": "974e0d0debb0857ba44658c62510c63a6a294711",
+        "hash": "bb131d2b1785daa97b6b0704eea20381399862537cb29929181a15e5e3ef0f8c",
+        "entries": 14
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/eligible/otherside.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/eligible/otherside.json",
+        "blob": "4f458356c573ef02f8c50aa611ef6ca387a2c02b",
+        "hash": "f588de258bf9303c5901bb306e16393abfb1c1fba2f8e66e9639ba5a827519b3",
+        "entries": 16
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/eligible/overworld.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/eligible/overworld.json",
+        "blob": "81b75d83714f10812b5d423fecba2ade589158a4",
+        "hash": "e3c29eb0446768075f701c4386c5961be47f18858854c95aac33c271fad95127",
+        "entries": 148
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/excluded.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/excluded.json",
+        "blob": "813e0d9293b51d9978a422818ee59019b6ec0916",
+        "hash": "038c8001bf444e22f22fd077f93502cf147ce5a6c01cfa3b304bfbf7fc3a8228",
+        "entries": 8
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/sell/animal_products.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/sell/animal_products.json",
+        "blob": "44ee5a821818693f55c86007624b931576bb1429",
+        "hash": "f70cd4d6efcd62ffa712975e3729ee627bef4a151f0860f00635c3d4cf587367",
+        "entries": 27
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/sell/gems.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/sell/gems.json",
+        "blob": "98ac43de57c94b8cedd3fef086363ca3ef6fe23d",
+        "hash": "1feb9863cb9185db522eec7965dbf2eecdd9388fdfa8ddf3b4b8852f0dccd3a7",
+        "entries": 7
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/sell/ingots.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/sell/ingots.json",
+        "blob": "3dc5db018a26c1aa20fb681a440b2004d9fd322a",
+        "hash": "89d3e519b54ec171206601406dace740b79abd89cf2c2834d540b12390f53964",
+        "entries": 4
+      },
+      {
+        "path": "kubejs/data/tmm/tags/item/shop/sell/plant_products.json",
+        "donor": "compat/economy/src/main/resources/data/tmm/tags/item/shop/sell/plant_products.json",
+        "blob": "f59e17c7a2176c42cb939407758374470a2fa922",
+        "hash": "d34083edf46c2b8c7925243ab1214e00e341f8a6269fc52918bc02acbc1754e1",
+        "entries": 14
       }
     ]
   }

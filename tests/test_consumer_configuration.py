@@ -13,7 +13,7 @@ class ConsumerConfigurationTest(unittest.TestCase):
     def test_pack_owned_files_indexed_and_exact(self):
         index = tomllib.loads((ROOT / "index.toml").read_text())
         entries = {row["file"]:row["hash"] for row in index["files"]}
-        for row in P["files"] + E["native_capture_bridges"]:
+        for row in P["files"] + E["native_capture_bridges"] + E["shop_tag_receipts"]:
             name = row["path"]
             expected = row.get("sha256",row.get("hash"))
             self.assertEqual(expected, hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), name)
@@ -32,3 +32,9 @@ class ConsumerConfigurationTest(unittest.TestCase):
             actual = json.loads((ROOT / row["path"]).read_text())
             self.assertIs(actual["replace"], False)
             self.assertEqual(row["values"], actual["values"])
+    def test_shop_tags(self):
+        self.assertEqual(17, len(E["shop_tag_receipts"]))
+        for row in E["shop_tag_receipts"]:
+            data = json.loads((ROOT / row["path"]).read_text())
+            self.assertIs(data["replace"], False)
+            self.assertEqual(row["entries"],len(data["values"]))
