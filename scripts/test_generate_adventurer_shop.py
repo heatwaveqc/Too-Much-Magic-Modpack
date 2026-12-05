@@ -15,6 +15,37 @@ def row(*tags, stack=64, food=False, spawn=False, relic=False, block=None, extra
             "relic_template": relic}
 
 class ShopTest(unittest.TestCase):
+    def test_curious_scroll_fixed_shop_only_prices_and_registry_gate(self):
+        prices = P["fixed_entitlement_prices"]
+        self.assertEqual(len(prices), 21)
+        self.assertEqual(prices["tyr_progression:curious_scroll_bundle"], 16)
+        self.assertEqual(prices["tyr_progression:curious_scroll_curio"], 1024)
+        coverage = json.loads((ROOT / "manifest/emc-coverage-policy.json").read_text())
+        self.assertEqual(set(prices), set(coverage["non_transmutable_entitlement_exceptions"]))
+        anchor = json.loads((ROOT / "config/ProjectE/custom_emc.json").read_text())
+        self.assertEqual(set(prices), {e["id"] for e in anchor["entries"]
+                         if e["id"] in prices and e["emc"] == 0})
+        for tag in ("cant_be_scanned", "cant_be_disintegrated", "skip_calculation"):
+            path = ROOT / "kubejs/data/replication/tags/item" / (tag + ".json")
+            self.assertEqual(json.loads(path.read_text()), {"replace": False, "values": list(prices)})
+        facts = {item: row("sell/gems", "buy/raw_materials", "eligible/overworld") for item in prices}
+        shop, audit = generate(facts, {}, P, T)
+        fixed = [t for t in shop["tabs"] if t["uuid"] == "tmm-curious-scrolls"]
+        self.assertEqual(len(fixed), 1)
+        self.assertEqual(fixed[0], next(t for t in T["tabs"] if t["uuid"] == "tmm-curious-scrolls"))
+        self.assertEqual(len([r for r in audit if r["status"] == "fixed_entitlement"]), 21)
+        all_offers = [e for t in shop["tabs"] for e in t["entries"] if e["item"]["item"] in prices]
+        self.assertEqual(all_offers, fixed[0]["entries"])
+        for bad_facts, bad_values in (({k: v for k, v in facts.items() if k != "tyr_progression:curious_scroll_bundle"}, {}),
+                                      (facts, {"tyr_progression:curious_scroll_bundle": 1})):
+            held, records = generate(bad_facts, bad_values, P, T)
+            self.assertFalse(any(t["uuid"] == "tmm-curious-scrolls" for t in held["tabs"]))
+            self.assertEqual(len([r for r in records if r["status"] == "entitlement_registry_or_emc_hold"]), 21)
+        invalid = json.loads(json.dumps(T))
+        next(t for t in invalid["tabs"] if t["uuid"] == "tmm-curious-scrolls")["entries"][0]["price"] += 1
+        with self.assertRaises(ValueError):
+            generate(facts, {}, P, invalid)
+
     def test_exact_bounds(self):
         for value in (1, 2, 9, 18, 64, 144, 8192, 16384, 1000000000000):
             for maximum in (1, 16, 64):

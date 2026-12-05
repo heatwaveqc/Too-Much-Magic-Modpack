@@ -178,6 +178,37 @@ def gem_offers(rows, policy):
     return offers, audit
 
 
+def fixed_entitlement_tab(facts, values, policy, template):
+    """Flat owner-approved purchases, deliberately independent of mapped EMC.
+    All IDs must exist and have zero/no EMC in the same registry snapshot.
+    This offline gate is not a substitute for native Replication acceptance.
+    """
+    prices = policy.get("fixed_entitlement_prices", {})
+    matching = [t for t in template["tabs"] if t["uuid"] == "tmm-curious-scrolls"]
+    if not prices and not matching:
+        return None, []
+    if len(matching) != 1 or len(prices) != 21:
+        raise ValueError("Expected one complete Curious Scroll tab and 21 approved prices")
+    expected = {"uuid": "tmm-curious-scrolls", "name": "Curious Scrolls",
+                "icon": "tyr_progression:curious_scroll_bundle",
+                "entries": [{"uuid": "tmm-curious-scrolls-" + item.removeprefix("tyr_progression:curious_scroll_"),
+                             "type": "BUY", "item": {"item": item, "count": 1},
+                             "currency": "coins", "price": price}
+                            for item, price in prices.items()]}
+    if matching[0] != expected or any(
+            not item.startswith("tyr_progression:curious_scroll_") or
+            type(price) is not int or price < 1 or price > policy["max_price"]
+            for item, price in prices.items()):
+        raise ValueError("Curious Scroll tab differs from approved flat prices")
+    eligible = all(item in facts and values.get(item, 0) == 0 for item in prices)
+    audit = [{"item": item, "direction": "BUY", "category": "curious_scrolls",
+              "unit_emc": values.get(item, 0), "count": 1, "price": price,
+              "uuid": entry["uuid"],
+              "status": "fixed_entitlement" if eligible else "entitlement_registry_or_emc_hold"}
+             for (item, price), entry in zip(prices.items(), expected["entries"])]
+    return (expected if eligible else None), audit
+
+
 def generate(facts, values, policy, template, gem_variants=()):
     entries = {}
     audit = []
@@ -185,6 +216,8 @@ def generate(facts, values, policy, template, gem_variants=()):
     prefix = "tmm:shop/"
     blocked_namespaces = set(policy["component_sensitive_namespaces"])
     for item, row in sorted(facts.items()):
+        if item in policy.get("fixed_entitlement_prices", {}):
+            continue  # shop-only entitlements never enter commodity buy/sell quoting
         tags = set(row["tags"])
         ns, path = item.split(":", 1)
         for direction, categories in policy["category_order"].items():
@@ -314,6 +347,10 @@ def generate(facts, values, policy, template, gem_variants=()):
     for item in diamond["items"]:
         audit.append({"item": item, "direction": "BUY", "category": "enchanted_diamond",
                       "unit_emc": values.get(item), "status": "runtime_rotation_pending"})
+    entitlement, entitlement_audit = fixed_entitlement_tab(facts, values, policy, template)
+    audit.extend(entitlement_audit)
+    if entitlement is not None:
+        tabs.append(entitlement)
     return {**template, "tabs": tabs + exchange}, audit
 
 
@@ -365,7 +402,8 @@ def main():
         "source_sha_label": report["source_sha_label"], "source_sha_verified": False,
         "projecte_map_generation": report["projecte_map_generation"], "counts": counts,
         "legacy_entries_not_migrated": [e["uuid"] for t in template["tabs"] for e in t["entries"]
-                                         if e.get("item", {}).get("item") not in ("tmm:coin", "tmm:penny")],
+                                         if e.get("item", {}).get("item") not in ("tmm:coin", "tmm:penny")
+                                         and e["uuid"] not in {a["uuid"] for a in audit if a["status"] == "fixed_entitlement"}],
         "offers": audit, "install_ready": False}, indent=2) + "\n")
     print(json.dumps(counts, indent=2))
 
