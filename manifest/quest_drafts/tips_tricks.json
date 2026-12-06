@@ -1,0 +1,1263 @@
+{
+  "schema_version": "0.1-draft-only",
+  "chapter": "Tips and Tricks",
+  "group": "Welcome!",
+  "status": "owner-approved authoring skeleton; not runtime compiler input",
+  "source": {
+    "ref": "test/full-integration",
+    "existing_chapter_blob": "465bc6978a491e3610099ccc9e8d89bdb99bd535",
+    "existing_resolved_manifest_blob": "e0a90e865627b88d44f9dd96d0f9c3a128dd6c17",
+    "existing_chapter_id": "544D201000200000",
+    "existing_index_id": "544D301000200001",
+    "source_existing_quest_count": 34
+  },
+  "purpose": "Capability discovery directory, not a second mod tutorial. No new FTB IDs, tasks, reward claims or progression requirements in skeleton.",
+  "presentation": {
+    "archetype": "center-out",
+    "theme": "magical adventurer's field guide",
+    "index": {
+      "position": [
+        0,
+        0
+      ],
+      "icon": "minecraft:book",
+      "size": 1.8
+    },
+    "missing_conveniences": {
+      "position": [
+        0,
+        10
+      ],
+      "title": "Missing Conveniences",
+      "icon": "minecraft:ender_eye",
+      "targets": [
+        "vein-mining",
+        "portable-storage",
+        "warehouses",
+        "bound-travel",
+        "home-recall",
+        "death",
+        "villagers",
+        "automation"
+      ],
+      "role": "navigation panel, not duplicated quests"
+    },
+    "layout_note": "Conceptual cluster anchors only; adjust child-node packing and header/art during generation. No real dependency arrows between alternatives.",
+    "art_status": "header and section panels pending; vanilla semantic icon candidates, not registry/client validated"
+  },
+  "topics": [
+    {
+      "key": "information-guides",
+      "title": "Information and Guides",
+      "icon": "minecraft:book",
+      "anchor": [
+        -18,
+        -24
+      ],
+      "description": "Find recipes, identify blocks, locate resources and obtain manuals.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "recipes",
+          "title": "Recipes and Uses",
+          "icon": "minecraft:crafting_table",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "identification",
+          "title": "Identify the World",
+          "icon": "minecraft:spyglass",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "guides",
+          "title": "Guidebooks",
+          "icon": "minecraft:book",
+          "entries": [
+            {
+              "topic_key": "guides",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Worn Notebook",
+              "accessibility": "Entry; Akashic Tome or book + lapis-tag gem",
+              "reuse": "Reusable manual",
+              "indicative_cost": "Book and lapis if not already owned",
+              "dealbreakers": "Reading acknowledgment; no proof book was read",
+              "authoritative_quest_id": "544D303000100001",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "orientation",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "resource-discovery",
+          "title": "Find Resources",
+          "icon": "minecraft:compass",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "tooltips",
+          "title": "Read Tooltips",
+          "icon": "minecraft:name_tag",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    },
+    {
+      "key": "controls-interface",
+      "title": "Controls and Interface",
+      "icon": "minecraft:lever",
+      "anchor": [
+        0,
+        -24
+      ],
+      "description": "Configure controls, visual aids, recipe selection and inventory interactions.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "keybinds",
+          "title": "Keybinds",
+          "icon": "minecraft:lever",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "inventory-ui",
+          "title": "Inventory Controls",
+          "icon": "minecraft:hopper",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "crafting-ui",
+          "title": "Crafting Controls",
+          "icon": "minecraft:crafting_table",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "sound",
+          "title": "Sound Controls",
+          "icon": "minecraft:note_block",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "display",
+          "title": "Display and Zoom",
+          "icon": "minecraft:spyglass",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "advancements",
+          "title": "Advancement Browser",
+          "icon": "minecraft:experience_bottle",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    },
+    {
+      "key": "multiplayer",
+      "title": "Multiplayer",
+      "icon": "minecraft:filled_map",
+      "anchor": [
+        18,
+        -24
+      ],
+      "description": "Understand claims, shared worlds and personal loot.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "claims",
+          "title": "Claim Your Base",
+          "icon": "minecraft:oak_fence",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "lootr",
+          "title": "Personal Loot",
+          "icon": "minecraft:chest",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    },
+    {
+      "key": "mining-gathering",
+      "title": "Mining and Gathering",
+      "icon": "minecraft:iron_pickaxe",
+      "anchor": [
+        -36,
+        -6
+      ],
+      "description": "Compare connected-block mining, area excavation, tree felling and harvesting enhancements.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "vein-mining",
+          "title": "There's No Ultimine",
+          "icon": "minecraft:iron_pickaxe",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "area-mining",
+          "title": "Area Excavation",
+          "icon": "minecraft:iron_shovel",
+          "entries": [
+            {
+              "topic_key": "area-mining",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Touch → Break → AoE",
+              "accessibility": "Tier II Mage spellbook",
+              "reuse": "Repeatable spell",
+              "indicative_cost": "Native 50 mana before modifiers; compared with 15 for Touch → Break",
+              "dealbreakers": "Area, not connected vein; permissions and glyph availability",
+              "authoritative_quest_id": "544DB13000090000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "mage",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "mining-bonuses",
+          "title": "Better Mining Yields",
+          "icon": "minecraft:raw_gold",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "tree-felling",
+          "title": "Tree Felling",
+          "icon": "minecraft:oak_log",
+          "entries": [
+            {
+              "topic_key": "tree-felling",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Fell glyph",
+              "accessibility": "Learn glyph and appropriate spell form",
+              "reuse": "Repeatable spell",
+              "indicative_cost": "Mana and glyph-learning cost; effective cost unverified",
+              "dealbreakers": "Native tree rules and permissions",
+              "authoritative_quest_id": "544DB13000330000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "spell-utilities",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "resource-generation",
+          "title": "Renewable Resources",
+          "icon": "minecraft:iron_ore",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    },
+    {
+      "key": "resource-processing",
+      "title": "Resource Processing",
+      "icon": "minecraft:furnace",
+      "anchor": [
+        -18,
+        -6
+      ],
+      "description": "Compare ore multiplication, smelting, processing and fuel alternatives.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "ore-processing",
+          "title": "Ore Processing",
+          "icon": "minecraft:raw_iron",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "smelting",
+          "title": "Fuel-Free Smelting",
+          "icon": "minecraft:furnace",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "material-conversion",
+          "title": "Material Conversion",
+          "icon": "minecraft:blaze_powder",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    },
+    {
+      "key": "travel",
+      "title": "Travel",
+      "icon": "minecraft:ender_pearl",
+      "anchor": [
+        18,
+        -6
+      ],
+      "description": "Compare travel by destination, operating cost, reuse and access.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "home-recall",
+          "title": "Home Sweet Home",
+          "icon": "minecraft:red_bed",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "bound-travel",
+          "title": "There's No Waystone",
+          "icon": "minecraft:lodestone",
+          "entries": [
+            {
+              "topic_key": "bound-travel",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Warp Scroll",
+              "accessibility": "Blank Parchment, lapis and Source Gem ingredients; record destination",
+              "reuse": "One use, consumed",
+              "indicative_cost": "One recorded scroll per ordinary trip",
+              "dealbreakers": "Same dimension; not automatic home",
+              "authoritative_quest_id": "544DB13000180000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "warp",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            },
+            {
+              "topic_key": "bound-travel",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Warp Portal / Stable Warp Scroll",
+              "accessibility": "Sourcestone ring and recorded scroll; stable upgrade uses Apparatus",
+              "reuse": "Permanent route or reusable temporary stable scroll",
+              "indicative_cost": "9,000 Source and consumed scroll for permanent creation; no inspected per-passenger cost",
+              "dealbreakers": "One-way; establish return; honor dimension permissions",
+              "authoritative_quest_id": "544DB13000360000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "warp-portal",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "local-teleport",
+          "title": "Blink and Rewind",
+          "icon": "minecraft:chorus_fruit",
+          "entries": [
+            {
+              "topic_key": "local-teleport",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Blink",
+              "accessibility": "Tier III glyph",
+              "reuse": "Repeatable spell",
+              "indicative_cost": "Native 50 mana base effect before form and modifiers",
+              "dealbreakers": "Target/form and permissions matter",
+              "authoritative_quest_id": "544DB13000340000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "advanced-spells",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "flight",
+          "title": "Magical Flight",
+          "icon": "minecraft:feather",
+          "entries": [
+            {
+              "topic_key": "flight",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Tablet of Flight",
+              "accessibility": "Brazier ritual and supplied Source",
+              "reuse": "Local temporary buff refreshed while in range",
+              "indicative_cost": "Ongoing Source; exact effective cost unverified",
+              "dealbreakers": "Not permanent global flight; safe landing",
+              "authoritative_quest_id": "544DB13000190000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "flight",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "navigation",
+          "title": "Find Your Way",
+          "icon": "minecraft:compass",
+          "entries": [
+            {
+              "topic_key": "navigation",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Wayfinder / Locate Structure tablet",
+              "accessibility": "Craft Wayfinder and ritual tablet; select supported structure",
+              "reuse": "Ritual service",
+              "indicative_cost": "Effective tablet and ritual costs not fully verified",
+              "dealbreakers": "Not every structure; dimension permissions",
+              "authoritative_quest_id": "544DB130003C0000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "wayfinder",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    },
+    {
+      "key": "storage-logistics",
+      "title": "Storage and Logistics",
+      "icon": "minecraft:ender_chest",
+      "anchor": [
+        36,
+        -6
+      ],
+      "description": "Compare portable and bulk storage, remote access and routing.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "portable-storage",
+          "title": "There's No Backpack",
+          "icon": "minecraft:bundle",
+          "entries": [
+            {
+              "topic_key": "portable-storage",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Handy Haversack",
+              "accessibility": "Craft and bind external inventory; set pickup filter",
+              "reuse": "Reusable routing equipment",
+              "indicative_cost": "Purple wool, string, gold, Ender Pearl per lesson",
+              "dealbreakers": "Not additional personal inventory; destination must be accessible",
+              "authoritative_quest_id": "544DB130003A0000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "haversack",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "warehouses",
+          "title": "Magical Warehouses",
+          "icon": "minecraft:ender_chest",
+          "entries": [
+            {
+              "topic_key": "warehouses",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Storage Lectern and Bookwyrm",
+              "accessibility": "Apparatus, Awakening, Dominion Wand and chests",
+              "reuse": "Reusable linked storage interface",
+              "indicative_cost": "Native eight linked positions per living Bookwyrm; 30-block binding default",
+              "dealbreakers": "Existing storage only; loading and actual configuration",
+              "authoritative_quest_id": "544DB13000160000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "lectern",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            },
+            {
+              "topic_key": "warehouses",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Repository and Repository Catalog",
+              "accessibility": "Craft compact storage, name and link to lectern",
+              "reuse": "Reusable storage / catalog",
+              "indicative_cost": "See effective JEI recipes",
+              "dealbreakers": "Filter and linked storage restrictions",
+              "authoritative_quest_id": "544DB13000170000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "repository",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "item-logistics",
+          "title": "Item Logistics",
+          "icon": "minecraft:hopper",
+          "entries": [
+            {
+              "topic_key": "item-logistics",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Starbuncle",
+              "accessibility": "Convert wild worker with Gold Nugget, make charm; bind source/destination",
+              "reuse": "Reusable worker",
+              "indicative_cost": "No inspected ordinary Source debit",
+              "dealbreakers": "Reachable loaded inventories; filters and permissions",
+              "authoritative_quest_id": "544DB13000100000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "starby",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            },
+            {
+              "topic_key": "item-logistics",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Scryer's Linkage",
+              "accessibility": "Apparatus and Dominion Wand linked endpoints",
+              "reuse": "Reusable link",
+              "indicative_cost": "Effective JEI setup; no general transfer price verified",
+              "dealbreakers": "Compatible loaded endpoints, channel and direction",
+              "authoritative_quest_id": "544DB130003B0000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "linkage",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "fluid-logistics",
+          "title": "Fluid Logistics",
+          "icon": "minecraft:bucket",
+          "entries": [
+            {
+              "topic_key": "fluid-logistics",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Scryer's Linkage",
+              "accessibility": "Apparatus and Dominion Wand linked endpoints",
+              "reuse": "Reusable link",
+              "indicative_cost": "Effective JEI setup; no general transfer price verified",
+              "dealbreakers": "Compatible loaded endpoints, channel and direction",
+              "authoritative_quest_id": "544DB130003B0000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "linkage",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    },
+    {
+      "key": "enchanting",
+      "title": "Enchanting",
+      "icon": "minecraft:enchanting_table",
+      "anchor": [
+        -36,
+        18
+      ],
+      "description": "Find enchantment access, upgrades, repair and extraction.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "enchant-access",
+          "title": "Enchanting Options",
+          "icon": "minecraft:enchanting_table",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "enchant-upgrades",
+          "title": "Upgrade Enchantments",
+          "icon": "minecraft:enchanted_book",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "repair",
+          "title": "Repair Equipment",
+          "icon": "minecraft:anvil",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    },
+    {
+      "key": "alchemy",
+      "title": "Alchemy",
+      "icon": "minecraft:brewing_stand",
+      "anchor": [
+        -18,
+        18
+      ],
+      "description": "Find brewing, potion effects and reusable alternatives.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "brewing",
+          "title": "Brewing Options",
+          "icon": "minecraft:brewing_stand",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "effect-delivery",
+          "title": "Magical Effects",
+          "icon": "minecraft:potion",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    },
+    {
+      "key": "monster-farming",
+      "title": "Monster Farming",
+      "icon": "minecraft:bone",
+      "anchor": [
+        0,
+        24
+      ],
+      "description": "Compare eligible mob drops, spawning and farming techniques.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "spawners",
+          "title": "Spawner Alternatives",
+          "icon": "minecraft:spawner",
+          "entries": [
+            {
+              "topic_key": "spawners",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Source Spawner",
+              "accessibility": "Apparatus, Summoning Focus, eligible captured mob and Source",
+              "reuse": "Repeatable actual spawns",
+              "indicative_cost": "Native default 200 + 50 × max health, plus persistence costs",
+              "dealbreakers": "TMM eligibility, proximity and enclosure; no protected creatures or bosses",
+              "authoritative_quest_id": "544DB13000390000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "source-spawner",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "mob-drops",
+          "title": "Renewable Mob Drops",
+          "icon": "minecraft:bone",
+          "entries": [
+            {
+              "topic_key": "mob-drops",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Drygmy Henge",
+              "accessibility": "Charm, Henge, eligible nearby mobs, Source and output storage",
+              "reuse": "Repeatable loot batches",
+              "indicative_cost": "Native default 1,000 Source",
+              "dealbreakers": "No killing sample mobs; native and TMM eligibility exclusions",
+              "authoritative_quest_id": "544DB13000120000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "drygmy",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    },
+    {
+      "key": "agriculture",
+      "title": "Agriculture",
+      "icon": "minecraft:wheat",
+      "anchor": [
+        18,
+        18
+      ],
+      "description": "Compare crop harvesting, growth, automation and villager-related alternatives.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "crop-harvest",
+          "title": "Harvest Crops",
+          "icon": "minecraft:wheat",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "crop-growth",
+          "title": "Grow Crops Faster",
+          "icon": "minecraft:bone_meal",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "villagers",
+          "title": "Villagers Are People",
+          "icon": "minecraft:emerald",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    },
+    {
+      "key": "survival-recovery",
+      "title": "Survival and Recovery",
+      "icon": "minecraft:totem_of_undying",
+      "anchor": [
+        36,
+        18
+      ],
+      "description": "Compare death recovery, protection, rest and food conveniences.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "death",
+          "title": "Death Isn't the End",
+          "icon": "minecraft:totem_of_undying",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "death-prevention",
+          "title": "Survive Lethal Damage",
+          "icon": "minecraft:golden_apple",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "rest",
+          "title": "Rest and Respawn",
+          "icon": "minecraft:white_bed",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "food",
+          "title": "Food and Hunger",
+          "icon": "minecraft:bread",
+          "entries": [],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    },
+    {
+      "key": "automation",
+      "title": "Magical Automation",
+      "icon": "minecraft:redstone",
+      "anchor": [
+        0,
+        -6
+      ],
+      "description": "Compare automatic crafting, machines, magical workers and control systems.",
+      "role": "directory section",
+      "subtopics": [
+        {
+          "key": "automatic-crafting",
+          "title": "Automatic Crafting",
+          "icon": "minecraft:crafter",
+          "entries": [
+            {
+              "topic_key": "automatic-crafting",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Wixie Cauldron",
+              "accessibility": "Obtain shard, make charm, supply recipe sample, ingredients and Source",
+              "reuse": "Reusable worker",
+              "indicative_cost": "Effective recipe inputs and Source",
+              "dealbreakers": "Supported recipe, accepting output; item advancement not output proof",
+              "authoritative_quest_id": "544DB13000130000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "wixie",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            },
+            {
+              "topic_key": "automatic-crafting",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Bulk Scribing",
+              "accessibility": "Imbuement Chamber and compatible spell-bearing carrier",
+              "reuse": "Repeatable operation",
+              "indicative_cost": "Source varies with stored spell",
+              "dealbreakers": "Supported scribable items only",
+              "authoritative_quest_id": "544DB13000380000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "bulk-scribing",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "magical-workers",
+          "title": "Magical Workers",
+          "icon": "minecraft:armor_stand",
+          "entries": [
+            {
+              "topic_key": "magical-workers",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Whirlisprig",
+              "accessibility": "Charm, diverse grove, output storage and Source",
+              "reuse": "Repeatable plant resource batches",
+              "indicative_cost": "Native default 250 Source",
+              "dealbreakers": "Generates plant materials, not Source",
+              "authoritative_quest_id": "544DB13000110000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "whirl",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        },
+        {
+          "key": "machine-control",
+          "title": "Machine Control",
+          "icon": "minecraft:comparator",
+          "entries": [
+            {
+              "topic_key": "machine-control",
+              "provider_mod_id": "ars_nouveau",
+              "method": "Spell Turret",
+              "accessibility": "Copied spell, nearby Source and redstone rising edge",
+              "reuse": "Repeatable device",
+              "indicative_cost": "Source, not personal mana; cost depends on spell",
+              "dealbreakers": "Basic constant power does not repeat; variants differ",
+              "authoritative_quest_id": "544DB13000150000",
+              "source_evidence": {
+                "path": "manifest/quest_drafts/runtime/ars_nouveau_runtime.json",
+                "source_commit": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+                "lesson_key": "turret",
+                "claim": "Authoritative authored quest text; exact effective in-game behavior remains subject to QA."
+              }
+            }
+          ],
+          "role": "comparison directory; populate from authoritative chapter work"
+        }
+      ]
+    }
+  ],
+  "existing_quest_migration": [
+    {
+      "existing_quest_id": "544D301000200001",
+      "title": "Tips & Tricks Index",
+      "topic": "index",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain central index",
+      "task_id": "544D401000200001",
+      "xp_reward_id": "544D602000100001",
+      "item_reward_id": "544D702000100002"
+    },
+    {
+      "existing_quest_id": "544D502000200000",
+      "title": "Find Recipes with JEI",
+      "topic": "recipes",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000200000",
+      "xp_reward_id": "544D602000200001",
+      "item_reward_id": "544D702000200002"
+    },
+    {
+      "existing_quest_id": "544D502000300000",
+      "title": "Identify Blocks with Jade",
+      "topic": "identification",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000300000",
+      "xp_reward_id": "544D602000300001",
+      "item_reward_id": "544D702000300002"
+    },
+    {
+      "existing_quest_id": "544D502000400000",
+      "title": "Sort Your Inventory",
+      "topic": "inventory-ui",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000400000",
+      "xp_reward_id": "544D602000400001",
+      "item_reward_id": "544D702000400002"
+    },
+    {
+      "existing_quest_id": "544D502000500000",
+      "title": "Use Crafting Tweaks",
+      "topic": "crafting-ui",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000500000",
+      "xp_reward_id": "544D602000500001",
+      "item_reward_id": "544D702000500002"
+    },
+    {
+      "existing_quest_id": "544D502000600000",
+      "title": "Search the Controls Screen",
+      "topic": "keybinds",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000600000",
+      "xp_reward_id": "544D602000600001",
+      "item_reward_id": "544D702000600002"
+    },
+    {
+      "existing_quest_id": "544D502000700000",
+      "title": "Gather Your Guidebooks",
+      "topic": "guides",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000700000",
+      "xp_reward_id": "544D602000700001",
+      "item_reward_id": "544D702000700002"
+    },
+    {
+      "existing_quest_id": "544D502000800000",
+      "title": "Curios and Portable Bags",
+      "topic": "portable-storage",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000800000",
+      "xp_reward_id": "544D602000800001",
+      "item_reward_id": "544D702000800002"
+    },
+    {
+      "existing_quest_id": "544D502000900000",
+      "title": "Claim Your Base",
+      "topic": "claims",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000900000",
+      "xp_reward_id": "544D602000900001",
+      "item_reward_id": "544D702000900002"
+    },
+    {
+      "existing_quest_id": "544D502000A00000",
+      "title": "Understand Lootr Chests",
+      "topic": "lootr",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000A00000",
+      "xp_reward_id": "544D602000A00001",
+      "item_reward_id": "544D702000A00002"
+    },
+    {
+      "existing_quest_id": "544D502000B00000",
+      "title": "Plan for Death",
+      "topic": "death",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000B00000",
+      "xp_reward_id": "544D602000B00001",
+      "item_reward_id": "544D702000B00002"
+    },
+    {
+      "existing_quest_id": "544D502000C00000",
+      "title": "Search Biomes",
+      "topic": "navigation",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000C00000",
+      "xp_reward_id": "544D602000C00001",
+      "item_reward_id": "544D702000C00002"
+    },
+    {
+      "existing_quest_id": "544D502000D00000",
+      "title": "Resolve Recipe Conflicts",
+      "topic": "crafting-ui",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000D00000",
+      "xp_reward_id": "544D602000D00001",
+      "item_reward_id": "544D702000D00002"
+    },
+    {
+      "existing_quest_id": "544D502000E00000",
+      "title": "Understand Character Growth",
+      "topic": "paths-information",
+      "primary_home": "Paths and Transformations",
+      "disposition": "candidate move; preserve quest/task/reward IDs; reconcile owner",
+      "task_id": "544D802000E00000",
+      "xp_reward_id": "544D602000E00001",
+      "item_reward_id": "544D702000E00002"
+    },
+    {
+      "existing_quest_id": "544D502000F00000",
+      "title": "Zoom and Overlay Controls",
+      "topic": "display",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802000F00000",
+      "xp_reward_id": "544D602000F00001",
+      "item_reward_id": "544D702000F00002"
+    },
+    {
+      "existing_quest_id": "544D502001000000",
+      "title": "Use the Quest Shop",
+      "topic": "shop-information",
+      "primary_home": "Information / Commerce (final owner placement)",
+      "disposition": "candidate move; preserve quest/task/reward IDs; reconcile owner",
+      "task_id": "544D802001000000",
+      "xp_reward_id": "544D602001000001",
+      "item_reward_id": "544D702001000002"
+    },
+    {
+      "existing_quest_id": "544D502001100000",
+      "title": "Smelt Without Fuel: Scriptor Lectern",
+      "topic": "smelting",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; convert prose to concise comparison after native targets exist",
+      "task_id": "544D802001100000",
+      "xp_reward_id": "544D602001100001",
+      "item_reward_id": "544D702001100002"
+    },
+    {
+      "existing_quest_id": "544D502001200000",
+      "title": "Double Raw Ore: Occultism or Mahou?",
+      "topic": "ore-processing",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; convert prose to concise comparison after native targets exist",
+      "task_id": "544D802001200000",
+      "xp_reward_id": "544D602001200001",
+      "item_reward_id": "544D702001200002"
+    },
+    {
+      "existing_quest_id": "544D502001300000",
+      "title": "Need Early Flight? Compare Brooms",
+      "topic": "flight",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; convert prose to concise comparison after native targets exist",
+      "task_id": "544D802001300000",
+      "xp_reward_id": "544D602001300001",
+      "item_reward_id": "544D702001300002"
+    },
+    {
+      "existing_quest_id": "544D502001400000",
+      "title": "Vengeance Pickaxe: Fortune with a Price",
+      "topic": "mining-bonuses",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; convert prose to concise comparison after native targets exist",
+      "task_id": "544D802001400000",
+      "xp_reward_id": "544D602001400001",
+      "item_reward_id": "544D702001400002"
+    },
+    {
+      "existing_quest_id": "544D502001500000",
+      "title": "Claim Your Starter Supplies",
+      "topic": "starter-claim",
+      "primary_home": "Information (preserve one-time personal entitlement; final placement with onboarding writer)",
+      "disposition": "candidate move; preserve quest/task/reward IDs; reconcile owner",
+      "task_id": "544D802001500000",
+      "xp_reward_id": "544D602001500001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502001600000",
+      "title": "Comforts: Sleep Away from Home",
+      "topic": "rest",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802001600000",
+      "xp_reward_id": "544D602001600001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502001700000",
+      "title": "AppleSkin: Know When to Eat",
+      "topic": "food",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802001700000",
+      "xp_reward_id": "544D602001700001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502001800000",
+      "title": "Where Do Ores and Villager Trades Come From?",
+      "topic": "resource-discovery",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802001800000",
+      "xp_reward_id": "544D602001800001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502001900000",
+      "title": "Read Enchantments and Detailed Tooltips",
+      "topic": "tooltips",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802001900000",
+      "xp_reward_id": "544D602001900001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502001A00000",
+      "title": "Quiet the World with Extreme Sound Muffler",
+      "topic": "sound",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802001A00000",
+      "xp_reward_id": "544D602001A00001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502001B00000",
+      "title": "Use KeySets and KeyBind Bundles",
+      "topic": "keybinds",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802001B00000",
+      "xp_reward_id": "544D602001B00001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502001C00000",
+      "title": "TrashSlot: Delete Only What You Mean To",
+      "topic": "inventory-ui",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802001C00000",
+      "xp_reward_id": "544D602001C00001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502001D00000",
+      "title": "Harvest with Ease",
+      "topic": "crop-harvest",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802001D00000",
+      "xp_reward_id": "544D602001D00001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502001E00000",
+      "title": "TreeChop and Leaves Be Gone",
+      "topic": "tree-felling",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802001E00000",
+      "xp_reward_id": "544D602001E00001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502001F00000",
+      "title": "What Does Smart Keep Inventory Protect?",
+      "topic": "death",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802001F00000",
+      "xp_reward_id": "544D602001F00001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502002000000",
+      "title": "Prefab: A Head Start on Housing",
+      "topic": "housing-information",
+      "primary_home": "Comfy Living / Information (preserve graduation gate)",
+      "disposition": "candidate move; preserve quest/task/reward IDs; reconcile owner",
+      "task_id": "544D802002000000",
+      "xp_reward_id": "544D602002000001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502002100000",
+      "title": "Browse Better Advancements",
+      "topic": "advancements",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802002100000",
+      "xp_reward_id": "544D602002100001",
+      "item_reward_id": null
+    },
+    {
+      "existing_quest_id": "544D502002200000",
+      "title": "Keep Controls Across Updates",
+      "topic": "keybinds",
+      "primary_home": "Tips and Tricks",
+      "disposition": "retain ID; refresh scope/text as verified",
+      "task_id": "544D802002200000",
+      "xp_reward_id": "544D602002200001",
+      "item_reward_id": null
+    }
+  ],
+  "provider_entry_contract": {
+    "required": [
+      "topic_key",
+      "provider_mod_id",
+      "method",
+      "accessibility",
+      "reuse",
+      "indicative_cost",
+      "dealbreakers",
+      "authoritative_quest_id",
+      "source_evidence"
+    ],
+    "optional": [
+      "setup_summary",
+      "additional_topic_keys"
+    ],
+    "rules": [
+      "No unresolved link emitted to runtime",
+      "A provider can appear in multiple topics with one authoritative quest",
+      "No additional task or reward for a navigation alias",
+      "No invented cross-chapter syntax; verify pinned FTB Quests before rendering",
+      "Existing quests keep all IDs and claims",
+      "Relevant native lesson and directory entry must be delivered together"
+    ]
+  },
+  "implementation_handoff": {
+    "owner": "quest design writer for draft; integration writer reconciles shared quest/locale/layout/packwiz output",
+    "next": "Ars directory entries drafted from actual authoritative IDs. Complete remaining provider entries during native chapter authoring; verify exact pinned FTB navigation API before writing live references.",
+    "blocked": [
+      "exact native navigation syntax and locked-target visibility",
+      "final reward/section semantics for new actual quest objects",
+      "final artwork and icon registry check",
+      "current shared-file reconciliation with integration writer"
+    ],
+    "runtime_changed": false,
+    "ars_entries": 20
+  }
+}

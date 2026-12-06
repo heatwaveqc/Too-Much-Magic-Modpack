@@ -1,0 +1,954 @@
+{
+  "schema_version": "0.1-authoring-intake",
+  "chapter": "Occultism",
+  "status": "Research-derived working lesson map; 59 candidates, not final quest count, not compiler input",
+  "source": {
+    "atlas_path": "docs/mod-capabilities/mods/occultism-quest-map.md",
+    "atlas_blob": "fe25a401901a2cfbfde25bea2b78d444ec34806e",
+    "pack_pin_path": "mods/occultism.pw.toml",
+    "pack_pin_blob": "2069808bbd7c5eef2e753e6bd1eddef666f2594a",
+    "jar": "occultism-1.21.1-neoforge-1.227.0.jar",
+    "source_commit": "990303ea95ba057791b7d407d6cac5151f66d799",
+    "baseline": "47ef8c029e8927e5c362b9c524379af5fa836be5",
+    "live_placeholder_blob": "1d7b41f07dd55b39b17e478c995d0345899fc946"
+  },
+  "preserve_placeholder": {
+    "chapter_id": "544D203000F00000",
+    "quest_id": "544D303000F00001",
+    "task_id": "544D403000F00001",
+    "xp_reward_id": "544D903000F00001",
+    "item_reward_id": "544DA03000F00002",
+    "migration_rule": "Retain existing claim receipts; no new free claim of previous paper/XP; inspect team versus personal receipt behavior before runtime."
+  },
+  "presentation": {
+    "archetype": "horizontal tutorial and optional subsystem lanes",
+    "lane_order": [
+      "Orientation",
+      "Main",
+      "Optional: Veil",
+      "Optional: Processing",
+      "Optional: Logistics",
+      "Optional: Workers",
+      "Optional: Mining",
+      "Optional: Storage",
+      "Optional: Familiars",
+      "Optional: Combat",
+      "Optional: Devices",
+      "Optional: Trade",
+      "Optional: World",
+      "Optional: Endgame"
+    ],
+    "positions": {
+      "OC-00": [
+        0,
+        0
+      ],
+      "OC-01": [
+        5,
+        0
+      ],
+      "OC-02": [
+        10,
+        0
+      ],
+      "OC-03": [
+        15,
+        0
+      ],
+      "OC-04": [
+        20,
+        0
+      ],
+      "OC-05": [
+        25,
+        0
+      ],
+      "OC-06": [
+        30,
+        0
+      ],
+      "OC-07": [
+        35,
+        0
+      ],
+      "OC-08": [
+        40,
+        0
+      ],
+      "OC-09": [
+        45,
+        0
+      ],
+      "OC-10": [
+        50,
+        0
+      ],
+      "OC-11": [
+        55,
+        0
+      ],
+      "OC-12": [
+        60,
+        0
+      ],
+      "OC-13": [
+        65,
+        0
+      ],
+      "OC-14": [
+        70,
+        0
+      ],
+      "OC-15": [
+        75,
+        0
+      ],
+      "OC-16": [
+        80,
+        0
+      ],
+      "OC-17": [
+        85,
+        0
+      ],
+      "OC-18": [
+        90,
+        0
+      ],
+      "OC-19": [
+        95,
+        0
+      ],
+      "OC-20": [
+        100,
+        0
+      ],
+      "OC-21": [
+        30,
+        -4
+      ],
+      "OC-22": [
+        70,
+        -4
+      ],
+      "OC-23": [
+        65,
+        4
+      ],
+      "OC-24": [
+        85,
+        4
+      ],
+      "OC-25": [
+        100,
+        4
+      ],
+      "OC-26": [
+        105,
+        4
+      ],
+      "OC-27": [
+        55,
+        -8
+      ],
+      "OC-28": [
+        55,
+        8
+      ],
+      "OC-29": [
+        60,
+        8
+      ],
+      "OC-30": [
+        65,
+        8
+      ],
+      "OC-31": [
+        70,
+        8
+      ],
+      "OC-33": [
+        70,
+        -12
+      ],
+      "OC-34": [
+        75,
+        -12
+      ],
+      "OC-35": [
+        85,
+        -12
+      ],
+      "OC-36": [
+        90,
+        -12
+      ],
+      "OC-37": [
+        65,
+        12
+      ],
+      "OC-32": [
+        75,
+        8
+      ],
+      "OC-38": [
+        70,
+        12
+      ],
+      "OC-39": [
+        75,
+        12
+      ],
+      "OC-40": [
+        80,
+        12
+      ],
+      "OC-41": [
+        85,
+        12
+      ],
+      "OC-42": [
+        45,
+        -16
+      ],
+      "OC-43": [
+        65,
+        -16
+      ],
+      "OC-44": [
+        70,
+        -16
+      ],
+      "OC-45": [
+        75,
+        -16
+      ],
+      "OC-46": [
+        80,
+        -16
+      ],
+      "OC-47": [
+        45,
+        16
+      ],
+      "OC-48": [
+        55,
+        16
+      ],
+      "OC-49": [
+        85,
+        16
+      ],
+      "OC-50": [
+        50,
+        -20
+      ],
+      "OC-51": [
+        65,
+        -20
+      ],
+      "OC-52": [
+        70,
+        -20
+      ],
+      "OC-53": [
+        65,
+        20
+      ],
+      "OC-54": [
+        70,
+        20
+      ],
+      "OC-55": [
+        65,
+        -24
+      ],
+      "OC-56": [
+        100,
+        24
+      ],
+      "OC-57": [
+        85,
+        -16
+      ],
+      "OC-58": [
+        100,
+        12
+      ]
+    },
+    "art_status": "not authored"
+  },
+  "lessons": [
+    {
+      "key": "OC-00",
+      "lane": "Orientation",
+      "teaching_parents": [],
+      "native_operation": "Use the existing optional chapter orientation as a gateway to Dictionary, JEI and three tutorial lanes; do not pretend checking it teaches ritual operation.",
+      "task_truth": "Manual checkbox only; preserve existing quest ID until chapter owner migrates it.",
+      "reward_candidate": "XP + mundane paper; no late magic",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-01",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-00"
+      ],
+      "native_operation": "Break grass for Demon's Dream seed, plant surplus, and collect Datura. Show actual growth and refill.",
+      "task_truth": "Seed/fruit item proves possession; growing/harvest proof is manual without a genuine hook.",
+      "reward_candidate": "XP + ordinary dirt/seeds",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-02",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-01"
+      ],
+      "native_operation": "Craft Dictionary using `#c:seeds/datura` and `#c:books`, open Getting Started → Lifting the Veil; explain that Dictionary is returned when binding books.",
+      "task_truth": "Book item task checks acquisition, not page opening. Confirm in-game guide/recipe.",
+      "reward_candidate": "XP + paper/bookmaking supplies",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-03",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-02"
+      ],
+      "native_operation": "Eat Datura to gain temporary Third Eye (70% chance for fruit; also Hunger); optionally craft safer Otherworld Essence later. Show disguised material.",
+      "task_truth": "Do not require first-fruit success or count an item as active effect; manual/effect-specific detector if implemented.",
+      "reward_candidate": "XP + ordinary food",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-04",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-01"
+      ],
+      "native_operation": "Drop Datura, ignite to create Spirit Fire; feed one exact supported JEI Spirit Fire input and collect transformed result.",
+      "task_truth": "Output item is a proxy, not unique proof of spirit-fire use; do not invent fuel/FE cost.",
+      "reward_candidate": "XP + flint/steel replacement",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-05",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-03",
+        "OC-04"
+      ],
+      "native_operation": "Acquire Otherworld Log, Otherstone and derived ashes/burnt Otherstone by their real routes; distinguish revealed ore from harvest tier.",
+      "task_truth": "Native items prove acquisition; avoid assuming goggles alone grant tier-TWO harvesting.",
+      "reward_candidate": "XP + charcoal/stone tools",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-06",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-05"
+      ],
+      "native_operation": "Make White Impure Chalk from three chalk-base dust and three Otherworld Wood Dust, purify in Spirit Fire, place one supported glyph.",
+      "task_truth": "Chalk possession ≠ a valid circle; a placed glyph/pentacle requires observation.",
+      "reward_candidate": "XP + ordinary chalk/candles",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-07",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-05"
+      ],
+      "native_operation": "Craft Sacrificial Bowls from five Otherstone and Golden Bowl from eight gold ingots around a bowl; explain extra bowls within range8.",
+      "task_truth": "Item tasks prove pieces, not placement/ingredient pickup.",
+      "reward_candidate": "XP + mundane building supplies",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-08",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-02",
+        "OC-04"
+      ],
+      "native_operation": "Prepare Taboo Book, Purified Ink, Awakened Feather via named recipes; make blue Foliot tier book and bind with reusable Dictionary.",
+      "task_truth": "Bound book must have required component/name; base item check cannot verify actual bound state unless configured.",
+      "reward_candidate": "XP + basic ink/paper",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-09",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-06",
+        "OC-07",
+        "OC-08"
+      ],
+      "native_operation": "Build `pentacles/summon_foliot` using exact Dictionary 9×9/two-layer preview, central Golden Bowl, four candles and foundation glyphs.",
+      "task_truth": "No decorative build-icon completion: real pentacle validity and bowl placement separate; manual acknowledgement acceptable.",
+      "reward_candidate": "XP + mundane candles",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-10",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-09"
+      ],
+      "native_operation": "Use `ritual/summon_foliot_crusher`: iron/gold/copper/silver ingot tags in separate bowls, bound book activates; counter60, observe actual owned Foliot Crusher.",
+      "task_truth": "Ritual advancement may precede actual entity; distinguish summon from a dropped spawn-egg icon.",
+      "reward_candidate": "XP + replacement common ingots",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-11",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-10"
+      ],
+      "native_operation": "Feed one `#c:raw_materials/iron`, collect tier1 output (2 iron dust source-default); show native tier/time/cost and no-op invalid inputs.",
+      "task_truth": "Dust item is a recipe proxy; verify processing separately from summon; use manual operation detector until a proper first-party event exists.",
+      "reward_candidate": "XP + modest raw iron",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-12",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-08",
+        "OC-11"
+      ],
+      "native_operation": "Craft/bind Djinni book using purple dye and correct ritual reagents; build chosen Djinni pentacle with lime/foundation/candles/skulls and summon one functional tier2 job.",
+      "task_truth": "Djinni item/book is not worker-tier processing evidence. Select one real job, not all.",
+      "reward_candidate": "XP + ordinary circle materials",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-13",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-03",
+        "OC-12"
+      ],
+      "native_operation": "Choose **either** natural tier-TWO Iesnium harvesting with appropriate infused pickaxe/staff **or** TMM's integrated 1:1 Spirit Fire `betterend:thallasium_ore`→`occultism:iesnium_ore`; process to needed Iesnium materials legitimately.",
+      "task_truth": "Raw/processed Iesnium proves material acquisition, not which path. Do not teach retired End Draconium Spirit Fire input; Thallasium variant needs effective packed recipe QA.",
+      "reward_candidate": "XP + basic pickaxe repair",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-14",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-12",
+        "OC-13"
+      ],
+      "native_operation": "Bind yellow Afrit book; build `summon_unbound_afrit` pattern, supply netherrack, Iesnium, flint-and-steel, gunpowder and a cow-tag sacrifice.",
+      "task_truth": "Rite creates `occultism:afrit_wild`, not direct Afrit Essence; genuine spawn/kill/loot distinct.",
+      "reward_candidate": "XP + modest combat preparation",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-15",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-14"
+      ],
+      "native_operation": "Defeat unbound Afrit, obtain actual Afrit Essence, make Red Impure Chalk with Torchflower and redstone, purify to Red Chalk.",
+      "task_truth": "Essence inventory proves a material; ritual advancement alone cannot claim kill or chalk purification.",
+      "reward_candidate": "XP + standard redstone",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-16",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-15"
+      ],
+      "native_operation": "Build chosen Afrit summon/craft/possess pentacle using exact diagram and run one tier3 processing/craft/possession operation.",
+      "task_truth": "One representative tier3 result; avoid awarding essence or Iesnium required to acquire it.",
+      "reward_candidate": "XP + ordinary consumable inputs",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-17",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-16"
+      ],
+      "native_operation": "Craft/bind green Marid book, build unbound Marid circle, use conduit/prismarine/ghast tear inputs and perform required Trident-use event.",
+      "task_truth": "Use hook is separate from consuming Trident item. Confirm `marid_unbound` appears; event success != Essence.",
+      "reward_candidate": "XP + ordinary underwater supplies",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-18",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-17"
+      ],
+      "native_operation": "Defeat unbound Marid, obtain Marid Essence and make Blue Chalk with Lapis Dust and Tube Coral before purifying in Spirit Fire.",
+      "task_truth": "Actual named drop/blue output, not unbound entity's displayed preview icon.",
+      "reward_candidate": "XP + mundane water gear",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-19",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-18"
+      ],
+      "native_operation": "Build an appropriate Marid pentacle and perform a chosen useful tier4 ritual or job; compare tier4 source default crushing without requiring every recipe.",
+      "task_truth": "Actual output/delivered operation; no fake universal max-tier glyph gate.",
+      "reward_candidate": "XP + safe workshop inputs",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-20",
+      "lane": "Main",
+      "teaching_parents": [
+        "OC-19"
+      ],
+      "native_operation": "Complete the Occultism core lesson by showing a tier4 operation and choosing at least one automation, storage, miner or familiar capstone; optional branches remain discoverable.",
+      "task_truth": "Manual completion or genuine per-system operation detector; never require all 931 recipes/17 pets.",
+      "reward_candidate": "XP + cosmetic award, no gated trophy",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-21",
+      "lane": "Optional: Veil",
+      "teaching_parents": [
+        "OC-05"
+      ],
+      "native_operation": "Use a Divination Rod: sneak-link an analogue (Andesite/Otherstone, Netherrack/Iesnium etc.), hold use40 ticks and follow one horizontal distance band.",
+      "task_truth": "Rod item is a proxy; observed scan doesn't prove ore harvest. Mode depends on config.",
+      "reward_candidate": "XP + compass/torches",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-22",
+      "lane": "Optional: Veil",
+      "teaching_parents": [
+        "OC-13"
+      ],
+      "native_operation": "Compare Goggles tier-TWO visibility with staff/tool tier-TWO server harvest; demonstrate covered/uncovered natural Iesnium loot and Silk Touch alternative.",
+      "task_truth": "Specific raw/ore output and actual tool, not just a client rendering.",
+      "reward_candidate": "XP + ordinary enchant supplies",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-23",
+      "lane": "Optional: Processing",
+      "teaching_parents": [
+        "OC-12"
+      ],
+      "native_operation": "Upgrade same raw iron recipe to Djinni Crusher: native default3dust/200 counter ticks; contrast eligible recipes and multiplier exclusions.",
+      "task_truth": "Output count observed, avoid equating tier with all recipe outputs.",
+      "reward_candidate": "XP + raw iron",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-24",
+      "lane": "Optional: Processing",
+      "teaching_parents": [
+        "OC-16"
+      ],
+      "native_operation": "Run Afrit Crusher or Crystallizer; compare source-default4dust/100 counter ticks (crusher), and source-defined crystallizing result.",
+      "task_truth": "Recipe result + manual operation; same output may exist from other mods.",
+      "reward_candidate": "XP + benign ore feedstock",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-25",
+      "lane": "Optional: Processing",
+      "teaching_parents": [
+        "OC-19"
+      ],
+      "native_operation": "Demonstrate Marid Crusher, default6 dust/60 counter ticks for raw iron; demonstrate one ignore-multiplier input to avoid infinite conversion claims.",
+      "task_truth": "Output comparison; real effective config not claimed.",
+      "reward_candidate": "XP + starter copper/iron",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-26",
+      "lane": "Optional: Processing",
+      "teaching_parents": [
+        "OC-10"
+      ],
+      "native_operation": "Summon a specific Smelter job and run one smelting/blasting/smoking/campfire recipe with no furnace fuel in native spirit method.",
+      "task_truth": "Actual cooked/smelted item but not source-specific detector. Validate accepting output first.",
+      "reward_candidate": "XP + non-gated cooking ingredients",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-27",
+      "lane": "Optional: Logistics",
+      "teaching_parents": [
+        "OC-10"
+      ],
+      "native_operation": "Set up Dimensional Extractor below processor and empty accepting inventory beneath; catch one output, compare full-handler loss boundary in prose.",
+      "task_truth": "Output receiving container item task is only a proxy; no native QA demand.",
+      "reward_candidate": "XP + chest/hoppers",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-28",
+      "lane": "Optional: Workers",
+      "teaching_parents": [
+        "OC-10"
+      ],
+      "native_operation": "Summon Cleaner with its own ritual, link appropriate Calling Book; use Set Base/Deposit and observe filtered item deposit.",
+      "task_truth": "Correct output transfer, not merely Calling Book item. Beware work-area/radius differences.",
+      "reward_candidate": "XP + common storage materials",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-29",
+      "lane": "Optional: Workers",
+      "teaching_parents": [
+        "OC-10"
+      ],
+      "native_operation": "Summon Transporter, configure Set Extract/Deposit plus correct sided faces, show one real inventory-to-inventory transfer.",
+      "task_truth": "Transfers not promised across unloaded chunks; native extract-facing discrepancy noted.",
+      "reward_candidate": "XP + labeled chests",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-30",
+      "lane": "Optional: Workers",
+      "teaching_parents": [
+        "OC-10"
+      ],
+      "native_operation": "Summon Farmer, give crop work area and accepting deposit, harvest one mature vanilla CropBlock; explain 5×5 target square and replant default crop.",
+      "task_truth": "Crops output can come from other sources, so manual/changed detector instead of item-only claim.",
+      "reward_candidate": "XP + mundane farm seeds",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-31",
+      "lane": "Optional: Workers",
+      "teaching_parents": [
+        "OC-10"
+      ],
+      "native_operation": "Summon Lumberjack, isolate a natural tree from log buildings, supply saplings and deposit target; fell then replant one stump.",
+      "task_truth": "Tree entity/wood presence not proof; source can follow connected logs beyond initial work zone.",
+      "reward_candidate": "XP + ordinary saplings",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-32",
+      "lane": "Optional: Workers",
+      "teaching_parents": [
+        "OC-12",
+        "OC-37"
+      ],
+      "native_operation": "Use Machine Manager Book to link an actual compatible machine and loaded storage Controller, request one input and see finished output deposit.",
+      "task_truth": "Queued order is not completed transaction; no promise of all machines/other-world access.",
+      "reward_candidate": "XP + redstone/ordinary wiring",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-33",
+      "lane": "Optional: Mining",
+      "teaching_parents": [
+        "OC-12",
+        "OC-13"
+      ],
+      "native_operation": "Craft Dimensional Mineshaft via exact Djinni ritual, place it, check top miner selection/output slots and redstone pause.",
+      "task_truth": "Block possession proves only acquisition, not mined output.",
+      "reward_candidate": "XP + chest/lamps",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-34",
+      "lane": "Optional: Mining",
+      "teaching_parents": [
+        "OC-33",
+        "OC-13"
+      ],
+      "native_operation": "Craft `occultism:miner_foliot_unspecialized` with Foliot `craft_foliot` rite: requires an **empty Magic Lamp** (Spirit Attuned Gem + Silver Ingots), an **Iesnium Pickaxe** (3 Iesnium Ingots + 2 wooden rods), Iron Ingot and Gravel. Install it in Mineshaft, observe a legal weighted normal output and durability decrement.",
+      "task_truth": "Foliot Book alone does not make mining a starter lesson; the Iesnium Pickaxe is a real material prerequisite. Miner-item task alone cannot prove it mined an output.",
+      "reward_candidate": "XP + common repair materials",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-35",
+      "lane": "Optional: Mining",
+      "teaching_parents": [
+        "OC-34",
+        "OC-16"
+      ],
+      "native_operation": "Upgrade to **Afrit-tier miner**; after TMM's approved miner-recipe overrides are integrated, demonstrate eligible Draconium Ore and **Replication Deepslate Replica Ore** (`replication:deepslate_replica_ore`) from the Afrit/Marid `#occultism:miners/deeps` pool, not Foliot/Djinni. Compare native timing/enchantment costs on a common ore first.",
+      "task_truth": "**Code-ready pack recipe work, not currently verified as working.** Native Draconium `#occultism:miners/ores` is Foliot-accessible; a TMM override and distinct Replica weighted recipe are required. The item output alone doesn't prove which miner produced it.",
+      "reward_candidate": "XP + mundane durability supplies; no gated ore",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-36",
+      "lane": "Optional: Mining",
+      "teaching_parents": [
+        "OC-35"
+      ],
+      "native_operation": "Choose Ancient Eldritch miner late route and explain conditional `#occultism:miners/eldritch` results, including **integrated TMM Eldritch Logic Core** (relative weight250) for gated computers. **Draconium and Replica first unlock earlier, at Afrit, not here.**",
+      "task_truth": "Do not gift Logic Core or claim live recipes from source alone. Draft PR #338 changes Eldritch first-acquisition ritual but remains unmerged. Native uranium paths need **no special pack restriction**.",
+      "reward_candidate": "XP + ordinary stone",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-37",
+      "lane": "Optional: Storage",
+      "teaching_parents": [
+        "OC-10",
+        "OC-12"
+      ],
+      "native_operation": "Foliot craft Controller Base (Otherstone Pedestal+2 copper+gold), Djinni craft Dimensional Matrix (3 quartz blocks+ender pearl); combine 1×2 into real Controller, insert and retrieve a stack.",
+      "task_truth": "Matrix item ≠ usable storage; inventory item detects acquisition, insertion/removal needs manual/real detector.",
+      "reward_candidate": "XP + ordinary chests",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-38",
+      "lane": "Optional: Storage",
+      "teaching_parents": [
+        "OC-37"
+      ],
+      "native_operation": "Craft tier1 Stabilizer and orient ray correctly from one block above Controller; compare 128/256k base to +64/+512k default.",
+      "task_truth": "Capacity display rather than just holding stabilizer. No TMM config override assumed.",
+      "reward_candidate": "XP + building glass",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-39",
+      "lane": "Optional: Storage",
+      "teaching_parents": [
+        "OC-38",
+        "OC-12"
+      ],
+      "native_operation": "Choose the **Tier2 Djinni** stabilizer upgrade and illustrate later **Tier3 Afrit** (Totem+Afrit Essence) and **Tier4 Marid** (Beacon+Marid Essence) as separate optional upgrades. Demonstrate ray length≤5/facing and actual capacity.",
+      "task_truth": "Higher tiers' named ritual/material gates remain real even if the first upgraded lesson only needs Djinni. **Tier5 is separate Eldritch contact**, not just another Marid step.",
+      "reward_candidate": "XP + mundane display frames",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-40",
+      "lane": "Optional: Storage",
+      "teaching_parents": [
+        "OC-37"
+      ],
+      "native_operation": "Djinni craft Storage Remote, link by using it on Controller and open when target chunk is loaded; demonstrate unloaded-chunk limitation in guide.",
+      "task_truth": "Remote possession != link; guide shift wording differs from version source useOn.",
+      "reward_candidate": "XP + travel/map supplies",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-41",
+      "lane": "Optional: Storage",
+      "teaching_parents": [
+        "OC-37"
+      ],
+      "native_operation": "Bind Stable Wormhole block item to Controller by sneak-use, place proxy and access storage; distinguish from Entity Wormhole.",
+      "task_truth": "Proxy not second capacity bank, source chunk must be loaded.",
+      "reward_candidate": "XP + decorative stone",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-42",
+      "lane": "Optional: Familiars",
+      "teaching_parents": [
+        "OC-08"
+      ],
+      "native_operation": "Choose **one of four Foliot possession familiar rituals**—Beaver, Blacksmith, Deer or Greedy—using the **`possess_foliot`** pentacle and its actual required mob-death tag. Demonstrate owned aura or special utility.",
+      "task_truth": "Don't imply all 17 familiar roles are first-tier direct summons: ten are Djinni, Guardian Afrit, Goat/Shub through Chimera transformation. Rite triggers/world effects, not icon possession, establish success.",
+      "reward_candidate": "XP + benign familiar care item",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-43",
+      "lane": "Optional: Familiars",
+      "teaching_parents": [
+        "OC-42",
+        "OC-12"
+      ],
+      "native_operation": "After **Djinni**, craft Foliot Fragile Soul Gem then Djinni Soul Gem, use Djinni `craft_familiar_ring` ritual with that Soul Gem +2 Gold +2 Silver Ingots; capture eligible familiar, equip actual Curios slot, enable and verify effect.",
+      "task_truth": "Foliot familiarity alone does not unlock wearable ring; target owner, bound payload and active Curios effect need distinct proof.",
+      "reward_candidate": "XP + basic gold/iron",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-44",
+      "lane": "Optional: Familiars",
+      "teaching_parents": [
+        "OC-42"
+      ],
+      "native_operation": "Acquire Blacksmith Familiar, feed iron and complete one eligible upgrade (native 18 iron, cooldown); inspect changed behavior, not just upgrade charm.",
+      "task_truth": "No automatic upgrade of all pets or last-ingot trick promised.",
+      "reward_candidate": "XP + ordinary iron",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-45",
+      "lane": "Optional: Familiars",
+      "teaching_parents": [
+        "OC-42",
+        "OC-12"
+      ],
+      "native_operation": "**Djinni Fairy**: perform `ritual/familiar_fairy` with Djinni possession circle, **horse-tag death**, 2 Golden Apples, Ghast Tear, 3 Gunpowder and Milk Bucket; demonstrate conditional rescue of **another** familiar or upgraded Dragon Breath trade.",
+      "task_truth": "Fairy isn't Guardian player-death protection; sitting/owner/cooldown and target protections apply. Actual effect/trade is a separate outcome from owning it.",
+      "reward_candidate": "XP + mundane familiar care supplies",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-46",
+      "lane": "Optional: Familiars",
+      "teaching_parents": [
+        "OC-42"
+      ],
+      "native_operation": "Preserve proper familiar/partner Soul Shard and perform native Resurrection or Great Resurrection on a **disposable** eligible state.",
+      "task_truth": "Shard acquisition != a restored active entity; custom detector may be required.",
+      "reward_candidate": "XP + candles, not free resurrection shard",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-47",
+      "lane": "Optional: Combat",
+      "teaching_parents": [
+        "OC-08"
+      ],
+      "native_operation": "Choose a real **Foliot** `possess_foliot` encounter first (one of 13, with its exact pattern, ingredients and mob event); later optionally demonstrate Djinni **Possessed Bee→Cursed Honey** or Marid **Possessed Goat→Cruelty Essence**.",
+      "task_truth": "Possession is not all Djinni-tier. The given Bee and Goat are higher-tier examples; teach event→actual mob→loot separately and never award gated results up front.",
+      "reward_candidate": "XP + ordinary combat supplies",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-48",
+      "lane": "Optional: Combat",
+      "teaching_parents": [
+        "OC-10"
+      ],
+      "native_operation": "**Foliot** `craft_fragile_soul_gem` (Iron Ingot, Egg, Glass Block) enables a low-risk eligible ordinary-mob capture/release exercise. **Djinni** upgrades to ordinary Soul Gem using the Fragile Gem; compare respective blacklist and payload-clearing behavior.",
+      "task_truth": "Fragile Soul Gem available at Foliot; don't defer all capture until Afrit. Only compatible living nonplayer mobs; inventory item alone does not prove payload or successful release.",
+      "reward_candidate": "XP + safe containment blocks",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-49",
+      "lane": "Optional: Combat",
+      "teaching_parents": [
+        "OC-16",
+        "OC-48"
+      ],
+      "native_operation": "Afrit craft Dimensional Battlefield; supply soul template, weapon attributes and Soul Value; produce a legal ordinary mob loot result and observe output slot capacity.",
+      "task_truth": "Do not simulate first-kill boss progression or infer Nether Star/Dragon Egg permission from native loot files.",
+      "reward_candidate": "XP + normal weapon repair",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-50",
+      "lane": "Optional: Devices",
+      "teaching_parents": [
+        "OC-09"
+      ],
+      "native_operation": "Foliot `craft_ritual_satchel_t1` (Hopper, Dispenser, Wool, Leather, String, Silver) is a 36-slot one-position ritual-placement helper; later Afrit `craft_ritual_satchel_t2`/upgrade can place a multi-position layout partially. Load the satchel and use **fresh** Dictionary preview then verify placed structure.",
+      "task_truth": "T1 can be taught at Foliot; T2 is Afrit and needs different inputs. Preview window ≤5 ticks; placement success alone isn't complete pentacle verification.",
+      "reward_candidate": "XP + ordinary chalk supplies",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-51",
+      "lane": "Optional: Devices",
+      "teaching_parents": [
+        "OC-12"
+      ],
+      "native_operation": "Configure Entity Wormhole with compass (Lodestone/HOME/RTP/Recovery) and test one safe reachable destination; distinguish from storage proxy.",
+      "task_truth": "Successful teleport/destination, not acquiring wormhole block. Honor TMM travel policy.",
+      "reward_candidate": "XP + compass",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-52",
+      "lane": "Optional: Devices",
+      "teaching_parents": [
+        "OC-10"
+      ],
+      "native_operation": "Use native Satchel 117-slot inventory or Ender Satchel link behavior; explain TMM's already allowed magic bag policy and who can access linked ender storage.",
+      "task_truth": "Item capacity and linked-player loaded requirement distinct; no magic privacy assertion.",
+      "reward_candidate": "XP + ordinary leather",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-53",
+      "lane": "Optional: Trade",
+      "teaching_parents": [
+        "OC-12"
+      ],
+      "native_operation": "Summon named Occultism Wondering Trader or find its limited native replacement, gain Third Eye/goggles/staff for special catalogue, pay for one real offer.",
+      "task_truth": "No guaranteed special listing, no all-115 offer task; distinguish vanilla/TMM premium trader.",
+      "reward_candidate": "XP + ordinary emeralds",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-54",
+      "lane": "Optional: Trade",
+      "teaching_parents": [
+        "OC-12"
+      ],
+      "native_operation": "Summon chosen Demonic Husband/Wife via Djinni and chicken event, then demonstrate one bounded partner ability: smoke-cooking, potion use or Honey Heart.",
+      "task_truth": "Partner owner and effect/paid result must be real; cooldown and negative potion effects remain.",
+      "reward_candidate": "XP + ordinary food",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-55",
+      "lane": "Optional: World",
+      "teaching_parents": [
+        "OC-12"
+      ],
+      "native_operation": "Run one weather/day-night service job with valid recipe and allow spirit's finite work to finish; source visual lightning object isn't a real lightning summon.",
+      "task_truth": "Observe actual world time/weather, not merely item possession.",
+      "reward_candidate": "XP + basic redstone",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-56",
+      "lane": "Optional: Endgame",
+      "teaching_parents": [
+        "OC-19"
+      ],
+      "native_operation": "Choose one later contact/eldritch path, follow exact 21×21 preview and required named event; craft Void/Rainbow chalk or Trinity Gem only when all inputs legitimately earned.",
+      "task_truth": "No universal mandatory all-color route or free late boss/soul item reward.",
+      "reward_candidate": "XP + cosmetic late badge",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-57",
+      "lane": "Optional: Familiars",
+      "teaching_parents": [
+        "OC-16",
+        "OC-42"
+      ],
+      "native_operation": "**Afrit Guardian**: use `ritual/familiar_guardian` with `possess_afrit` circle, bound Afrit Book, 4 Diamond-tag gemstones, 2 Golden Apples and **human-tag death**. Demonstrate finite-life player-death protection via source-taught guide rather than requiring a deliberate lethal in-game test.",
+      "task_truth": "Guardian isn't an entry-level Foliot familiar and doesn't require Blacksmith just to summon it; Blacksmith can later increase lives. Do not assert unconditional mortality prevention or require native death QA for quest writing.",
+      "reward_candidate": "XP + mundane care materials (never a free Guardian)",
+      "status": "authoring candidate; not a runtime quest"
+    },
+    {
+      "key": "OC-58",
+      "lane": "Optional: Storage",
+      "teaching_parents": [
+        "OC-39",
+        "OC-19"
+      ],
+      "native_operation": "Distinguish **Tier4 Marid stabilizer** from **Tier5 Eldritch**: `contact_eldritch_spirit` with tier4 activation, Sculk Shrieker, Netherite Block, Crying Obsidian, Iesnium Block, 2 Crystals, Enchanted Golden Apple, Dragonyst Dust and Enderman-tag death; optional later Stabilized Controller needs **six Tier5 stabilizers and Shulker death**.",
+      "task_truth": "Tier5 uses Eldritch contact, not `craft_marid`, counter780 differs from ordinary lower-tier counters. No automatic mandate to build 6 rays or complete every late ritual.",
+      "reward_candidate": "XP + decorative showcase, no free upgrade",
+      "status": "authoring candidate; not a runtime quest"
+    }
+  ],
+  "next_steps": [
+    "Confirm exact pinned binary and current TMM effective recipes, ritual conditions, bound components and miner pools; use existing Atlas evidence without overclaiming effective behavior.",
+    "Consolidate candidate labels where appropriate; draft actual goddess-voice descriptions, meaningful criteria, icons and non-gated personal rewards.",
+    "Audit objective and reward collisions against current resolved manifest; allocate stable IDs, preserve placeholder receipts and register with shared compiler only when reviewed.",
+    "Create original chapter art and populate directory links once authoritative runtime target IDs exist."
+  ]
+}

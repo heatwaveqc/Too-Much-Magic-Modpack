@@ -1,0 +1,2335 @@
+{
+  "schema_version": "0.1-draft-only",
+  "chapter": "Vanilla",
+  "group": "Progression",
+  "status": "first content draft, not runtime",
+  "source": {
+    "ref": "test/full-integration",
+    "existing_resolved_blob": "e0a90e865627b88d44f9dd96d0f9c3a128dd6c17",
+    "existing_intro_chapter_id": "544D4D1000000001",
+    "policy": "#820/#821 owner Nov29/30, #928 Nov30 controlling whitelist"
+  },
+  "presentation": {
+    "archetype": "left-to-right branching tutorial",
+    "sections": [
+      "first-days",
+      "overworld",
+      "equipment",
+      "nether",
+      "netherite",
+      "end",
+      "boss-side"
+    ],
+    "central_spine": [
+      "logs",
+      "crafting",
+      "wood-tools",
+      "stone-tools",
+      "iron",
+      "iron-tools",
+      "diamond",
+      "graduation-reference",
+      "nether-portal",
+      "blaze",
+      "eyes",
+      "stronghold",
+      "end-portal",
+      "dragon-prepare"
+    ],
+    "art": "original chapter header and regional panels pending; icon candidates only"
+  },
+  "nodes": [
+    {
+      "key": "logs",
+      "title": "Punch a Tree",
+      "section": "first-days",
+      "icon": "minecraft:oak_log",
+      "description": "Break or otherwise obtain a log or stem, turn it into planks and sticks. Item-tag criterion proves possession, not punching. Starter Curio Bag now belongs to Information; keep the actual log task and XP, replace old bag reward only with safe migration.",
+      "after": [],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item_tag",
+        "id": "minecraft:logs",
+        "filter": "ftbfiltersystem"
+      },
+      "existing": {
+        "quest_id": "544D4D1100000001",
+        "task_id": "544D4D1200000001",
+        "xp_reward_id": "544D601000200001",
+        "item_reward_id": "544D701000200003",
+        "criterion": {
+          "type": "item_tag",
+          "id": "minecraft:logs",
+          "filter": "ftbfiltersystem"
+        },
+        "reward": {
+          "xp": 10,
+          "item": "ars_elemental:curio_bag",
+          "count": 1
+        },
+        "title": "Punch a Tree",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 10,
+        "item": "ars_elemental:curio_bag",
+        "count": 1
+      }
+    },
+    {
+      "key": "crafting",
+      "title": "Make a Crafting Table",
+      "section": "first-days",
+      "icon": "minecraft:crafting_table",
+      "description": "Four planks make a crafting table with 3×3 recipes. Use recipe book or JEI and learn how to place and use it.",
+      "after": [
+        "logs"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:crafting_table",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D501000300000",
+        "task_id": "544D801000300000",
+        "xp_reward_id": "544D601000300001",
+        "item_reward_id": "544D701000300002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:crafting_table",
+          "count": 1
+        },
+        "reward": {
+          "xp": 10,
+          "item": "minecraft:bowl",
+          "count": 2
+        },
+        "title": "Make a Crafting Table",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 10,
+        "item": "minecraft:bowl",
+        "count": 2
+      }
+    },
+    {
+      "key": "wood-tools",
+      "title": "Wooden Materials",
+      "section": "first-days",
+      "icon": "minecraft:oak_planks",
+      "description": "Obtain any plank accepted by the wooden tool recipe. Teach planks/sticks and optional wooden pickaxe, axe, shovel recipes; no crafting, holding, wielding or using any tool required. Logs may be processed by any legitimate method.",
+      "after": [
+        "logs"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate_item_tag",
+        "id": "minecraft:planks",
+        "count": 1,
+        "examples": [
+          "oak planks",
+          "other valid planks"
+        ],
+        "verification": "verify exact pinned vanilla recipe ingredient tag, effective modded tag membership and FTB filter before rendering; no unrelated material"
+      },
+      "existing": {
+        "quest_id": "544D501000400000",
+        "task_id": "544D801000400000",
+        "xp_reward_id": "544D601000400001",
+        "item_reward_id": "544D701000400002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:wooden_pickaxe",
+          "count": 1
+        },
+        "reward": {
+          "xp": 10,
+          "item": "minecraft:stick",
+          "count": 2
+        },
+        "title": "Make a Wooden Pickaxe",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 10,
+        "item": "minecraft:stick",
+        "count": 2
+      },
+      "material_tier": true,
+      "after_is_advisory": true
+    },
+    {
+      "key": "stone-tools",
+      "title": "Stone Materials",
+      "section": "first-days",
+      "icon": "minecraft:cobblestone",
+      "description": "Obtain one material accepted by the stone tool recipe (e.g. cobblestone, blackstone or cobbled deepslate). Verify exact effective recipe tag. Explain conventional stone tool harvest capability as optional instruction, not a task. Any legitimate acquisition qualifies.",
+      "after": [
+        "wood-tools"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate_item_tag",
+        "id": "minecraft:stone_tool_materials",
+        "count": 1,
+        "examples": [
+          "cobblestone",
+          "blackstone",
+          "cobbled deepslate"
+        ],
+        "verification": "verify exact pinned vanilla recipe ingredient tag, effective modded tag membership and FTB filter before rendering; no unrelated material"
+      },
+      "existing": {
+        "quest_id": "544D501000600000",
+        "task_id": "544D801000600000",
+        "xp_reward_id": "544D601000600001",
+        "item_reward_id": "544D701000600002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:stone_pickaxe",
+          "count": 1
+        },
+        "reward": {
+          "xp": 15,
+          "item": "minecraft:cooked_porkchop",
+          "count": 2
+        },
+        "title": "Upgrade to Stone",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:cooked_porkchop",
+        "count": 2
+      },
+      "material_tier": true,
+      "after_is_advisory": true
+    },
+    {
+      "key": "stone",
+      "title": "Build a Stone Reserve",
+      "section": "first-days",
+      "icon": "minecraft:cobblestone",
+      "description": "Optional stockpile of 16 cobblestone for building and ordinary recipes. This existing bulk acquisition quest is distinct from first stone-tier material access; not a gate or a required crafting action.",
+      "after": [
+        "wood-tools"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:cobblestone",
+        "count": 16
+      },
+      "existing": {
+        "quest_id": "544D501000500000",
+        "task_id": "544D801000500000",
+        "xp_reward_id": "544D601000500001",
+        "item_reward_id": "544D701000500002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:cobblestone",
+          "count": 16
+        },
+        "reward": {
+          "xp": 15,
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        "title": "Gather Stone",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:torch",
+        "count": 8
+      },
+      "optional": true
+    },
+    {
+      "key": "storage",
+      "title": "A Place for Your Things",
+      "section": "first-days",
+      "icon": "minecraft:chest",
+      "description": "Craft a chest; teach local storage and double chests. Magic alternatives in Storage and Logistics.",
+      "after": [
+        "crafting"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:chest",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D501000700000",
+        "task_id": "544D801000700000",
+        "xp_reward_id": "544D601000700001",
+        "item_reward_id": "544D701000700002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:chest",
+          "count": 1
+        },
+        "reward": {
+          "xp": 15,
+          "item": "minecraft:item_frame",
+          "count": 1
+        },
+        "title": "A Place for Your Things",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:item_frame",
+        "count": 1
+      }
+    },
+    {
+      "key": "furnace",
+      "title": "Light the Furnace",
+      "section": "first-days",
+      "icon": "minecraft:furnace",
+      "description": "Eight cobblestone around the edge; fuel and input/output slots, smelt logs to charcoal for torches. Link magical smelting directory.",
+      "after": [
+        "stone-tools"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:furnace",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D501000800000",
+        "task_id": "544D801000800000",
+        "xp_reward_id": "544D601000800001",
+        "item_reward_id": "544D701000800002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:furnace",
+          "count": 1
+        },
+        "reward": {
+          "xp": 20,
+          "item": "minecraft:charcoal",
+          "count": 3
+        },
+        "title": "Light the Furnace",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:charcoal",
+        "count": 3
+      }
+    },
+    {
+      "key": "shelter",
+      "title": "Survive the First Night",
+      "section": "first-days",
+      "icon": "minecraft:torch",
+      "description": "Build simple shelter, light spawnable spaces, understand hostile mobs and safe food. Newbie protections are not immunity. Link Information for actual mode behavior.",
+      "after": [
+        "crafting"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "manual_acknowledgement",
+        "claim": "read and prepare; not verified shelter"
+      }
+    },
+    {
+      "key": "bed",
+      "title": "Set Your Spawn",
+      "section": "first-days",
+      "icon": "minecraft:red_bed",
+      "description": "Use a bed in a safe Overworld location to sleep and set respawn; sleeping bag from Information is portable rest without moving spawn. Do not use beds in Nether/End.",
+      "after": [
+        "shelter"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate_native_advancement_or_manual",
+        "claim": "verify sleeping vs setting spawn"
+      }
+    },
+    {
+      "key": "food",
+      "title": "Find Food",
+      "section": "first-days",
+      "icon": "minecraft:bread",
+      "description": "Gather or cook ordinary food; read hunger/saturation and use crops, hunting or fishing as desired. Food and Cooking owns detailed food routes, form diet overrides in Paths.",
+      "after": [
+        "shelter"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "iron",
+      "title": "Find Your First Iron",
+      "section": "overworld",
+      "icon": "minecraft:raw_iron",
+      "description": "Mine raw iron with stone-tier pickaxe or better; smelt to ingots. Teach ore location generally and use JEI/JER for actual Tectonic/modded distribution. Raw-ore possession is an optional acquisition lesson, not required for the iron material milestone.",
+      "after": [
+        "stone-tools",
+        "furnace"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:raw_iron",
+        "count": 3
+      },
+      "existing": {
+        "quest_id": "544D501000900000",
+        "task_id": "544D801000900000",
+        "xp_reward_id": "544D601000900001",
+        "item_reward_id": "544D701000900002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:raw_iron",
+          "count": 3
+        },
+        "reward": {
+          "xp": 25,
+          "item": "minecraft:coal",
+          "count": 3
+        },
+        "title": "Find Your First Iron",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 25,
+        "item": "minecraft:coal",
+        "count": 3
+      },
+      "optional": true
+    },
+    {
+      "key": "iron-tools",
+      "title": "Iron Materials",
+      "section": "overworld",
+      "icon": "minecraft:iron_ingot",
+      "description": "Obtain an iron ingot, by smelting, magic, loot, trading or another legitimate route. Raw ore quest remains optional guidance; explain iron tools and harvest tiers without requiring crafting or equipping one.",
+      "after": [
+        "stone-tools"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:iron_ingot",
+        "count": 1,
+        "verification": "verify effective recipe and actual task adapter before rendering"
+      },
+      "existing": {
+        "quest_id": "544D501000A00000",
+        "task_id": "544D801000A00000",
+        "xp_reward_id": "544D601000A00001",
+        "item_reward_id": "544D701000A00002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:iron_pickaxe",
+          "count": 1
+        },
+        "reward": {
+          "xp": 30,
+          "item": "minecraft:baked_potato",
+          "count": 2
+        },
+        "title": "Iron Pickaxe",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 30,
+        "item": "minecraft:baked_potato",
+        "count": 2
+      },
+      "material_tier": true,
+      "after_is_advisory": true
+    },
+    {
+      "key": "armor",
+      "title": "A Little Protection",
+      "section": "overworld",
+      "icon": "minecraft:iron_chestplate",
+      "description": "Explain armor pieces and defense; optional for unarmored Paths. Existing chestplate acquisition not proof of wearing.",
+      "after": [
+        "iron"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:iron_chestplate",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D501001000000",
+        "task_id": "544D801001000000",
+        "xp_reward_id": "544D601001000001",
+        "item_reward_id": "544D701001000002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:iron_chestplate",
+          "count": 1
+        },
+        "reward": {
+          "xp": 20,
+          "item": "minecraft:arrow",
+          "count": 16
+        },
+        "title": "A Little Protection",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:arrow",
+        "count": 16
+      }
+    },
+    {
+      "key": "shield",
+      "title": "Defend Yourself",
+      "section": "overworld",
+      "icon": "minecraft:shield",
+      "description": "Craft and raise a shield to block many frontal attacks; timing and attack types matter. Optional protection.",
+      "after": [
+        "iron"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:shield",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D504001300000",
+        "task_id": "544D804001300000",
+        "xp_reward_id": "544D604001300001",
+        "item_reward_id": "544D704001300002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:shield",
+          "count": 1
+        },
+        "reward": {
+          "xp": 15,
+          "item": "minecraft:arrow",
+          "count": 16
+        },
+        "title": "Defend Yourself",
+        "chapter": "Basic Progression"
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:arrow",
+        "count": 16
+      }
+    },
+    {
+      "key": "bucket",
+      "title": "Bring a Water Bucket",
+      "section": "overworld",
+      "icon": "minecraft:water_bucket",
+      "description": "Craft bucket from iron; collect water, control falls and lava with care; water evaporates in Nether.",
+      "after": [
+        "iron"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:water_bucket",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D504001200000",
+        "task_id": "544D804001200000",
+        "xp_reward_id": "544D604001200001",
+        "item_reward_id": "544D704001200002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:water_bucket",
+          "count": 1
+        },
+        "reward": {
+          "xp": 10,
+          "item": "minecraft:glass_bottle",
+          "count": 2
+        },
+        "title": "Bring a Water Bucket",
+        "chapter": "Basic Progression"
+      },
+      "reward": {
+        "xp": 10,
+        "item": "minecraft:glass_bottle",
+        "count": 2
+      }
+    },
+    {
+      "key": "copper",
+      "title": "Secure Some Copper",
+      "section": "overworld",
+      "icon": "minecraft:raw_copper",
+      "description": "Mine copper with appropriate tool, smelt it; mention oxidizing blocks and useful recipes. Separate ordinary gathering from paid Commerce sales.",
+      "after": [
+        "stone-tools"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:raw_copper",
+        "count": 8
+      },
+      "existing": {
+        "quest_id": "544D504000E00000",
+        "task_id": "544D804000E00000",
+        "xp_reward_id": "544D604000E00001",
+        "item_reward_id": "544D704000E00002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:raw_copper",
+          "count": 8
+        },
+        "reward": {
+          "xp": 15,
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        "title": "Secure Some Copper",
+        "chapter": "Basic Progression"
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:torch",
+        "count": 8
+      }
+    },
+    {
+      "key": "gold",
+      "title": "Prospect for Gold",
+      "section": "overworld",
+      "icon": "minecraft:raw_gold",
+      "description": "Iron tier or better for ordinary gold ore, smelt, keep gold useful for Nether bartering/equipment. Gold is an optional material branch, not a required harvest-tier step; no gold tool needed.",
+      "after": [
+        "iron-tools"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:raw_gold",
+        "count": 4
+      },
+      "existing": {
+        "quest_id": "544D504000F00000",
+        "task_id": "544D804000F00000",
+        "xp_reward_id": "544D604000F00001",
+        "item_reward_id": "544D704000F00002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:raw_gold",
+          "count": 4
+        },
+        "reward": {
+          "xp": 20,
+          "item": "minecraft:coal",
+          "count": 4
+        },
+        "title": "Prospect for Gold",
+        "chapter": "Basic Progression"
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:coal",
+        "count": 4
+      }
+    },
+    {
+      "key": "lapis",
+      "title": "Learn to Recognize Lapis",
+      "section": "overworld",
+      "icon": "minecraft:lapis_lazuli",
+      "description": "Obtain lapis for enchanting; use correct mining tier. Optional resources are not graduation prerequisites.",
+      "after": [
+        "stone-tools"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:lapis_lazuli",
+        "count": 8
+      },
+      "existing": {
+        "quest_id": "544D504001000000",
+        "task_id": "544D804001000000",
+        "xp_reward_id": "544D604001000001",
+        "item_reward_id": "544D704001000002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:lapis_lazuli",
+          "count": 8
+        },
+        "reward": {
+          "xp": 15,
+          "item": "minecraft:experience_bottle",
+          "count": 2
+        },
+        "title": "Learn to Recognize Lapis",
+        "chapter": "Basic Progression"
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:experience_bottle",
+        "count": 2
+      }
+    },
+    {
+      "key": "redstone",
+      "title": "Redstone Basics",
+      "section": "overworld",
+      "icon": "minecraft:redstone",
+      "description": "Find redstone with iron tier or better; teach power, signal, lever and simple circuit; actual detailed automation belongs in Tips and Tricks.",
+      "after": [
+        "iron-tools"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "amethyst",
+      "title": "Collect Amethyst",
+      "section": "overworld",
+      "icon": "minecraft:amethyst_shard",
+      "description": "Find geodes, let budding amethyst grow; harvest mature clusters. Optional buy alternative, no geode generation claim.",
+      "after": [
+        "iron-tools"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:amethyst_shard",
+        "count": 8
+      },
+      "existing": {
+        "quest_id": "544D504001100000",
+        "task_id": "544D804001100000",
+        "xp_reward_id": "544D604001100001",
+        "item_reward_id": "544D704001100002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:amethyst_shard",
+          "count": 8
+        },
+        "reward": {
+          "xp": 20,
+          "item": "minecraft:glass",
+          "count": 8
+        },
+        "title": "Collect Amethyst",
+        "chapter": "Basic Progression"
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:glass",
+        "count": 8
+      }
+    },
+    {
+      "key": "diamond",
+      "title": "Diamonds!",
+      "section": "overworld",
+      "icon": "minecraft:diamond",
+      "description": "Obtain one diamond by any legitimate method. Explain how diamond tools may be crafted and what they can harvest, but require no tool or prior tier completion. This personal acquisition is the Diamond graduation eligibility milestone, not actual graduation or house/tool award. Reuse the existing diamond-mining quest identity with claim-aware migration; do not grant a second diamond-tier quest reward.",
+      "after": [
+        "iron-tools"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate_personal_acquisition",
+        "item": "minecraft:diamond",
+        "count": 1,
+        "receipt": "minecraft:story/mine_diamond (candidate native advancement; verify exact trigger)",
+        "verification": "personal first diamond receipt, not team task; verify pinned advancement/engine"
+      },
+      "graduation_eligibility": true,
+      "after_is_advisory": true,
+      "existing": {
+        "quest_id": "544D504001400000",
+        "task_id": "544D804001400000",
+        "xp_reward_id": "544D604001400001",
+        "item_reward_id": "544D704001400002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:diamond_pickaxe",
+          "count": 1
+        },
+        "reward": {
+          "xp": 35,
+          "item": "minecraft:golden_carrot",
+          "count": 2
+        },
+        "title": "Upgrade to Diamond Mining",
+        "chapter": "Basic Progression"
+      },
+      "reward": {
+        "xp": 35,
+        "item": "minecraft:golden_carrot",
+        "count": 2
+      },
+      "material_tier": true
+    },
+    {
+      "key": "library",
+      "title": "Begin a Library",
+      "section": "equipment",
+      "icon": "minecraft:book",
+      "description": "Paper from sugar cane plus leather makes books for enchanting; starter Tome is a separate guide container.",
+      "after": [
+        "crafting"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:book",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D501000B00000",
+        "task_id": "544D801000B00000",
+        "xp_reward_id": "544D601000B00001",
+        "item_reward_id": "544D701000B00002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:book",
+          "count": 1
+        },
+        "reward": {
+          "xp": 15,
+          "item": "minecraft:lapis_lazuli",
+          "count": 2
+        },
+        "title": "Begin a Library",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:lapis_lazuli",
+        "count": 2
+      }
+    },
+    {
+      "key": "bookshelf",
+      "title": "Build a Bookshelf",
+      "section": "equipment",
+      "icon": "minecraft:bookshelf",
+      "description": "Books and planks; arrange shelves around table with proper gap. Ordinary vanilla enchanting reaches level 30 with 15 appropriately placed bookshelves, effective Apotheosis shelves and stats in its own chapter.",
+      "after": [
+        "library"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:bookshelf",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D501000C00000",
+        "task_id": "544D801000C00000",
+        "xp_reward_id": "544D601000C00001",
+        "item_reward_id": "544D701000C00002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:bookshelf",
+          "count": 1
+        },
+        "reward": {
+          "xp": 20,
+          "item": "minecraft:lantern",
+          "count": 2
+        },
+        "title": "Build a Bookshelf",
+        "chapter": "Getting Started"
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:lantern",
+        "count": 2
+      }
+    },
+    {
+      "key": "obsidian",
+      "title": "Build a Portal Reserve",
+      "section": "equipment",
+      "icon": "minecraft:obsidian",
+      "description": "Water contacting lava source makes obsidian; diamond-tier pickaxe or a legitimate alternate acquisition. Ten frame blocks minimum without corners; teach lava-cast frame alternative. No need to mine obsidian to build all portals.",
+      "after": [
+        "diamond",
+        "bucket"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:obsidian",
+        "count": 10
+      },
+      "existing": {
+        "quest_id": "544D505000500000",
+        "task_id": "544D805000500000",
+        "xp_reward_id": "544D605000500001",
+        "item_reward_id": "544D705000500002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:obsidian",
+          "count": 10
+        },
+        "reward": {
+          "xp": 20,
+          "item": "minecraft:flint_and_steel",
+          "count": 1
+        },
+        "title": "Build a Portal Reserve",
+        "chapter": "Advanced Progression"
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:flint_and_steel",
+        "count": 1
+      }
+    },
+    {
+      "key": "enchant",
+      "title": "Install an Enchanting Table",
+      "section": "equipment",
+      "icon": "minecraft:enchanting_table",
+      "description": "Craft with obsidian, diamonds, book; spend lapis/levels; bookshelf placement and preview. Apotheosis changes actual enchanting stats: crosslink native chapter, do not promise vanilla behavior overrides.",
+      "after": [
+        "diamond",
+        "library"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:enchanting_table",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D505000200000",
+        "task_id": "544D805000200000",
+        "xp_reward_id": "544D605000200001",
+        "item_reward_id": "544D705000200002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:enchanting_table",
+          "count": 1
+        },
+        "reward": {
+          "xp": 30,
+          "item": "minecraft:lapis_lazuli",
+          "count": 4
+        },
+        "title": "Install an Enchanting Table",
+        "chapter": "Advanced Progression"
+      },
+      "reward": {
+        "xp": 30,
+        "item": "minecraft:lapis_lazuli",
+        "count": 4
+      }
+    },
+    {
+      "key": "anvil",
+      "title": "Bring an Anvil",
+      "section": "equipment",
+      "icon": "minecraft:anvil",
+      "description": "Combine compatible enchantments, repair and rename, check level cost; anvil wears out. Explain enchanted books and grindstone separately without forcing enchanted gear.",
+      "after": [
+        "iron"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:anvil",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D505000300000",
+        "task_id": "544D805000300000",
+        "xp_reward_id": "544D605000300001",
+        "item_reward_id": "544D705000300002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:anvil",
+          "count": 1
+        },
+        "reward": {
+          "xp": 25,
+          "item": "minecraft:experience_bottle",
+          "count": 3
+        },
+        "title": "Bring an Anvil",
+        "chapter": "Advanced Progression"
+      },
+      "reward": {
+        "xp": 25,
+        "item": "minecraft:experience_bottle",
+        "count": 3
+      }
+    },
+    {
+      "key": "grindstone",
+      "title": "Start Over",
+      "section": "equipment",
+      "icon": "minecraft:grindstone",
+      "description": "Remove non-curse enchantments or combine repairable items; ordinary grindstone does not remove curses. Apotheosis alternatives linked.",
+      "after": [
+        "enchant"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "graduation-reference",
+      "title": "Ready for the Wider World",
+      "section": "nether",
+      "icon": "minecraft:iron_sword",
+      "description": "Information owns the only graduation action and free house (first tool inside). Diamond or experienced Information route qualifies. Newbies cannot enter Nether or End; other seven allowed dimensions policy in #928. Portal is not a substitute for personal graduation.",
+      "after": [],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      },
+      "role": "navigation/reference only; no new task or reward",
+      "external_target": {
+        "chapter": "Information",
+        "key": "graduation"
+      },
+      "no_actual_quest": true
+    },
+    {
+      "key": "nether-portal",
+      "title": "Into the Nether",
+      "section": "nether",
+      "icon": "minecraft:flint_and_steel",
+      "description": "Construct a valid obsidian frame and light it; travel only after actual personal Normie graduation. Explain Nether return portal and coordinate scaling, protect exit; real dimension entry detection not flint possession.",
+      "after": [],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate_native_advancement",
+        "id": "minecraft:story/enter_the_nether",
+        "verification": "verify exact trigger and personal gate"
+      },
+      "hard_gate": {
+        "external": "Information/Graduation",
+        "actor": "personal actual graduated mode",
+        "verification": "Progression #928/#929 source and gameplay QA"
+      },
+      "advisory_links": [
+        "obsidian",
+        "graduation-reference"
+      ]
+    },
+    {
+      "key": "nether-survival",
+      "title": "A Hostile Dimension",
+      "section": "nether",
+      "icon": "minecraft:golden_helmet",
+      "description": "Wear a gold piece to avoid ordinary piglin provocation; brutes remain hostile, opening protected containers/mining gold can anger piglins. Avoid beds, lava and ghasts; establish safe return. Armor alternatives for Paths.",
+      "after": [
+        "nether-portal"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "fortress",
+      "title": "A Terrible Fortress",
+      "section": "nether",
+      "icon": "minecraft:nether_bricks",
+      "description": "Find a Nether fortress for blazes, nether wart, Wither skeletons. YUNG's layout and modded structures in Nether chapter. Use actual visited-structure criterion if available.",
+      "after": [
+        "nether-portal"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "blaze",
+      "title": "Reach the Nether for Ingredients",
+      "section": "nether",
+      "icon": "minecraft:blaze_rod",
+      "description": "Blazes drop rods; convert rods to powder for Eyes of Ender and brewing. Existing possession criterion is not proof of Nether travel or kill; allow legitimate acquisition without falsely claiming boss kill.",
+      "after": [
+        "fortress"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:blaze_rod",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D504001500000",
+        "task_id": "544D804001500000",
+        "xp_reward_id": "544D604001500001",
+        "item_reward_id": "544D704001500002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:blaze_rod",
+          "count": 1
+        },
+        "reward": {
+          "xp": 30,
+          "item": "minecraft:nether_wart",
+          "count": 4
+        },
+        "title": "Reach the Nether for Ingredients",
+        "chapter": "Basic Progression"
+      },
+      "reward": {
+        "xp": 30,
+        "item": "minecraft:nether_wart",
+        "count": 4
+      }
+    },
+    {
+      "key": "wart",
+      "title": "Nether Wart",
+      "section": "nether",
+      "icon": "minecraft:nether_wart",
+      "description": "Gather nether wart, plant on soul sand; ordinary brewing uses it for awkward potions.",
+      "after": [
+        "fortress"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "brewing",
+      "title": "Build a Brewing Stand",
+      "section": "nether",
+      "icon": "minecraft:brewing_stand",
+      "description": "Blaze rod and stone-tier recipe, blaze powder fuel, bottles of water and nether wart for awkward potion; add ingredients and modifiers as recipes permit. Link Alchemy for magic alternatives.",
+      "after": [
+        "blaze",
+        "wart"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:brewing_stand",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D505000400000",
+        "task_id": "544D805000400000",
+        "xp_reward_id": "544D605000400001",
+        "item_reward_id": "544D705000400002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:brewing_stand",
+          "count": 1
+        },
+        "reward": {
+          "xp": 30,
+          "item": "minecraft:glass_bottle",
+          "count": 8
+        },
+        "title": "Build a Brewing Stand",
+        "chapter": "Advanced Progression"
+      },
+      "reward": {
+        "xp": 30,
+        "item": "minecraft:glass_bottle",
+        "count": 8
+      }
+    },
+    {
+      "key": "potions",
+      "title": "Brew Your First Potion",
+      "section": "nether",
+      "icon": "minecraft:potion",
+      "description": "Teach a simple beneficial potion, e.g. awkward plus golden carrot gives night vision, modifiers and splash/lingering forms. Actual recipe and task check; no required potion ingestion for characters with diet constraints.",
+      "after": [
+        "brewing"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "bastion",
+      "title": "Bastions and Bartering",
+      "section": "nether",
+      "icon": "minecraft:gilded_blackstone",
+      "description": "Barter gold ingots with ordinary adult piglins; bastions are dangerous and brute attacks bypass gold protection. Upgrade templates can be found in bastion loot; verify exact TMM loot/structure changes.",
+      "after": [
+        "nether-portal"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "debris",
+      "title": "Ancient Debris",
+      "section": "netherite",
+      "icon": "minecraft:ancient_debris",
+      "description": "Find ancient debris in Nether; mine with diamond tier or better, smelt to scrap. Avoid unsafe bed explosions and teach ordinary careful excavation.",
+      "after": [
+        "nether-portal",
+        "diamond"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "scrap",
+      "title": "Recover Ancient Debris Products",
+      "section": "netherite",
+      "icon": "minecraft:netherite_scrap",
+      "description": "Smelt ancient debris; four scraps and four gold ingots make a netherite ingot. Existing possession task proves only scrap acquisition.",
+      "after": [
+        "debris"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:netherite_scrap",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D505000700000",
+        "task_id": "544D805000700000",
+        "xp_reward_id": "544D605000700001",
+        "item_reward_id": "544D705000700002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:netherite_scrap",
+          "count": 1
+        },
+        "reward": {
+          "xp": 40,
+          "item": "minecraft:magma_cream",
+          "count": 1
+        },
+        "title": "Recover Ancient Debris Products",
+        "chapter": "Advanced Progression"
+      },
+      "reward": {
+        "xp": 40,
+        "item": "minecraft:magma_cream",
+        "count": 1
+      }
+    },
+    {
+      "key": "template",
+      "title": "Netherite Upgrade Template",
+      "section": "netherite",
+      "icon": "minecraft:netherite_upgrade_smithing_template",
+      "description": "Obtain template from bastion loot; duplicate with template, seven diamonds and netherrack using current recipe; consumes a template per upgrade.",
+      "after": [
+        "bastion"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      },
+      "optional": true
+    },
+    {
+      "key": "netherite",
+      "title": "Netherite Materials",
+      "section": "netherite",
+      "icon": "minecraft:netherite_ingot",
+      "description": "Obtain one netherite ingot via any legitimate route. Ancient debris/scrap, gold and upgrade-template lessons explain ordinary acquisition and smithing; no template, diamond tool, equipment upgrade or tool possession is necessary for this material milestone.",
+      "after": [
+        "scrap"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:netherite_ingot",
+        "count": 1,
+        "verification": "verify effective recipe and actual task adapter before rendering"
+      },
+      "material_tier": true,
+      "after_is_advisory": true
+    },
+    {
+      "key": "lodestone",
+      "title": "Construct a Lodestone",
+      "section": "equipment",
+      "icon": "minecraft:lodestone",
+      "description": "Craft with current 1.21.1 recipe verified in JEI; bind compass to lodestone, dimension-specific navigation, not teleportation. Link Tips Travel.",
+      "after": [
+        "netherite"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:lodestone",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D505000800000",
+        "task_id": "544D805000800000",
+        "xp_reward_id": "544D605000800001",
+        "item_reward_id": "544D705000800002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:lodestone",
+          "count": 1
+        },
+        "reward": {
+          "xp": 40,
+          "item": "minecraft:compass",
+          "count": 1
+        },
+        "title": "Construct a Lodestone",
+        "chapter": "Advanced Progression"
+      },
+      "reward": {
+        "xp": 40,
+        "item": "minecraft:compass",
+        "count": 1
+      }
+    },
+    {
+      "key": "pearls",
+      "title": "Gather Ender Pearls",
+      "section": "end",
+      "icon": "minecraft:ender_pearl",
+      "description": "Obtain pearls legitimately via Endermen, trades/barter or actual pack routes; ordinary thrown pearls teleport locally and can harm. Existing four-pearl task is not kill proof.",
+      "after": [],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:ender_pearl",
+        "count": 4
+      },
+      "existing": {
+        "quest_id": "544D504001600000",
+        "task_id": "544D804001600000",
+        "xp_reward_id": "544D604001600001",
+        "item_reward_id": "544D704001600002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:ender_pearl",
+          "count": 4
+        },
+        "reward": {
+          "xp": 35,
+          "item": "minecraft:experience_bottle",
+          "count": 3
+        },
+        "title": "Gather Ender Pearls",
+        "chapter": "Basic Progression"
+      },
+      "reward": {
+        "xp": 35,
+        "item": "minecraft:experience_bottle",
+        "count": 3
+      }
+    },
+    {
+      "key": "eyes",
+      "title": "Eyes of Ender",
+      "section": "end",
+      "icon": "minecraft:ender_eye",
+      "description": "Combine blaze powder and pearl. Throw eyes to locate stronghold, recover unbroken ones, keep extras to fill frame. Do not mandate Netherite or vanilla weapon for travel.",
+      "after": [
+        "pearls",
+        "blaze"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "ender-chest",
+      "title": "Keep an Ender Chest",
+      "section": "equipment",
+      "icon": "minecraft:ender_chest",
+      "description": "Eight obsidian plus eye of ender, shared per-player contents across chests; use Silk Touch to recover chest as item. This is not a shared team warehouse.",
+      "after": [
+        "eyes",
+        "obsidian"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:ender_chest",
+        "count": 1
+      },
+      "existing": {
+        "quest_id": "544D505000600000",
+        "task_id": "544D805000600000",
+        "xp_reward_id": "544D605000600001",
+        "item_reward_id": "544D705000600002",
+        "criterion": {
+          "type": "item",
+          "id": "minecraft:ender_chest",
+          "count": 1
+        },
+        "reward": {
+          "xp": 45,
+          "item": "minecraft:ender_pearl",
+          "count": 2
+        },
+        "title": "Keep an Ender Chest",
+        "chapter": "Advanced Progression"
+      },
+      "reward": {
+        "xp": 45,
+        "item": "minecraft:ender_pearl",
+        "count": 2
+      }
+    },
+    {
+      "key": "stronghold",
+      "title": "Find the Stronghold",
+      "section": "end",
+      "icon": "minecraft:stone_bricks",
+      "description": "Follow Eyes of Ender, locate underground structure and portal room; YUNG's variation belongs in End/exploration guide; never promise exact room layout.",
+      "after": [
+        "eyes"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "end-portal",
+      "title": "Enter the End",
+      "section": "end",
+      "icon": "minecraft:end_portal_frame",
+      "description": "Fill missing frame Eyes, enter only as personally graduated. Explain danger, return route limitations before entering, normal central exit not active for living initial dragon. Verify effective TMM portal/escape mechanics before teaching nonkill travel.",
+      "after": [
+        "stronghold"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate_native_advancement",
+        "id": "minecraft:story/enter_the_end",
+        "verification": "verify exact 1.21.1 ID"
+      },
+      "hard_gate": {
+        "actor": "personal actual graduated mode",
+        "external": "Information/Graduation",
+        "verification": "#928/#929"
+      }
+    },
+    {
+      "key": "dragon-prepare",
+      "title": "Facing the Ender Dragon",
+      "section": "end",
+      "icon": "minecraft:dragon_breath",
+      "description": "Teach safe arrival, crystal healing, dragon breath, pillars and fall/void hazards. Explain that killing is optional for this guide; consult actual TMM mechanics, not assumed loot, no automatic free return.",
+      "after": [
+        "end-portal"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "manual_acknowledgement",
+        "claim": "read encounter guide, not kill"
+      }
+    },
+    {
+      "key": "dragon-kill",
+      "title": "Free the End",
+      "section": "end",
+      "icon": "minecraft:dragon_head",
+      "description": "Optional actual Ender Dragon defeat; destroy crystals, fight dragon, central return portal/gateways under actual mechanics. Native first kill vs respawn and egg availability/loot changes need exact TMM verification. No duplicate MXP or boss reward.",
+      "after": [
+        "dragon-prepare"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate_native_advancement",
+        "id": "minecraft:end/kill_dragon",
+        "verification": "check native attribution and existing boss challenge; not forced"
+      },
+      "optional": true
+    },
+    {
+      "key": "dragon-nonkill",
+      "title": "Leave the Dragon Be",
+      "section": "end",
+      "icon": "minecraft:chorus_fruit",
+      "description": "Optional non-kill resolution: a player may decline the fight. Do not promise a safe exit or outer-island access while dragon alive; identify a real supported return route and any actual detector before presenting this as an operational lesson. No fake completion or replacement kill award.",
+      "after": [
+        "dragon-prepare"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "pending_verified_nonkill_route",
+        "claim": "design/engineering blocker, no runtime task until real route verified"
+      },
+      "optional": true
+    },
+    {
+      "key": "outer-end",
+      "title": "Beyond the Dragon",
+      "section": "end",
+      "icon": "minecraft:purpur_block",
+      "description": "Teach outer-island routes, End gateways and End cities with actual prerequisites; bridges or other supported alternatives are not mandatory dragon kills, don't guarantee return. BetterEnd exploration owns modded content.",
+      "after": [
+        "end-portal"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      },
+      "advisory_links": [
+        "dragon-kill"
+      ],
+      "optional": true
+    },
+    {
+      "key": "shulker",
+      "title": "Shulker Shells",
+      "section": "end",
+      "icon": "minecraft:shulker_shell",
+      "description": "Fight shulkers, avoid levitation/void, craft shulker box with chest and shells. Verify actual drop changes.",
+      "after": [
+        "outer-end"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "elytra",
+      "title": "Earn Your Wings",
+      "section": "end",
+      "icon": "minecraft:elytra",
+      "description": "Find Elytra in End ship if available, equip, glide and use ordinary firework rockets. Newbie virtual glide is separate. Verify modded End ship loot and actual task; no free Elytra reward.",
+      "after": [
+        "outer-end"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      }
+    },
+    {
+      "key": "wither",
+      "title": "The Wither",
+      "section": "boss-side",
+      "icon": "minecraft:wither_skeleton_skull",
+      "description": "Optional vanilla boss route: collect Wither skeleton skulls, soul sand/soil and summon safely; explain wither effect and destruction. Native victory and reward attribution, actual TMM restrictions; not needed for dragon or graduation.",
+      "after": [
+        "fortress"
+      ],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      },
+      "optional": true
+    },
+    {
+      "key": "beacon",
+      "title": "A Beacon of Hope",
+      "section": "boss-side",
+      "icon": "minecraft:beacon",
+      "description": "Use Nether Star, glass and obsidian, pyramid and sky access; TMM source/recipes may provide legitimate alternative star routes; no mandatory Wither kill if ingredients otherwise obtained.",
+      "after": [
+        "wither"
+      ],
+      "relationship": "advisory, not forced boss kill",
+      "criterion": {
+        "type": "candidate",
+        "verification": "exact pinned item/advancement/task and reward audit pending"
+      },
+      "optional": true
+    },
+    {
+      "key": "sage",
+      "title": "A Little Sage Advice",
+      "section": "first-days",
+      "icon": "minecraft:campfire",
+      "description": "Optional minor tip: sage burning requested by owner. Verify which installed provider, item and actual use/effect before publishing; no guessed protection.",
+      "after": [],
+      "relationship": "recommended teaching sequence, not a gameplay lock; optional side branches never gate graduation",
+      "criterion": {
+        "type": "pending_research"
+      },
+      "optional": true
+    }
+  ],
+  "existing_quest_migration": [
+    {
+      "target": "logs",
+      "quest_id": "544D4D1100000001",
+      "task_id": "544D4D1200000001",
+      "xp_reward_id": "544D601000200001",
+      "item_reward_id": "544D701000200003",
+      "criterion": {
+        "type": "item_tag",
+        "id": "minecraft:logs",
+        "filter": "ftbfiltersystem"
+      },
+      "reward": {
+        "xp": 10,
+        "item": "ars_elemental:curio_bag",
+        "count": 1
+      },
+      "title": "Punch a Tree",
+      "chapter": "Getting Started",
+      "rule": "retain log criterion/quest/task/XP; move bag entitlement to Information with legacy receipt guard, no replacement duplication"
+    },
+    {
+      "target": "crafting",
+      "quest_id": "544D501000300000",
+      "task_id": "544D801000300000",
+      "xp_reward_id": "544D601000300001",
+      "item_reward_id": "544D701000300002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:crafting_table",
+        "count": 1
+      },
+      "reward": {
+        "xp": 10,
+        "item": "minecraft:bowl",
+        "count": 2
+      },
+      "title": "Make a Crafting Table",
+      "chapter": "Getting Started",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "wood-tools",
+      "quest_id": "544D501000400000",
+      "task_id": "544D801000400000",
+      "xp_reward_id": "544D601000400001",
+      "item_reward_id": "544D701000400002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:wooden_pickaxe",
+        "count": 1
+      },
+      "reward": {
+        "xp": 10,
+        "item": "minecraft:stick",
+        "count": 2
+      },
+      "title": "Make a Wooden Pickaxe",
+      "chapter": "Getting Started",
+      "rule": "preserve existing quest/task/reward IDs and claim history; replace tool criterion with material access, no reward replay"
+    },
+    {
+      "target": "stone",
+      "quest_id": "544D501000500000",
+      "task_id": "544D801000500000",
+      "xp_reward_id": "544D601000500001",
+      "item_reward_id": "544D701000500002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:cobblestone",
+        "count": 16
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:torch",
+        "count": 8
+      },
+      "title": "Gather Stone",
+      "chapter": "Getting Started",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "stone-tools",
+      "quest_id": "544D501000600000",
+      "task_id": "544D801000600000",
+      "xp_reward_id": "544D601000600001",
+      "item_reward_id": "544D701000600002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:stone_pickaxe",
+        "count": 1
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:cooked_porkchop",
+        "count": 2
+      },
+      "title": "Upgrade to Stone",
+      "chapter": "Getting Started",
+      "rule": "preserve existing quest/task/reward IDs and claim history; replace tool criterion with material access, no reward replay"
+    },
+    {
+      "target": "storage",
+      "quest_id": "544D501000700000",
+      "task_id": "544D801000700000",
+      "xp_reward_id": "544D601000700001",
+      "item_reward_id": "544D701000700002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:chest",
+        "count": 1
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:item_frame",
+        "count": 1
+      },
+      "title": "A Place for Your Things",
+      "chapter": "Getting Started",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "furnace",
+      "quest_id": "544D501000800000",
+      "task_id": "544D801000800000",
+      "xp_reward_id": "544D601000800001",
+      "item_reward_id": "544D701000800002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:furnace",
+        "count": 1
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:charcoal",
+        "count": 3
+      },
+      "title": "Light the Furnace",
+      "chapter": "Getting Started",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "iron",
+      "quest_id": "544D501000900000",
+      "task_id": "544D801000900000",
+      "xp_reward_id": "544D601000900001",
+      "item_reward_id": "544D701000900002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:raw_iron",
+        "count": 3
+      },
+      "reward": {
+        "xp": 25,
+        "item": "minecraft:coal",
+        "count": 3
+      },
+      "title": "Find Your First Iron",
+      "chapter": "Getting Started",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "iron-tools",
+      "quest_id": "544D501000A00000",
+      "task_id": "544D801000A00000",
+      "xp_reward_id": "544D601000A00001",
+      "item_reward_id": "544D701000A00002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:iron_pickaxe",
+        "count": 1
+      },
+      "reward": {
+        "xp": 30,
+        "item": "minecraft:baked_potato",
+        "count": 2
+      },
+      "title": "Iron Pickaxe",
+      "chapter": "Getting Started",
+      "rule": "preserve existing quest/task/reward IDs and claim history; replace tool criterion with material access, no reward replay"
+    },
+    {
+      "target": "armor",
+      "quest_id": "544D501001000000",
+      "task_id": "544D801001000000",
+      "xp_reward_id": "544D601001000001",
+      "item_reward_id": "544D701001000002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:iron_chestplate",
+        "count": 1
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:arrow",
+        "count": 16
+      },
+      "title": "A Little Protection",
+      "chapter": "Getting Started",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "shield",
+      "quest_id": "544D504001300000",
+      "task_id": "544D804001300000",
+      "xp_reward_id": "544D604001300001",
+      "item_reward_id": "544D704001300002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:shield",
+        "count": 1
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:arrow",
+        "count": 16
+      },
+      "title": "Defend Yourself",
+      "chapter": "Basic Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "bucket",
+      "quest_id": "544D504001200000",
+      "task_id": "544D804001200000",
+      "xp_reward_id": "544D604001200001",
+      "item_reward_id": "544D704001200002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:water_bucket",
+        "count": 1
+      },
+      "reward": {
+        "xp": 10,
+        "item": "minecraft:glass_bottle",
+        "count": 2
+      },
+      "title": "Bring a Water Bucket",
+      "chapter": "Basic Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "copper",
+      "quest_id": "544D504000E00000",
+      "task_id": "544D804000E00000",
+      "xp_reward_id": "544D604000E00001",
+      "item_reward_id": "544D704000E00002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:raw_copper",
+        "count": 8
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:torch",
+        "count": 8
+      },
+      "title": "Secure Some Copper",
+      "chapter": "Basic Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "gold",
+      "quest_id": "544D504000F00000",
+      "task_id": "544D804000F00000",
+      "xp_reward_id": "544D604000F00001",
+      "item_reward_id": "544D704000F00002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:raw_gold",
+        "count": 4
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:coal",
+        "count": 4
+      },
+      "title": "Prospect for Gold",
+      "chapter": "Basic Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "lapis",
+      "quest_id": "544D504001000000",
+      "task_id": "544D804001000000",
+      "xp_reward_id": "544D604001000001",
+      "item_reward_id": "544D704001000002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:lapis_lazuli",
+        "count": 8
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:experience_bottle",
+        "count": 2
+      },
+      "title": "Learn to Recognize Lapis",
+      "chapter": "Basic Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "amethyst",
+      "quest_id": "544D504001100000",
+      "task_id": "544D804001100000",
+      "xp_reward_id": "544D604001100001",
+      "item_reward_id": "544D704001100002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:amethyst_shard",
+        "count": 8
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:glass",
+        "count": 8
+      },
+      "title": "Collect Amethyst",
+      "chapter": "Basic Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "diamond",
+      "quest_id": "544D504001400000",
+      "task_id": "544D804001400000",
+      "xp_reward_id": "544D604001400001",
+      "item_reward_id": "544D704001400002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:diamond_pickaxe",
+        "count": 1
+      },
+      "reward": {
+        "xp": 35,
+        "item": "minecraft:golden_carrot",
+        "count": 2
+      },
+      "title": "Upgrade to Diamond Mining",
+      "chapter": "Basic Progression",
+      "rule": "reuse existing diamond quest/task/reward identities for personal diamond material milestone; preserve prior claims, verify prior actual acquisition separately for eligibility; no duplicate diamond tier reward"
+    },
+    {
+      "target": "library",
+      "quest_id": "544D501000B00000",
+      "task_id": "544D801000B00000",
+      "xp_reward_id": "544D601000B00001",
+      "item_reward_id": "544D701000B00002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:book",
+        "count": 1
+      },
+      "reward": {
+        "xp": 15,
+        "item": "minecraft:lapis_lazuli",
+        "count": 2
+      },
+      "title": "Begin a Library",
+      "chapter": "Getting Started",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "bookshelf",
+      "quest_id": "544D501000C00000",
+      "task_id": "544D801000C00000",
+      "xp_reward_id": "544D601000C00001",
+      "item_reward_id": "544D701000C00002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:bookshelf",
+        "count": 1
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:lantern",
+        "count": 2
+      },
+      "title": "Build a Bookshelf",
+      "chapter": "Getting Started",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "obsidian",
+      "quest_id": "544D505000500000",
+      "task_id": "544D805000500000",
+      "xp_reward_id": "544D605000500001",
+      "item_reward_id": "544D705000500002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:obsidian",
+        "count": 10
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:flint_and_steel",
+        "count": 1
+      },
+      "title": "Build a Portal Reserve",
+      "chapter": "Advanced Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "enchant",
+      "quest_id": "544D505000200000",
+      "task_id": "544D805000200000",
+      "xp_reward_id": "544D605000200001",
+      "item_reward_id": "544D705000200002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:enchanting_table",
+        "count": 1
+      },
+      "reward": {
+        "xp": 30,
+        "item": "minecraft:lapis_lazuli",
+        "count": 4
+      },
+      "title": "Install an Enchanting Table",
+      "chapter": "Advanced Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "anvil",
+      "quest_id": "544D505000300000",
+      "task_id": "544D805000300000",
+      "xp_reward_id": "544D605000300001",
+      "item_reward_id": "544D705000300002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:anvil",
+        "count": 1
+      },
+      "reward": {
+        "xp": 25,
+        "item": "minecraft:experience_bottle",
+        "count": 3
+      },
+      "title": "Bring an Anvil",
+      "chapter": "Advanced Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "blaze",
+      "quest_id": "544D504001500000",
+      "task_id": "544D804001500000",
+      "xp_reward_id": "544D604001500001",
+      "item_reward_id": "544D704001500002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:blaze_rod",
+        "count": 1
+      },
+      "reward": {
+        "xp": 30,
+        "item": "minecraft:nether_wart",
+        "count": 4
+      },
+      "title": "Reach the Nether for Ingredients",
+      "chapter": "Basic Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "brewing",
+      "quest_id": "544D505000400000",
+      "task_id": "544D805000400000",
+      "xp_reward_id": "544D605000400001",
+      "item_reward_id": "544D705000400002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:brewing_stand",
+        "count": 1
+      },
+      "reward": {
+        "xp": 30,
+        "item": "minecraft:glass_bottle",
+        "count": 8
+      },
+      "title": "Build a Brewing Stand",
+      "chapter": "Advanced Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "scrap",
+      "quest_id": "544D505000700000",
+      "task_id": "544D805000700000",
+      "xp_reward_id": "544D605000700001",
+      "item_reward_id": "544D705000700002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:netherite_scrap",
+        "count": 1
+      },
+      "reward": {
+        "xp": 40,
+        "item": "minecraft:magma_cream",
+        "count": 1
+      },
+      "title": "Recover Ancient Debris Products",
+      "chapter": "Advanced Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "lodestone",
+      "quest_id": "544D505000800000",
+      "task_id": "544D805000800000",
+      "xp_reward_id": "544D605000800001",
+      "item_reward_id": "544D705000800002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:lodestone",
+        "count": 1
+      },
+      "reward": {
+        "xp": 40,
+        "item": "minecraft:compass",
+        "count": 1
+      },
+      "title": "Construct a Lodestone",
+      "chapter": "Advanced Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "pearls",
+      "quest_id": "544D504001600000",
+      "task_id": "544D804001600000",
+      "xp_reward_id": "544D604001600001",
+      "item_reward_id": "544D704001600002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:ender_pearl",
+        "count": 4
+      },
+      "reward": {
+        "xp": 35,
+        "item": "minecraft:experience_bottle",
+        "count": 3
+      },
+      "title": "Gather Ender Pearls",
+      "chapter": "Basic Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    },
+    {
+      "target": "ender-chest",
+      "quest_id": "544D505000600000",
+      "task_id": "544D805000600000",
+      "xp_reward_id": "544D605000600001",
+      "item_reward_id": "544D705000600002",
+      "criterion": {
+        "type": "item",
+        "id": "minecraft:ender_chest",
+        "count": 1
+      },
+      "reward": {
+        "xp": 45,
+        "item": "minecraft:ender_pearl",
+        "count": 2
+      },
+      "title": "Keep an Ender Chest",
+      "chapter": "Advanced Progression",
+      "rule": "preserve identity and claims; reconcile reward/task changes with writer"
+    }
+  ],
+  "other_intro_migration": [
+    {
+      "quest_id": "544D301000100001",
+      "task_id": "544D401000100001",
+      "xp_reward_id": "544D601000100001",
+      "item_reward_id": "544D701000100002",
+      "criterion": {
+        "type": "checkmark"
+      },
+      "reward": {
+        "xp": 5,
+        "item": "enigmaticlegacyplus:unwitnessed_amulet",
+        "count": 1
+      },
+      "title": "Welcome to Too Much Magic",
+      "chapter": "Getting Started",
+      "target": "Information/welcome",
+      "rule": "candidate transfer; preserve old ID and receipt; reconcile destination, do not duplicate reward"
+    },
+    {
+      "quest_id": "544D301000110001",
+      "task_id": "544D401000110001",
+      "xp_reward_id": "544D601000110001",
+      "item_reward_id": "544D701000110001",
+      "criterion": {
+        "type": "checkmark"
+      },
+      "reward": {
+        "xp": 5,
+        "item": "minecraft:paper",
+        "count": 1
+      },
+      "title": "Choose Your Magic Controls",
+      "chapter": "Getting Started",
+      "target": "Tips and Tricks/controls-interface",
+      "rule": "candidate transfer; preserve old ID and receipt; reconcile destination, do not duplicate reward"
+    },
+    {
+      "quest_id": "544D309000100001",
+      "task_id": "544D409000100001",
+      "xp_reward_id": "544D609000100001",
+      "item_reward_id": "544D709000100001",
+      "criterion": {
+        "type": "checkmark"
+      },
+      "reward": {
+        "xp": 5,
+        "command": "tmmnewbie admin graduate {p}",
+        "housing_choice": "544D7A0000000002"
+      },
+      "title": "I'm Ready for Regular Mode",
+      "chapter": "Getting Started",
+      "target": "Information/graduation",
+      "rule": "candidate transfer; preserve old ID and receipt; reconcile destination, do not duplicate reward"
+    },
+    {
+      "quest_id": "544D501000D00000",
+      "task_id": "544D801000D00000",
+      "xp_reward_id": "544D601000D00001",
+      "item_reward_id": "544D701000D00002",
+      "criterion": {
+        "type": "checkmark"
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:experience_bottle",
+        "count": 2
+      },
+      "title": "Pick Your First Magic",
+      "chapter": "Getting Started",
+      "target": "Basic/magic orientation",
+      "rule": "candidate transfer; preserve old ID and receipt; reconcile destination, do not duplicate reward"
+    },
+    {
+      "quest_id": "544D501000E00000",
+      "task_id": "544D801000E00000",
+      "xp_reward_id": "544D601000E00001",
+      "item_reward_id": "544D701000E00002",
+      "criterion": {
+        "type": "checkmark"
+      },
+      "reward": {
+        "xp": 20,
+        "item": "minecraft:glowstone_dust",
+        "count": 4
+      },
+      "title": "Find an Everyday Magical Shortcut",
+      "chapter": "Getting Started",
+      "target": "Tips and Tricks/directory orientation",
+      "rule": "candidate transfer; preserve old ID and receipt; reconcile destination, do not duplicate reward"
+    },
+    {
+      "quest_id": "544D501000F00000",
+      "task_id": "544D801000F00000",
+      "xp_reward_id": "544D601000F00001",
+      "item_reward_id": "544D701000F00002",
+      "criterion": {
+        "type": "checkmark"
+      },
+      "reward": {
+        "xp": 30,
+        "item": "minecraft:golden_carrot",
+        "count": 2
+      },
+      "title": "Try a First Spell or Ritual",
+      "chapter": "Getting Started",
+      "target": "Basic/first magic action",
+      "rule": "candidate transfer; preserve old ID and receipt; reconcile destination, do not duplicate reward"
+    },
+    {
+      "quest_id": "544D501001100000",
+      "task_id": "544D801001100000",
+      "xp_reward_id": "544D601001100001",
+      "item_reward_id": "544D701001100002",
+      "criterion": {
+        "type": "checkmark"
+      },
+      "reward": {
+        "xp": 25,
+        "item": "minecraft:firework_rocket",
+        "count": 4
+      },
+      "title": "Take Your Magic Into the World",
+      "chapter": "Getting Started",
+      "target": "Basic/first field adventure",
+      "rule": "candidate transfer; preserve old ID and receipt; reconcile destination, do not duplicate reward"
+    },
+    {
+      "quest_id": "544D501001200000",
+      "task_id": "544D801001200000",
+      "xp_reward_id": "544D601001200001",
+      "item_reward_id": "544D701001200002",
+      "criterion": {
+        "type": "checkmark"
+      },
+      "reward": {
+        "xp": 30,
+        "item": "minecraft:compass",
+        "count": 1
+      },
+      "title": "The Rest of the Pack Is Yours",
+      "chapter": "Getting Started",
+      "target": "Basic/orientation capstone",
+      "rule": "candidate transfer; preserve old ID and receipt; reconcile destination, do not duplicate reward"
+    }
+  ],
+  "policy": {
+    "graduation": "First legitimate personal diamond acquisition, no crafted pickaxe or prerequisite tier; current personal receipt implementation pending. Independent Information fast route and actual graduation rule unchanged.",
+    "newbie_whitelist": [
+      "minecraft:overworld",
+      "aether:the_aether",
+      "the_bumblezone:the_bumblezone",
+      "twilightforest:twilight_forest",
+      "theaurorian:the_aurorian",
+      "eternal_starlight:starlight",
+      "unicornacademy:unicorn_island"
+    ],
+    "whitelist_status": "#928/#929 source-ready, integration/client not verified; supersedes earlier Overworld-only wording, companion #742 retained",
+    "graph": "after = instructional recommendation not automatically FTB required dependency. Do not force mundane equipment on magic users, optional armor, Netherite, Wither, dragon kill, etc. Real restrictions separate.",
+    "reward": "positive XP and thematic fixed rewards for actual quests per design rules; existing IDs/rewards preserve pending conflict audit, no navigation reward, no starter kit duplicate, no exact new reward amounts assigned, no reward matching another item task unless approved exception; identify collisions and migration prior to runtime",
+    "dragon": "actual effective encounter, loot, egg, portal, gateways, nonkill return and 1.21.1 advancements not yet verified; do not invent nonkill travel or new boss mechanics; End dimension chapter owns local exploration/modded instruction; Challenges owns completionist boss collection referencing same actual achievement.",
+    "material_tiers": {
+      "status": "owner approved material-only rule; proposed one-unit threshold",
+      "milestones": [
+        "wood-tools",
+        "stone-tools",
+        "iron-tools",
+        "diamond",
+        "netherite"
+      ],
+      "rule": "One valid tool-crafting material, never tool possession, crafting, equip, harvest or mining action. Native equivalent material tag where verified; no forced acquisition method, no prior tier/processing/tool prerequisites. Separate optional resource stockpiles/recipes. Use current recipe data rather than inferred tiers; modded equivalents qualify only if actual relevant tier recipe accepts them.",
+      "migration": "diamond acquisition and prior diamond pickaxe lesson consolidated under existing ID; preserve all receipts, do not automatically infer actual personal graduation eligibility from an old shared completion. Legacy historical criteria remain metadata only."
+    }
+  },
+  "runtime_changed": false
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "chapter": "Ars Nouveau",
+  "slug": "ars_nouveau",
+  "icon": "ars_nouveau:novice_spell_book",
+  "count": 82,
+  "previous_authored_count": 49,
+  "previous_runtime_count": 49,
+  "entry_key": "orientation",
+  "xp_only_keys": [
+    "element_focus",
+    "elemancy-capstone",
+    "utility-jars",
+    "greater-focus"
+  ],
+  "rule_key": "ars_pilot",
+  "rule_text": "82-node Ars v5 runtime source: manifest/quest_drafts/runtime/ars_nouveau_runtime.json. Four owner-approved XP-only exceptions; all other fixed item rewards personal. Historical 49-node pilot retained as evidence."
+}

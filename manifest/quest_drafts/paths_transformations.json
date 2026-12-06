@@ -1,0 +1,752 @@
+{
+  "schema_version": "0.1-draft-only",
+  "chapter": "Paths and Transformations",
+  "group": "Welcome!",
+  "status": "first content and roster skeleton; not runtime",
+  "source": {
+    "manifest_blob": "e0a90e865627b88d44f9dd96d0f9c3a128dd6c17",
+    "existing_chapter_id": "544D202000400000",
+    "matrix": "#916 issue owner amendments Nov30 including #932; exact authoritative matrix maintained there, not duplicated in quest draft",
+    "active_path_files_inspected": [
+      "core",
+      "newbie",
+      "normie",
+      "monk",
+      "hunter"
+    ],
+    "active_path_ref": "dev/progression and test/full-integration listings; dev JSON inspected"
+  },
+  "presentation": {
+    "archetype": "center-out reference hub with separate profession, transformation and hybrid/ascension clusters",
+    "theme": "character identity atlas / constellation of paths",
+    "art_status": "semantic icon candidates; original header/section art and client registry check pending",
+    "rules": "no prerequisite or rewards merely for navigational lines; no mandatory full-chapter completion"
+  },
+  "common": [
+    {
+      "key": "systems",
+      "title": "Your Character",
+      "icon": "minecraft:experience_bottle",
+      "description": "Explain baseline Newbie/Normie, universal Core, professions, transformations and native provider progression. Improvable Skills uses vanilla XP separately. Reading never changes identity; graduation is owned by Information.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "interface",
+      "title": "Tyr Progression",
+      "icon": "minecraft:compass",
+      "description": "Open actual Tyr Progression skill interface using verified controls; inspect current tree, earned points, purchases, challenge tracker and toggles. Retire old Tyz instructions; current exact UI/controls pending.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "attributes",
+      "title": "Understand Attributes",
+      "icon": "minecraft:redstone",
+      "description": "Inspect actual effects, attributes and provider applicability; a supporting attribute library is not a separate skill tree.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "improvable",
+      "title": "Improvable Skills",
+      "icon": "minecraft:lapis_lazuli",
+      "description": "Explain separate vanilla XP-powered Improvable Skills access and silent guide enrollment; verify actual UI, not physical starter book.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "core",
+      "title": "Core Magic",
+      "icon": "minecraft:blaze_powder",
+      "description": "Universal Core independent of specialization. Current source has Reservoir I, Wellspring I, Thrift I and Potency I; Core additions and final provider stats follow #836. No skill bonus from reading.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "caps",
+      "title": "Practical Attribute Caps",
+      "icon": "minecraft:anvil",
+      "description": "Explain actual rank effects, native ceilings and overlapping bonuses; do not assert all providers share attributes or use historical draft numbers.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "compatibility",
+      "title": "Choose Your Identity",
+      "icon": "minecraft:written_book",
+      "description": "New design permits ordinary two professions or profession plus transformation subject to full-set whitelist, with named exceptions and directed acquisition. Consult current implemented eligibility, not a universal permissive rule. No required specialization.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "mxp",
+      "title": "Earn and Invest MXP",
+      "icon": "minecraft:amethyst_shard",
+      "description": "Shared configurable ledger: default 1000 current MXP per point, purchases commit points rather than spend XP; ordinary eligible magic/activity and specific path sources, no Newbie MXP. Teach growth and fixed-award differences only from final active config.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "leave",
+      "title": "Changing Your Path",
+      "icon": "minecraft:recovery_compass",
+      "description": "Explain current forfeiture of departed investments and unallocated MXP, surviving purchased points and retained achievements; native cure and multi-identity transition outcomes must match controlling #916/#475, not historical assumptions. Confirm before irreversible change.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "baseline",
+      "title": "Newbie and Normie",
+      "icon": "minecraft:feather",
+      "description": "Both baseline identities outside specialization capacity. Newbie cannot earn normal MXP; personal graduation and one house in Information. Link actual eligibility, no duplicate reward.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    }
+  ],
+  "roster": [
+    {
+      "key": "monk",
+      "title": "Classic Monk",
+      "icon": "minecraft:wooden_pickaxe",
+      "description": "Train empty-handed, unarmored and movement disciplines. Current dev JSON sunset/sunrise trial uses clear dry Overworld, empty hands, no armor, 200 ticks, directed sky view; confirm actual latest #721/#874 before publication. Teach harvesting and Journey rails, then link Unlimited mastery; no duplicate rank quests.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "profession",
+      "status": "current Path file",
+      "evidence": "#721/#874",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "hunter",
+      "title": "Hunter",
+      "icon": "minecraft:bow",
+      "description": "Current Trial of Venom: kill-a-mob advancement, drink poison while regeneration active; source clears poison on successful enrollment. Earn from qualifying prey, choose training and taxonomy, mutations and equipment as current #674/Hunter writer finalizes. Verify exact rates/eligibility.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "profession",
+      "status": "current Path file",
+      "evidence": "#674/#271",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "bare-zerker",
+      "title": "Bare Zerker",
+      "icon": "minecraft:iron_axe",
+      "description": "Armor-spurning melee berserker, Fury from actual damage dealt, blood/woad clothing and Too Angry to Die. Teach exact initiation and restrictions only from final data; free native/innate powers not purchased twice.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "profession",
+      "status": "approved design, not loadable Path in inspected roster",
+      "evidence": "#667/#446",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "hearthkeeper",
+      "title": "Hearthkeeper",
+      "icon": "minecraft:bread",
+      "description": "Domestic crafting, food/brewing and hospitality; producer-attached enhancements intended to survive trading. Initiation, XP and exact skills deferred #822.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "profession",
+      "status": "identity approved, mechanics deferred",
+      "evidence": "#822",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "beastfriend",
+      "title": "Beastfriend",
+      "icon": "minecraft:lead",
+      "description": "Companion ownership, breeding, riding and support; intended strong owned-pet buffs including undead. Teach actual ownership and summon limits, not blanket creature control; mechanics deferred.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "profession",
+      "status": "identity approved, mechanics deferred",
+      "evidence": "#822",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "scholar",
+      "title": "Scholar",
+      "icon": "minecraft:brush",
+      "description": "Former Archaeologist, excavation/knowledge fantasy. Initiation, XP and tree need owner design/current writer evidence; Gilded conflict and explicit Scholar-last exception in #916.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "profession",
+      "status": "identity approved; design incomplete",
+      "evidence": "#916/#860",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "ronin",
+      "title": "Rōnin",
+      "icon": "minecraft:iron_sword",
+      "description": "Ten bounties with swords only, at least iron armor and alcohol between successive bounties is owner design target; exact tracking/reset details pending. Vows are quest/bounty completions, allegiance affects positive/negative MXP, debt and Iaijutsu pending #932. No unapproved transformation pair.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "profession",
+      "status": "approved design; not implemented",
+      "evidence": "#932",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "vampire",
+      "title": "Vampire",
+      "icon": "minecraft:redstone",
+      "description": "JAWR feeding, blood, sunlight, forms, leveling and cure; native acquisition ritual belongs to JAWR with this chapter owning player-form explanation. Verify Lilith, garlic and actual initiation requirements; no auto-transform.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "native provider; actual gates pending",
+      "evidence": "#468/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "werewolf",
+      "title": "Werewolf",
+      "icon": "minecraft:bone",
+      "description": "JAWR lycanthropy, native shape, attacks, fatigue, level and cure; verify ring/wolfsbane and exact acquisition sequence in JAWR chapter.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "native provider; actual gates pending",
+      "evidence": "#468/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "jawr-lich",
+      "title": "JAWR Lich",
+      "icon": "minecraft:soul_lantern",
+      "description": "Forbidden Magic lichdom; native ritual, phylactery, soul storage, death and cure. Link native ritual instructional quest; no generated soul or resurrection reward.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "native provider; actual gates pending",
+      "evidence": "#468/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "goety-lich",
+      "title": "Goety Lich",
+      "icon": "minecraft:soul_campfire",
+      "description": "Goety lichdom, ritual, Arca, soul economy and native resurrection; link actual Goety ritual, explain cure and hybrid arbitration.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "native provider; actual gates pending",
+      "evidence": "#468/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "cave-dragon",
+      "title": "Cave Dragon",
+      "icon": "minecraft:raw_iron",
+      "description": "Cave species selection, growth, claws/breath, native physiology, final raw diet and equipment constraints; species-specific skills and Dracolich routes.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "native provider; current policy/skill data pending",
+      "evidence": "#444/#468/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "forest-dragon",
+      "title": "Forest Dragon",
+      "icon": "minecraft:oak_sapling",
+      "description": "Forest species, growth, claws/breath, plant-food rules and strengths; link native Dragon Survival progression and approved raw diet source.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "native provider; current policy/skill data pending",
+      "evidence": "#444/#468/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "sea-dragon",
+      "title": "Sea Dragon",
+      "icon": "minecraft:kelp",
+      "description": "Sea species, growth, aquatic mobility, breath and raw food rules; distinguish native from TMM changed diets.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "native provider; current policy/skill data pending",
+      "evidence": "#444/#468/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "gilded",
+      "title": "Gilded",
+      "icon": "minecraft:gold_ingot",
+      "description": "Wealth/gold equipment fantasy, progression and physiological restrictions from final Gilded data; reclassified as transformation by #916. Directed Piglich and Scholar conflict rules.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "approved design; not loadable Path in inspected roster",
+      "evidence": "#667/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "dryad",
+      "title": "Dryad",
+      "icon": "minecraft:oak_leaves",
+      "description": "Plant-primary identity and nature-based sustenance/abilities, exact acquisition and mechanics not settled. Green Slime-only hybrid constraint; link final compatible nature magic.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "identity approved; initiation incomplete",
+      "evidence": "#415/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "sexy-demon",
+      "title": "Sexy Demon",
+      "icon": "minecraft:blaze_rod",
+      "description": "Shared Incubus/Succubus identity, fire/poison and charm/taming concepts; diamond ring offering to Lilith candidate, target scope/actual initiation pending. Teach final faction rules and exceptions.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "identity approved; initiation incomplete",
+      "evidence": "#415/#451/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "slime",
+      "title": "Sapient Slime",
+      "icon": "minecraft:slime_ball",
+      "description": "Green, Magma and Blood specialization routes as applicable; split/reabsorption using health/saturation/size rather than invented biomass ledger. Oozing-mutagen candidate not final; verify exact mechanics.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "identity approved; mechanics incomplete",
+      "evidence": "#415/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "spawn",
+      "title": "Spawn",
+      "icon": "minecraft:ender_eye",
+      "description": "Aberration-primary identity; final initiation and mutation mechanics TBD. Spawn-last exceptions and Hunter forfeiture transition, never teach unsupported general compatibility.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "identity approved; mechanics incomplete",
+      "evidence": "#415/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "hearth-fae",
+      "title": "Hearth Fae",
+      "icon": "minecraft:flowering_azalea",
+      "description": "Hospitality, domesticated nature and companionship; exact acquisition, appearance, food and weaknesses deferred, no arbitrary free flight.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "identity approved; mechanics deferred",
+      "evidence": "#822/#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    },
+    {
+      "key": "pixie",
+      "title": "Pixie",
+      "icon": "minecraft:glowstone_dust",
+      "description": "Half-block height, innate creative-style flight, reduced health, ordinary armor/tools restrictions and magical robes, magic resource efficiency, owned cat/wolf mounts; final values, exceptions, initiation and consumable preservation pending.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied",
+      "type": "transformation",
+      "status": "owner-approved target; mechanics incomplete",
+      "evidence": "#916",
+      "coverage": [
+        "identity fantasy",
+        "actual acquisition/eligibility",
+        "what changes: native/innate vs paid powers",
+        "how to earn XP and advance",
+        "restrictions, resources, diet and equipment if applicable",
+        "cure/leave and compatibility",
+        "authoritative mod/chapter links"
+      ],
+      "publish_rule": "only label available after effective config/native and acceptance evidence; future design slots not shipped as playable quests"
+    }
+  ],
+  "advanced": [
+    {
+      "key": "dual-professions",
+      "title": "Multiclassing",
+      "icon": "minecraft:iron_chestplate",
+      "description": "Ordinary pairs per full-set compatibility; Classic Monk + Bare Zerker denied, Rōnin + Bare Zerker denied. Unlimited consumes both slots; no generic triple inference. Use final authoritative matrix.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "dragon-orientation",
+      "title": "Becoming a Dragon",
+      "icon": "minecraft:dragon_breath",
+      "description": "Compare Cave, Forest, Sea; separate species sections. Native species acquisition and actual growth/food/controls, no promise of current TMM integration.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "archlich",
+      "title": "The Archlich",
+      "icon": "minecraft:skeleton_skull",
+      "description": "Both native lichdoms; planned phylactery-first/Arca fallback, additional 100 in same Lich tree. No automatic triple with dragon. #916 controls exact eligibility.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "dracolich",
+      "title": "The Dracolich",
+      "icon": "minecraft:dragon_head",
+      "description": "Any one dragon lineage + exactly one lich; three species, native provider arbitration and actual skeletal art. Slime Dracolich species mapping Cave/Magma, Forest/Green, Sea/Blood and either one lich; do not teach unverified costs/abilities.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "hybrid-directory",
+      "title": "Hybrid Forms",
+      "icon": "minecraft:amethyst_cluster",
+      "description": "Directory of accepted named whole sets and directed acquisition from #916, not a reward checklist. Examples Abomination, Piglich, Golden Dragon, Thornwolf, Fleshweaver, Twilight Fae, Leprechaun, Fairy hybrids. All individual paths and exact transition/cure effects to be populated when implemented; no unlisted pair, triple, or quadruple inference.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "greater-forms",
+      "title": "Greater Forms",
+      "icon": "minecraft:nether_star",
+      "description": "Directory of approved higher-order forms including Spawnbomination, Gilded Archlich, Mammon, Dark Fae, Fairy Queen and Tinkerhellion; explicit whole-set rules, Fairy Queen Pixie last from Fairy Godmother, Tinkerhellion Gold Fairy first, Gilded Archlich + Scholar Scholar last. All mechanics pending final evidence, no required acquisition.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "true-dragon",
+      "title": "True Dragon",
+      "icon": "minecraft:dragon_egg",
+      "description": "All three lineages, dual intermediates; exact ordinary gates pending. True Dragon + Classic Monk requires Monk first and full mastery of each tree before next distinct lineage; do not generalize to all orders.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    },
+    {
+      "key": "unlimited",
+      "title": "Unlimited Monk",
+      "icon": "minecraft:netherite_ingot",
+      "description": "Classic mastery gate, expands same Monk tree and consumes both professional positions. 1001 total purchased rank capstone target per #721/#874; do not claim current final config or add FTB rank rewards.",
+      "role": "optional informational lesson; no enrollment, reward or detector implied"
+    }
+  ],
+  "existing_quest_migration": [
+    {
+      "existing_quest_id": "544D507000100000",
+      "task_id": "544D807000100000",
+      "xp_reward_id": "544D607000100001",
+      "item_reward_id": "544D707000100002",
+      "title": "Read the Two Skill Systems",
+      "target": "systems",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544D507000200000",
+      "task_id": "544D807000200000",
+      "xp_reward_id": "544D607000200001",
+      "item_reward_id": "544D707000200002",
+      "title": "Open the Skill Interface",
+      "target": "interface",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544D507000300000",
+      "task_id": "544D807000300000",
+      "xp_reward_id": "544D607000300001",
+      "item_reward_id": "544D707000300002",
+      "title": "Understand Attributes",
+      "target": "attributes",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544D507000400000",
+      "task_id": "544D807000400000",
+      "xp_reward_id": "544D607000400001",
+      "item_reward_id": "544D707000400002",
+      "title": "Experiment with Improvable Skills",
+      "target": "improvable",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544D507000500000",
+      "task_id": "544D807000500000",
+      "xp_reward_id": "544D607000500001",
+      "item_reward_id": "544D707000500002",
+      "title": "Inspect Cooldown and Casting Perks",
+      "target": "core",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544D507000600000",
+      "task_id": "544D807000600000",
+      "xp_reward_id": "544D607000600001",
+      "item_reward_id": "544D707000600002",
+      "title": "Plan for Practical Attribute Caps",
+      "target": "caps",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544D507000700000",
+      "task_id": "544D807000700000",
+      "xp_reward_id": "544D607000700001",
+      "item_reward_id": "544D707000700002",
+      "title": "Choose One Specialization",
+      "target": "compatibility",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544DB10000000001",
+      "task_id": "544DB20000000001",
+      "xp_reward_id": "544DB30000000001",
+      "item_reward_id": "544DB40000000001",
+      "title": "The Monk Path",
+      "target": "monk",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544DB10000000002",
+      "task_id": "544DB20000000002",
+      "xp_reward_id": "544DB30000000002",
+      "item_reward_id": "544DB40000000002",
+      "title": "The Hunter Path",
+      "target": "hunter",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544DB10000000003",
+      "task_id": "544DB20000000003",
+      "xp_reward_id": "544DB30000000003",
+      "item_reward_id": "544DB40000000003",
+      "title": "The Gilded Path",
+      "target": "gilded",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544DB10000000004",
+      "task_id": "544DB20000000004",
+      "xp_reward_id": "544DB30000000004",
+      "item_reward_id": "544DB40000000004",
+      "title": "Becoming a Vampire",
+      "target": "vampire",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544DB10000000005",
+      "task_id": "544DB20000000005",
+      "xp_reward_id": "544DB30000000005",
+      "item_reward_id": "544DB40000000005",
+      "title": "Becoming a Werewolf",
+      "target": "werewolf",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544DB10000000006",
+      "task_id": "544DB20000000006",
+      "xp_reward_id": "544DB30000000006",
+      "item_reward_id": "544DB40000000006",
+      "title": "Becoming a Dragon",
+      "target": "dragon-orientation",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544DB10000000007",
+      "task_id": "544DB20000000007",
+      "xp_reward_id": "544DB30000000007",
+      "item_reward_id": "544DB40000000007",
+      "title": "Lichdom: Forbidden Magic",
+      "target": "jawr-lich",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544DB10000000008",
+      "task_id": "544DB20000000008",
+      "xp_reward_id": "544DB30000000008",
+      "item_reward_id": "544DB40000000008",
+      "title": "Lichdom: Goety",
+      "target": "goety-lich",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544DB10000000009",
+      "task_id": "544DB20000000009",
+      "xp_reward_id": "544DB30000000009",
+      "item_reward_id": "544DB40000000009",
+      "title": "The Archlich",
+      "target": "archlich",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    },
+    {
+      "existing_quest_id": "544DB1000000000A",
+      "task_id": "544DB2000000000A",
+      "xp_reward_id": "544DB3000000000A",
+      "item_reward_id": "544DB4000000000A",
+      "title": "The Dracolich",
+      "target": "dracolich",
+      "disposition": "preserve ID and prior claim; rewrite stale wording; no forced enrollment"
+    }
+  ],
+  "external_migration": {
+    "existing_tips_quest_id": "544D502000E00000",
+    "target": "systems",
+    "rule": "reconcile duplicate orientation in Tips; preserve old claim, do not publish second reward or destroy existing ID; reference actual primary lesson after navigation verified"
+  },
+  "authoring_standard": {
+    "per_identity": "one meaningful overview, add actual acquisition and living/progression lessons as needed from final source; native ritual mechanics taught once in owning mod chapter, link from identity and back. No skill-per-rank or challenge duplication.",
+    "compatibility": "derive display from controlling full-set policy and effective build availability; distinguish pair from triple/quad authorization, exact acquisition order and all denied sets; no five-identity builds; Rōnin transformation/higher order pending. Preserve #916 exceptions, no blanket permission. Source is not current gameplay.",
+    "reward": "positive XP and meaningful thematic fixed reward per real quest, existing claims preserved, exact new rewards pending audit; no identity-changing command, free mastery, native gated items or incentive to switch/lose identity merely for rewards.",
+    "task": "manual read confirmations distinct from real native enrollment; optional actual advancement or engine receipt for acquisition only when supported, personal actor not team proxy",
+    "availability": "approved planned content can reserve draft slots; do not present as playable until integrated and accepted; deferred #822 unchanged"
+  },
+  "checks": [
+    "7/7 professions and 14/14 base transformations per controlling #916/#932",
+    "17/17 existing Skills & Factions IDs assigned once, plus separate Tips orientation reconciliation",
+    "source dev/integration list exactly five path files, not claim other native forms unavailable",
+    "all stable draft keys unique; no runtime FTB IDs, new rewards or fake dependency gates",
+    "final actual matrix compilation, native guide links, enrollment/personal receipt and full reward audit pending"
+  ],
+  "runtime_changed": false
+}
