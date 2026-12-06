@@ -16,6 +16,7 @@ from uuid import UUID, uuid5
 
 from audit_emc_coverage import items, emc_values
 from audit_emc_snapshot import validate
+from emc_quote_units import runtime_currency_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = ROOT / "manifest/adventurer-shop-policy.json"
@@ -178,6 +179,37 @@ def gem_offers(rows, policy):
     return offers, audit
 
 
+def fixed_entitlement_tab(facts, values, policy, template):
+    """Flat owner-approved purchases, deliberately independent of mapped EMC.
+    All IDs must exist and have zero/no EMC in the same registry snapshot.
+    This offline gate is not a substitute for native Replication acceptance.
+    """
+    prices = policy.get("fixed_entitlement_prices", {})
+    matching = [t for t in template["tabs"] if t["uuid"] == "tmm-curious-scrolls"]
+    if not prices and not matching:
+        return None, []
+    if len(matching) != 1 or len(prices) != 21:
+        raise ValueError("Expected one complete Curious Scroll tab and 21 approved prices")
+    expected = {"uuid": "tmm-curious-scrolls", "name": "Curious Scrolls",
+                "icon": "tyr_progression:curious_scroll_bundle",
+                "entries": [{"uuid": "tmm-curious-scrolls-" + item.removeprefix("tyr_progression:curious_scroll_"),
+                             "type": "BUY", "item": {"item": item, "count": 1},
+                             "currency": "coins", "price": price}
+                            for item, price in prices.items()]}
+    if matching[0] != expected or any(
+            not item.startswith("tyr_progression:curious_scroll_") or
+            type(price) is not int or price < 1 or price > policy["max_price"]
+            for item, price in prices.items()):
+        raise ValueError("Curious Scroll tab differs from approved flat prices")
+    eligible = all(item in facts and values.get(item, 0) == 0 for item in prices)
+    audit = [{"item": item, "direction": "BUY", "category": "curious_scrolls",
+              "unit_emc": values.get(item, 0), "count": 1, "price": price,
+              "uuid": entry["uuid"],
+              "status": "fixed_entitlement" if eligible else "entitlement_registry_or_emc_hold"}
+             for (item, price), entry in zip(prices.items(), expected["entries"])]
+    return (expected if eligible else None), audit
+
+
 def generate(facts, values, policy, template, gem_variants=()):
     entries = {}
     audit = []
@@ -185,6 +217,8 @@ def generate(facts, values, policy, template, gem_variants=()):
     prefix = "tmm:shop/"
     blocked_namespaces = set(policy["component_sensitive_namespaces"])
     for item, row in sorted(facts.items()):
+        if item in policy.get("fixed_entitlement_prices", {}):
+            continue  # shop-only entitlements never enter commodity buy/sell quoting
         tags = set(row["tags"])
         ns, path = item.split(":", 1)
         for direction, categories in policy["category_order"].items():
@@ -288,15 +322,24 @@ def generate(facts, values, policy, template, gem_variants=()):
                 name, icon = LABELS[cat]
                 tabs.append({"uuid": "tmm-generated-" + direction.lower() + "-" + cat,
                              "name": name, "icon": icon, "entries": group})
-    # Keep exactly native parity exchange; never reprice the currency.
-    exchange = [tab for tab in template["tabs"]
-                if tab["entries"] and all(e.get("item", {}).get("item") == "tmm:coin"
-                                         for e in tab["entries"])]
-    if len(exchange) != 1 or sorted(e["type"] for e in exchange[0]["entries"]) != ["BUY","SELL"]:
-        raise ValueError("Expected exactly one two-way native coin exchange tab")
-    if any(e["price"] != 1 or e["item"]["count"] != 1 or e["currency"] != "coins"
-           for e in exchange[0]["entries"]):
-        raise ValueError("Coin exchange is not 1:1")
+    # Wallet remains coin-denominated; exchange physical pennies in exact lots.
+    denominations = {"tmm:coin": (1, 1)}
+    penny_emc = policy.get("penny_emc")
+    if penny_emc is not None:
+        if penny_emc <= 0 or policy["coin_emc"] % penny_emc:
+            raise ValueError("Coin is not an integral number of pennies")
+        denominations["tmm:penny"] = (policy["coin_emc"] // penny_emc, 1)
+    exchange = [tab for tab in template["tabs"] if tab["entries"] and
+                all(e.get("item", {}).get("item") in denominations for e in tab["entries"])]
+    if len(exchange) != 1:
+        raise ValueError("Expected one native denomination exchange tab")
+    entries = exchange[0]["entries"]
+    expected = {(item, side) for item in denominations for side in ("BUY", "SELL")}
+    actual = {(e["item"]["item"], e["type"]) for e in entries}
+    if actual != expected or len(entries) != len(expected) or any(
+            (e["item"]["count"], e["price"]) != denominations[e["item"]["item"]] or
+            e["currency"] != "coins" for e in entries):
+        raise ValueError("Currency exchange is not exact parity")
     # Empty managed tab is opt-in for the runtime rotator. Nothing is
     # installed in the live shop by this offline generator.
     diamond = policy["diamond_stock"]
@@ -305,6 +348,10 @@ def generate(facts, values, policy, template, gem_variants=()):
     for item in diamond["items"]:
         audit.append({"item": item, "direction": "BUY", "category": "enchanted_diamond",
                       "unit_emc": values.get(item), "status": "runtime_rotation_pending"})
+    entitlement, entitlement_audit = fixed_entitlement_tab(facts, values, policy, template)
+    audit.extend(entitlement_audit)
+    if entitlement is not None:
+        tabs.append(entitlement)
     return {**template, "tabs": tabs + exchange}, audit
 
 
@@ -340,10 +387,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("snapshot", type=Path)
     p.add_argument("--expected-source-sha", required=True)
+    p.add_argument("--expected-denomination-multiplier", required=True, type=int,
+                   help="Exact pack startup multiplier for this snapshot (TMM fresh-world target: 100)")
     p.add_argument("--output-dir", required=True, type=Path, help="New directory outside active shop config")
     args = p.parse_args()
     facts, values, report, variants = load_snapshot(args.snapshot, args.expected_source_sha)
-    policy = json.loads(POLICY.read_text())
+    base_policy = json.loads(POLICY.read_text())
+    policy = runtime_currency_policy(base_policy, values, args.expected_denomination_multiplier)
     template = json.loads((ROOT / "config/qshop/shops/tmm.json").read_text())
     candidate, audit = generate(facts, values, policy, template, variants)
     # No overwrite and no live config filename: explicit review/cutover required.
@@ -354,9 +404,13 @@ def main():
         counts[row["status"]] = counts.get(row["status"], 0) + 1
     (args.output_dir / "shop-audit.json").write_text(json.dumps({
         "source_sha_label": report["source_sha_label"], "source_sha_verified": False,
-        "projecte_map_generation": report["projecte_map_generation"], "counts": counts,
+        "projecte_map_generation": report["projecte_map_generation"],
+        "valuation_unit": "mapped_runtime_emc", "denomination_multiplier": args.expected_denomination_multiplier,
+        "base_coin_emc": base_policy["coin_emc"], "runtime_coin_emc": policy["coin_emc"],
+        "base_penny_emc": base_policy["penny_emc"], "runtime_penny_emc": policy["penny_emc"], "counts": counts,
         "legacy_entries_not_migrated": [e["uuid"] for t in template["tabs"] for e in t["entries"]
-                                         if e.get("item", {}).get("item") != "tmm:coin"],
+                                         if e.get("item", {}).get("item") not in ("tmm:coin", "tmm:penny")
+                                         and e["uuid"] not in {a["uuid"] for a in audit if a["status"] == "fixed_entitlement"}],
         "offers": audit, "install_ready": False}, indent=2) + "\n")
     print(json.dumps(counts, indent=2))
 

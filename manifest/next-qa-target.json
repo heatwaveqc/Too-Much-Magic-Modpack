@@ -76,6 +76,7 @@
     "dungeon-crawl",
     "dungeons-delight",
     "eidolon-repraised",
+    "einsargen",
     "embers-re-ignited",
     "emi",
     "emisemble",
@@ -123,6 +124,8 @@
     "huaxia-delight",
     "immediatelyfast",
     "improvable-skills",
+    "infinity-cave",
+    "inkbound",
     "inventory-tweaks-refoxed",
     "irons-lib",
     "irons-spells",
@@ -259,6 +262,7 @@
     "yungs-extras"
   ],
   "required_first_party_mod_ids": [
+    "tyr_library",
     "tyr_progression",
     "traders_vengeance",
     "tmm_economy",
@@ -369,6 +373,27 @@
       "id": "sweet-cakes",
       "provider": "modrinth",
       "version_id": "CPBGE6mL"
+    },
+    {
+      "id": "inkbound",
+      "provider": "curseforge",
+      "project_id": 1715082,
+      "file_id": 9829878,
+      "filename": "Inbound-1.0.2-Neoforge-1.21.1.jar"
+    },
+    {
+      "id": "einsargen",
+      "provider": "curseforge",
+      "project_id": 1748434,
+      "file_id": 9746090,
+      "filename": "einsargen-1.21.1-neoforge-1.1.9.jar"
+    },
+    {
+      "id": "infinity-cave",
+      "provider": "modrinth",
+      "project_id": "DEq97NAA",
+      "version_id": "6XJT5mi4",
+      "filename": "infinity_cave-0.7-NeoForge-1.21.1.jar"
     }
   ],
   "notes": [
@@ -396,6 +421,8 @@
     "2026-11-24 #593 EMI-only trial replaces JEI/JEP/JER with exact verified EMI 1.1.24, EMIsemble 1.2.1 and Extra Mod Integrations 1.0.3; retains 251 external pins, no JEI bridge or EMI Professions. Native C17 and JER info loss assessment pending; prior server-tested rollback preserved.",
     "2026-12-01 #851/#891: owner-directed next authorized test inclusion of tmm_safe_spawn, including the production Infinity Cave fluid-picker correction. Exact source selection and required QA target agree; no full build or runtime acceptance authorized by this record.",
     "#804/#852: required Tyr Prefab native provider and exact 18-house catalog on client/server. Preserve native Prefab 1.0.9 pin, Custom Addon and LDLib2; #867 reward integration follows provider. B/C not run.",
-    "2026-11-27 #748/#812/#830 supersedes previous personal spawner and Summoning Rituals selections: remove both, preserve native Occultism Perpetual Life, Apothic Spawners, and all Lootr parity. Add verified Stronger Mobs Below 1.0.0, Enemy Echelons API 1.0.0 and GottschCore 2.5.0. Infinity Cave blocked by both exact published JAR native Minecraft ranges; T&T/D&T conditional review only. No build authorization."
+    "2026-11-27 #748/#812/#830 supersedes previous personal spawner and Summoning Rituals selections: remove both, preserve native Occultism Perpetual Life, Apothic Spawners, and all Lootr parity. Add verified Stronger Mobs Below 1.0.0, Enemy Echelons API 1.0.0 and GottschCore 2.5.0. Infinity Cave blocked by both exact published JAR native Minecraft ranges; T&T/D&T conditional review only. No build authorization.",
+    "2026-12-05 #905/#898: owner-approved Inkbound 1.0.2 and Einsargen publisher 1.1.9 (native 1.1.8), exact publisher artifact audit run 47547832579. Both-side native declared dependency ranges satisfied; no JAR redistribution. Next authorized fresh-world QA required.",
+    "2026-12-05 #830: exact original Infinity Cave 0.7, native C3 generation via Utilities 0.1.2-dev; loader-range anomaly superseded by actual unmodified C0/C3 runtime evidence #833. Fresh-world QA pending."
   ]
 }

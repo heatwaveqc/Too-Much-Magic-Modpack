@@ -1,13 +1,13 @@
 name = "GottschCore"
-filename = "gottschcore-neoforge-1.21.1-2.5.0.jar"
+filename = "gottschcore-neoforge-1.21.1-2.10.0.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "4e6850394a1e4c36e46160cbcf457d0597666ce5"
+hash-format = "sha512"
+hash = "cfd00f0223dc9cca2ca73474301deb730ca26c031f3f3aabd4de04e7d231744579073adf29f1772e8cff582b78f9ca1722bafbbb79b3f8c9d603fe957d39e208"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 6863231
+file-id = 9510292
 project-id = 272450

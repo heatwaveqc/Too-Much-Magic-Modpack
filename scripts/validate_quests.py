@@ -21,6 +21,13 @@ except ModuleNotFoundError as exc:
         raise
     from build_friendship_quest import check as check_friendship
 
+try:
+    from scripts.verify_ftb_filter_pin import validate_ftb_filter_pin
+except ModuleNotFoundError as exc:
+    if exc.name != "scripts":
+        raise
+    from verify_ftb_filter_pin import validate_ftb_filter_pin
+
 ROOT = Path(__file__).resolve().parents[1]
 QUESTS = ROOT / "config" / "ftbquests" / "quests"
 EXPECTED = {"Introduction": 4, "Progression": 5, "Magic": 25, "Exploration & Combat": 8, "Endgame": 3}
@@ -412,22 +419,77 @@ def main() -> None:
     ensure(shop["currency"] == "coins" and shop["team_shared"] is False, "Q Shop wallet must be personal")
     ensure([x["id"] for x in currencies["currencies"]] == ["coins"], "No second shop currency")
     ensure(qshop["id"] == "tmm" and qshop["currency"] == "coins", "Wrong Q Shop id/currency")
-    ensure(len(qshop["tabs"]) == len(shop["categories"]) + 1, "Expected matching merchandise tabs and currency exchange")
+    receipt = shop.get("provisional_receipt")
+    if shop["schema_version"] == 3:
+        import hashlib
+        ensure(receipt is not None, "Missing reviewed provisional shop receipt")
+        shop_bytes = (ROOT / "config/qshop/shops/tmm.json").read_bytes()
+        ensure(hashlib.sha256(shop_bytes).hexdigest() == receipt["shop_sha256"],
+               "Active shop differs from reviewed provisional stock")
+        ensure(receipt["base_coin_emc"] == shop["coin_exchange"]["emc"] == 16,
+               "Provisional shop denomination drift")
+        ordinary = shop["categories"] + shop["sale_categories"]
+        ensure(len(qshop["tabs"]) == len(ordinary) + len(shop["managed_tabs"]) + 2,
+               "Expected merchandise, sale, managed, entitlement and exchange tabs")
+        tabs = {t["uuid"]: t for t in qshop["tabs"]}
+        ensure(len(tabs) == len(qshop["tabs"]), "Duplicate shop tab ID")
+        for direction, categories in (("BUY", shop["categories"]), ("SELL", shop["sale_categories"])):
+            for category in categories:
+                tab = tabs["tmm-" + category["id"]]
+                ensure(tab["name"] == category["display"], "Wrong Q Shop tab")
+                ensure(all(e["type"] == direction and e["currency"] == "coins" for e in tab["entries"]),
+                       "Wrong trade direction or currency")
+                ensure([[e["item"]["item"], e["item"]["count"], e["price"]] for e in tab["entries"]]
+                       == category["entries"], "Shop drift in " + category["id"])
+        for managed in shop["managed_tabs"]:
+            tab = tabs["tmm-" + managed["id"]]
+            ensure(tab["name"] == managed["display"] and tab["entries"] == []
+                   and tab.get("hideWhenEmpty") is True, "Managed stock must start empty")
+        all_entries = [e for tab in qshop["tabs"] for e in tab["entries"]]
+        ensure(len(all_entries) == receipt["offer_count"], "Provisional offer count drift")
+        ensure(len({e["uuid"] for e in all_entries}) == len(all_entries), "Duplicate offer UUID")
+        ensure(len({(e["type"], e["item"]["item"]) for e in all_entries}) == len(all_entries),
+               "Duplicate ordinary trade direction/item")
+        ensure(all(type(e["price"]) is int and e["price"] > 0 and e["currency"] == "coins"
+                   and type(e["item"]["count"]) is int and 1 <= e["item"]["count"] <= 64
+                   for e in all_entries), "Invalid price/count/currency")
+        shop_policy = json.loads((ROOT / "manifest/adventurer-shop-policy.json").read_text())
+        for entry in all_entries:
+            item = entry["item"]["item"]
+            theme = shop_policy["relic_theme_gates"].get(item)
+            if theme:
+                ensure(entry.get("requiredStages") == [shop_policy["dimensions"][theme]],
+                       "Relic merchant progression gate missing: " + item)
+            if entry["type"] == "BUY":
+                ns, path = item.split(":", 1)
+                ensure(not ns in ("projecte", "projectexpansion", "reavaritia", "extendedcrafting")
+                       and not any(token in path for token in shop_policy["buy_protected_material_tokens"].get(ns, [])),
+                       "Shop progression bypass: " + item)
+    else:
+        ensure(shop["schema_version"] == 2, "Unknown shop catalogue schema")
+        ensure(len(qshop["tabs"]) == len(shop["categories"]) + 2,
+               "Expected matching merchandise tabs and currency exchange")
+        offers = []
+        for category, tab in zip(shop["categories"], qshop["tabs"]):
+            ensure(tab["uuid"] == "tmm-" + category["id"] and tab["name"] == category["display"], "Wrong Q Shop tab")
+            rows = []
+            for entry in tab["entries"]:
+                ensure(entry["type"] == "BUY" and entry["currency"] == "coins", "Unexpected shop trade")
+                rows.append([entry["item"]["item"], entry["item"]["count"], entry["price"]])
+            ensure(rows == category["entries"], f"Shop drift in {category['id']}")
+            offers.extend(rows)
+        ensure(len(offers) == 48 and len({item for item, _, _ in offers}) == 48, "48 original offers must survive")
+        ensure(not any(i.startswith(("projecte:", "projectexpansion:", "reavaritia:", "extendedcrafting:"))
+                       for i, _, _ in offers), "Shop progression bypass")
     exchange = qshop["tabs"][-1]
     ensure(exchange["uuid"] == "tmm-currency", "Missing coin exchange")
-    ensure({(e["type"], e["item"]["item"], e["item"]["count"], e["price"], e["currency"]) for e in exchange["entries"]} == {("BUY", "tmm:coin", 1, 1, "coins"), ("SELL", "tmm:coin", 1, 1, "coins")}, "Coin exchange must match physical currency parity")
-    offers = []
-    for category, tab in zip(shop["categories"], qshop["tabs"]):
-        ensure(tab["uuid"] == "tmm-" + category["id"] and tab["name"] == category["display"], "Wrong Q Shop tab")
-        rows = []
-        for entry in tab["entries"]:
-            ensure(entry["type"] == "BUY" and entry["currency"] == "coins", "Unexpected shop trade")
-            rows.append([entry["item"]["item"], entry["item"]["count"], entry["price"]])
-        ensure(rows == category["entries"], f"Shop drift in {category['id']}")
-        offers.extend(rows)
-    ensure(len(offers) == 48 and len({item for item, _, _ in offers}) == 48, "48 original offers must survive")
-    ensure(not any(i.startswith(("projecte:", "projectexpansion:", "reavaritia:", "extendedcrafting:"))
-                   for i, _, _ in offers), "Shop progression bypass")
+    ensure({(e["type"], e["item"]["item"], e["item"]["count"], e["price"], e["currency"]) for e in exchange["entries"]} == {("BUY", "tmm:coin", 1, 1, "coins"), ("SELL", "tmm:coin", 1, 1, "coins"), ("BUY", "tmm:penny", 16, 1, "coins"), ("SELL", "tmm:penny", 16, 1, "coins")}, "Coin exchange must match physical currency parity")
+    scroll_tab=qshop["tabs"][-2]
+    policy=json.loads((ROOT/"manifest/emc-coverage-policy.json").read_text())
+    expected_scrolls=set(policy["non_transmutable_entitlement_exceptions"])
+    ensure(scroll_tab["uuid"]=="tmm-curious-scrolls" and len(scroll_tab["entries"])==21,"Missing exact entitlement tab")
+    ensure({e["item"]["item"] for e in scroll_tab["entries"]}==expected_scrolls,"Entitlement IDs drift")
+    ensure(all(e["type"]=="BUY" and e["currency"]=="coins" and e["item"]["count"]==1 and 16<=e["price"]<=1024 for e in scroll_tab["entries"]),"Invalid entitlement trade")
     ensure(not (ROOT / "mods/quest-shop.pw.toml").exists() and (ROOT / "mods/q-shop.pw.toml").exists(),
            "Old shop pin or missing Q Shop")
     ensure(not (ROOT / "config/questshop-common.toml").exists()
@@ -443,10 +505,7 @@ def main() -> None:
     ensure("tmm:first_log" not in "\n".join(all_blocks.values()),
            "No FTB quest may reference the removed hidden advancement")
     pin = (ROOT / "mods/ftb-filter-system.pw.toml").read_text(encoding="utf-8")
-    ensure('filename = "ftb-filter-system-neoforge-21.1.4.jar"' in pin
-           and 'hash = "a48e54edeacc59aaba29a1b627799c052112ee0b"' in pin
-           and "file-id = 7429011" in pin and "project-id = 943925" in pin,
-           "Missing FTB Filter System 1.21.1 NeoForge pin")
+    validate_ftb_filter_pin(pin)
     ars = json.loads((ROOT / "kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json").read_text(encoding="utf-8"))
     # #16 supersedes the blanket portable-bag ban: only embedded recursion risks
     # belong in this additive native blacklist; reference-backed handles stay usable.

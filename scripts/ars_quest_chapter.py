@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import struct
 from pathlib import Path
 
 try:
@@ -100,6 +101,31 @@ def source():
     return data, positions
 
 
+def art_images(positions):
+    art=read(SOURCE.parent / "ars_nouveau.json")["presentation"]["art"]
+    panels=art["panels"]
+    require([p["key"] for p in panels]==["title","workshop","grove","elemental"],"Four original Ars panels required")
+    lines=["\timages: ["]
+    for panel in panels:
+        name=panel["key"]
+        resource="tmm:textures/questpics/ars_nouveau/"+name+".png"
+        require(panel["resource"]==resource,"Unexpected Ars image resource")
+        file=ROOT/"kubejs/assets"/resource.replace(":","/",1)
+        raw=file.read_bytes()
+        require(hashlib.sha256(raw).hexdigest()==panel["sha256"],"Ars art digest drift "+name)
+        require(raw[:8]==b"\x89PNG\r\n\x1a\n" and list(struct.unpack(">II",raw[16:24]))==panel["pixel_dimensions"],"Ars PNG dimensions drift "+name)
+        x,y=panel["position"];w,h=panel["width"],panel["height"]
+        require(w>0 and h>0,"Invalid Ars panel size")
+        for key,node in positions.items():
+            nx,ny=node["position"];size=node["size"]
+            require(abs(x-nx)>=(w+size)/2 or abs(y-ny)>=(h+size)/2,"Ars panel overlaps quest "+key)
+        lines.extend(("\t\t{",f'\t\t\timage: {quote(resource)}',
+                      f"\t\t\tx: {x:.2f}d",f"\t\t\ty: {y:.2f}d",
+                      f"\t\t\twidth: {w:.4f}d",f"\t\t\theight: {h:.4f}d",
+                      "\t\t\trotation: 0.0d","\t\t}," if name!="elemental" else "\t\t}"))
+    return "\n".join([*lines,"\t]"])+"\n"
+
+
 def projections(data, positions):
     quests = data["quests"]
     by_title = {q["title"]: q for q in quests}
@@ -142,7 +168,7 @@ def projections(data, positions):
     chapter = next(c for c in read(ROOT / "manifest/quest_chapters.json")["chapters"] if c["name"] == CHAPTER)
     header = ('{\n\tdefault_hide_dependency_lines: false\n\tdefault_quest_shape: "rsquare"\n\tfilename: "ars_nouveau"\n'
               f'\tgroup: {quote(chapter["group_id"])}\n\ticon: {{ id: "ars_nouveau:novice_spell_book" }}\n\tid: {quote(chapter["chapter_id"])}\n'
-              f'\timages: [ ]\n\torder_index: {chapter["order_index"]}\n\tprogression_mode: "flexible"\n\tquest_links: [ ]\n\tquests: [\n')
+              f'{art_images(positions)}\torder_index: {chapter["order_index"]}\n\tprogression_mode: "flexible"\n\tquest_links: [ ]\n\tquests: [\n')
     snbt = header + "\n".join(blocks) + "\n\t]\n}\n"
     locale = "{\n" + "\n".join(loc) + "\n}\n"
     layout = [{"quest_id": q["quest_id"], "chapter": CHAPTER, "position": q["position"], "authored": True} for q in quests]

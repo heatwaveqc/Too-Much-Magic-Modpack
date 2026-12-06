@@ -1,236 +1,359 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "currency": "coins",
   "team_shared": false,
-  "policy": "Personal Q Shop wallet; physical coin at parity; shop goods target 80–100% of effective EMC (buyer receives up to 25% extra value). Historical prices are provisional; unresolved offers retain existing prices until current post-map export.",
+  "policy": "Personal Q Shop wallet; 16 EMC coin and 1 EMC penny at parity. Provisional known/historical/fixed stock; recalibrate individual offers after current census. Preserve legacy sale quests pending verified native trade equivalence.",
   "categories": [
     {
-      "id": "supplies",
-      "display": "Supplies & Building",
+      "id": "generated-buy-ores",
+      "display": "Ores",
       "order": 10,
       "entries": [
         [
+          "betterend:thallasium_ore",
+          1,
+          810
+        ],
+        [
+          "embers:deepslate_lead_ore",
+          1,
+          51
+        ],
+        [
+          "minecraft:deepslate_copper_ore",
+          8,
+          101
+        ],
+        [
+          "minecraft:deepslate_gold_ore",
+          4,
+          810
+        ],
+        [
+          "minecraft:deepslate_iron_ore",
+          16,
+          405
+        ],
+        [
+          "occultism:silver_ore_deepslate",
+          1,
+          51
+        ]
+      ]
+    },
+    {
+      "id": "generated-buy-raw_materials",
+      "display": "Raw Materials",
+      "order": 20,
+      "entries": [
+        [
+          "forbidden_arcanus:arcane_crystal",
+          1,
+          20
+        ],
+        [
+          "forbidden_arcanus:rune",
+          1,
+          20
+        ],
+        [
+          "forbidden_arcanus:stellarite_piece",
+          1,
+          81920
+        ],
+        [
+          "minecraft:amethyst_shard",
+          2,
+          5
+        ],
+        [
+          "minecraft:calcite",
+          2,
+          5
+        ],
+        [
+          "minecraft:charcoal",
+          8,
+          5
+        ],
+        [
+          "minecraft:coal",
+          1,
+          10
+        ],
+        [
           "minecraft:cobblestone",
           64,
-          1
+          5
         ],
         [
-          "minecraft:oak_planks",
+          "minecraft:dirt",
           64,
-          7
+          5
         ],
         [
-          "minecraft:torch",
-          24,
-          1
+          "minecraft:flint",
+          16,
+          5
         ],
         [
-          "minecraft:glass",
-          64,
-          1
+          "minecraft:glowstone_dust",
+          1,
+          30
+        ],
+        [
+          "minecraft:gravel",
+          16,
+          5
+        ],
+        [
+          "minecraft:lapis_lazuli",
+          4,
+          270
         ],
         [
           "minecraft:leather",
-          8,
-          7
+          16,
+          45
+        ],
+        [
+          "minecraft:prismarine_crystals",
+          1,
+          40
+        ],
+        [
+          "minecraft:prismarine_shard",
+          1,
+          20
+        ],
+        [
+          "minecraft:quartz",
+          1,
+          20
+        ],
+        [
+          "minecraft:redstone",
+          1,
+          5
+        ],
+        [
+          "minecraft:sand",
+          64,
+          5
+        ],
+        [
+          "minecraft:slime_ball",
+          2,
+          5
+        ],
+        [
+          "minecraft:stone",
+          64,
+          5
         ],
         [
           "minecraft:string",
           16,
-          3
+          15
+        ]
+      ]
+    },
+    {
+      "id": "generated-buy-food",
+      "display": "Food & Drink",
+      "order": 30,
+      "entries": [
+        [
+          "minecraft:apple",
+          1,
+          10
         ],
         [
-          "minecraft:coal",
+          "minecraft:baked_potato",
+          1,
+          5
+        ],
+        [
+          "minecraft:beef",
+          1,
+          5
+        ],
+        [
+          "minecraft:beetroot",
+          1,
+          5
+        ],
+        [
+          "minecraft:beetroot_soup",
+          1,
+          30
+        ],
+        [
+          "minecraft:bread",
+          16,
+          15
+        ],
+        [
+          "minecraft:carrot",
+          1,
+          5
+        ],
+        [
+          "minecraft:chicken",
+          1,
+          5
+        ],
+        [
+          "minecraft:cod",
+          1,
+          5
+        ],
+        [
+          "minecraft:cooked_beef",
+          1,
+          5
+        ],
+        [
+          "minecraft:cooked_chicken",
+          1,
+          5
+        ],
+        [
+          "minecraft:cooked_cod",
+          1,
+          5
+        ],
+        [
+          "minecraft:cooked_mutton",
+          1,
+          5
+        ],
+        [
+          "minecraft:cooked_porkchop",
+          1,
+          5
+        ],
+        [
+          "minecraft:cooked_rabbit",
+          1,
+          5
+        ],
+        [
+          "minecraft:cooked_salmon",
+          1,
+          5
+        ],
+        [
+          "minecraft:cookie",
           32,
-          60
+          85
         ],
         [
-          "minecraft:arrow",
+          "minecraft:dried_kelp",
           64,
-          12
+          5
         ],
         [
-          "bountiful:bountyboard",
+          "minecraft:glow_berries",
+          4,
+          5
+        ],
+        [
+          "minecraft:golden_carrot",
+          2,
+          30
+        ],
+        [
+          "minecraft:honey_bottle",
+          4,
+          15
+        ],
+        [
+          "minecraft:melon_slice",
+          4,
+          5
+        ],
+        [
+          "minecraft:mutton",
+          1,
+          5
+        ],
+        [
+          "minecraft:porkchop",
+          1,
+          5
+        ],
+        [
+          "minecraft:potato",
+          1,
+          5
+        ],
+        [
+          "minecraft:pufferfish",
+          1,
+          5
+        ],
+        [
+          "minecraft:pumpkin_pie",
+          8,
+          63
+        ],
+        [
+          "minecraft:rabbit",
+          1,
+          5
+        ],
+        [
+          "minecraft:rabbit_stew",
+          1,
+          18
+        ],
+        [
+          "minecraft:salmon",
+          1,
+          5
+        ],
+        [
+          "minecraft:sweet_berries",
+          4,
+          5
+        ],
+        [
+          "minecraft:tropical_fish",
           1,
           5
         ]
       ]
     },
     {
-      "id": "reagents",
-      "display": "Common Magical Materials",
-      "order": 20,
-      "entries": [
-        [
-          "minecraft:amethyst_shard",
-          16,
-          7
-        ],
-        [
-          "minecraft:lapis_lazuli",
-          16,
-          200
-        ],
-        [
-          "minecraft:quartz",
-          16,
-          60
-        ],
-        [
-          "minecraft:glowstone_dust",
-          16,
-          90
-        ],
-        [
-          "minecraft:slime_ball",
-          4,
-          2
-        ],
-        [
-          "minecraft:prismarine_shard",
-          16,
-          60
-        ]
-      ]
-    },
-    {
-      "id": "ores",
-      "display": "Ore Blocks & Mining",
-      "order": 25,
-      "entries": [
-        [
-          "minecraft:coal_ore",
-          4,
-          1
-        ],
-        [
-          "minecraft:deepslate_coal_ore",
-          4,
-          1
-        ],
-        [
-          "minecraft:copper_ore",
-          2,
-          1
-        ],
-        [
-          "minecraft:deepslate_copper_ore",
-          2,
-          1
-        ],
-        [
-          "minecraft:iron_ore",
-          4,
-          3
-        ],
-        [
-          "minecraft:deepslate_iron_ore",
-          4,
-          3
-        ],
-        [
-          "minecraft:gold_ore",
-          4,
-          4
-        ],
-        [
-          "minecraft:deepslate_gold_ore",
-          4,
-          4
-        ],
-        [
-          "minecraft:redstone_ore",
-          4,
-          3
-        ],
-        [
-          "minecraft:deepslate_redstone_ore",
-          4,
-          3
-        ],
-        [
-          "minecraft:lapis_ore",
-          4,
-          3
-        ],
-        [
-          "minecraft:deepslate_lapis_ore",
-          4,
-          3
-        ],
-        [
-          "minecraft:diamond_ore",
-          1,
-          10
-        ],
-        [
-          "minecraft:deepslate_diamond_ore",
-          1,
-          10
-        ],
-        [
-          "minecraft:emerald_ore",
-          1,
-          10
-        ],
-        [
-          "minecraft:deepslate_emerald_ore",
-          1,
-          10
-        ],
-        [
-          "minecraft:nether_quartz_ore",
-          4,
-          3
-        ],
-        [
-          "minecraft:nether_gold_ore",
-          4,
-          3
-        ]
-      ]
-    },
-    {
-      "id": "exploration",
-      "display": "Exploration Finds",
-      "order": 30,
-      "entries": [
-        [
-          "minecraft:heart_of_the_sea",
-          1,
-          450
-        ],
-        [
-          "minecraft:nautilus_shell",
-          4,
-          60
-        ],
-        [
-          "minecraft:name_tag",
-          1,
-          3
-        ],
-        [
-          "minecraft:saddle",
-          1,
-          3
-        ],
-        [
-          "minecraft:prismarine_crystals",
-          16,
-          120
-        ]
-      ]
-    },
-    {
-      "id": "artifacts",
+      "id": "generated-buy-artifacts",
       "display": "Artifacts",
       "order": 40,
       "entries": [
         [
-          "artifacts:cloud_in_a_bottle",
+          "artifacts:anglers_hat",
           1,
-          90
+          80
+        ],
+        [
+          "artifacts:antidote_vessel",
+          1,
+          80
+        ],
+        [
+          "artifacts:aqua_dashers",
+          1,
+          80
+        ],
+        [
+          "artifacts:bunny_hoppers",
+          1,
+          80
+        ],
+        [
+          "artifacts:charm_of_shrinking",
+          1,
+          80
         ],
         [
           "artifacts:charm_of_sinking",
@@ -238,59 +361,689 @@
           80
         ],
         [
-          "artifacts:digging_claws",
+          "artifacts:chorus_totem",
           1,
-          90
+          80
         ],
         [
-          "artifacts:night_vision_goggles",
+          "artifacts:cloud_in_a_bottle",
           1,
-          90
+          80
         ],
         [
-          "artifacts:everlasting_beef",
+          "artifacts:cowboy_hat",
           1,
-          120
+          80
+        ],
+        [
+          "artifacts:cross_necklace",
+          1,
+          80
         ],
         [
           "artifacts:crystal_heart",
           1,
-          120
+          80
+        ],
+        [
+          "artifacts:digging_claws",
+          1,
+          80
+        ],
+        [
+          "artifacts:eternal_steak",
+          1,
+          80
+        ],
+        [
+          "artifacts:everlasting_beef",
+          1,
+          80
+        ],
+        [
+          "artifacts:feral_claws",
+          1,
+          80
+        ],
+        [
+          "artifacts:fire_gauntlet",
+          1,
+          80
+        ],
+        [
+          "artifacts:flame_pendant",
+          1,
+          80
+        ],
+        [
+          "artifacts:flippers",
+          1,
+          80
+        ],
+        [
+          "artifacts:golden_hook",
+          1,
+          80
+        ],
+        [
+          "artifacts:helium_flamingo",
+          1,
+          80
+        ],
+        [
+          "artifacts:kitty_slippers",
+          1,
+          80
+        ],
+        [
+          "artifacts:lucky_scarf",
+          1,
+          80
+        ],
+        [
+          "artifacts:night_vision_goggles",
+          1,
+          80
+        ],
+        [
+          "artifacts:novelty_drinking_hat",
+          1,
+          80
+        ],
+        [
+          "artifacts:obsidian_skull",
+          1,
+          80
+        ],
+        [
+          "artifacts:onion_ring",
+          1,
+          80
+        ],
+        [
+          "artifacts:panic_necklace",
+          1,
+          80
+        ],
+        [
+          "artifacts:pickaxe_heater",
+          1,
+          80
+        ],
+        [
+          "artifacts:plastic_drinking_hat",
+          1,
+          80
+        ],
+        [
+          "artifacts:pocket_piston",
+          1,
+          80
+        ],
+        [
+          "artifacts:power_glove",
+          1,
+          80
+        ],
+        [
+          "artifacts:rooted_boots",
+          1,
+          80
+        ],
+        [
+          "artifacts:running_shoes",
+          1,
+          80
+        ],
+        [
+          "artifacts:scarf_of_invisibility",
+          1,
+          80
+        ],
+        [
+          "artifacts:shock_pendant",
+          1,
+          80
+        ],
+        [
+          "artifacts:snorkel",
+          1,
+          80
+        ],
+        [
+          "artifacts:snowshoes",
+          1,
+          80
+        ],
+        [
+          "artifacts:steadfast_spikes",
+          1,
+          80
+        ],
+        [
+          "artifacts:strider_shoes",
+          1,
+          80
+        ],
+        [
+          "artifacts:superstitious_hat",
+          1,
+          80
+        ],
+        [
+          "artifacts:thorn_pendant",
+          1,
+          80
+        ],
+        [
+          "artifacts:umbrella",
+          1,
+          80
+        ],
+        [
+          "artifacts:universal_attractor",
+          1,
+          80
+        ],
+        [
+          "artifacts:vampiric_glove",
+          1,
+          80
+        ],
+        [
+          "artifacts:villager_hat",
+          1,
+          80
+        ],
+        [
+          "artifacts:warp_drive",
+          1,
+          80
+        ],
+        [
+          "artifacts:whoopee_cushion",
+          1,
+          80
+        ],
+        [
+          "artifacts:withered_bracelet",
+          1,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "generated-buy-relics",
+      "display": "Relics",
+      "order": 50,
+      "entries": [
+        [
+          "relics:chef_hat",
+          1,
+          80
+        ],
+        [
+          "relics:chorus_staff",
+          1,
+          80
+        ],
+        [
+          "relics:clot_of_time",
+          1,
+          80
+        ],
+        [
+          "relics:cut_glass_boot",
+          1,
+          80
+        ],
+        [
+          "relics:experience_disperser",
+          1,
+          80
+        ],
+        [
+          "relics:glitchy_mantle",
+          1,
+          80
+        ],
+        [
+          "relics:hunting_belt",
+          1,
+          80
+        ],
+        [
+          "relics:jellyfish_necklace",
+          1,
+          80
+        ],
+        [
+          "relics:kinetic_belt",
+          1,
+          80
+        ],
+        [
+          "relics:leafy_mantle",
+          1,
+          80
+        ],
+        [
+          "relics:midnight_mantle",
+          1,
+          80
+        ],
+        [
+          "relics:piglin_mask",
+          1,
+          80
+        ],
+        [
+          "relics:reflective_necklace",
+          1,
+          80
+        ],
+        [
+          "relics:rider_flute",
+          1,
+          80
+        ],
+        [
+          "relics:roller_skate",
+          1,
+          80
+        ],
+        [
+          "relics:sphere_of_self_sacrifice",
+          1,
+          80
+        ],
+        [
+          "relics:springy_boot",
+          1,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "generated-buy-iron_gear",
+      "display": "Iron Gear",
+      "order": 60,
+      "entries": [
+        [
+          "minecraft:iron_axe",
+          1,
+          5
+        ],
+        [
+          "minecraft:iron_boots",
+          1,
+          6
+        ],
+        [
+          "minecraft:iron_chestplate",
+          1,
+          11
+        ],
+        [
+          "minecraft:iron_helmet",
+          1,
+          7
+        ],
+        [
+          "minecraft:iron_leggings",
+          1,
+          10
+        ],
+        [
+          "minecraft:iron_pickaxe",
+          1,
+          5
+        ],
+        [
+          "minecraft:iron_sword",
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "supplies",
+      "display": "Supplies & Building",
+      "order": 70,
+      "entries": [
+        [
+          "minecraft:oak_planks",
+          64,
+          28
+        ],
+        [
+          "minecraft:torch",
+          24,
+          4
+        ],
+        [
+          "minecraft:glass",
+          64,
+          4
+        ],
+        [
+          "minecraft:arrow",
+          64,
+          48
+        ],
+        [
+          "bountiful:bountyboard",
+          1,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "ores",
+      "display": "Ore Blocks & Mining",
+      "order": 80,
+      "entries": [
+        [
+          "minecraft:deepslate_coal_ore",
+          4,
+          4
+        ],
+        [
+          "minecraft:deepslate_redstone_ore",
+          4,
+          12
+        ],
+        [
+          "minecraft:deepslate_lapis_ore",
+          4,
+          12
+        ],
+        [
+          "minecraft:deepslate_diamond_ore",
+          1,
+          40
+        ],
+        [
+          "minecraft:deepslate_emerald_ore",
+          1,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "exploration",
+      "display": "Exploration Finds",
+      "order": 90,
+      "entries": [
+        [
+          "minecraft:heart_of_the_sea",
+          1,
+          1800
+        ],
+        [
+          "minecraft:nautilus_shell",
+          4,
+          240
+        ],
+        [
+          "minecraft:name_tag",
+          1,
+          12
+        ],
+        [
+          "minecraft:saddle",
+          1,
+          12
         ]
       ]
     },
     {
       "id": "food",
       "display": "Food & Farming",
-      "order": 50,
+      "order": 100,
       "entries": [
-        [
-          "minecraft:bread",
-          6,
-          1
-        ],
-        [
-          "minecraft:cooked_beef",
-          8,
-          7
-        ],
         [
           "minecraft:bone_meal",
           32,
-          22
-        ],
-        [
-          "minecraft:honey_bottle",
-          4,
-          3
+          88
         ]
       ]
     }
   ],
   "coin_exchange": {
     "item": "tmm:coin",
-    "emc": 64,
+    "emc": 16,
     "price": 1,
     "tab": "currency"
+  },
+  "sale_categories": [
+    {
+      "id": "generated-sell-ingots",
+      "display": "Sell Ingots",
+      "order": 10,
+      "entries": [
+        [
+          "minecraft:copper_ingot",
+          64,
+          29
+        ],
+        [
+          "minecraft:gold_ingot",
+          16,
+          115
+        ],
+        [
+          "minecraft:iron_ingot",
+          32,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "generated-sell-gems",
+      "display": "Sell Gems",
+      "order": 20,
+      "entries": [
+        [
+          "minecraft:amethyst_shard",
+          32,
+          51
+        ],
+        [
+          "minecraft:diamond",
+          1,
+          410
+        ],
+        [
+          "minecraft:emerald",
+          1,
+          820
+        ],
+        [
+          "minecraft:lapis_lazuli",
+          4,
+          173
+        ],
+        [
+          "minecraft:quartz",
+          4,
+          51
+        ]
+      ]
+    },
+    {
+      "id": "generated-sell-animal_products",
+      "display": "Sell Animal Products",
+      "order": 30,
+      "entries": [
+        [
+          "minecraft:beef",
+          16,
+          51
+        ],
+        [
+          "minecraft:chicken",
+          16,
+          51
+        ],
+        [
+          "minecraft:cod",
+          16,
+          51
+        ],
+        [
+          "minecraft:cooked_beef",
+          16,
+          51
+        ],
+        [
+          "minecraft:cooked_chicken",
+          16,
+          51
+        ],
+        [
+          "minecraft:cooked_cod",
+          16,
+          51
+        ],
+        [
+          "minecraft:cooked_mutton",
+          16,
+          51
+        ],
+        [
+          "minecraft:cooked_porkchop",
+          16,
+          51
+        ],
+        [
+          "minecraft:cooked_rabbit",
+          16,
+          51
+        ],
+        [
+          "minecraft:cooked_salmon",
+          16,
+          51
+        ],
+        [
+          "minecraft:egg",
+          8,
+          13
+        ],
+        [
+          "minecraft:feather",
+          32,
+          77
+        ],
+        [
+          "minecraft:honey_bottle",
+          8,
+          19
+        ],
+        [
+          "minecraft:leather",
+          16,
+          29
+        ],
+        [
+          "minecraft:mutton",
+          16,
+          51
+        ],
+        [
+          "minecraft:porkchop",
+          16,
+          51
+        ],
+        [
+          "minecraft:pufferfish",
+          16,
+          51
+        ],
+        [
+          "minecraft:rabbit",
+          16,
+          51
+        ],
+        [
+          "minecraft:salmon",
+          16,
+          51
+        ],
+        [
+          "minecraft:tropical_fish",
+          16,
+          51
+        ]
+      ]
+    },
+    {
+      "id": "generated-sell-plant_products",
+      "display": "Sell Plant Products",
+      "order": 40,
+      "entries": [
+        [
+          "minecraft:apple",
+          8,
+          51
+        ],
+        [
+          "minecraft:beetroot",
+          16,
+          51
+        ],
+        [
+          "minecraft:cactus",
+          32,
+          13
+        ],
+        [
+          "minecraft:carrot",
+          16,
+          51
+        ],
+        [
+          "minecraft:kelp",
+          64,
+          3
+        ],
+        [
+          "minecraft:potato",
+          16,
+          51
+        ],
+        [
+          "minecraft:sugar_cane",
+          32,
+          51
+        ],
+        [
+          "minecraft:wheat",
+          16,
+          19
+        ]
+      ]
+    }
+  ],
+  "managed_tabs": [
+    {
+      "id": "generated-buy-enchanted_diamond",
+      "display": "Enchanted Diamond",
+      "empty_initially": true
+    }
+  ],
+  "provisional_receipt": {
+    "source_commit": "14f9006d77344cb0558501c2a8a13e0ffdf5e4c1",
+    "workflow_run": 47602398431,
+    "artifact_id": 15967359596,
+    "artifact_sha256": "c6c930926770148b21d1ce5e52550c38021292ed6089fa8bd300e49251a63735",
+    "shop_sha256": "6ce866be83daca9ed69c8d29190fb2f4ae47f3b87f802989304b02a0e020df55",
+    "offer_count": 208,
+    "legacy_template": "docs/qa/donor-reconciliation-20261204/adventurer-shop-73-offer-template.json",
+    "historical_coin_emc": 64,
+    "base_coin_emc": 16,
+    "pricing": "provisional; recalibrate using next authorized same-map census",
+    "runtime_accepted": false
   }
 }

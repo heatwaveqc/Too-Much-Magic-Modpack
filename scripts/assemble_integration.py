@@ -118,6 +118,8 @@ def main() -> None:
     if preflight["unclassified_draft_branches"]:
         print("DRAFT BRANCHES (informational; review readiness before comprehensive QA): "
               + ", ".join(preflight["unclassified_draft_branches"]))
+    from integration_release_sources import effective_sources, verify_selected_path
+    cfg, retired = effective_sources(cfg, ROOT)
     imported: dict[str, str] = {}
     report = []
     manifest = json.loads((ROOT / "manifest/mods.json").read_text(encoding="utf-8"))
@@ -135,6 +137,7 @@ def main() -> None:
             if not found and selector not in stream.get("optional_paths", []):
                 raise RuntimeError("Source selection missing: " + branch + " " + selector)
             for path in found:
+                verify_selected_path(path, retired)
                 if path in imported and imported[path] != branch:
                     raise RuntimeError("Workstream path overlap: " + path)
                 if not path.startswith(("compat/", "integration/", "kubejs/", "config/", "defaultconfigs/", "mods/", "manifest/", "scripts/")):
@@ -166,7 +169,8 @@ def main() -> None:
                 items[mod_id] = item
         report.append({"name": stream["name"], "branch": branch, "sha": source_sha,
                        "mode": stream["mode"], "file_count": len(selected), "files": selected,
-                       "note": stream["note"]})
+                       "note": stream["note"],
+                       **({"effective_release": stream["effective_release"]} if stream.get("effective_release") else {})})
     # Shared KubeJS lang maps are composed key-by-key, never imported as
     # a whole file from one historical feature branch.
     merge_json_locales(cfg)
