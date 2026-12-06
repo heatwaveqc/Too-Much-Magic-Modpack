@@ -118,29 +118,39 @@ jobs:
         with:
           gradle-version: '9.2.1'
           cache-disabled: true
+      - name: Load bounded diagnostic helper from trusted workflow source
+        run: |
+          set -euo pipefail
+          git show "${GITHUB_WORKFLOW_SHA}:scripts/bounded_diagnostics.py" > "$RUNNER_TEMP/tmm-bounded-diagnostics.py"
       - name: Integration preflight (pack baseline only; no assembly)
         id: preflight
         if: env.TARGET == 'test/full-integration'
         run: |
-          python3 scripts/validate_integration_sources.py
-          python3 -m unittest discover -s tests -p test_integration_source_preflight.py
-          python3 scripts/verify_qa_inventory.py --strict-target
+          python3 "$RUNNER_TEMP/tmm-bounded-diagnostics.py" run "$RUNNER_TEMP/tmm-candidate-diagnostics/preflight.log" -- bash -euo pipefail -c '
+            python3 scripts/validate_integration_sources.py
+            python3 -m unittest discover -s tests -p test_integration_source_preflight.py
+            python3 scripts/verify_qa_inventory.py --strict-target
+          '
       - name: Repository metadata and quest checks
         id: metadata
         run: |
-          python3 scripts/validate.py
-          python3 scripts/validate_quests.py
+          python3 "$RUNNER_TEMP/tmm-bounded-diagnostics.py" run "$RUNNER_TEMP/tmm-candidate-diagnostics/metadata.log" -- bash -euo pipefail -c '
+            python3 scripts/validate.py
+            python3 scripts/validate_quests.py
+          '
       - name: Combined Progression source/module checks
         id: progression
         if: env.TARGET == 'dev/progression'
         working-directory: compat/progression
         run: |
-          python3 tools/validate_runtime_namespace.py
-          gradle --no-daemon build
+          python3 "$RUNNER_TEMP/tmm-bounded-diagnostics.py" run "$RUNNER_TEMP/tmm-candidate-diagnostics/progression.log" -- bash -euo pipefail -c '
+            python3 tools/validate_runtime_namespace.py
+            gradle --no-daemon build
+          '
       - name: Combined pack first-party modules (no assembly or boot)
         id: modules
         if: env.TARGET == 'test/full-integration'
-        run: python3 scripts/first_party_runtime.py build
+        run: python3 "$RUNNER_TEMP/tmm-bounded-diagnostics.py" run "$RUNNER_TEMP/tmm-candidate-diagnostics/modules.log" -- python3 scripts/first_party_runtime.py build
       - name: Reject stale candidate evidence
         id: freshness
         env:
@@ -187,4 +197,12 @@ jobs:
           name: ${{ needs.select.outputs.key }}
           path: ${{ runner.temp }}/candidate.json
           if-no-files-found: error
+          retention-days: 14
+      - name: Retain supplemental quick-check diagnostics separately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.select.outputs.key }}-diagnostics
+          path: ${{ runner.temp }}/tmm-candidate-diagnostics/
+          if-no-files-found: ignore
           retention-days: 14
