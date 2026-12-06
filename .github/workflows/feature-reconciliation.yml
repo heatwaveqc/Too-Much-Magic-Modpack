@@ -1,4 +1,4 @@
-# Reviewed Standards #42/#43; TMM #1019. Default-branch PR comments only.
+# Reviewed Standards #42/#43/#120; TMM #1019/#1036. Default-branch PR comments only.
 name: Feature branch reconciliation
 on:
   issue_comment:
@@ -12,22 +12,24 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/feature-reconciliation.yml@4394d5b6656d902a7fa6023b08b538f8ba85a2b7
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/feature-reconciliation.yml@60caafbc7fdedb3538ae3d78a7e4edf813e8958e
     with:
-      tooling_ref: 4394d5b6656d902a7fa6023b08b538f8ba85a2b7
+      tooling_ref: 60caafbc7fdedb3538ae3d78a7e4edf813e8958e
       targets: '["test/full-integration"]'
       packwiz_targets: '["test/full-integration"]'
       writers: '["heatwaveqc"]'
+      experiment_refs: '["experiment/provider-refresh-20261204"]'
       phase: preview
   apply:
     if: ${{ github.ref == 'refs/heads/main' && github.event.issue.pull_request && github.event.comment.author_association == 'OWNER' && github.event.comment.user.login == 'heatwaveqc' && startsWith(github.event.comment.body, '/feature-reconcile apply ') }}
     permissions:
       contents: write
       pull-requests: read
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/feature-reconciliation.yml@4394d5b6656d902a7fa6023b08b538f8ba85a2b7
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/feature-reconciliation.yml@60caafbc7fdedb3538ae3d78a7e4edf813e8958e
     with:
-      tooling_ref: 4394d5b6656d902a7fa6023b08b538f8ba85a2b7
+      tooling_ref: 60caafbc7fdedb3538ae3d78a7e4edf813e8958e
       targets: '["test/full-integration"]'
       packwiz_targets: '["test/full-integration"]'
       writers: '["heatwaveqc"]'
+      experiment_refs: '["experiment/provider-refresh-20261204"]'
       phase: apply
