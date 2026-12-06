@@ -1,0 +1,27 @@
+name: EMC approved residual native preview (NO GAME BOOT)
+on:
+  pull_request:
+    branches: [test/full-integration]
+    paths:
+      - 'scripts/preview_emc_residual.py'
+      - '.github/workflows/emc-residual-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 1036
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch trusted lock helper and frozen donor
+        run: git fetch --no-tags origin 272dd597661cc6396b7f108779482e6c40f17a20 b90c7a6e0aa0288ae9108e3469f6a2c4ea4119b0
+      - name: Preview exact approved residual and static scan
+        run: python3 scripts/preview_emc_residual.py
