@@ -58,4 +58,15 @@ for scroll in scrolls:
 assert not mod.analyze({"tyr_progression:curious_scroll_spellbook"},{},exceptions,protected)["complete"]
 for document in policy["non_transmutable_document_exceptions"]:
     assert not mod.analyze({document},{document:1},exceptions,protected)["complete"]
-print("PASS: all ordinary items require positive EMC; exact protected documents/entitlements must have zero or absent EMC")
+trophy="apotheosis:sigil_of_supremacy"
+malice="apotheosis:sigil_of_malice"
+assert trophy in protected and malice not in exceptions
+for scale in (1,100):
+    assert mod.analyze({trophy,malice},{malice:1179648*scale},exceptions,protected)["complete"]
+    bad=mod.analyze({trophy,malice},{trophy:scale,malice:1179648*scale},exceptions,protected)
+    assert not bad["complete"] and bad["positive_non_transmutable_exception_ids"]==[trophy]
+    assert not mod.analyze({trophy,malice},{},exceptions,protected)["complete"]
+material=json.loads((ROOT/"kubejs/data/tmm/pe_custom_conversions/apotheosis_materials.json").read_text())
+for timing in ("before","after"):
+    assert [x["emc_value"] for x in material["values"][timing] if x.get("id")==malice]==[1179648]
+print("PASS: protected documents, entitlements and Supremacy must have zero or absent EMC; Malice remains positive")

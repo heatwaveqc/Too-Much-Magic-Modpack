@@ -1986,7 +1986,7 @@ hash = "901e3d1a8d2fcf1d60dc648470b7e458ff9e74823c20130fa1d7ce0e32ccbd86"
 
 [[files]]
 file = "kubejs/data/tmm/pe_custom_conversions/apotheosis_materials.json"
-hash = "218f47233b0de5bbb2d38eb134c202e407494e2ffcc80da008d95b39dfd11223"
+hash = "5565d5ace89069cd276af8b0800308c995d6dcc12df357a6a40a4e87ced7f7ad"
 
 [[files]]
 file = "kubejs/data/tmm/pe_custom_conversions/chaos_shards.json"
