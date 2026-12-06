@@ -21,7 +21,12 @@
       "path": "ASSET-CREDITS.md",
       "donor_blob": "1471dad6ef99293f785f90a2d76ddfd8967ba5f9",
       "upstream_blob": "88fd8b82e79c22b700272ca30bc2f243b6808d71",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "rights",
+        "finding": "Original credits retained; transferred first-party Curious Scroll artwork and runtime provider glyph provenance added.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "BOTANIA-ASSET-LICENSE.md",
@@ -69,19 +74,34 @@
       "path": "README.md",
       "donor_blob": "67d699e7298d11a013cdfb2ab732c0575cda986b",
       "upstream_blob": "7ca4f3fd2e606aa8afe1c25bca5ee4e15e0c7b9e",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "docs",
+        "finding": "Historical source slice retained; standalone identity, separated rights, ownership and build instructions added.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
       "donor_blob": "51da61b7ebe143188ff11408e14308efd9dad8be",
       "upstream_blob": "0ba72886fce82d71e41809c09b4f6ecbb14e5f4d",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "rights",
+        "finding": "Adds explicit non-monetized distribution and separate Botania artwork terms; preserve both notices in pack/release.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "build.gradle",
       "donor_blob": "274f621c39d75bf3267fa29089d17443170858c6",
       "upstream_blob": "fb0774cd89049b8428cee998561a1c211c6e2676",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "build",
+        "finding": "Replaces consumer compile directory with immutable Library and 66 provider locks, updated exact providers and mandatory product CI tasks.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "design/ENCHANTING-328.md",
@@ -153,7 +173,12 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/ApprovedExclusionsMapper.java",
       "donor_blob": "a41e65974c36b84feae1e9d47f343a74df224ae7",
       "upstream_blob": "c14c16f372a6dd4495d86b571ece1e4ae938e678",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "valuation",
+        "finding": "Adds approved Supremacy trophy exclusion.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/ApprovedRootPrices.java",
@@ -183,7 +208,12 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaManaMapper.java",
       "donor_blob": "f8d97884923d2615908029f570b7057796f94e09",
       "upstream_blob": "27f511bb00d40212e83e6049eb93731c7edb1137",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "valuation",
+        "finding": "Extends consumed-mana recipe graph to native Terra Plate, rejects special/invalid implementation.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/CanonicalBucketMapper.java",
@@ -237,7 +267,12 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/EconomyMod.java",
       "donor_blob": "0c4f13fa631063adc4b397319c62bef2d64802ee",
       "upstream_blob": "84046e8d4de91dbbd13acbd961b3ce9a646f3dd9",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "ownership",
+        "finding": "Replaces ad hoc presence checks with provider gates; startup resource rates/denomination and scroll ownership fence; removes enchanting and Goety capability registration in favor of assigned products.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/EmbersMachineMapper.java",
@@ -369,7 +404,12 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/ResourceAccounting.java",
       "donor_blob": "1f6633c59aca8da6eb4f41399e01fab28cc454b5",
       "upstream_blob": "c3662910b1ef0cb2e2356ed19d4b5e0042043396",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "valuation",
+        "finding": "Rational default rates routed through immutable valuation profile; startup overrides supported; exact native decimal representation preserved by intent.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/ResourceGraph.java",
@@ -387,7 +427,12 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/StoredResourcePolicy.java",
       "donor_blob": "fd2493470570f02166f1b37ad3b7e47750f41899",
       "upstream_blob": "31dfa37b0cede96fbd59e029a4ed2260589f5d71",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "safety",
+        "finding": "Adds shared embedded item check and native Botania pouch guard.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/TheurgyMaterialMapper.java",
@@ -405,19 +450,34 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/VanillaStateGuard.java",
       "donor_blob": "ea5c5a7fa9e5cd93d99084e54477abd2dfa9ed01",
       "upstream_blob": "c5473cc21ab0f7e712b1c1b46e2fc186a32f8698",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "safety",
+        "finding": "Delegates existing vanilla filled-container detection to shared StoredResourcePolicy.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/audit/ApotheosisShopGemExport.java",
       "donor_blob": "91cfd84bb600e3f4f7430e0938facb66873d6088",
       "upstream_blob": "a63183331c9426ef8b539a298ce29936d61dbcdc",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "valuation",
+        "finding": "Uses EffectiveStackEmc rather than direct DataComponentManager for exported gem and round-trip appraisal.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/audit/EmcCoverageCommands.java",
       "donor_blob": "720c445cd82c2787080e0928da1f7c10633e2109",
       "upstream_blob": "db65d5624edd7a9a6b2a3a6f901177a2c1b8a514",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "valuation",
+        "finding": "Adds diagnostic inspection commands for conversion vs economic value, enchantments and Apothic premium; do not infer gameplay QA.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/audit/EmcCoverageSnapshot.java",
@@ -441,7 +501,12 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/client/ArcaneDiscriminationScreens.java",
       "donor_blob": "a28b78d4102aad6c3c7a2d082545f87b154824f9",
       "upstream_blob": "14e80e8811ad378cfa4e00b34d79176445c8af0c",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "ownership",
+        "finding": "Client event registration removed; Progression must own final screen registration.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/client/PortableAnvilSetupScreen.java",
@@ -477,7 +542,12 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/converter/AccountRefill.java",
       "donor_blob": "c4ef1e7bd45e9c7d8e8eed315d70148e60cb8ee7",
       "upstream_blob": "94325bf0d031e915410fab6b9e138e4253210df4",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "denomination",
+        "finding": "Refill uses denomination-aware rational batch calculation.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/converter/ManaConverters.java",
@@ -489,7 +559,12 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/converter/OpExchange.java",
       "donor_blob": "e78e6952165ddc8b14f35614056797dc860cf534",
       "upstream_blob": "2097fddffdd549a6d752ecbeba767f7c6aa27c12",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "denomination",
+        "finding": "Adds exact reduced OP exchange ratios, physical limits and display text; legacy functions retained.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/converter/SourceConverters.java",
@@ -501,7 +576,12 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/converter/TransferBudget.java",
       "donor_blob": "4320143fb5564c699db6b8f70fd4b77a84de06f9",
       "upstream_blob": "3df661e7c532d1fb5d4ed349450481ed8f3fe184",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "denomination",
+        "finding": "Adds reduced denomination-aware transfer plan; base method retained.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/foundation/PersonalEnchantFilterPolicy.java",
@@ -531,7 +611,12 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/EconomyEnchantingMixinPlugin.java",
       "donor_blob": "d6838938b28405b9e7351c8447418601c4e58c68",
       "upstream_blob": "46af8af09427a5f5183d889b0c4d350e7c9191b0",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "ownership",
+        "finding": "Early plugin now delegates explicit provider/activation requirements; previously reviewed transferred Utilities hooks disabled.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/EidolonPersonalFilterMixin.java",
@@ -585,13 +670,23 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ExpansionScrollTabletMixin.java",
       "donor_blob": "eba31ff2509156784904f57c3c54ae531ef5c4d9",
       "upstream_blob": "03fb2356d81d725b6d8d9036e21c6d2356f914b0",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "safety",
+        "finding": "Adds upgraded-item output protection to existing scroll block.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ExpansionTomeCondenserLockMixin.java",
       "donor_blob": "6afd9684fa37aca0eda3d814b1ce38bfe814db73",
       "upstream_blob": "88f8d25ad9616786bc0b798ff0bcfc775ff4f91a",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "safety",
+        "finding": "Invalidates stale upgraded condenser lock; preserves scroll safety.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/GoetyProjectERemainderMixin.java",
@@ -621,31 +716,56 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/OpConverterConfigMixin.java",
       "donor_blob": "7e198e2a7c9e83c2f0b4d72681476922b8c70f42",
       "upstream_blob": "8c2102da70718daa6760ba29475786da22d8008a",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "denomination",
+        "finding": "Uses denomination-dependent exact native input batch instead of fixed ratio.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/OpConverterLedgerMixin.java",
       "donor_blob": "cf5cd104c4d3fce9e1d13223b4b0535278fab0a8",
       "upstream_blob": "288b6494601e42db5b20019b939daf7651f38e0b",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "denomination",
+        "finding": "Ledger computes exact forward/reverse integral batches, preserves native reverse at scale 1.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/OpConverterStatusMixin.java",
       "donor_blob": "0880e57756c046215e02a1a134eb37661a142963",
       "upstream_blob": "b1920799ed97fc687f5d881e2b67e8a18dbcf6d7",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "denomination",
+        "finding": "Displays actual native reduced conversion ratio.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/OpConverterTierMixin.java",
       "donor_blob": "57216b5efcb1842dcd9ddfecb307d0cc86878eea",
       "upstream_blob": "435eba0a5cbde5e2bc27fde1e71eeadcde86113b",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "denomination",
+        "finding": "Scales EMC throughput and derives physical OP capacities from unscaled value.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/OpConverterTooltipMixin.java",
       "donor_blob": "4ac6f723aeec2033bf9d7da26332953cfdf92288",
       "upstream_blob": "bb3d3e9f5667cb296d17aa8834aa76566a6429ac",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "denomination",
+        "finding": "Tooltip uses actual native reduced conversion ratio.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableAnvilOpenMixin.java",
@@ -759,37 +879,67 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollKnowledgeMixin.java",
       "donor_blob": "df291da15f3b9e9c999092ff984c606ae3edeabd",
       "upstream_blob": "bf8f69210ff51cc3962b537fa1d3321240fb8ad1",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "safety",
+        "finding": "Preserves scroll removal; also projects eligible upgraded knowledge to base or filters held upgrades.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollOutputMixin.java",
       "donor_blob": "ccb57c5b24cdc8f5dada28eec4662cd5295277d3",
       "upstream_blob": "9c66eabec1ac7be6c43560b305009f6a3de95b05",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "safety",
+        "finding": "Rejects upgraded output in addition to scrolls.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollQuickMoveMixin.java",
       "donor_blob": "ee5fd8b77cfd148f5a4ab5790ac0510c656158bf",
       "upstream_blob": "3ea44a1b743d1cbf1b3cbef508f5ced8088e3288",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "safety",
+        "finding": "Rejects upgraded quick-move output in addition to scrolls.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/StoredResourceGuardMixin.java",
       "donor_blob": "a28f6252c6c412481600dd231fc2c799f4dbe0d2",
       "upstream_blob": "0cb6686891e4ca264f24de96845137150c66e312",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "safety",
+        "finding": "Filled items remain blocked; projected/held upgrades use base/zero conversion value.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/TitaniumOpDisplayMixin.java",
       "donor_blob": "7ff5a102a4232a228575b4003f86c2a14fc6041c",
       "upstream_blob": "050b1b5d43b9fbbadbf88f5e6e1f64b707919bcc",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "provider",
+        "finding": "Comment reflects Titanium 4.0.56; actual native metadata and client ABI fixture updated separately.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/TomeCondenserLockMixin.java",
       "donor_blob": "4dc9f53189e0f3437dadf61a0a406f01660bfdbc",
       "upstream_blob": "974077d7ff1aac8c9957efaeb980ffe2cb50eb8b",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "safety",
+        "finding": "Invalidates stale upgraded condenser lock in ProjectE path.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/TomeMaterializationMixin.java",
@@ -849,7 +999,12 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/runtime/enchanting/EnchantingFeatureGate.java",
       "donor_blob": "74e76513d1ad3cbd4a408aba8546f6c9fd53ecee",
       "upstream_blob": "af6e367b440c1275431d77b02f432178b7b3a85b",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "ownership",
+        "finding": "Archived donor gate now delegates provider policy; active enchanting ownership belongs to Progression.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/runtime/enchanting/PersonalEnchantFilter.java",
@@ -945,13 +1100,23 @@
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/shop/DiamondShopStock.java",
       "donor_blob": "ad745c68be0a431104116219f23ce15546a4e7bc",
       "upstream_blob": "2290537e36f6bb7b55eebdd660d480279ad9a18d",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "valuation",
+        "finding": "Dynamic effective physical coin value; refreshes deterministic stock when denomination changes.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/shop/DiamondStockPricing.java",
       "donor_blob": "5357ed9c71611d59a1ec81728eb35da2e1bde06b",
       "upstream_blob": "85bf8a6442dbb1d680084e709d06ef461cf35d78",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "valuation",
+        "finding": "Generalizes 80% pricing to actual currency value with exact integer rounding and existing tolerance.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/java/io/github/heatwaveqc/tmm/economy/shop/ShopDimensionUnlocks.java",
@@ -1005,7 +1170,12 @@
       "path": "src/main/resources/META-INF/neoforge.mods.toml",
       "donor_blob": "daa794f0d08676e1314de419e0094364d4119898",
       "upstream_blob": "7b9dc9eb99df26d46ae33da2501576098a1e6acf",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "provider",
+        "finding": "Requires pinned Library, Titanium update, removes enchanting dependencies, declares Curious Layout.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/resources/assets/tmm_economy/blockstates/emc_catalyst.json",
@@ -1023,7 +1193,12 @@
       "path": "src/main/resources/assets/tmm_economy/lang/en_us.json",
       "donor_blob": "973c43c2c6ef7b6cfd3dd097145f8f7b111cb6e5",
       "upstream_blob": "2b9b753461621e571f8ba683a42ba6418d1d3a4b",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "ownership",
+        "finding": "16 enchanting keys removed from Economy; exact strings must be present in final Progression archive.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/resources/assets/tmm_economy/models/block/emc_catalyst.json",
@@ -1382,19 +1557,34 @@
       "path": "src/main/resources/data/tmm_economy/recipe/emc_catalyst.json",
       "donor_blob": "dd0f0511e6308b279af670d28740f40d0100cdab",
       "upstream_blob": "a05ba7cec21318c3a950ae2057ad16f551ce6552",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "recipe",
+        "finding": "Preserves recipe inputs/output/count; adds ProjectE condition.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/resources/data/tmm_economy/recipe/emc_source_jar.json",
       "donor_blob": "878d70d8f371300961cad3777436eecf4f53aa50",
       "upstream_blob": "dd85b7b96dce6de84f967d833e11d864cf11b524",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "recipe",
+        "finding": "Preserves recipe inputs/output/count; adds ProjectE condition.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/main/resources/tmm_economy.mixins.json",
       "donor_blob": "160e5586b8b1c6699d5977b9c41ce169ac006c83",
       "upstream_blob": "c4e7c953a6d061a05af37a6745625e9d4f213af3",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "ownership",
+        "finding": "Removes six enchanting mixins; adds denomination mixins; Utilities declarations may remain but early plugin must disable them.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/test/java/io/github/heatwaveqc/tmm/economy/CharmPotionEligibilityTest.java",
@@ -1406,7 +1596,12 @@
       "path": "src/test/java/io/github/heatwaveqc/tmm/economy/DiamondStockPricingTest.java",
       "donor_blob": "a1b4abcfada5379d61a215bc9c284b7bc9823edf",
       "upstream_blob": "66f6a203cd9ce18ab86403bc26200ef18283208c",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tests",
+        "finding": "Preserves legacy pricing examples and covers approved 16 EMC coin, invalid/overflow values.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/test/java/io/github/heatwaveqc/tmm/economy/EnchantingFeatureGateTest.java",
@@ -1490,13 +1685,23 @@
       "path": "src/test/java/io/github/heatwaveqc/tmm/economy/converter/OpExchangeTest.java",
       "donor_blob": "d1bf6f0e71ff0be6b1126473245e7bdcd9e66ea4",
       "upstream_blob": "48263f8e8150087f3bb7a518553b1f00adb97849",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tests",
+        "finding": "Adds scale-100 exact OP ratio, limits, round-trip loss and scale-1 equivalence.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/test/java/io/github/heatwaveqc/tmm/economy/converter/TransferBudgetTest.java",
       "donor_blob": "f8da7abb7d5918f6eae35673ed277abb3c9bbcc5",
       "upstream_blob": "eb543ec969011db4c9b022da85dd4cc6b40e88d9",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tests",
+        "finding": "Adds denomination-aware Mana/Source exact batches, refunds, insufficient balance and scale-1 equivalence.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "src/test/java/io/github/heatwaveqc/tmm/economy/foundation/PersonalEnchantFilterPolicyTest.java",
@@ -1562,37 +1767,67 @@
       "path": "tools/audit_goety_remainder_abi.py",
       "donor_blob": "5a55ff0e94947697a130ff3c8ab81984e0d3b6e3",
       "upstream_blob": "03d4971b828acb62fdbdf9c9d79c5fd7a67de8a3",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tooling",
+        "finding": "Goety ABI reads product-owned lock instead of consumer pack path.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "tools/audit_multidose_flask_consumers.py",
       "donor_blob": "803516b91ca0799ad82c31b720f4f344c85f576e",
       "upstream_blob": "55d5805c58f60578419a6d525fea2ec1c0762273",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tooling",
+        "finding": "Multidose ABI uses product-owned locks, provider-version-neutral diagnostics.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "tools/audit_native_emc_link_offline.py",
       "donor_blob": "09604053c046f2087fa4f4df8c3b123418b73b48",
       "upstream_blob": "9e17a14aa0fceaf8af8f2454ffebbe6838ec047b",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tooling",
+        "finding": "EMC Link ABI reads product-owned Expansion lock.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "tools/audit_portable_anvil_abi.py",
       "donor_blob": "7a779a6f5409307e5792307e5b01f1a947caeba6",
       "upstream_blob": "594aed6e40e5df0cccf21a19532c329ae8e32951",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tooling",
+        "finding": "Anvil ABI reads product-owned provider lock; retained migration reference.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "tools/audit_portable_storage.py",
       "donor_blob": "272b3fdfdbc23abe1d946737eba26aec96565ab0",
       "upstream_blob": "c0d63c68d005b2097b8644a235908dedd2e20f57",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tooling",
+        "finding": "Portable storage audit uses standalone source and retained canonical old Ars reference.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "tools/audit_portable_storage_abi.py",
       "donor_blob": "68b40eaf127f12ae3f129b7d68e99c45b5c7fa5f",
       "upstream_blob": "ec51eec490a813770178c376fffa0543df9366bc",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tooling",
+        "finding": "Botania 3.0.1 ABI and payload inspection plus MiniHandbag native storage check; no native behavior claim.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "tools/audit_potion_charm_recipe.py",
@@ -1610,7 +1845,12 @@
       "path": "tools/fetch_compile_classpath.py",
       "donor_blob": "6d115ac6ea0272288a35cbec1028e52dd3c71fec",
       "upstream_blob": "418685566b6572df932f3007aa6c5a244a5abf78",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tooling",
+        "finding": "Classpath expands provider list, validates independent product lock and rejects arbitrary consumer overrides by build contract.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "tools/generate-emc-textures.py",
@@ -1634,25 +1874,45 @@
       "path": "tools/test_verify_client_dependency_closure.py",
       "donor_blob": "9cabd0fcb6458bd226328c21fef602dca3c943c1",
       "upstream_blob": "b9261f46085598ebe042f359c6dfdafa0efff890",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tests",
+        "finding": "Adds Titanium exact-version/client-target/pinned hash regression alongside Jade.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "tools/test_verify_converter_contract.py",
       "donor_blob": "255284d6fb1ba61a988bd4490da2ab0dcf83e352",
       "upstream_blob": "7acff38b8020b8648a075df9847eb866e5104626",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tests",
+        "finding": "Requires ProjectE recipe condition; changes enchanting tests to verify transfer reference and absence of active declarations.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "tools/verify_client_dependency_closure.py",
       "donor_blob": "5a9138059708e7715fd6f76a39163404cce5356a",
       "upstream_blob": "7091bc8c5db8603c4929c77c7bf7dbc45e5905ba",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tooling",
+        "finding": "Generalizes exact client ABI closure from Jade to Jade/Titanium; product-owned pins.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     },
     {
       "path": "tools/verify_converter_contract.py",
       "donor_blob": "cd8f9bc82bb5692deaf121a8e0dac63ec193ee69",
       "upstream_blob": "3a6e797d545608516249da25f9e9103e921b8521",
-      "disposition": "changed_review"
+      "disposition": "changed_review",
+      "semantic_review": {
+        "category": "tooling",
+        "finding": "Converter verifier requires all three native provider conditions and checks enchanting recipe only as inactive migration reference.",
+        "level": "changed-line source comparison; runtime and final paired release acceptance pending"
+      }
     }
   ],
   "resource_review": {
@@ -1694,9 +1954,380 @@
     }
   },
   "remaining": [
-    "Semantic disposition for 52 changed same-path source/test/tool/build/license entries; exact path not functional proof.",
-    "Final released Progression with #13 and #21; archive, provider and config checks; reviewed pair and indexed resource-rate config.",
-    "Retain original donors until replacement approved; remove local build authority only in atomic selection; audit legacy CI references; no ref deletion.",
-    "Fresh-world QA after separate authorization."
-  ]
+    "Final published Progression containing #13 and merged #21, including reviewed source, exact archive and provider parity; compare complete final release and preserve all Progression donor functionality.",
+    "Final paired selection with matching reviewed receipts, exact 29 resource copies, ownership and indexed resource-rate/denomination config; retire local build authority only atomically.",
+    "CI at e6f42e5a63ed3b56a6b2f56146923da825435e5c: three failures explicitly block Utilities compatibility with legacy Economy selected (47595402171,47595402473,47595402494); two fail stale embedded Botania 2.0.2 compile/ABI (47595402512,47595402455). Do not bypass. Economy and Progression main CI already route by pair mode; first-party build routes by release pins. Historical economy-op-converter-audit.yml PR deletion trigger and economy-texture-audit.yml historical feature-push route still reference donor tools; reconcile historical audit coverage before deletion.",
+    "Type A actual final archive/selected module/strict preflight, then authorized fresh-world B/C (converter conservation and ratio, non-transmutables, stock pricing, enchanted gear projection, enchanting menus/refunds/localization, Curious Scroll and Utilities guards). No game boot, publication, shared merge or ref retirement authorized."
+  ],
+  "semantic_review_summary": {
+    "observed_pack_head": "e6f42e5a63ed3b56a6b2f56146923da825435e5c",
+    "governance": "4c974e5642cf244d03bc75531abf18b5576b90e1",
+    "compared": 52,
+    "method": "Compared donor and exact released upstream text blobs; reviewed added/removed unique lines grouped by behavior. Not a formal equivalence proof; unchanged lines/order and upstream implementations require targeted testing where relevant. No unexplained removed feature identified in this pass; transferred ownership is contingent on final release and configuration.",
+    "categories": {
+      "rights": 2,
+      "docs": 1,
+      "build": 1,
+      "valuation": 7,
+      "ownership": 6,
+      "safety": 9,
+      "denomination": 8,
+      "provider": 2,
+      "recipe": 2,
+      "tests": 5,
+      "tooling": 9
+    },
+    "economy_main_ci": 47554378050,
+    "release_id": 470570304,
+    "asset_id": 837802805,
+    "immutable": true,
+    "progression_pr21": "merged; no published Progression release observed",
+    "progression_pr13": "open at b7d8993fcf488575948b5e828c3bdae1f4a12935"
+  },
+  "provider_lock_parity": {
+    "count": 66,
+    "exact_blobs": 65,
+    "equivalent_binary": 1,
+    "rows": [
+      {
+        "path": "mods/apotheosis.pw.toml",
+        "upstream_blob": "0a30251972f008e26c6034ee37d733377797750d",
+        "pack_blob": "0a30251972f008e26c6034ee37d733377797750d"
+      },
+      {
+        "path": "mods/apothic-attributes.pw.toml",
+        "upstream_blob": "07f2f41969bf65c3a8e22c59981c9aece51212b0",
+        "pack_blob": "07f2f41969bf65c3a8e22c59981c9aece51212b0"
+      },
+      {
+        "path": "mods/apothic-enchanting.pw.toml",
+        "upstream_blob": "585e076e76f72a05b3022d6c51f67e14135b92ab",
+        "pack_blob": "585e076e76f72a05b3022d6c51f67e14135b92ab"
+      },
+      {
+        "path": "mods/apothic-spawners.pw.toml",
+        "upstream_blob": "43adbd3c2ad30d60e873b600604dd4a1b1c04067",
+        "pack_blob": "43adbd3c2ad30d60e873b600604dd4a1b1c04067"
+      },
+      {
+        "path": "mods/architectury-api.pw.toml",
+        "upstream_blob": "0299c0bc301ff3650d81fbcfdcbd36560831e0df",
+        "pack_blob": "0299c0bc301ff3650d81fbcfdcbd36560831e0df"
+      },
+      {
+        "path": "mods/ars-nouveau.pw.toml",
+        "upstream_blob": "387105ccb1828f5822cab6712600ebe6e48b3c15",
+        "pack_blob": "387105ccb1828f5822cab6712600ebe6e48b3c15"
+      },
+      {
+        "path": "mods/artifacts.pw.toml",
+        "upstream_blob": "18d77bd432b07aec20e551747cf62080df49fa6e",
+        "pack_blob": "18d77bd432b07aec20e551747cf62080df49fa6e"
+      },
+      {
+        "path": "mods/astral-sorcery.pw.toml",
+        "upstream_blob": "d00fcf6db5bc1e1f2be8bfab9190a8488988c80f",
+        "pack_blob": "d00fcf6db5bc1e1f2be8bfab9190a8488988c80f"
+      },
+      {
+        "path": "mods/bookshelf.pw.toml",
+        "upstream_blob": "c9c67f42d0f6492790f49f2cca62f153a002cf44",
+        "pack_blob": "c9c67f42d0f6492790f49f2cca62f153a002cf44"
+      },
+      {
+        "path": "mods/botania-revived.pw.toml",
+        "upstream_blob": "aad1aabebe289b035ea320d619088d67bd1a023e",
+        "pack_blob": "5d2f3e61c3a47fd998eefc24161847decb3e1df6",
+        "equivalence": {
+          "file_id": 10043802,
+          "project_id": 1725641,
+          "filename": "Botania-Revived-1.21.1-3.0.1-NeoForge.jar",
+          "sha1": "38f496e47649a026ca564f08518ac5b53d53e0af",
+          "sha512": "ea483d66e919982902f64fcba4d9f3dd3694ca659a141b73fe9a4fa8f31b66e5edc1c868cae5e01aa3c00f008476fa90832aeb6f3aaf150aaf85d5e4f8057150",
+          "sha256": "e462f9da2b32d9dbad44ad7947c82b032fd3969bd56bc6815ff6d8aa11210bf9",
+          "evidence": "docs/qa/provider-refresh-20261204.json selected.botania-revived verified_hashes"
+        }
+      },
+      {
+        "path": "mods/brandons-core.pw.toml",
+        "upstream_blob": "b7925334d51a7507fb237901d0007697adf88d01",
+        "pack_blob": "b7925334d51a7507fb237901d0007697adf88d01"
+      },
+      {
+        "path": "mods/caelus.pw.toml",
+        "upstream_blob": "1c4d3141969e77403b24dd458c866f1d9f86f7e9",
+        "pack_blob": "1c4d3141969e77403b24dd458c866f1d9f86f7e9"
+      },
+      {
+        "path": "mods/cloth-config.pw.toml",
+        "upstream_blob": "21af7b6f69a79f551d3bbda12a42e4987339b0f6",
+        "pack_blob": "21af7b6f69a79f551d3bbda12a42e4987339b0f6"
+      },
+      {
+        "path": "mods/codechicken-lib-1-8.pw.toml",
+        "upstream_blob": "7d446d5aa5cdb55708a1ab11d34f354d7901c4cc",
+        "pack_blob": "7d446d5aa5cdb55708a1ab11d34f354d7901c4cc"
+      },
+      {
+        "path": "mods/curios.pw.toml",
+        "upstream_blob": "fcebb460b087623526bda071d3973ab942ba73a7",
+        "pack_blob": "fcebb460b087623526bda071d3973ab942ba73a7"
+      },
+      {
+        "path": "mods/cyclops-core.pw.toml",
+        "upstream_blob": "2449bda465c3e811924496e26b2135325bdfb7f1",
+        "pack_blob": "2449bda465c3e811924496e26b2135325bdfb7f1"
+      },
+      {
+        "path": "mods/draconic-evolution.pw.toml",
+        "upstream_blob": "6d34359c3ed4614853bbad14b29a8e0a84426d8d",
+        "pack_blob": "6d34359c3ed4614853bbad14b29a8e0a84426d8d"
+      },
+      {
+        "path": "mods/eidolon-repraised.pw.toml",
+        "upstream_blob": "6e3b0b416ff8ac83278fae027ecb1b1a7ad7d482",
+        "pack_blob": "6e3b0b416ff8ac83278fae027ecb1b1a7ad7d482"
+      },
+      {
+        "path": "mods/embers-re-ignited.pw.toml",
+        "upstream_blob": "7885fb7b2363a49b069d2387079951721545e7e7",
+        "pack_blob": "7885fb7b2363a49b069d2387079951721545e7e7"
+      },
+      {
+        "path": "mods/enchanted-witchcraft.pw.toml",
+        "upstream_blob": "fdbe4615d1ae754b7c4caf48b401dc4d70b57e84",
+        "pack_blob": "fdbe4615d1ae754b7c4caf48b401dc4d70b57e84"
+      },
+      {
+        "path": "mods/evilcraft.pw.toml",
+        "upstream_blob": "7c837291adecb313452b04b04895d37c54dd01e1",
+        "pack_blob": "7c837291adecb313452b04b04895d37c54dd01e1"
+      },
+      {
+        "path": "mods/extra-botany-revived.pw.toml",
+        "upstream_blob": "273431b87fe46d4cd378f8b5c9f4f2d240d26921",
+        "pack_blob": "273431b87fe46d4cd378f8b5c9f4f2d240d26921"
+      },
+      {
+        "path": "mods/fenns_totemic.pw.toml",
+        "upstream_blob": "d66b77cd5e6e6fb7cdc46d1b591170825fff14a6",
+        "pack_blob": "d66b77cd5e6e6fb7cdc46d1b591170825fff14a6"
+      },
+      {
+        "path": "mods/feywild.pw.toml",
+        "upstream_blob": "96e9f28917c40455115a2cebdb40659f65fe3aca",
+        "pack_blob": "96e9f28917c40455115a2cebdb40659f65fe3aca"
+      },
+      {
+        "path": "mods/forbidden-arcanus.pw.toml",
+        "upstream_blob": "47f188a5008521f53cf66cd7e919ddb3efd5c1d6",
+        "pack_blob": "47f188a5008521f53cf66cd7e919ddb3efd5c1d6"
+      },
+      {
+        "path": "mods/ftb-library-forge.pw.toml",
+        "upstream_blob": "60738870baa780d20e1635bab1c2cd78eccaa9ed",
+        "pack_blob": "60738870baa780d20e1635bab1c2cd78eccaa9ed"
+      },
+      {
+        "path": "mods/ftb-quests-forge.pw.toml",
+        "upstream_blob": "23e209331886b60d8d203337557328bdcb4e1059",
+        "pack_blob": "23e209331886b60d8d203337557328bdcb4e1059"
+      },
+      {
+        "path": "mods/ftb-teams-forge.pw.toml",
+        "upstream_blob": "b42d91d70020792606973005596431098a5a18b9",
+        "pack_blob": "b42d91d70020792606973005596431098a5a18b9"
+      },
+      {
+        "path": "mods/geckolib.pw.toml",
+        "upstream_blob": "2b841901e1ee37dde74cb69d08d70ff987d4ceb7",
+        "pack_blob": "2b841901e1ee37dde74cb69d08d70ff987d4ceb7"
+      },
+      {
+        "path": "mods/goety.pw.toml",
+        "upstream_blob": "4cc2fb96fd47f0cf6c12c72361f86273126542bb",
+        "pack_blob": "4cc2fb96fd47f0cf6c12c72361f86273126542bb"
+      },
+      {
+        "path": "mods/hammer-lib.pw.toml",
+        "upstream_blob": "d840483e6adf6bdc44337f999eaa1ebca9562d6a",
+        "pack_blob": "d840483e6adf6bdc44337f999eaa1ebca9562d6a"
+      },
+      {
+        "path": "mods/hexerei.pw.toml",
+        "upstream_blob": "e857bb8ca31e171b3d1d718d3ed344ce5f2193a0",
+        "pack_blob": "e857bb8ca31e171b3d1d718d3ed344ce5f2193a0"
+      },
+      {
+        "path": "mods/improvable-skills.pw.toml",
+        "upstream_blob": "00fd2e63ee13d49dfbbc17bd5f73121e77a3951f",
+        "pack_blob": "00fd2e63ee13d49dfbbc17bd5f73121e77a3951f"
+      },
+      {
+        "path": "mods/irons-lib.pw.toml",
+        "upstream_blob": "e462c9f3396f568bf1d7a1dbdca10c8e6fd43997",
+        "pack_blob": "e462c9f3396f568bf1d7a1dbdca10c8e6fd43997"
+      },
+      {
+        "path": "mods/irons-spells-n-spellbooks.pw.toml",
+        "upstream_blob": "7bb0f4df616216ce49e9092a429a4d4261492050",
+        "pack_blob": "7bb0f4df616216ce49e9092a429a4d4261492050"
+      },
+      {
+        "path": "mods/jade.pw.toml",
+        "upstream_blob": "c3f4cf9f1b44b1fba68587f6fc73f572a63b1317",
+        "pack_blob": "c3f4cf9f1b44b1fba68587f6fc73f572a63b1317"
+      },
+      {
+        "path": "mods/just-another-witchery-remake.pw.toml",
+        "upstream_blob": "2d7f8a98e27cd9683fe4af3037ba27c69cf91288",
+        "pack_blob": "2d7f8a98e27cd9683fe4af3037ba27c69cf91288"
+      },
+      {
+        "path": "mods/lodestonelib.pw.toml",
+        "upstream_blob": "bd1af9ae5012d1b157671321c911158b7b02b7e6",
+        "pack_blob": "bd1af9ae5012d1b157671321c911158b7b02b7e6"
+      },
+      {
+        "path": "mods/malum.pw.toml",
+        "upstream_blob": "2caa7abf96c8b006d29a258dcab70e320f52be9e",
+        "pack_blob": "2caa7abf96c8b006d29a258dcab70e320f52be9e"
+      },
+      {
+        "path": "mods/modonomicon.pw.toml",
+        "upstream_blob": "f62900226b9ba4ac495fbf779b6060ca189c3761",
+        "pack_blob": "f62900226b9ba4ac495fbf779b6060ca189c3761"
+      },
+      {
+        "path": "mods/modopedia.pw.toml",
+        "upstream_blob": "901e576d8524d26d2a1d7047f9531f03a17dcad7",
+        "pack_blob": "901e576d8524d26d2a1d7047f9531f03a17dcad7"
+      },
+      {
+        "path": "mods/neovitae.pw.toml",
+        "upstream_blob": "5f3712d3030da7d8805ca87cef2a5e77a5efde54",
+        "pack_blob": "5f3712d3030da7d8805ca87cef2a5e77a5efde54"
+      },
+      {
+        "path": "mods/observerlib.pw.toml",
+        "upstream_blob": "891cd746c068ba67c59c0aaee910d0867be62e0a",
+        "pack_blob": "891cd746c068ba67c59c0aaee910d0867be62e0a"
+      },
+      {
+        "path": "mods/occultism.pw.toml",
+        "upstream_blob": "2069808bbd7c5eef2e753e6bd1eddef666f2594a",
+        "pack_blob": "2069808bbd7c5eef2e753e6bd1eddef666f2594a"
+      },
+      {
+        "path": "mods/pastel.pw.toml",
+        "upstream_blob": "ca00de0d794a4a0c7146ded2489e96d75a196c10",
+        "pack_blob": "ca00de0d794a4a0c7146ded2489e96d75a196c10"
+      },
+      {
+        "path": "mods/patchouli.pw.toml",
+        "upstream_blob": "2f4f333de596e1c5cb62504a893dbfa994e273c0",
+        "pack_blob": "2f4f333de596e1c5cb62504a893dbfa994e273c0"
+      },
+      {
+        "path": "mods/placebo.pw.toml",
+        "upstream_blob": "21de0d0288f4b5d0d79e82e693e012dca7ddf13b",
+        "pack_blob": "21de0d0288f4b5d0d79e82e693e012dca7ddf13b"
+      },
+      {
+        "path": "mods/playeranimator.pw.toml",
+        "upstream_blob": "748333680f8e2990e512c45fe4fe8de533cf9db5",
+        "pack_blob": "748333680f8e2990e512c45fe4fe8de533cf9db5"
+      },
+      {
+        "path": "mods/prefab.pw.toml",
+        "upstream_blob": "7fed4e860e4e2a15e3a7c0fbdc0b632a55717411",
+        "pack_blob": "7fed4e860e4e2a15e3a7c0fbdc0b632a55717411"
+      },
+      {
+        "path": "mods/primal-magick.pw.toml",
+        "upstream_blob": "88c2efae9dccbc9e17604ddd622dfb5a4c346abb",
+        "pack_blob": "88c2efae9dccbc9e17604ddd622dfb5a4c346abb"
+      },
+      {
+        "path": "mods/project-expansion.pw.toml",
+        "upstream_blob": "0ab73764392c1546bb7e516c6f0707277a0eda67",
+        "pack_blob": "0ab73764392c1546bb7e516c6f0707277a0eda67"
+      },
+      {
+        "path": "mods/projecte-energy-converters.pw.toml",
+        "upstream_blob": "d5c56f42259f764e515ead728ec4f9ba32cc0a8a",
+        "pack_blob": "d5c56f42259f764e515ead728ec4f9ba32cc0a8a"
+      },
+      {
+        "path": "mods/projecte.pw.toml",
+        "upstream_blob": "d1d1f5acf27c282264dca364ddb8a8b387766868",
+        "pack_blob": "d1d1f5acf27c282264dca364ddb8a8b387766868"
+      },
+      {
+        "path": "mods/puzzles-lib.pw.toml",
+        "upstream_blob": "78fa276d3a81888bea7b434b0a163ee856a74891",
+        "pack_blob": "78fa276d3a81888bea7b434b0a163ee856a74891"
+      },
+      {
+        "path": "mods/q-shop.pw.toml",
+        "upstream_blob": "f778b4e8ff880090cf5743e540c8fc6472ed2c54",
+        "pack_blob": "f778b4e8ff880090cf5743e540c8fc6472ed2c54"
+      },
+      {
+        "path": "mods/relics.pw.toml",
+        "upstream_blob": "326ee4cb5ad894f8d11da87263bb55ab38a368fd",
+        "pack_blob": "326ee4cb5ad894f8d11da87263bb55ab38a368fd"
+      },
+      {
+        "path": "mods/reliquary-reincarnations.pw.toml",
+        "upstream_blob": "232df24cbade9bc35fde8777087800b09eb27d41",
+        "pack_blob": "232df24cbade9bc35fde8777087800b09eb27d41"
+      },
+      {
+        "path": "mods/replication.pw.toml",
+        "upstream_blob": "fde3dad066620a77b8bbe7dcf7ca1ed6565f21d5",
+        "pack_blob": "fde3dad066620a77b8bbe7dcf7ca1ed6565f21d5"
+      },
+      {
+        "path": "mods/resourceful-config.pw.toml",
+        "upstream_blob": "baea237c7472268bc44025d157894a71c9a639fa",
+        "pack_blob": "baea237c7472268bc44025d157894a71c9a639fa"
+      },
+      {
+        "path": "mods/resourceful-lib.pw.toml",
+        "upstream_blob": "ab5aa952bb3e56052b3234de5aba0b4c4ee493cd",
+        "pack_blob": "ab5aa952bb3e56052b3234de5aba0b4c4ee493cd"
+      },
+      {
+        "path": "mods/roots-classic.pw.toml",
+        "upstream_blob": "52cfa6bf0329861888134b91dffbd99cbbc262a8",
+        "pack_blob": "52cfa6bf0329861888134b91dffbd99cbbc262a8"
+      },
+      {
+        "path": "mods/smartbrainlib.pw.toml",
+        "upstream_blob": "36a75f5dba52e313ad5631135e701f49a0bf1591",
+        "pack_blob": "36a75f5dba52e313ad5631135e701f49a0bf1591"
+      },
+      {
+        "path": "mods/stateobserver.pw.toml",
+        "upstream_blob": "4b67416d62f5b728b241aa16c4ab496853e8e96e",
+        "pack_blob": "4b67416d62f5b728b241aa16c4ab496853e8e96e"
+      },
+      {
+        "path": "mods/theurgy.pw.toml",
+        "upstream_blob": "117355950c2399290b33046a3adc585589a0c66a",
+        "pack_blob": "117355950c2399290b33046a3adc585589a0c66a"
+      },
+      {
+        "path": "mods/titanium.pw.toml",
+        "upstream_blob": "37e575db09131b0696950386263e89163b87f0c9",
+        "pack_blob": "37e575db09131b0696950386263e89163b87f0c9"
+      },
+      {
+        "path": "mods/valhelsia-core.pw.toml",
+        "upstream_blob": "cbd13910ca633e22af920796bfafdda2c2a26f97",
+        "pack_blob": "cbd13910ca633e22af920796bfafdda2c2a26f97"
+      }
+    ]
+  }
 }

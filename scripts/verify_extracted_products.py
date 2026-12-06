@@ -122,6 +122,23 @@ def verify_scroll_ownership(z, metadata, mod):
         raise ValueError("Missing exact Economy Curious Layout provider gate")
 
 
+def verify_enchanting_locale(z, mod, root=ROOT):
+    """Keep the exact transferred user-facing strings in the sole active owner."""
+    review = json.loads((root / DONOR_RECEIPT).read_text())["resource_review"]["progression"]
+    path = review["locale_path"]
+    expected = review["locale_keys"]
+    if path != "assets/tmm_economy/lang/en_us.json" or len(expected) != 16:
+        raise ValueError("Missing reviewed enchanting locale contract")
+    if z.namelist().count(path) != 1:
+        raise ValueError("Missing or duplicate Economy namespace locale: " + mod)
+    actual = json.loads(z.read(path))
+    if mod == "tyr_progression":
+        if any(actual.get(k) != v for k, v in expected.items()):
+            raise ValueError("Missing or changed transferred enchanting locale in Progression")
+    elif set(actual) & set(expected):
+        raise ValueError("Economy still owns transferred enchanting locale")
+
+
 def verify_product_jar(jar, mod, pins):
     verify_release_jar(jar,pins[mod])
     with zipfile.ZipFile(jar) as z:
@@ -135,6 +152,7 @@ def verify_product_jar(jar, mod, pins):
         if any(n.startswith("io/github/heatwaveqc/tyr/library/") and n.endswith(".class") for n in z.namelist()):
             raise ValueError("Bundled duplicate Library classes")
         verify_scroll_ownership(z, metadata, mod)
+        verify_enchanting_locale(z, mod)
         if mod == "tyr_progression":
             from verify_progression_contracts import verify_archive
             verify_archive(z)

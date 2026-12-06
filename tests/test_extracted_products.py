@@ -12,6 +12,9 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from verify_extracted_products import mode, verify_product_jar, verify_receipts, verify_pack_resource_retention, DONOR_RECEIPT, CORE, NEWBIE, FORMS, ENCHANTING, SCROLL_SLOTS
 from verify_progression_contracts import MONK_RESOURCE, BLOOD, BLOOD_POLICY, BLOOD_PROBE, TRANSFORM, TRANSFORMATION_CLASSES
 
+ROOT = Path(__file__).resolve().parents[1]
+LOCALE_REVIEW = json.loads((ROOT / DONOR_RECEIPT).read_text())["resource_review"]["progression"]
+
 class ExtractedProductsTest(unittest.TestCase):
     def test_retained_pack_resources(self):
         root = Path(__file__).resolve().parents[1]
@@ -50,7 +53,7 @@ class ExtractedProductsTest(unittest.TestCase):
     def test_economy_archive_ownership(self):
         with tempfile.TemporaryDirectory() as tmp:
             jar=Path(tmp)/"economy.jar"
-            for case in ("valid","wrong_library","duplicate_recipe","transferred_mixin","bundled_library"):
+            for case in ("valid","wrong_library","duplicate_recipe","transferred_mixin","bundled_library","duplicate_locale","missing_locale"):
                 with zipfile.ZipFile(jar,"w") as z:
                     version="0.1.0" if case=="wrong_library" else "0.2.0"
                     z.writestr("META-INF/neoforge.mods.toml",'[[mods]]\nmodId="tmm_economy"\n[[dependencies.tmm_economy]]\nmodId="tyr_library"\ntype="required"\nside="BOTH"\nversionRange="['+version+']"\n[[mixins]]\nconfig="tmm_economy.mixins.json"\n[[mixins]]\nconfig="tmm_economy_curious_layout.mixins.json"\n')
@@ -65,6 +68,8 @@ class ExtractedProductsTest(unittest.TestCase):
                     z.writestr("tmm_economy_curious_layout.mixins.json",json.dumps({"package":pkg,"plugin":pkg+".CuriousLayoutMixinPlugin","mixins":layout_mixins}))
                     for name in layout_mixins:
                         z.writestr(runtime+"mixin/"+name+".class",b"fixture")
+                    if case != "missing_locale":
+                        z.writestr(LOCALE_REVIEW["locale_path"],json.dumps(LOCALE_REVIEW["locale_keys"] if case=="duplicate_locale" else {}))
                     names=["StoredResourceGuardMixin"]
                     if case=="transferred_mixin": names.append("PortableAnvilOpenMixin")
                     z.writestr("tmm_economy.mixins.json",json.dumps({"package":"test.mixin","mixins":names,"plugin":"io.github.heatwaveqc.tmm.economy.mixin.EconomyEnchantingMixinPlugin"}))
@@ -79,7 +84,7 @@ class ExtractedProductsTest(unittest.TestCase):
     def test_progression_archive_coverage(self):
         with tempfile.TemporaryDirectory() as tmp:
             jar=Path(tmp)/"progression.jar"
-            for case in ("valid","missing_recipe","missing_mixin_class","missing_monk","wrong_mxp","missing_blood","unsafe_blood","missing_transform","active_preview"):
+            for case in ("valid","missing_recipe","missing_mixin_class","missing_monk","wrong_mxp","missing_blood","unsafe_blood","missing_transform","active_preview","missing_locale","changed_locale"):
                 with zipfile.ZipFile(jar,"w") as z:
                     header='[[mods]]\nmodId="tyr_progression"\n[[dependencies.tyr_progression]]\nmodId="tyr_library"\ntype="required"\nside="BOTH"\nversionRange="[0.2.0]"\n'
                     for k,(name,mixins,client,plugin) in enumerate((
@@ -110,6 +115,10 @@ class ExtractedProductsTest(unittest.TestCase):
                     catalog={"status":"source_ready_not_active","skillCount":37,
                              "skills":[{"id":str(i),"active":case=="active_preview" and i==0} for i in range(37)]}
                     z.writestr("tyr-form-skills.json",json.dumps(catalog))
+                    if case != "missing_locale":
+                        locale = dict(LOCALE_REVIEW["locale_keys"])
+                        if case == "changed_locale": locale[next(iter(locale))] = "changed"
+                        z.writestr(LOCALE_REVIEW["locale_path"],json.dumps(locale))
                     z.writestr("io/github/heatwaveqc/tyr/progression/enchanting/EnchantingModule.class",b"fixture")
                     z.writestr("io/github/heatwaveqc/tyr/progression/core/ProgressionApi.class",b"fixture")
                     if case!="missing_recipe": z.writestr("data/tmm_economy/recipe/arcane_discrimination.json","{}")
