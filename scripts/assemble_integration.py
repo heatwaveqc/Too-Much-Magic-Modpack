@@ -20,6 +20,9 @@ RECORD = ROOT / "manifest/integration-lock.json"
 # Explicit feature/fix/design/audit branches still require classification.
 TRACKED_PREFIXES = ("feature/", "fix/", "design/", "audit/")
 PACK_DIRS = ("config", "defaultconfigs", "kubejs", "mods", "resourcepacks")
+# Native TrashSlot loads this approved client default from the instance root (#988).
+# Never discover arbitrary root files, including personal options or saves.
+PACK_ROOT_FILES = frozenset({"TrashSlotSaveState.default.json"})
 
 def git(*args: str, check: bool = True) -> str:
     cp = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
@@ -33,15 +36,28 @@ def blob(ref: str, path: str) -> str:
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
+def approved_indexed_root_files(root: Path) -> list[str]:
+    """Check existing index membership without writes or downloads."""
+    old = tomllib.loads((root / "index.toml").read_text(encoding="utf-8"))
+    if old["hash-format"] != "sha256":
+        raise RuntimeError("Unexpected index hash format")
+    root_files = []
+    for entry in old["files"]:
+        name = entry["file"]
+        if name.startswith(tuple(d + "/" for d in PACK_DIRS)):
+            continue
+        if name not in PACK_ROOT_FILES:
+            raise RuntimeError("Index contains unexpected path: " + name)
+        path = root / name
+        if entry.get("metafile") or not path.is_file() or path.is_symlink():
+            raise RuntimeError("Invalid approved root configuration: " + name)
+        root_files.append(name)
+    return root_files
+
 def refresh_packwiz_index() -> None:
     # A source-only first-party module must NEVER accidentally be shipped by packwiz.
-    # We include only actual in-instance config, KubeJS and pinned metadata.
-    old = tomllib.loads((ROOT / "index.toml").read_text(encoding="utf-8"))
-    assert old["hash-format"] == "sha256"
-    for entry in old["files"]:
-        if not entry["file"].startswith(tuple(d + "/" for d in PACK_DIRS)):
-            raise RuntimeError("Index contains unexpected directory: " + entry["file"])
-    paths = []
+    # Include only reviewed indexed root defaults, config, KubeJS and pinned metadata.
+    paths = approved_indexed_root_files(ROOT)
     for dirname in PACK_DIRS:
         for path in (ROOT / dirname).rglob("*"):
             if not path.is_file() or path.name.startswith("."):
