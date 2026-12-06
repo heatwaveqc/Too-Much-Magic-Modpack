@@ -203,6 +203,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ needs.select.outputs.key }}-diagnostics
-          path: ${{ runner.temp }}/tmm-candidate-diagnostics/
+          path: |
+            ${{ runner.temp }}/tmm-candidate-diagnostics/
+            ${{ runner.temp }}/tmm-first-party-diagnostics/
           if-no-files-found: ignore
           retention-days: 14
