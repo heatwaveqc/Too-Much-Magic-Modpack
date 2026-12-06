@@ -42,10 +42,10 @@ jobs:
     concurrency:
       group: tyr-native-integration-art
       cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-observe.yml@a3d02b950e4a28458d606fdf96c8640b732ff215
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-observe.yml@a00a43feebb70cbabb9a544fbe4663f147b72efe
     with:
       profile_key: 'art'
-      tooling_sha: 'a3d02b950e4a28458d606fdf96c8640b732ff215'
+      tooling_sha: 'a00a43feebb70cbabb9a544fbe4663f147b72efe'
   execute:
     if: >-
       github.repository == 'heatwaveqc/Too-Much-Magic-Modpack' &&
@@ -70,10 +70,10 @@ jobs:
     concurrency:
       group: tyr-native-integration-art
       cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-execute.yml@a3d02b950e4a28458d606fdf96c8640b732ff215
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-execute.yml@a00a43feebb70cbabb9a544fbe4663f147b72efe
     with:
       profile_key: 'art'
-      tooling_sha: 'a3d02b950e4a28458d606fdf96c8640b732ff215'
+      tooling_sha: 'a00a43feebb70cbabb9a544fbe4663f147b72efe'
   revoke:
     if: >-
       github.repository == 'heatwaveqc/Too-Much-Magic-Modpack' &&
@@ -92,7 +92,7 @@ jobs:
     concurrency:
       group: tyr-native-integration-art
       cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-revoke.yml@a3d02b950e4a28458d606fdf96c8640b732ff215
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-revoke.yml@a00a43feebb70cbabb9a544fbe4663f147b72efe
     with:
       profile_key: 'art'
-      tooling_sha: 'a3d02b950e4a28458d606fdf96c8640b732ff215'
+      tooling_sha: 'a00a43feebb70cbabb9a544fbe4663f147b72efe'

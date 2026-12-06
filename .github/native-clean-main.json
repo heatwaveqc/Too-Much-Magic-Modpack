@@ -54,7 +54,7 @@
     "verified_at": "2026-12-05T20:57:28Z"
   },
   "caller": "native-clean-main.yml",
-  "candidate_workflow_blob": "0e3ad80f22a7f66c04f2f2a015e8175081a9b1bc",
+  "candidate_workflow_blob": "cddfb913b851f96f6a0df85e04fe4b97e7b43690",
   "integrator_ids": [
     22598785
   ],
@@ -75,10 +75,11 @@
         "identity_format": "checkout-v1",
         "required_steps": [
           "Checkout exact candidate",
-          "Run canonical policy fixtures"
+          "Checkout pinned Standards tooling",
+          "Validate integration configuration"
         ],
         "workflow": "integration-policy-quick.yml",
-        "workflow_blob": "0e3ad80f22a7f66c04f2f2a015e8175081a9b1bc",
+        "workflow_blob": "cddfb913b851f96f6a0df85e04fe4b97e7b43690",
         "workflow_id": 442378586
       }
     ],
@@ -103,5 +104,5 @@
   "repository": "heatwaveqc/Too-Much-Magic-Modpack",
   "schema": 2,
   "target": "main",
-  "tooling_sha": "a3d02b950e4a28458d606fdf96c8640b732ff215"
+  "tooling_sha": "a00a43feebb70cbabb9a544fbe4663f147b72efe"
 }
