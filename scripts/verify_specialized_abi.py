@@ -3,7 +3,9 @@
 
 Old source selection executes the original script. Released selection requires
 specific audited evidence for each scope, the exact selected provider pins,
-and a successful upstream job/step at the release source commit. A generic
+and a successful upstream job/step at the release source commit, or a replay
+of the immutable release's exact scoped audit against verified pinned bytes.
+Changed historical inputs also require exact upstream upgrade evidence. A generic
 green module run, historical baseline audit or presence of a script is not
 sufficient. Never compile or restore a retired donor.
 """
@@ -185,6 +187,131 @@ def verify_record(root, audit, provider="", api=read_api):
         raise ValueError("Missing successful upstream ABI job/step: "+key)
     print("PASS: reviewed specialized ABI evidence",key,record["run"],record["job"])
 
+# The historical audits are bytecode/data inspection scripts, not a mod build.
+# Replay them from the exact released source with their original independent
+# embedded hash/semantic checks intact. Bind their network reads to verified
+# selected bytes; the three changed providers have separately reviewed exact
+# upstream old/new parity evidence and a hash-verified historical reference.
+def replay_source(directory, record, source, path):
+    from first_party_runtime import git_blob_sha
+    digest = record["source_blobs"].get(path)
+    if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{40}", digest):
+        raise ValueError("Missing reviewed release audit blob: " + path)
+    url = "https://raw.githubusercontent.com/" + REPO + "/" + source + "/" + path
+    with urlopen(Request(url, headers={"User-Agent": "TMM-specialized-abi"}), timeout=30) as response:
+        data = response.read(2_000_001)
+    if len(data) > 2_000_000 or git_blob_sha(data) != digest:
+        raise ValueError("Released audit source differs from reviewed Git blob: " + path)
+    target = directory / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    return target
+
+
+def verify_upgrade_evidence(record, source, api):
+    run_id, job_id = record["upstream_run"], record["upstream_job"]
+    run = api("actions/runs/" + str(run_id))
+    job = api("actions/jobs/" + str(job_id))
+    artifact = api("actions/artifacts/" + str(record["diagnostic_artifact"]))
+    if (run.get("id") != run_id or run.get("head_sha") != source
+            or run.get("status") != "completed" or run.get("conclusion") != "success"
+            or job.get("id") != job_id or job.get("run_id") != run_id
+            or job.get("status") != "completed" or job.get("conclusion") != "success"
+            or len([s for s in job.get("steps", []) if s.get("name") == record["upstream_step"]
+                    and s.get("conclusion") == "success"]) != 1
+            or artifact.get("id") != record["diagnostic_artifact"]
+            or artifact.get("digest") != "sha256:" + record["diagnostic_archive_sha256"]
+            or artifact.get("workflow_run", {}).get("id") != run_id):
+        raise ValueError("Exact reviewed upgrade diagnostic identity no longer matches")
+
+
+def replay_provider_bytes(selected, slugs, record, source, api=read_api):
+    import hashlib
+    from download_mods import fetch_verified
+    changed = set(slugs) & set(record.get("upgrades", {}))
+    if changed:
+        verify_upgrade_evidence(record, source, api)
+    result = {}
+    for slug in slugs:
+        pin = tomllib.loads(selected[slug].read_text())
+        current = fetch_verified(pin)
+        if len(current) > 250_000_000:
+            raise ValueError("Oversize scoped provider: " + slug)
+        name = pin["filename"]
+        if slug in changed:
+            review = record["upgrades"][slug]
+            if (name != review["filename"] or hashlib.sha256(current).hexdigest() != review["sha256"]
+                    or review["report"] not in {"historical-abi", "additional-abi"}
+                    or not re.fullmatch(r"[0-9a-f]{64}", review["log_sha256"]) or not review["review"]):
+                raise ValueError("Selected upgrade differs from reviewed report: " + slug)
+            print("CURRENT UPGRADE VERIFIED", slug, name, review["sha256"], review["report"], flush=True)
+            name = review["legacy_filename"]
+            current = fetch_verified({"filename": name, "download": {"url": review["legacy_url"],
+                                      "hash-format": "sha256", "hash": review["legacy_sha256"]}})
+            if hashlib.sha256(current).hexdigest() != review["legacy_sha256"]:
+                raise ValueError("Wrong historical reference: " + slug)
+        if name in result:
+            raise ValueError("Duplicate scoped audit filename: " + name)
+        result[name] = current
+    return result
+
+
+def run_released_audit(root, audit, provider="", api=read_api):
+    import contextlib
+    import hashlib
+    import io
+    import runpy
+    import tempfile
+    from unittest.mock import patch
+    from urllib.parse import urlsplit, unquote
+    script, slugs, key = scope(audit, provider)
+    pin = verify_receipts(root)[PRODUCT]
+    receipt = json.loads((root/"docs/qa/provider-refresh-20261204.json").read_text())["first_party_release_receipts"][PRODUCT]
+    record = receipt.get("specialized_abi_replay", {})
+    source = pin["source_commit"]
+    if record.get("source_commit") != source or not re.fullmatch(r"[0-9a-f]{40}", source):
+        raise ValueError("Missing exact released-source replay evidence: " + key)
+    data = replay_provider_bytes(pinned_paths(root), slugs, record, source, api)
+    used = set()
+    def scoped_open(request, *args, **kwargs):
+        url = request if isinstance(request, str) else request.full_url
+        name = unquote(urlsplit(url).path.rsplit("/", 1)[-1])
+        if name not in data:
+            raise ValueError("Historical audit attempted out-of-scope artifact: " + name)
+        used.add(name)
+        return io.BytesIO(data[name])
+
+    with tempfile.TemporaryDirectory(prefix="tmm-release-abi-") as tmp:
+        directory = __import__("pathlib").Path(tmp)
+        path = replay_source(directory, record, source, "tools/" + script + ".py")
+        if script == "e6c_primal_ritual_abi":
+            replay_source(directory, record, source, "tools/e6b_ritual_abi.py")
+        catalog = {"e6c_primal_ritual_abi": "PrimalRitualCatalog",
+                   "e6c_goety_ritual_abi": "GoetyRitualCatalog",
+                   "e6c_astral_malum_ritual_abi": "MalumRitualCatalog"}.get(script)
+        if catalog:
+            replay_source(directory, record, source,
+                          "src/main/java/io/github/heatwaveqc/tyr/progression/mxp/core/" + catalog + ".java")
+        # Original scripts emit potentially large bytecode listings. Preserve the
+        # original bounded static assertions, report a digest and bounded tail.
+        log_path = directory / "audit.log"
+        try:
+            with log_path.open("w", encoding="utf-8") as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+                with patch("urllib.request.urlopen", scoped_open), patch.object(sys, "argv", [str(path)] + ([provider] if provider else [])), patch.object(sys, "path", [str(path.parent), *sys.path]):
+                    runpy.run_path(str(path), run_name="__main__")
+            if used != set(data):
+                raise ValueError("Audit did not inspect every verified input: " + key)
+        except BaseException:
+            if log_path.exists():
+                with log_path.open("rb") as log:
+                    log.seek(max(0, log_path.stat().st_size - 6144))
+                    print(log.read(6144).decode("utf-8", errors="replace"))
+            raise
+        raw = log_path.read_bytes()
+        print("PASS exact released audit replay", key, "source", source,
+              "bytes", len(raw), "sha256", hashlib.sha256(raw).hexdigest(), flush=True)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("audit",choices=sorted(AUDITS))
@@ -194,7 +321,12 @@ def main():
     if mode()=="legacy":
         subprocess.run([sys.executable,str(ROOT/"compat/progression/tools"/(script+".py"))]+([args.provider] if args.provider else []),cwd=ROOT,check=True)
     else:
-        verify_record(ROOT,args.audit,args.provider)
+        receipt = json.loads((ROOT/"docs/qa/provider-refresh-20261204.json").read_text())["first_party_release_receipts"][PRODUCT]
+        _, _, key = scope(args.audit,args.provider)
+        if key in receipt.get("specialized_abi", {}):
+            verify_record(ROOT,args.audit,args.provider)
+        else:
+            run_released_audit(ROOT,args.audit,args.provider)
 
 if __name__=="__main__":
     main()

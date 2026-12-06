@@ -44,4 +44,21 @@ class SpecializedAuditTest(unittest.TestCase):
                 pin.write_text(pin.read_text().replace("a"*128,"d"*128))
                 with self.assertRaisesRegex(ValueError,"provider changed"):
                     v.verify_record(root,key,api=api)
+    def test_replay_fails_closed_without_exact_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"docs/qa").mkdir(parents=True)
+            (root/"docs/qa/provider-refresh-20261204.json").write_text(json.dumps({"first_party_release_receipts":{"tyr_progression":{}}}))
+            with patch.object(v,"verify_receipts",return_value={"tyr_progression":{"source_commit":"b"*40}}):
+                with self.assertRaisesRegex(ValueError,"Missing exact released-source replay"):
+                    v.run_released_audit(root,"progression-neo-well-damage-abi")
+
+    def test_replay_rejects_wrong_upgrade_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pin=Path(tmp)/"goety.pw.toml"
+            pin.write_text('filename="goety-new.jar"\n[download]\nhash-format="sha512"\nhash="'+"a"*128+'"\n')
+            record={"upgrades":{"goety":{"filename":"goety-new.jar","sha256":"b"*64}}}
+            with patch.object(v,"verify_upgrade_evidence"), patch("download_mods.fetch_verified",return_value=b"wrong"):
+                with self.assertRaisesRegex(ValueError,"Selected upgrade differs"):
+                    v.replay_provider_bytes({"goety":pin},["goety"],record,"c"*40)
 if __name__=="__main__": unittest.main()

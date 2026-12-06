@@ -1402,6 +1402,63 @@
             "count": 1
           }
         }
+      },
+      "specialized_abi_replay": {
+        "source_commit": "ab3236c7418f064bdd70696cf5ff625bbb420d70",
+        "source_blobs": {
+          "tools/e4_payment_abi_ci.py": "493abaf895c6bc5950cb8d8cb0b0dc129c90eef9",
+          "tools/e5b_lich_abi.py": "cd9c7c3f908b02ec4dd2073b9a23af413d4959f8",
+          "tools/e5c_form_abi.py": "a16bb45769001681033d56501aa6229afa09bc83",
+          "tools/e6a_ritual_abi.py": "a6d7017c613dc730bf48270a010527a9b5691a63",
+          "tools/e6b_ritual_abi.py": "950cc3e5a977903e826f21a47bd2f3e980e2d228",
+          "tools/e6c_astral_malum_ritual_abi.py": "6a0d5cd4c9b7daaedbe220b6ac131b4164bc3948",
+          "tools/e6c_goety_ritual_abi.py": "5aa3e670805024d807e28260fb018468b8829d48",
+          "tools/e6c_primal_ritual_abi.py": "c25e96840f6596883f182ed040e95988a154462a",
+          "tools/neo_well_damage_abi.py": "b851c282162c420d81526a3fa83868dda593ef8a",
+          "tools/owned_damage_abi.py": "5a8c78878030740085065d588bf026c8f765a1d0",
+          "tools/boss_encounter_abi.py": "07dbfadb89414d2ff7dac02376fc32aa2e32f3da",
+          "src/main/java/io/github/heatwaveqc/tyr/progression/mxp/core/GoetyRitualCatalog.java": "aded155d0521826b2d3f8e71143730ac757cb332",
+          "src/main/java/io/github/heatwaveqc/tyr/progression/mxp/core/PrimalRitualCatalog.java": "9884f66dfbebc3d0ea515643a9af6c15ea64bd68",
+          "src/main/java/io/github/heatwaveqc/tyr/progression/mxp/core/MalumRitualCatalog.java": "571ad4973425f98976d53d876977a1e267ec646b"
+        },
+        "upstream_run": 47704683108,
+        "upstream_job": 146256400106,
+        "upstream_step": "Compile, run module checks, build local JAR",
+        "diagnostic_artifact": 16010673450,
+        "diagnostic_archive_sha256": "ac86c20cb4807d284cf03489c94e8fe7315f678e90dd1c1d17f7d03b1a9cabc5",
+        "upgrades": {
+          "goety": {
+            "filename": "goety-3.2.3.jar",
+            "sha256": "aac7ab93f540d0c2994e90abdda9da71c652d110adae527bccfb7ea61142cb79",
+            "legacy_filename": "goety-3.2.2.jar",
+            "legacy_sha256": "507ad7c4462fe4d888a6458ad6dfbf1f320eadd626d714c96061c109493d888f",
+            "legacy_url": "https://cdn.modrinth.com/data/4ZVIxU8x/versions/xLTYSsZD/goety-3.2.2.jar",
+            "report": "historical-abi",
+            "log_sha256": "b002a1c0d10a15abb3cd69859df8752041b928c9a10a2d62ec4575b602753d68",
+            "review": "Exact released source CI historical report: 52 registered anchors verified, zero holds; 360->361 native rituals, 11 plinth outputs 1->3, wolf conversion soul cost 5->500, one new unawarded monstrous_core recipe. Independently reviewed versioned GoetyRitualCatalog.lookup preserves old base rows and adjusts only those 12 known recipe shapes; legacy audit rechecks the complete old+addon catalogue."
+          },
+          "dragon-survival": {
+            "filename": "DragonSurvival-1.21.1-v2.0.76-30.11.2026-all.jar",
+            "sha256": "29bd88fda5e6d2404c324e3ff6e8382f70f5e545b5acb31bccd0064d6d244043",
+            "legacy_filename": "DragonSurvival-1.21.1-v2.0.74-09.11.2026-all.jar",
+            "legacy_sha256": "a9acbb500a98087cbaf2ad545eeecc4f0fdc6d33f893bd564374a183bfbc75a2",
+            "legacy_url": "https://mediafilez.forgecdn.net/files/9539/454/DragonSurvival-1.21.1-v2.0.74-09.11.2026-all.jar",
+            "report": "additional-abi",
+            "log_sha256": "5d1c5f357ee751a296960274c945e23c06a2705d11b926184ac4042dc2f9cc9f",
+            "review": "Exact released source CI additional report: 17 native referenced classes, 8 literal mixin anchors checked, zero holds; model and texture method bodies match. Old form audit is rerun on exact historical reference and retained Witchery. No gameplay parity inferred."
+          },
+          "the-bumblezone": {
+            "filename": "the_bumblezone-7.20.2+1.21.1-neoforge.jar",
+            "sha256": "648ce5b7d1a28be094ea4876d8f1f4ea1bfc56c0c45c19affb9e8f857548cdd9",
+            "legacy_filename": "the_bumblezone-7.17.3+1.21.1-neoforge.jar",
+            "legacy_sha256": "859d87b44d3d17c63f38317ac34d124e30b6de8c3043fa61ee987ff8b1f236d6",
+            "legacy_url": "https://cdn.modrinth.com/data/38tpSycf/versions/LwGXnQCW/the_bumblezone-7.17.3%2B1.21.1-neoforge.jar",
+            "report": "historical-abi",
+            "log_sha256": "b002a1c0d10a15abb3cd69859df8752041b928c9a10a2d62ec4575b602753d68",
+            "review": "Exact released source CI historical report: two registered cosmic crystal/white essence anchors verified, zero holds, referenced event class and configuration methods inspected. Old special boss audit is rerun against exact historical Bumblezone plus current other boss providers."
+          }
+        },
+        "note": "Reviewed actual diagnostic ZIP; each named report exit=0 in static/summary.json. Existing per-scope static scripts are run without modifying source, against verified current Packwiz bytes except explicitly reviewed old-reference replay plus independently verified current upgrade report. No generic CI substitution, no native execution, no full roster assembly, no runtime acceptance."
       }
     },
     "tmm_economy": {
