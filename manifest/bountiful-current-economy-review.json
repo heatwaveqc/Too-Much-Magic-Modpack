@@ -177,5 +177,7 @@
         }
       ]
     }
-  }
+  },
+  "valuation_unit": "base_emc",
+  "valuation_unit_note": "All item prices, approved combat/Gateway effort budgets and unit_scale are base EMC; active native unitWorth is a relative coin-worth number, not runtime ProjectE EMC. For final tuning after fresh-world export, use a separate reviewed base-unit projection; do not replace this table with raw runtime values."
 }

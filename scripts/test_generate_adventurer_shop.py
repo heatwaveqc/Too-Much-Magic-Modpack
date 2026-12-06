@@ -32,7 +32,9 @@ class ShopTest(unittest.TestCase):
             self.assertEqual(legacy_quote(16, amount, 16), legacy_quote(16, amount * 100, 1600))
         self.assertEqual(quote(102400, 1, "BUY", runtime)[:2], (1, 80))
         # Fractional base value survives as a positive mapped runtime integer.
-        self.assertIsNotNone(quote(25, 64, "BUY", runtime))
+        self.assertEqual(quote(40, 32, "BUY", runtime), (32, 1, Fraction(4, 5)))
+        # Positive EMC alone does not guarantee a valid whole-coin lot.
+        self.assertIsNone(quote(25, 64, "BUY", runtime))
         self.assertEqual(P["coin_emc"], 16)
         for values, multiplier in ((base, 100), (scaled, 1), ({"tmm:coin":1600,"tmm:penny":1},100),
                                    ({"tmm:coin":1600},100), (scaled, True), (scaled, 0),

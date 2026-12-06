@@ -120,6 +120,12 @@
       "Complete all remaining active KubeJS and pack configuration scan; inspect #954 residual anchors/exclusions and bounty efficiency against approved policy.",
       "Inspect actual other mod consumers and Progression release for fixed native costs/mapped-EMC double scaling.",
       "Fresh same-build post-map anchors, fractional values, zero exceptions, exchange, converter and bounty/market gameplay verification."
-    ]
+    ],
+    "second_pass": {
+      "source_head": "894d6ca736425b40312787c4526ac60e97d57de1",
+      "shop_fixture": "Dedicated script run 47590342234 had 7/8 pass; 25 runtime EMC cannot meet 75-85% quote band at permitted power-of-two lots with 1600 EMC coin. Correct fixture to 40 runtime EMC * 32 = 1280 (80% efficiency), retain explicit no-lot assertion for 25; no pricing algorithm change.",
+      "bounty": "Current 14 pilot configs derive from provisional historical base EMC, base coin scale 16, delivery ratio 1.5, filler 75%; relative worth already unit-invariant. Require explicit base unit provenance and reviewed coin parity for native_v2; reject raw runtime reviews and leave active pools unchanged. Actual measured current item prices, contract variation and delivery efficiency require same-build export.",
+      "residual_954": "Missing from active candidate; exact reviewed donor b90c7a6e0aa0288ae9108e3469f6a2c4ea4119b0; upstream published ApprovedExclusionsMapper sets Supremacy zero before/after. Reconcile donor Malice base 1179648 before/after and Supremacy protected-zero coverage while preserving 21 Curious Scroll exceptions; native lock refresh and ownership/ancestry disposition needed."
+    }
   }
 }
