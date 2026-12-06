@@ -11,6 +11,8 @@ import zipfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from verify_extracted_products import mode, verify_product_jar, verify_receipts, verify_pack_resource_retention, DONOR_RECEIPT, CORE, NEWBIE, FORMS, ENCHANTING, SCROLL_SLOTS
 from verify_progression_contracts import MONK_RESOURCE, BLOOD, BLOOD_POLICY, BLOOD_PROBE, TRANSFORM, TRANSFORMATION_CLASSES
+from first_party_runtime import git_blob_sha
+from verify_extracted_products import STORAGE_TAGS
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCALE_REVIEW = json.loads((ROOT / DONOR_RECEIPT).read_text())["resource_review"]["progression"]
@@ -53,7 +55,7 @@ class ExtractedProductsTest(unittest.TestCase):
     def test_economy_archive_ownership(self):
         with tempfile.TemporaryDirectory() as tmp:
             jar=Path(tmp)/"economy.jar"
-            for case in ("valid","wrong_library","duplicate_recipe","transferred_mixin","bundled_library","duplicate_locale","missing_locale"):
+            for case in ("valid","wrong_library","duplicate_recipe","transferred_mixin","bundled_library","duplicate_locale","missing_locale","missing_storage_tag","changed_storage_tag"):
                 with zipfile.ZipFile(jar,"w") as z:
                     version="0.1.0" if case=="wrong_library" else "0.2.0"
                     z.writestr("META-INF/neoforge.mods.toml",'[[mods]]\nmodId="tmm_economy"\n[[dependencies.tmm_economy]]\nmodId="tyr_library"\ntype="required"\nside="BOTH"\nversionRange="['+version+']"\n[[mixins]]\nconfig="tmm_economy.mixins.json"\n[[mixins]]\nconfig="tmm_economy_curious_layout.mixins.json"\n')
@@ -76,6 +78,11 @@ class ExtractedProductsTest(unittest.TestCase):
                     z.writestr("test/mixin/StoredResourceGuardMixin.class",b"fixture")
                     if case=="duplicate_recipe": z.writestr("data/tmm_economy/recipe/arcane_discrimination.json","{}")
                     if case=="bundled_library": z.writestr("io/github/heatwaveqc/tyr/library/Duplicate.class",b"fixture")
+                    for name in STORAGE_TAGS:
+                        if case=="missing_storage_tag" and name==STORAGE_TAGS[0]: continue
+                        data=(ROOT/"kubejs/data"/name).read_bytes()
+                        if case=="changed_storage_tag" and name==STORAGE_TAGS[0]: data=b'{"replace":true,"values":[]}'
+                        z.writestr("data/"+name,data)
                 pins={"tyr_library":{"tag":"v0.2.0"},"tmm_economy":{"filename":jar.name,"size":jar.stat().st_size,"sha256":hashlib.sha256(jar.read_bytes()).hexdigest()}}
                 if case=="valid": verify_product_jar(jar,"tmm_economy",pins)
                 else:
@@ -84,6 +91,8 @@ class ExtractedProductsTest(unittest.TestCase):
     def test_progression_archive_coverage(self):
         with tempfile.TemporaryDirectory() as tmp:
             jar=Path(tmp)/"progression.jar"
+            fixture=json.loads((Path(__file__).parent/"fixtures/classic-monk-cutover-reference.json").read_text())
+            path_blobs={"monk.json":git_blob_sha(json.dumps(fixture).encode())}
             for case in ("valid","missing_recipe","missing_mixin_class","missing_monk","wrong_mxp","missing_blood","unsafe_blood","missing_transform","active_preview","missing_locale","changed_locale"):
                 with zipfile.ZipFile(jar,"w") as z:
                     header='[[mods]]\nmodId="tyr_progression"\n[[dependencies.tyr_progression]]\nmodId="tyr_library"\ntype="required"\nside="BOTH"\nversionRange="[0.2.0]"\n'
@@ -123,8 +132,8 @@ class ExtractedProductsTest(unittest.TestCase):
                     z.writestr("io/github/heatwaveqc/tyr/progression/core/ProgressionApi.class",b"fixture")
                     if case!="missing_recipe": z.writestr("data/tmm_economy/recipe/arcane_discrimination.json","{}")
                 pins={"tyr_library":{"tag":"v0.2.0"},"tyr_progression":{"filename":jar.name,"size":jar.stat().st_size,"sha256":hashlib.sha256(jar.read_bytes()).hexdigest()}}
-                if case=="valid": verify_product_jar(jar,"tyr_progression",pins)
+                if case=="valid": verify_product_jar(jar,"tyr_progression",pins,path_blobs=path_blobs)
                 else:
-                    with self.assertRaises(ValueError): verify_product_jar(jar,"tyr_progression",pins)
+                    with self.assertRaises(ValueError): verify_product_jar(jar,"tyr_progression",pins,path_blobs=path_blobs)
 
 if __name__=="__main__": unittest.main()

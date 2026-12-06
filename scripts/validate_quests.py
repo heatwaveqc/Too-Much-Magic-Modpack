@@ -509,7 +509,11 @@ def main() -> None:
     ars = json.loads((ROOT / "kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json").read_text(encoding="utf-8"))
     # #16 supersedes the blanket portable-bag ban: only embedded recursion risks
     # belong in this additive native blacklist; reference-backed handles stay usable.
-    module_data = ROOT / "compat/economy/src/main/resources/data"
+    # Released Economy has no local build sources; its matching archive tags
+    # are independently verified by verify_extracted_products. Check the actual
+    # indexed pack copies here instead of reviving retired source directories.
+    from verify_extracted_products import mode
+    module_data = ROOT / ("kubejs/data" if mode() == "release" else "compat/economy/src/main/resources/data")
     native_ars = json.loads((module_data / "ars_elemental/tags/item/blacklist_bag_item.json").read_text(encoding="utf-8"))
     risk = "#tmm:non_nestable_embedded_containers"
     for bridge in (ars, native_ars):

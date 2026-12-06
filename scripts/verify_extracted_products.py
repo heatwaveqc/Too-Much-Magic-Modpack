@@ -139,7 +139,20 @@ def verify_enchanting_locale(z, mod, root=ROOT):
         raise ValueError("Economy still owns transferred enchanting locale")
 
 
-def verify_product_jar(jar, mod, pins):
+STORAGE_TAGS = ("ars_elemental/tags/item/blacklist_bag_item.json",
+                "tmm/tags/item/non_nestable_embedded_containers.json",
+                "tmm/tags/item/reference_backed_storage.json")
+
+
+def verify_storage_archive(z, root=ROOT):
+    for name in STORAGE_TAGS:
+        entry = "data/" + name
+        pack = root / "kubejs/data" / name
+        if z.namelist().count(entry) != 1 or json.loads(z.read(entry)) != json.loads(pack.read_text(encoding="utf-8")):
+            raise ValueError("Released Economy storage tag differs from retained pack copy: " + name)
+
+
+def verify_product_jar(jar, mod, pins, *, path_blobs=None):
     verify_release_jar(jar,pins[mod])
     with zipfile.ZipFile(jar) as z:
         metadata = tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode())
@@ -155,8 +168,10 @@ def verify_product_jar(jar, mod, pins):
         verify_enchanting_locale(z, mod)
         if mod == "tyr_progression":
             from verify_progression_contracts import verify_archive
-            receipt = json.loads((ROOT / "docs/qa/provider-refresh-20261204.json").read_text())["first_party_release_receipts"][mod]
-            verify_archive(z, receipt["path_git_blob_sha1"])
+            if path_blobs is None:
+                receipt = json.loads((ROOT / "docs/qa/provider-refresh-20261204.json").read_text())["first_party_release_receipts"][mod]
+                path_blobs = receipt["path_git_blob_sha1"]
+            verify_archive(z, path_blobs)
             checked_mixins(z,metadata,"tyr_progression_mxp.mixins.json",CORE)
             checked_mixins(z,metadata,"tyr_progression.mixins.json",NEWBIE)
             cfg=checked_mixins(z,metadata,"tmm_transformations.mixins.json",FORMS,
@@ -170,6 +185,7 @@ def verify_product_jar(jar, mod, pins):
                 if z.namelist().count(path)!=1:
                     raise ValueError("Missing or duplicate Progression resource: "+path)
         else:
+            verify_storage_archive(z)
             cfg=checked_mixins(z,metadata,"tmm_economy.mixins.json",{"StoredResourceGuardMixin"})
             if ENCHANTING & (set(cfg.get("mixins",[])) | set(cfg.get("client",[]))):
                 raise ValueError("Economy still declares transferred enchanting mixins")
