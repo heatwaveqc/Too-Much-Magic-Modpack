@@ -158,8 +158,12 @@ def verify_unique_native_ids(paths):
 
     Jar-in-jar containers may legitimately have no top-level mod declaration.
     Report these and nested archive owners for explicit loader/closure review.
+    NeoForge 1.21.1's JarModsDotTomlModFileReader reads neoforge.mods.toml,
+    not a leftover Forge mods.toml. Keep the legacy-only conservative audit
+    distinct from the selected NeoForge metadata; loader closure is separate.
     """
     owners, containers, nested = {}, [], []
+    dual_metadata, legacy_only = [], []
     for path in sorted(paths, key=lambda p: p.name.casefold()):
         if not zipfile.is_zipfile(path):
             raise ValueError("Installed artifact is not a JAR: " + path.name)
@@ -171,11 +175,20 @@ def verify_unique_native_ids(paths):
             if not locations:
                 containers.append(path.name)
                 continue
-            if len(locations) != 1 or names.count(locations[0]) != 1:
+            # Duplicate ZIP members at either descriptor path remain unsafe.
+            if any(names.count(location) != 1 for location in locations):
                 raise ValueError("Ambiguous native metadata: " + path.name)
-            if jar.getinfo(locations[0]).file_size > 2 * 1024 * 1024:
+            # locations is ordered by NeoForge precedence, like audit_nested_jars.
+            # Do not parse/merge the legacy descriptor when NeoForge is present;
+            # a valid legacy descriptor must never mask a broken active one.
+            selected = locations[0]
+            if len(locations) == 2:
+                dual_metadata.append(path.name)
+            elif selected == "META-INF/mods.toml":
+                legacy_only.append(path.name)
+            if jar.getinfo(selected).file_size > 2 * 1024 * 1024:
                 raise ValueError("Oversized native metadata: " + path.name)
-            info = tomllib.loads(jar.read(locations[0]).decode("utf-8"))
+            info = tomllib.loads(jar.read(selected).decode("utf-8"))
             mods = info.get("mods")
             if not isinstance(mods, list) or not mods:
                 raise ValueError("No native mod identities in declared metadata: " + path.name)
@@ -187,9 +200,11 @@ def verify_unique_native_ids(paths):
                     raise ValueError(f"Duplicate native mod provider {mod_id}: {owners[mod_id]} and {path.name}")
                 owners[mod_id] = path.name
     print("PASS: unique top-level native mod IDs (%d)" % len(owners))
-    print("NATIVE_INVENTORY " + json.dumps({"native_ids": owners, "no_top_level_metadata": containers,
-                                            "nested_archive_owners": nested}, sort_keys=True))
-    return {"native_ids": owners, "no_top_level_metadata": containers, "nested_archive_owners": nested}
+    result = {"native_ids": owners, "no_top_level_metadata": containers,
+              "nested_archive_owners": nested, "dual_metadata_neoforge_selected": dual_metadata,
+              "legacy_only_metadata_audit": legacy_only}
+    print("NATIVE_INVENTORY " + json.dumps(result, sort_keys=True))
+    return result
 
 
 def verify_directory(directory, rows):
