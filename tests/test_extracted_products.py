@@ -1,6 +1,7 @@
 """Offline transition invariants; synthetic release identity never claims real acceptance."""
 import hashlib
 import json
+import shutil
 from pathlib import Path
 import sys
 import tempfile
@@ -8,10 +9,31 @@ import unittest
 from unittest.mock import patch
 import zipfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from verify_extracted_products import mode, verify_product_jar, verify_receipts, CORE, NEWBIE, FORMS, ENCHANTING, SCROLL_SLOTS
+from verify_extracted_products import mode, verify_product_jar, verify_receipts, verify_pack_resource_retention, DONOR_RECEIPT, CORE, NEWBIE, FORMS, ENCHANTING, SCROLL_SLOTS
 from verify_progression_contracts import MONK_RESOURCE, BLOOD, BLOOD_POLICY, BLOOD_PROBE, TRANSFORM, TRANSFORMATION_CLASSES
 
 class ExtractedProductsTest(unittest.TestCase):
+    def test_retained_pack_resources(self):
+        root = Path(__file__).resolve().parents[1]
+        verify_pack_resource_retention(root)
+        report = json.loads((root / DONOR_RECEIPT).read_text())
+        rows = [row for row in report["rows"] if row["disposition"] == "pack_exact_indexed"]
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            for path in [DONOR_RECEIPT, "index.toml", *[row["pack_path"] for row in rows]]:
+                target = dest / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(root / path, target)
+            verify_pack_resource_retention(dest)
+            path = dest / rows[0]["pack_path"]
+            path.unlink()
+            with self.assertRaisesRegex(ValueError, "Missing retained"):
+                verify_pack_resource_retention(dest)
+            shutil.copyfile(root / rows[0]["pack_path"], path)
+            path.write_bytes(path.read_bytes() + b"\n")
+            with self.assertRaisesRegex(ValueError, "Changed or unindexed"):
+                verify_pack_resource_retention(dest)
+
     def test_atomic_pair(self):
         with patch("verify_extracted_products.release_pins",return_value={}):
             self.assertEqual(mode(),"legacy")

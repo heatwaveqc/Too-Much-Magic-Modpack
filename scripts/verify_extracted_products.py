@@ -5,12 +5,13 @@ Source evidence and release identity must be reviewed independently. Archive
 inspection is not proof of mixin plugin activation or gameplay acceptance.
 """
 import argparse
+import hashlib
 import json
 import re
 import tomllib
 import zipfile
 from pathlib import Path
-from first_party_runtime import ROOT, release_pins, selected, fetch_release_jar, verify_release_jar
+from first_party_runtime import ROOT, release_pins, selected, fetch_release_jar, verify_release_jar, git_blob_sha
 
 PRODUCTS = {"tmm_economy": "heatwaveqc/Tyr-Economy", "tyr_progression": "heatwaveqc/Tyr-Progression"}
 ENCHANTING = {"ApothicPersonalFilterMixin", "EidolonPersonalFilterMixin", "PortableEnchantingOpenMixin",
@@ -35,11 +36,35 @@ def mode(root=ROOT):
         raise ValueError("Unexpected extracted product release repository")
     return "release"
 
+DONOR_RECEIPT = "docs/qa/donor-reconciliation-20261204/economy-published-source-review.json"
+
+
+def verify_pack_resource_retention(root=ROOT):
+    receipt = json.loads((root / DONOR_RECEIPT).read_text())
+    rows = [row for row in receipt["rows"] if row["disposition"] == "pack_exact_indexed"]
+    if receipt.get("schema") != 1 or len(rows) != 29 or len({row["pack_path"] for row in rows}) != 29:
+        raise ValueError("Missing or duplicate reviewed Economy pack resource retention evidence")
+    indexed = {row["file"]: row for row in tomllib.loads((root / "index.toml").read_text())["files"]}
+    for row in rows:
+        path = row["pack_path"]
+        if not path.startswith("kubejs/data/") or ".." in Path(path).parts:
+            raise ValueError("Invalid retained pack resource path")
+        file = root / path
+        if not file.is_file():
+            raise ValueError("Missing retained Economy pack resource: " + path)
+        data = file.read_bytes()
+        lock = indexed.get(path, {})
+        if (git_blob_sha(data) != row["donor_blob"] or lock.get("metafile")
+                or lock.get("hash") != hashlib.sha256(data).hexdigest()):
+            raise ValueError("Changed or unindexed retained Economy pack resource: " + path)
+
+
 def verify_receipts(root=ROOT):
     if mode(root) != "release":
         raise ValueError("Extracted product releases not selected")
     pins = release_pins(root)
     selected(root)  # enforce release metadata and absence of local build sources
+    verify_pack_resource_retention(root)
     report = json.loads((root / "docs/qa/provider-refresh-20261204.json").read_text())
     library = pins["tyr_library"]
     for mod in PRODUCTS:

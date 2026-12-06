@@ -17,11 +17,13 @@ from audit_emc_snapshot import validate
 from generate_adventurer_shop import ROOT, POLICY, generate, quote
 
 ARCHIVE = ROOT / "docs/qa/thanksgiving-2026-11-25/collection/emc"
-TAG_ROOT = ROOT / "compat/economy/src/main/resources/data/tmm/tags/item/shop"
+TAG_ROOT = ROOT / "kubejs/data/tmm/tags/item/shop"
 SINGLE = {"minecraft:mushroom_stew", "minecraft:beetroot_soup", "minecraft:rabbit_stew"}
 SIXTEEN = {"minecraft:egg", "minecraft:honey_bottle"}
 
 def explicit_policy_facts(registry):
+    if not TAG_ROOT.is_dir() or not any(TAG_ROOT.rglob("*.json")):
+        raise ValueError("Missing active pack-owned shop policy tags")
     tags = collections.defaultdict(set)
     unresolved = []
     absent = []
