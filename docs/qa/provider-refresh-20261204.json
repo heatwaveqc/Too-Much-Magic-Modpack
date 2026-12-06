@@ -1362,6 +1362,46 @@
         "newbie.json": "ff0789b6046e04860fdb5272c2837b134f45155a",
         "normie.json": "a0dbc166e73565b66ee5fc688042fa0712d6e684",
         "sexy_demon.json": "a3f366b3888dbaa513afb889c9f7b2e25b283173"
+      },
+      "bio_mutagen_recipe": {
+        "path": "data/tyr_progression/recipe/bio_mutagen.json",
+        "sha256": "1e702712474f6a18853a8a2402928b6420c4f3965b3d35a057e22b1d8801b97b",
+        "recipe": {
+          "type": "minecraft:crafting_shapeless",
+          "ingredients": [
+            {
+              "item": "minecraft:moss_block"
+            },
+            {
+              "item": "minecraft:moss_block"
+            },
+            {
+              "item": "minecraft:moss_block"
+            },
+            {
+              "item": "minecraft:moss_block"
+            },
+            {
+              "item": "minecraft:rotten_flesh"
+            },
+            {
+              "item": "minecraft:rotten_flesh"
+            },
+            {
+              "item": "minecraft:rotten_flesh"
+            },
+            {
+              "item": "minecraft:rotten_flesh"
+            },
+            {
+              "item": "minecraft:spider_eye"
+            }
+          ],
+          "result": {
+            "id": "tyr_progression:bio_mutagen",
+            "count": 1
+          }
+        }
       }
     },
     "tmm_economy": {

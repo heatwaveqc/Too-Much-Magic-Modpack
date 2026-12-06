@@ -93,7 +93,7 @@ class ExtractedProductsTest(unittest.TestCase):
             jar=Path(tmp)/"progression.jar"
             fixture=json.loads((Path(__file__).parent/"fixtures/classic-monk-cutover-reference.json").read_text())
             path_blobs={"monk.json":git_blob_sha(json.dumps(fixture).encode())}
-            for case in ("valid","missing_recipe","missing_mixin_class","missing_monk","wrong_mxp","missing_blood","unsafe_blood","missing_transform","active_preview","missing_locale","changed_locale"):
+            for case in ("valid","missing_recipe","missing_mixin_class","missing_monk","wrong_mxp","missing_bio_mutagen","wrong_bio_mutagen","missing_blood","unsafe_blood","missing_transform","active_preview","missing_locale","changed_locale"):
                 with zipfile.ZipFile(jar,"w") as z:
                     header='[[mods]]\nmodId="tyr_progression"\n[[dependencies.tyr_progression]]\nmodId="tyr_library"\ntype="required"\nside="BOTH"\nversionRange="[0.2.0]"\n'
                     for k,(name,mixins,client,plugin) in enumerate((
@@ -131,9 +131,13 @@ class ExtractedProductsTest(unittest.TestCase):
                     z.writestr("io/github/heatwaveqc/tyr/progression/enchanting/EnchantingModule.class",b"fixture")
                     z.writestr("io/github/heatwaveqc/tyr/progression/core/ProgressionApi.class",b"fixture")
                     if case!="missing_recipe": z.writestr("data/tmm_economy/recipe/arcane_discrimination.json","{}")
+                    from verify_quick_repairs import BIO_MUTAGEN
+                    recipe={"type":"minecraft:crafting_shapeless","ingredients":[{"item":"minecraft:moss_block"}]*4+[{"item":"minecraft:rotten_flesh"}]*4+[{"item":"minecraft:spider_eye"}],"result":{"id":"tyr_progression:bio_mutagen","count":1}}
+                    if case=="wrong_bio_mutagen": recipe["ingredients"][0]={"item":"minecraft:dirt"}
+                    if case!="missing_bio_mutagen": z.writestr(BIO_MUTAGEN,json.dumps(recipe))
                 pins={"tyr_library":{"tag":"v0.2.0"},"tyr_progression":{"filename":jar.name,"size":jar.stat().st_size,"sha256":hashlib.sha256(jar.read_bytes()).hexdigest()}}
                 if case=="valid": verify_product_jar(jar,"tyr_progression",pins,path_blobs=path_blobs)
                 else:
-                    with self.assertRaises(ValueError): verify_product_jar(jar,"tyr_progression",pins,path_blobs=path_blobs)
+                    with self.assertRaises((ValueError, AssertionError)): verify_product_jar(jar,"tyr_progression",pins,path_blobs=path_blobs)
 
 if __name__=="__main__": unittest.main()

@@ -168,6 +168,10 @@ def verify_product_jar(jar, mod, pins, *, path_blobs=None):
         verify_enchanting_locale(z, mod)
         if mod == "tyr_progression":
             from verify_progression_contracts import verify_archive
+            from verify_quick_repairs import BIO_MUTAGEN, verify_bio_mutagen
+            if z.namelist().count(BIO_MUTAGEN) != 1:
+                raise ValueError("Missing or duplicate Bio-Mutagen recipe in Progression release")
+            verify_bio_mutagen(json.loads(z.read(BIO_MUTAGEN)))
             if path_blobs is None:
                 receipt = json.loads((ROOT / "docs/qa/provider-refresh-20261204.json").read_text())["first_party_release_receipts"][mod]
                 path_blobs = receipt["path_git_blob_sha1"]
