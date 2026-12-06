@@ -1,4 +1,6 @@
-# Canonical instruction migration (#633)
+# Canonical instruction migration (#633; historical)
+
+**Superseding owner decision 2026-12-06:** Standards #128/TMM #1051 made non-main copies non-authoritative without requiring byte identity. The former exact pointer and audit requirements below describe the historical migration only; correct stale copies opportunistically. Live audit callers were removed by #1052–1054. See [retired guard](AGENT-POLICY-GUARD.md).
 
 Main is the only normative TMM policy branch; all three other permanent branches adopt the same exact [pointer](BRANCH-AGENT-POINTER.md). Existing feature branches inherit it when synchronizing normally; old historical files do not confer authority. Do not rewrite feature history or bulk reset active branches. Normative changes go through main. Branch technical docs, manifests, historical decision records and QA logs remain implementation/evidence, not alternate agent policy. If a current normative requirement is found only on a branch, migrate it with review before removing the source; do not silently discard it.
 
