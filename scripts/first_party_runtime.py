@@ -197,6 +197,20 @@ def main():
     if args.action == "build":
         from verify_extracted_products import mode, verify_receipts, verify_product_jar
         extracted_pins = verify_receipts() if mode() == "release" else None
+        # The caller may be a workflow or a local developer. Never stream
+        # native/Gradle diagnostics by default; keep each command's full output.
+        diagnostic_dir = (Path(os.environ["RUNNER_TEMP"]) / "tmm-first-party-diagnostics"
+                          if os.environ.get("RUNNER_TEMP") else ROOT / "build/diagnostics/first-party")
+        sequence = 0
+
+        def run_build(command, **kwargs):
+            nonlocal sequence
+            sequence += 1
+            name = f"{sequence:02d}-" + Path(command[0]).stem
+            log = diagnostic_dir / (name + ".log")
+            return subprocess.run([sys.executable, str(ROOT / "scripts/bounded_diagnostics.py"),
+                                   "run", str(log), "--", *command], **kwargs)
+
         # All provider archives are first verified against their selected
         # Packwiz hashes. Keep them until *all* first-party JARs are built, so
         # one common gate can inspect every compiled dependency declaration.
@@ -208,26 +222,26 @@ def main():
                     if extracted_pins and mod in {"tmm_economy", "tyr_progression"}:
                         verify_product_jar(jar, mod, extracted_pins)
                 elif mod == "tmm_economy":
-                    subprocess.run([sys.executable, "-m", "unittest", "discover",
+                    run_build([sys.executable, "-m", "unittest", "discover",
                                     "-s", str(directory / "tools"),
                                     "-p", "test_verify_client_dependency_closure.py", "-v"],
                                    cwd=ROOT, check=True)
-                    subprocess.run([sys.executable,
+                    run_build([sys.executable,
                                     str(directory / "tools/fetch_compile_classpath.py"),
                                     str(mods)], cwd=ROOT, check=True)
-                    subprocess.run(["gradle", "--no-daemon",
+                    run_build(["gradle", "--no-daemon",
                                     f"-PtmmCompileModsDir={mods}", "clean", "build"],
                                    cwd=directory, check=True)
                     # Retain the focused Jade ABI/metadata test as a stricter
                     # subsystem-specific guard in addition to shared closure.
-                    subprocess.run([sys.executable,
+                    run_build([sys.executable,
                                     str(directory / "tools/verify_client_dependency_closure.py"),
                                     "--module-jar", str(jar),
                                     "--provider-jar", str(mods / "Jade-1.21.1-NeoForge-15.10.6.jar"),
                                     "--pin", str(ROOT / "mods/jade.pw.toml")],
                                    cwd=ROOT, check=True)
                 else:
-                    subprocess.run(["gradle", "--no-daemon", "clean", "build"],
+                    run_build(["gradle", "--no-daemon", "clean", "build"],
                                    cwd=directory, check=True)
                 validate_jar(jar, mod)
                 validate_jar_license(directory, jar)
@@ -237,17 +251,17 @@ def main():
             # Source tests alone cannot prove loader acceptance. Verify each
             # compiled module against the real native versions in the pinned,
             # hash-verified provider JARs *before* any authorized full smoke.
-            subprocess.run([sys.executable, "-m", "unittest", "discover",
+            run_build([sys.executable, "-m", "unittest", "discover",
                             "-s", str(ROOT / "tests"),
                             "-p", "test_first_party_dependency_closure.py", "-v"],
                            cwd=ROOT, check=True)
             pairs = Path(temp) / "native-dependencies.tsv"
-            subprocess.run([sys.executable,
+            run_build([sys.executable,
                             str(ROOT / "scripts/verify_first_party_dependency_closure.py"),
                             "--providers-dir", str(mods), "--pairs-out", str(pairs), "--fetch-missing"],
                            cwd=ROOT, check=True)
             environment = dict(os.environ, TMM_DEPENDENCY_PAIRS=str(pairs))
-            subprocess.run(["gradle", "--no-daemon", "-p",
+            run_build(["gradle", "--no-daemon", "-p",
                             str(ROOT / "tools/dependency-closure"), "run"],
                            cwd=ROOT, env=environment, check=True)
     elif args.action == "paths":
