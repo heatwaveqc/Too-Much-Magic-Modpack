@@ -88,7 +88,7 @@ def provisional_candidate(facts, values, policy, template):
         new_tabs.append({**tab, "entries": entries})
     held = []
     preserved = []
-    decisions = {(r["direction"], r["item"]): r["status"] for r in audit}
+    decisions = {(r["direction"], r["item"]): r for r in audit}
     forbidden = {"excluded", "market_only", "progression_excluded",
                  "raw_metal_excluded", "not_ore_block", "component_review",
                  "acquisition_review", "ambiguous_dimension",
@@ -103,8 +103,28 @@ def provisional_candidate(facts, values, policy, template):
                 continue
             # Legacy ores/artifacts must satisfy the now-approved deduplication
             # and thematic gates; don't reintroduce them as fallback stock.
-            reason = decisions.get(key)
-            if tab["uuid"] in ("tmm-ores", "tmm-artifacts") or reason in forbidden:
+            decision = decisions.get(key, {})
+            reason = decision.get("status")
+            # A reviewed preferred ore already sold by the pack can retain
+            # its existing approved price when historical EMC is missing.
+            # No alternate ore family, raw metal or unverified gate fallback.
+            preferred_ore = (tab["uuid"] == "tmm-ores"
+                             and decision.get("category") == "ores"
+                             and decision.get("ore_family")
+                             and decision.get("dimension") in policy["dimensions"]
+                             and reason in ("missing_emc", "no_valid_lot"))
+            if preferred_ore:
+                dimension = decision["dimension"]
+                stage = policy["dimensions"][dimension]
+                entry = dict(entry)
+                entry.pop("requiredStages", None)
+                entry.pop("requiredStageDescriptions", None)
+                if stage:
+                    entry["requiredStages"] = [stage]
+                    entry["requiredStageDescriptions"] = [policy["dimension_labels"][dimension]]
+            if (tab["uuid"] == "tmm-artifacts"
+                    or (tab["uuid"] == "tmm-ores" and not preferred_ore)
+                    or reason in forbidden):
                 held.append({"item": key[1], "direction": key[0],
                              "reason": reason or "legacy_ore_or_template_review"})
                 continue

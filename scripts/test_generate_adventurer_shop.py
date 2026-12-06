@@ -270,6 +270,19 @@ class ProvisionalShopTest(unittest.TestCase):
         self.assertEqual(len(offers),report["offer_count"])
         self.assertEqual(next(t for t in shop["tabs"] if t["uuid"]==P["diamond_stock"]["tab_uuid"])["entries"],[])
 
+    def test_preferred_ore_keeps_approved_price_without_historical_emc(self):
+        from preview_historical_adventurer_shop import provisional_candidate
+        facts = {"minecraft:diamond_ore": row("buy/ores","eligible/overworld"),
+                 "minecraft:deepslate_diamond_ore": row("buy/ores","eligible/overworld")}
+        shop, report = provisional_candidate(facts, {"tmm:coin":64}, P, T)
+        offers = {(e["type"],e["item"]["item"]):e for t in shop["tabs"] for e in t["entries"]}
+        self.assertNotIn(("BUY","minecraft:diamond_ore"),offers)
+        original = next(e for t in T["tabs"] for e in t["entries"]
+                        if e["item"]["item"]=="minecraft:deepslate_diamond_ore")
+        self.assertEqual(offers[("BUY","minecraft:deepslate_diamond_ore")],original)
+        self.assertTrue(any(r["item"]=="minecraft:deepslate_diamond_ore"
+                            for r in report["legacy_preserved"]))
+
     def test_unverified_historical_units_hold_commodity_but_not_fixed(self):
         from preview_historical_adventurer_shop import provisional_candidate
         facts = {"minecraft:iron_ingot": row("sell/ingots"),
