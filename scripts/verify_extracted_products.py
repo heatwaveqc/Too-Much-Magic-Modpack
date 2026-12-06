@@ -155,7 +155,8 @@ def verify_product_jar(jar, mod, pins):
         verify_enchanting_locale(z, mod)
         if mod == "tyr_progression":
             from verify_progression_contracts import verify_archive
-            verify_archive(z)
+            receipt = json.loads((ROOT / "docs/qa/provider-refresh-20261204.json").read_text())["first_party_release_receipts"][mod]
+            verify_archive(z, receipt["path_git_blob_sha1"])
             checked_mixins(z,metadata,"tyr_progression_mxp.mixins.json",CORE)
             checked_mixins(z,metadata,"tyr_progression.mixins.json",NEWBIE)
             cfg=checked_mixins(z,metadata,"tmm_transformations.mixins.json",FORMS,

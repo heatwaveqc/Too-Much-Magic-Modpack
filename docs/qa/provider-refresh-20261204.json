@@ -1326,6 +1326,69 @@
         "identical": 18,
         "reviewed": 20
       }
+    },
+    "tyr_progression": {
+      "repository": "heatwaveqc/Tyr-Progression",
+      "tag": "v0.1.0-dev",
+      "source_commit": "ab3236c7418f064bdd70696cf5ff625bbb420d70",
+      "filename": "tyr_progression-0.1.0-dev.jar",
+      "sha256": "f3390a73e6f9bb6b316b93aeab7463cc67fd849a3c46ebb6e620c34f41998175",
+      "size": 4434135,
+      "release_id": 471569104,
+      "asset_id": 842708708,
+      "immutable": true,
+      "main_ci": 47704683108,
+      "staging_run": 47705737773,
+      "staging_artifact": 16010743707,
+      "staging_archive_sha256": "98cf0f151dc38536cf23e28bcd6bcc3d6b89e9fe68b438120c37c82622a3b4a6",
+      "public_verification_run": 47706783467,
+      "library_sha256": "f2f7d8d5a9d7a6a175090c70e74826ceec0f55e9197a5ee0178aecac5eed03b1",
+      "pack_cutover_review": {
+        "upstream_checks": "https://github.com/heatwaveqc/Tyr-Progression/actions/runs/47704683108",
+        "provider_lock_parity": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/1036#issuecomment-7466050808",
+        "ownership_review": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/1036#issuecomment-7466050808",
+        "rights_review": "https://github.com/heatwaveqc/Tyr-Progression/issues/10"
+      },
+      "runtime_acceptance": false,
+      "cutover_status": "Draft candidate; exact pack quick CI, provider closure, residual pack configuration and runtime QA pending.",
+      "retired_source_checkpoint": "4f4321d8e2df915034935118d7f63e88edc93d06",
+      "path_git_blob_sha1": {
+        "core.json": "0023f71c76eb3467659637474d4cff751331f20c",
+        "dragon.json": "94ed7c10da645df6f30942146c1e891e131c556d",
+        "gilded.json": "fb47884f338e5429267055749a644e3616ef9268",
+        "hunter.json": "b503012b25609037a7511d228d8b918ab218f350",
+        "lich.json": "e360592e422619d0845e11135b89844dec6042d1",
+        "monk.json": "d8c9ecff24bd34cd092012945d123869bfa1d201",
+        "newbie.json": "ff0789b6046e04860fdb5272c2837b134f45155a",
+        "normie.json": "a0dbc166e73565b66ee5fc688042fa0712d6e684",
+        "sexy_demon.json": "a3f366b3888dbaa513afb889c9f7b2e25b283173"
+      }
+    },
+    "tmm_economy": {
+      "repository": "heatwaveqc/Tyr-Economy",
+      "tag": "v0.1.0-dev",
+      "source_commit": "30f2601b832d8c9fb715c3423854d86943109404",
+      "filename": "tmm_economy-0.1.0-dev.jar",
+      "sha256": "360d942fa78361572e9d511427ee3e506061292b445d9c4017726960beedfaa1",
+      "size": 651518,
+      "release_id": 470570304,
+      "asset_id": 837802805,
+      "immutable": true,
+      "main_ci": 47554378050,
+      "staging_run": 47554949876,
+      "staging_artifact": 15946514751,
+      "staging_archive_sha256": "9a1a4358a0f4b2884544a8f2fb6501ef13bffdfe0f436616a0ade2b57fbfdcb4",
+      "public_verification_run": 47567939132,
+      "library_sha256": "f2f7d8d5a9d7a6a175090c70e74826ceec0f55e9197a5ee0178aecac5eed03b1",
+      "pack_cutover_review": {
+        "upstream_checks": "https://github.com/heatwaveqc/Tyr-Economy/actions/runs/47554378050",
+        "provider_lock_parity": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/1036#issuecomment-7466050808",
+        "ownership_review": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/1036#issuecomment-7466050808",
+        "rights_review": "https://github.com/heatwaveqc/Tyr-Economy/issues/6#issuecomment-7443304710"
+      },
+      "runtime_acceptance": false,
+      "cutover_status": "Draft candidate; exact pack quick CI, provider closure, residual pack configuration and runtime QA pending.",
+      "retired_source_checkpoint": "4f4321d8e2df915034935118d7f63e88edc93d06"
     }
   },
   "library_consumer_hold": "Both current candidate locks match selected v0.2.0 exact digest: Economy #8 7a773ea96bcc8aea60d2ce52f6b71fbd7d0e205c and Progression #13 c209cb359e5937a7947db253b0591e1f09bb07ef. Revalidate actual released JAR native exact dependency, source lock and digest; no duplicate Library or range weakening.",

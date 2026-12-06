@@ -141,9 +141,20 @@ def verify_transformations_archive(z):
         require(z.namelist().count(catalog)==1,"Duplicate historical form preview")
         verify_inert_catalog(json.loads(z.read(catalog)))
 
-def verify_archive(z):
-    require(z.namelist().count(MONK_RESOURCE)==1,"Missing/duplicate selected Classic Monk JSON")
-    verify_classic_monk(json.loads(z.read(MONK_RESOURCE)))
+def verify_archive(z, path_blobs=None):
+    require(z.namelist().count(MONK_RESOURCE)==1,"Missing/duplicate selected Monk JSON")
+    if path_blobs is None:
+        verify_classic_monk(json.loads(z.read(MONK_RESOURCE)))
+    else:
+        # Released content is the product-owned, exact reviewed nine-Path source.
+        # Do not apply the historical Classic-only inventory to the expanded Monk.
+        from first_party_runtime import git_blob_sha
+        prefix = "data/tyr_progression/tyr_progression/paths/"
+        names = [n for n in z.namelist() if n.startswith(prefix) and n.endswith(".json")]
+        require(bool(path_blobs) and len(names)==len(set(names)) and set(names)=={prefix+n for n in path_blobs}, "Released Path inventory differs from reviewed source")
+        for name, expected in path_blobs.items():
+            require(git_blob_sha(z.read(prefix+name))==expected, "Released Path differs from reviewed source: "+name)
+        verify_mxp_monk(json.loads(z.read(MONK_RESOURCE)))
     require(not any(n.endswith("/TyzMonkBridge.class") for n in z.namelist()),"Retired Tyz Monk class bundled")
     verify_blood_archive(z)
     verify_transformations_archive(z)

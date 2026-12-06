@@ -15,7 +15,15 @@
     },
     {
       "directory": "compat/progression",
-      "mod_id": "tyr_progression"
+      "mod_id": "tyr_progression",
+      "release": {
+        "repository": "heatwaveqc/Tyr-Progression",
+        "tag": "v0.1.0-dev",
+        "source_commit": "ab3236c7418f064bdd70696cf5ff625bbb420d70",
+        "filename": "tyr_progression-0.1.0-dev.jar",
+        "sha256": "f3390a73e6f9bb6b316b93aeab7463cc67fd849a3c46ebb6e620c34f41998175",
+        "size": 4434135
+      }
     },
     {
       "directory": "compat/traders-vengeance",
@@ -31,7 +39,15 @@
     },
     {
       "directory": "compat/economy",
-      "mod_id": "tmm_economy"
+      "mod_id": "tmm_economy",
+      "release": {
+        "repository": "heatwaveqc/Tyr-Economy",
+        "tag": "v0.1.0-dev",
+        "source_commit": "30f2601b832d8c9fb715c3423854d86943109404",
+        "filename": "tmm_economy-0.1.0-dev.jar",
+        "sha256": "360d942fa78361572e9d511427ee3e506061292b445d9c4017726960beedfaa1",
+        "size": 651518
+      }
     },
     {
       "directory": "compat/friendship-garden",
