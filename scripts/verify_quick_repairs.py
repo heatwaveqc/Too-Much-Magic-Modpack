@@ -3,18 +3,34 @@
 import hashlib
 import json
 from pathlib import Path
+from verify_ftb_filter_pin import validate_ftb_filter_pin
 
 ROOT = Path(__file__).resolve().parents[1]
 def read(p): return (ROOT / p).read_text(encoding="utf-8")
 
-def main():
-    rec = json.loads(read("compat/progression/src/main/resources/data/tyr_progression/recipe/bio_mutagen.json"))
+BIO_MUTAGEN = "data/tyr_progression/recipe/bio_mutagen.json"
+
+
+def verify_bio_mutagen(rec):
     assert rec["type"] == "minecraft:crafting_shapeless" and len(rec["ingredients"]) == 9
     assert all(isinstance(v, dict) and set(v) == {"item"} for v in rec["ingredients"])
     ids = [v["item"] for v in rec["ingredients"]]
     assert ids.count("minecraft:moss_block") == 4
     assert ids.count("minecraft:rotten_flesh") == 4
     assert ids.count("minecraft:spider_eye") == 1
+    assert rec["result"] == {"id": "tyr_progression:bio_mutagen", "count": 1}
+
+
+def main():
+    from verify_extracted_products import mode, verify_receipts
+    if mode() == "release":
+        verify_receipts(ROOT)
+        receipt = json.loads(read("docs/qa/provider-refresh-20261204.json"))["first_party_release_receipts"]["tyr_progression"]
+        # Exact released archive is independently checked by first-party CI.
+        rec = receipt["bio_mutagen_recipe"]["recipe"]
+    else:
+        rec = json.loads(read("compat/progression/src/main/resources/" + BIO_MUTAGEN))
+    verify_bio_mutagen(rec)
     intro = read("config/ftbquests/quests/chapters/intro.snbt")
     assert intro.count('id: "enigmaticlegacyplus:unwitnessed_amulet"') == 1
     assert intro.count('id: "enigmaticlegacyplus:cursed_ring"') == 1
@@ -28,7 +44,7 @@ def main():
     assert 'item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(minecraft:logs)" }, count: 1, id: "ftbfiltersystem:smart_filter" }' in log_quest
     assert 'task.544D4D1200000001.title: "Any Log or Stem"' in read("config/ftbquests/quests/lang/en_us.snbt")
     pin = read("mods/ftb-filter-system.pw.toml")
-    assert "file-id = 7429011" in pin and "project-id = 943925" in pin
+    validate_ftb_filter_pin(pin)
     authored = json.loads(read("manifest/quest_content.json"))["quests"]
     resolved = json.loads(read("manifest/quest_content_resolved.json"))["quests"]
     for records in (authored, resolved):

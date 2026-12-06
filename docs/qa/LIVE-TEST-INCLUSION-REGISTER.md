@@ -1,5 +1,10 @@
 # Next live-test inclusion register
 
+## Dec 6 standalone release cutover — pack-only Lich and Monk overlays (#1036/#1045)
+
+Staged for next authorized candidate, not runtime accepted. Exact Progression release source `ab3236c7418f064bdd70696cf5ff625bbb420d70` / v0.1.0-dev: pack-owned Lich Path override changes only Arcane Reconstruction target from Iron's to Mahou personal mana (0.5 HP/s per rank, cost 10 per HP, max 5 HP/s unchanged); effective loaded definition and real healing/debit require B/C. Four native Apotheosis 8.9.0 advancement overlays copied from #1045 head `27de2ecee160dfa85498cf4a2eacd7bd01d51d59`; published Monk Path has four matching criterion grants for 125/300/550/800 ranks. Retain all graduation, invader, Wither and Dragon requirements and normal gear route. A: exact index membership, provider and archive/overlay parity. B/C: actual load, ranks, gate precedence, reload and both routes. No full build authorized.
+
+
 ## Dec 1 coherent Progression promotion (including personal Starter House #867)
 
 Required source promotion for next authorized candidate. Provider #852 integrated at 64b2e811bea5789601f8ce09c4ce1b903e3e05b7; #867 integrated into dev/progression at 317181636e72c64c1cb43c423116015a71e321a5. Select exact reviewed module delta from 34ab79e76852f02be0ff6f878161862eaf999542 (304 files, no removals), preserve the independent Dracolich art README and cave-center mesh. Existing runtime engine identity tyr_progression, native Prefab 1.0.9 + tyr_prefab catalog; no new Path draft or quest redesign. See #431 and original merged repair acceptance records. Revalidate affected cases: Newbie personal graduation and protection, regular one-time housing receipt/legacy paper, combat MXP and Creeper friendship, Classic Monk harvest and fire/dimension trials, persistent toggles/native Fortune, full immunity, rank and achievement gates, hunter taxonomy, boss conditions, equipment/clothing/vision and provider-dependent effects. Existing unrelated acceptance preserved when dependencies unchanged. A combined exact source/module checks; B/C not run. No full build or gameplay authorization.

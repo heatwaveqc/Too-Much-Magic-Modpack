@@ -23,12 +23,19 @@
       "paths": [
         "compat/worldgen/"
       ],
-      "mode": "compile-and-load",
+      "mode": "pinned-upstream-release",
       "source_commit": "97d0184abe3908ec7a3c4cb1449212e7ef7dd5d2",
       "integrated_into_baseline": true,
       "merged_from": "feature/worldgen-safe-spawn",
       "merged_pr": 851,
-      "note": "Owner-approved #850/#864 source; includes #891 native production Infinity Cave picker correction. tmm_safe_spawn selected in first-party-runtime manifest; test-only provider/audit JARs excluded. Fresh seed/terrain certification, failure mode and C3 paired audit remain pending authorized runtime. No gameplay acceptance."
+      "note": "Owner-approved #850/#864 source; includes #891 native production Infinity Cave picker correction. tmm_safe_spawn selected in first-party-runtime manifest; test-only provider/audit JARs excluded. Fresh seed/terrain certification, failure mode and C3 paired audit remain pending authorized runtime. No gameplay acceptance. Candidate #1036 selects immutable Tyr Utilities v0.1.1-dev, source bd3f3a1fd8d754687d95d75264b70de9f8ada8d1, SHA256 17917331a98dc7af078615974b185a2fa95ffd408fdebde917c6889e5a2cd860. Existing compat/worldgen donor retained as non-selected source/test evidence until workflow retirement; release retains same tmm_safe_spawn native ID. 18/20 original worldgen source/test blobs identical, two changed for compatibility registration and native metadata. The 19 transferred Economy mixins and Goety capability require coordinated donor activation retirement; eight utility switches default false, consumer-owned tags/config must be preserved. No runtime acceptance.",
+      "release_transition": {
+        "mod_id": "tmm_safe_spawn",
+        "legacy_selector": "compat/worldgen/",
+        "release_paths": [
+          "compat/tyr-utilities/"
+        ]
+      }
     },
     {
       "name": "ars-complete-quest-pilot",
@@ -274,7 +281,12 @@
       "merged_pr": 376,
       "merged_commit": "5a9b4ba5680231cf65e5c5e40f1fda12cfc30eba",
       "latest_reconcile_pr": 810,
-      "source_commit": "317181636e72c64c1cb43c423116015a71e321a5"
+      "source_commit": "317181636e72c64c1cb43c423116015a71e321a5",
+      "release_transition": {
+        "mod_id": "tyr_progression",
+        "legacy_selector": "compat/progression/",
+        "release_paths": []
+      }
     },
     {
       "name": "projecte-early-recipes-44",
@@ -307,7 +319,12 @@
       "mode": "archived-source-test-only-not-runtime",
       "note": "Independent JAWR-native vampire/lycanthrope, Forbidden Magic/Goety lich and Dragon Survival diagnostics, mob alliances, guarded Archlich/Dracolich death arbitration. No TeamLapen code or dual-blood mixins. PR #282 imports strict JAWR ordinary blood bottle handling from frozen historical #126 into this current JAWR-only source, using the existing native JAWRVampireProbe (no retired VampireNativeAccess), no global tick scan or separate module. Three protected bottle variants, bounded 250 mB cauldron and +500 normal-drink JAWR refill; full cauldron/client game tests NOT RUN. No MXP awards on consumption/refill; native post-debit MXP adapter still open #280. 2026-11-16 Newbie source reconciliation: positive new JAWR vampire/werewolf, Dragon Survival species, Goety/Forbidden Magic lich setter guards added without dropping Dracolich visuals, resurrection, blood, or Thermalily. No full gameplay/client/server PASS. Superseded runtime by #515 internalization in tyr_progression at immutable dev/progression 4a027c5f0e78af0cc08bb004e1bbb4ca3688a42a. Retain standalone source as history; never build/package/load separate tmm_transformations alongside it. Native acceptance transferred, not waived.",
       "integrated_into_baseline": true,
-      "latest_reconcile_pr": 286
+      "latest_reconcile_pr": 286,
+      "release_transition": {
+        "mod_id": "tyr_progression",
+        "legacy_selector": "compat/transformations/",
+        "release_paths": []
+      }
     },
     {
       "name": "b19-required-mob-gateways",
@@ -556,7 +573,7 @@
       "merged_pr": 283,
       "mode": "pinned-upstream-release",
       "integrated_into_baseline": true,
-      "note": "Baseline-owned Trader's Vengeance, NeoForge 1.21.1 / 21.1.265, Java 21, exact Iron's 3.16.3; preserves original #283 provenance, armed NPC pistols/minigun #351 and rocket #651 (original 1f1a5a2595559c46a5ca63bd905870540d232f60; synchronized deb2b76751fc58dde99592b155fe7cbac1645165; merged 1f03761a3c32485543b6d63453cf15d096bd690a). #653 rename original source da1b9cf0649f6f43f3cb7811c3c4c14933e5789e; all 83 original module files represented and 16 binary assets identical. No legacy ID aliases. GPL-3.0-only with preserved donor notices; B19 Gateways, B20 trader stock and Economy separate. Source only; next authorized QA must attempt JAR inclusion; no installed JAR or runtime acceptance claimed. See live-test inclusion register and issues #648/#423. Standalone cutover: immutable Traders-Vengeance v0.1.0-dev source 6c1de8f0e8384c12ea5ec516ec6899415bc5dbb9, verified public release run 47022917563, JAR SHA-256 723299805921111aa402765da394275ca52f9ea76a82cece11795e7c4f59418c. Pack retains metadata, notices and exact resource digest audit only; do not restore or compile the old module. B/C remains pending."
+      "note": "Baseline-owned Trader's Vengeance, NeoForge 1.21.1 / 21.1.265, Java 21, exact Iron's 3.16.3; preserves original #283 provenance, armed NPC pistols/minigun #351 and rocket #651 (original 1f1a5a2595559c46a5ca63bd905870540d232f60; synchronized deb2b76751fc58dde99592b155fe7cbac1645165; merged 1f03761a3c32485543b6d63453cf15d096bd690a). #653 rename original source da1b9cf0649f6f43f3cb7811c3c4c14933e5789e; all 83 original module files represented and 16 binary assets identical. No legacy ID aliases. GPL-3.0-only with preserved donor notices; B19 Gateways, B20 trader stock and Economy separate. Source only; next authorized QA must attempt JAR inclusion; no installed JAR or runtime acceptance claimed. See live-test inclusion register and issues #648/#423. Standalone cutover: immutable Traders-Vengeance v0.1.0-dev source 6c1de8f0e8384c12ea5ec516ec6899415bc5dbb9, verified public release run 47022917563, JAR SHA-256 723299805921111aa402765da394275ca52f9ea76a82cece11795e7c4f59418c. Pack retains metadata, notices and exact resource digest audit only; do not restore or compile the old module. B/C remains pending. Provider-refresh candidate #1036 supersedes only the standalone release lock with v0.1.1-dev, source 69f2f2465947c48405bc974891d866f3ca46483f, SHA-256 0cc4f741a63876c5d22ce6ba9632b7668ad4676b56479271143f24acfb224209; required Iron's native [1.21.1-3.16.4]. Main CI 47472769171 and staging 47472960370 passed, 17 tests; exact staged artifact 15912607361 matches published immutable asset 835066839. Original provenance retained; runtime acceptance pending."
     },
     {
       "name": "newbie-mode-smartkeep-pinned",
@@ -782,7 +799,12 @@
       "integrated_into_baseline": true,
       "merged_from": "feature/economy-apotheosis-gem-emc",
       "merged_pr": 350,
-      "note": "Economy exact-pin compiled module and unit tests passed on prior head; repeat on combined candidate. Native capture, relic, scroll, resource, OP and converter gameplay checks required."
+      "note": "Economy exact-pin compiled module and unit tests passed on prior head; repeat on combined candidate. Native capture, relic, scroll, resource, OP and converter gameplay checks required.",
+      "release_transition": {
+        "mod_id": "tmm_economy",
+        "legacy_selector": "compat/economy/",
+        "release_paths": []
+      }
     },
     {
       "name": "astral-dimension-sky-config",
@@ -1082,7 +1104,8 @@
     "Roots staff imprint, Terra maximum/HUD and HexCast media-efficiency prototypes are source evidence, not runtime implementations; shared Progression #347 retains parity review obligations; no separate pilot JAR or legacy KubeJS skill hooks.",
     "Unified Progression owner-approved cutover from immutable dev/progression 1063355f7ba920e113baae38ce4a6f03ba2c8e44: single native MXP authority, Tyz and standalone tmm_mxp not selected. Validate first/repeat/disallowed receipts, no duplicate awards, persistence, optional mixin weave and current native trees on fresh worlds. Individual final tree content and retired skill parity remain development scope.",
     "2026-11-24 owner-deferred #565/#448 until after Thanksgiving build and fresh effective runtime recipe export; #656 Lilith enrollment until Christmas/actual Sexy Demon path. Preserve both frozen donors, do not install them in this candidate.",
-    "2026-11-24 #542 targeted candidate artifact audit run 45543055707 verified Liaison and Twilight Lootr exact publisher hashes and pinned native dependencies; source pin candidate #543, multiplayer full personal loot/boss rewards/BetterEnd conversion B/C pending."
+    "2026-11-24 #542 targeted candidate artifact audit run 45543055707 verified Liaison and Twilight Lootr exact publisher hashes and pinned native dependencies; source pin candidate #543, multiplayer full personal loot/boss rewards/BetterEnd conversion B/C pending.",
+    "Owner-approved Tyr Library v0.2.0 immutable external release selection in #1036, exact source 6dbd2a7bca4f67ca70c67070c1e9e5116b769674 SHA256 f2f7d8d5a9d7a6a175090c70e74826ceec0f55e9197a5ee0178aecac5eed03b1; library platform ranges verified, MIT and Epiphany notice retained. Progression lock matches; Economy exact 0.1.0 lock must align before candidate acceptance. No runtime acceptance."
   ],
   "deferred_pending_runtime": {}
 }

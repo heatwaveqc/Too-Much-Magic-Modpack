@@ -1,13 +1,57 @@
-name: Safe spawn native compile and offline checks
+name: Safe Spawn / Utilities selected runtime verification
 on:
   pull_request:
     paths:
       - 'compat/worldgen/**'
+      - 'compat/tyr-utilities/**'
+      - 'manifest/first-party-runtime.json'
+      - 'docs/qa/provider-refresh-20261204.json'
+      - 'mods/tectonic.pw.toml'
+      - 'mods/lithostitched.pw.toml'
+      - 'mods/infinity-cave.pw.toml'
+      - 'mods/alexs-caves-continued.pw.toml'
+      - 'mods/codxlib.pw.toml'
+      - 'manifest/infinity-compat.json'
+      - 'config/tyr-infinity-compat.json'
+      - 'scripts/first_party_runtime.py'
+      - 'scripts/verify_safe_spawn_release.py'
+      - 'tests/test_safe_spawn_release.py'
       - '.github/workflows/safe-spawn-source-check.yml'
 permissions:
   contents: read
 jobs:
+  selection:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline selection and release receipt regression
+        run: python3 -m unittest discover -s tests -p 'test_safe_spawn_release.py' -v
+      - name: Resolve selected Safe Spawn authority
+        id: mode
+        run: echo "mode=$(python3 scripts/verify_safe_spawn_release.py mode)" >> "$GITHUB_OUTPUT"
+  release-check:
+    needs: selection
+    if: needs.selection.outputs.mode == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact Utilities release, upstream registry evidence and pack providers
+        run: python3 scripts/verify_safe_spawn_release.py verify
   source-check:
+    needs: selection
+    if: needs.selection.outputs.mode == 'legacy'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -41,6 +85,8 @@ jobs:
           PY
 
   tectonic-registry-check:
+    needs: selection
+    if: needs.selection.outputs.mode == 'legacy'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
