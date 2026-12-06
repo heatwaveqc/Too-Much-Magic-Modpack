@@ -27,6 +27,8 @@ on:
       - 'compat/**'
       - 'manifest/first-party-runtime.json'
       - 'scripts/first_party_runtime.py'
+      - 'scripts/bounded_diagnostics.py'
+      - 'tests/test_bounded_diagnostics.py'
       - 'scripts/verify_first_party_dependency_closure.py'
       - 'tests/test_first_party_dependency_closure.py'
       - 'tools/dependency-closure/**'
@@ -156,6 +158,7 @@ jobs:
       - name: Integration Preflight — frozen source refs, no writes or mod downloads
         run: |
           python3 scripts/validate_integration_sources.py
+          python3 -m unittest discover -s tests -p 'test_bounded_diagnostics.py'
           python3 -m unittest discover -s tests -p 'test_integration_source_preflight.py'
           python3 scripts/validate.py
           python3 scripts/validate_quests.py
@@ -196,7 +199,7 @@ jobs:
       - name: Verify unified Progression is the sole runtime XP owner
         run: python3 scripts/verify_unified_progression.py
       - name: Compile and unit test all explicitly selected first-party modules
-        run: python3 scripts/first_party_runtime.py build
+        run: python3 scripts/bounded_diagnostics.py run "$RUNNER_TEMP/tmm-pack-diagnostics/first-party-build.log" -- python3 scripts/first_party_runtime.py build
       - name: Resolve exact built first-party JAR paths
         run: |
           paths="$(python3 scripts/first_party_runtime.py paths)"
@@ -219,7 +222,7 @@ jobs:
           VERIFY_FULL_QA_INVENTORY: '1'
           SMOKE_TIMEOUT_SECONDS: '900'
           WORK_DIR: ${{ runner.temp }}/tmm-full-integration-smoke
-        run: bash scripts/smoke_server.sh
+        run: python3 scripts/bounded_diagnostics.py run "$RUNNER_TEMP/tmm-pack-diagnostics/smoke.log" -- bash scripts/smoke_server.sh
       - name: Validate retired runtime mods, recipes and tag absence
         if: ${{ inputs.full_smoke == true && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') }}
         run: python3 scripts/verify_retirement.py
@@ -289,6 +292,17 @@ jobs:
             manifest/integration-lock.json
             ${{ runner.temp }}/tmm-full-integration-smoke/server.log
             ${{ runner.temp }}/tmm-full-integration-smoke/logs/latest.log
+            ${{ runner.temp }}/tmm-full-integration-smoke/diagnostics/
             ${{ runner.temp }}/tmm-jawr-food-audit/
           retention-days: 30
           if-no-files-found: warn
+      - name: Retain quick and authorized build diagnostics separately
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: TMM-Pack-Diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/tmm-pack-diagnostics/
+            ${{ runner.temp }}/tmm-first-party-diagnostics/
+          retention-days: 30
+          if-no-files-found: ignore
