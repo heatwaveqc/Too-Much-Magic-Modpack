@@ -2785,7 +2785,7 @@
       "version": "DragonSurvival-1.21.1-v2.0.76-30.11.2026-all",
       "source": "https://www.curseforge.com/minecraft/mc-mods/dragon-survival/files/9947992",
       "release_status": "verified_release",
-      "note": "Owner-required next QA restoration; exact file 9539454, existing pin_next_test_mods.py hash; GeckoLib already pinned. Current client Dracolich model/skin requires this mod. Exact artifact recheck and live QA required.",
+      "note": "Owner-required next QA restoration; reviewed provider refresh #1036 selects exact file 9947992 and SHA-512; GeckoLib already pinned. Current client Dracolich model/skin requires this mod. Exact artifact recheck and live QA required.",
       "desired": true,
       "enabled_in_pack": true,
       "dependencies_verified": false,
