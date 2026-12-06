@@ -333,7 +333,7 @@ The dashboard distinguishes a skipped selection guard, selection completed witho
 
 ### Existing feature PR native repair (#1019)
 
-The default-branch `.github/workflows/feature-reconciliation.yml` calls the reviewed immutable Tyr Standards revision `4394d5b6656d902a7fa6023b08b538f8ba85a2b7` (Standards #42/#43). Only the repository owner identity `heatwaveqc` on an existing same-repository `feature/*` or `fix/*` PR to `test/full-integration` is configured; this is a delegated mechanical repair route, not general branch-write authority. The accountable writer must coordinate with the designated pack integrator. On the PR comment:
+The default-branch `.github/workflows/feature-reconciliation.yml` calls the reviewed immutable Tyr Standards revision `60caafbc7fdedb3538ae3d78a7e4edf813e8958e` (Standards #42/#43/#120). Only the repository owner identity `heatwaveqc` on an existing same-repository `feature/*`, `fix/*`, or the exact locally approved `experiment/provider-refresh-20261204` PR to `test/full-integration` is configured; this is a delegated mechanical repair route, not general branch-write authority. The accountable writer must coordinate with the designated pack integrator. On the PR comment:
 
     /feature-reconcile preview refresh HEAD_SHA BASE_SHA
     /feature-reconcile preview reconcile HEAD_SHA BASE_SHA
@@ -343,7 +343,7 @@ Use the live target ref SHA, not stale PR base.sha metadata. Refresh repairs sta
     /feature-reconcile apply refresh HEAD_SHA BASE_SHA REVIEWED_TREE_SHA
     /feature-reconcile apply reconcile HEAD_SHA BASE_SHA REVIEWED_TREE_SHA
 
-Preview has read-only permissions; apply has contents write but only permits an ancestry-verified, exact-old-head leased update of the existing feature ref. Verify ref readback, current base and fresh ordinary/combined quick CI (bot pushes may not trigger CI); do not retry uncertain writes. No PR status promotion, shared merge, ref creation/deletion, source execution, assembly, boot, packaging or release. Keep semantic conflicts with the accountable writer. First live pilot: #890 read-only refresh preview, separately reviewed apply coordinated with Economy, then normal reconciliation and CI. Existing integration/* refs are not eligible.
+Preview has read-only permissions; apply has contents write but only permits an ancestry-verified, exact-old-head leased update of the existing feature ref. Verify ref readback, current base and fresh ordinary/combined quick CI (bot pushes may not trigger CI); do not retry uncertain writes. No PR status promotion, shared merge, ref creation/deletion, source execution, assembly, boot, packaging or release. Keep semantic conflicts with the accountable writer. First live pilot: #890 read-only refresh preview, separately reviewed apply coordinated with Economy, then normal reconciliation and CI. Existing integration/* refs and other experimental refs are not eligible. The owner-approved exact exception serves #1036 only, identically configured in preview/apply; remove it through normal review once the branch workstream is complete. No new target, credential, workflow permission or automatic application. Standards source CI 47605122750 and required validation 47605122804 passed; live native preview/apply and readback remain mandatory.
 
 ### Exact candidate quick CI recovery (#1019, Standards #45)
 
