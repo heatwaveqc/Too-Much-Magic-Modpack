@@ -16,6 +16,7 @@ from uuid import UUID, uuid5
 
 from audit_emc_coverage import items, emc_values
 from audit_emc_snapshot import validate
+from emc_quote_units import runtime_currency_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = ROOT / "manifest/adventurer-shop-policy.json"
@@ -386,10 +387,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("snapshot", type=Path)
     p.add_argument("--expected-source-sha", required=True)
+    p.add_argument("--expected-denomination-multiplier", required=True, type=int,
+                   help="Exact pack startup multiplier for this snapshot (TMM fresh-world target: 100)")
     p.add_argument("--output-dir", required=True, type=Path, help="New directory outside active shop config")
     args = p.parse_args()
     facts, values, report, variants = load_snapshot(args.snapshot, args.expected_source_sha)
-    policy = json.loads(POLICY.read_text())
+    base_policy = json.loads(POLICY.read_text())
+    policy = runtime_currency_policy(base_policy, values, args.expected_denomination_multiplier)
     template = json.loads((ROOT / "config/qshop/shops/tmm.json").read_text())
     candidate, audit = generate(facts, values, policy, template, variants)
     # No overwrite and no live config filename: explicit review/cutover required.
@@ -400,7 +404,10 @@ def main():
         counts[row["status"]] = counts.get(row["status"], 0) + 1
     (args.output_dir / "shop-audit.json").write_text(json.dumps({
         "source_sha_label": report["source_sha_label"], "source_sha_verified": False,
-        "projecte_map_generation": report["projecte_map_generation"], "counts": counts,
+        "projecte_map_generation": report["projecte_map_generation"],
+        "valuation_unit": "mapped_runtime_emc", "denomination_multiplier": args.expected_denomination_multiplier,
+        "base_coin_emc": base_policy["coin_emc"], "runtime_coin_emc": policy["coin_emc"],
+        "base_penny_emc": base_policy["penny_emc"], "runtime_penny_emc": policy["penny_emc"], "counts": counts,
         "legacy_entries_not_migrated": [e["uuid"] for t in template["tabs"] for e in t["entries"]
                                          if e.get("item", {}).get("item") not in ("tmm:coin", "tmm:penny")
                                          and e["uuid"] not in {a["uuid"] for a in audit if a["status"] == "fixed_entitlement"}],

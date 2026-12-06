@@ -94,5 +94,32 @@
     "Exact donor resource/mixin ownership and retained source ancestry",
     "Select both artifacts simultaneously; replace donor build authority; install indexed resource-rate config and regenerate lock chain",
     "Verify released pair and full candidate quick checks; fresh-world-only QA later"
-  ]
+  ],
+  "emc_denomination_audit": {
+    "source_head": "2e2c2ceee466ed3c0c81f224eee1e14905047692",
+    "scope": "bounded first pass: offline pricing boundary, active custom EMC anchors, fixed shop and representative bounty/trader configs; not whole-roster runtime census",
+    "confirmed_defect": "Both offline live-map price CLIs mixed measured runtime EMC with base coin 16.",
+    "fix": "Require explicit expected multiplier and same-map coin/penny anchor parity; use measured runtime coin/penny only for pricing; leave all item/gem values untouched and fixed entitlement counts/prices unchanged.",
+    "base_anchors": {
+      "coin": 16,
+      "penny": 1,
+      "cobblestone": 1
+    },
+    "expected_runtime_anchors": {
+      "coin": 1600,
+      "penny": 100,
+      "cobblestone": 100
+    },
+    "upstream_review": {
+      "source": "30f2601b832d8c9fb715c3423854d86943109404",
+      "diamond_stock": "Uses mapped coin quote and mapped base item value, dimensionless premium; no double scaling detected.",
+      "gem_export": "EffectiveStackEmc returns mapped runtime value; no conversion before same-unit quote."
+    },
+    "historical_preview": "Review-only historical base-EMC snapshot; no current runtime pricing claim. Legacy quote ratios intentionally unchanged.",
+    "remaining": [
+      "Complete all remaining active KubeJS and pack configuration scan; inspect #954 residual anchors/exclusions and bounty efficiency against approved policy.",
+      "Inspect actual other mod consumers and Progression release for fixed native costs/mapped-EMC double scaling.",
+      "Fresh same-build post-map anchors, fractional values, zero exceptions, exchange, converter and bounty/market gameplay verification."
+    ]
+  }
 }

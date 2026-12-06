@@ -4,6 +4,8 @@ import gzip
 import unittest
 from fractions import Fraction
 from generate_adventurer_shop import ROOT, POLICY, quote, generate, validate_gem_variants
+from emc_quote_units import runtime_currency_policy
+from price_adventurer_shop import quote as legacy_quote
 
 P = json.loads(POLICY.read_text())
 T = json.loads((ROOT / "config/qshop/shops/tmm.json").read_text())
@@ -15,6 +17,30 @@ def row(*tags, stack=64, food=False, spawn=False, relic=False, block=None, extra
             "relic_template": relic}
 
 class ShopTest(unittest.TestCase):
+    def test_runtime_currency_unit_boundary(self):
+        self.assertEqual(P["coin_emc"], 16)
+        self.assertEqual(P["penny_emc"], 1)
+        base = {"tmm:coin": 16, "tmm:penny": 1}
+        scaled = {"tmm:coin": 1600, "tmm:penny": 100}
+        runtime = runtime_currency_policy(P, scaled, 100)
+        self.assertEqual((runtime["coin_emc"], runtime["penny_emc"]), (1600, 100))
+        self.assertEqual(runtime_currency_policy(P, base, 1), P)
+        for amount in (1, 18, 1024, 8192, 100000000):
+            for side in ("BUY", "SELL"):
+                for cap in (1, 16, 64):
+                    self.assertEqual(quote(amount, cap, side, P), quote(amount * 100, cap, side, runtime))
+            self.assertEqual(legacy_quote(16, amount, 16), legacy_quote(16, amount * 100, 1600))
+        self.assertEqual(quote(102400, 1, "BUY", runtime)[:2], (1, 80))
+        # Fractional base value survives as a positive mapped runtime integer.
+        self.assertIsNotNone(quote(25, 64, "BUY", runtime))
+        self.assertEqual(P["coin_emc"], 16)
+        for values, multiplier in ((base, 100), (scaled, 1), ({"tmm:coin":1600,"tmm:penny":1},100),
+                                   ({"tmm:coin":1600},100), (scaled, True), (scaled, 0),
+                                   ({"tmm:coin":160000,"tmm:penny":10000},100)):
+            with self.subTest(values=values, multiplier=multiplier), self.assertRaises(ValueError):
+                runtime_currency_policy(P, values, multiplier)
+
+
     def test_curious_scroll_fixed_shop_only_prices_and_registry_gate(self):
         prices = P["fixed_entitlement_prices"]
         self.assertEqual(len(prices), 21)
