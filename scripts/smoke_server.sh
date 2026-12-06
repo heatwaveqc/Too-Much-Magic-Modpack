@@ -11,14 +11,14 @@ test ! -e world || { echo "Refusing to overwrite an existing world"; exit 2; }
 URL="https://maven.neoforged.net/releases/net/neoforged/neoforge/${VERSION}/neoforge-${VERSION}-installer.jar"
 echo "Downloading exact NeoForge installer: $URL"
 curl -fL --retry 3 --connect-timeout 20 -o installer.jar "$URL"
-java -jar installer.jar --installServer
+python3 "$ROOT/scripts/bounded_diagnostics.py" run "$WORK_DIR/diagnostics/installer.log" -- java -jar installer.jar --installServer
 printf 'eula=true\n' > eula.txt  # CI smoke only, disposable world
 if [[ "${SMOKE_WITH_MODS:-0}" == "1" ]]; then
-  python3 "$ROOT/scripts/download_mods.py" "$WORK_DIR/mods"
+  python3 "$ROOT/scripts/bounded_diagnostics.py" run "$WORK_DIR/diagnostics/download-mods.log" -- python3 "$ROOT/scripts/download_mods.py" "$WORK_DIR/mods"
   # Read-only analysis of the circle's NATIVE processing path. The old
   # global KubeJS item-tick bridge is blocked by the assembler.
   if [[ -f "$ROOT/scripts/audit_mahou_catalyst_bytecode.py" ]]; then
-    python3 "$ROOT/scripts/audit_mahou_catalyst_bytecode.py" \
+    python3 "$ROOT/scripts/bounded_diagnostics.py" run "$WORK_DIR/diagnostics/mahou-abi.log" -- python3 "$ROOT/scripts/audit_mahou_catalyst_bytecode.py" \
       "$WORK_DIR/mods/mahoutsukai-1.21.1-v1.36.31.jar"
   fi
   # Explicitly install every compiled first-party JAR; never report a bridge smoke
@@ -106,13 +106,15 @@ if [[ "$STATUS" -eq 0 ]] && grep -Eq 'Done \([0-9.,]+s\)!|Done \(' server.log; t
   if [[ "${SMOKE_ITEM_TICK_TEST:-0}" == "1" ]]; then
     # If the summoned item failed to spawn, the regression wasn't exercised.
     if ! grep -Fq 'Summoned new Stone' server.log; then
-      tail -100 server.log
+      python3 "$ROOT/scripts/bounded_diagnostics.py" tail server.log
       echo "FAIL: dropped item regression summon not confirmed in server log"
       exit 1
     fi
     # KubeJS errors are logged but may not crash the JVM; fail closed.
     if grep -Eq '\[KubeJS Server/\].*(Error in|ERROR)' server.log; then
-      grep -E '\[KubeJS Server/\].*(Error in|ERROR)' server.log | tail -30
+      mkdir -p "$WORK_DIR/diagnostics"
+      grep -E '\[KubeJS Server/\].*(Error in|ERROR)' server.log > "$WORK_DIR/diagnostics/kubejs-errors.log"
+      python3 "$ROOT/scripts/bounded_diagnostics.py" tail "$WORK_DIR/diagnostics/kubejs-errors.log"
       echo "FAIL: KubeJS server-side script error during dropped-item smoke"
       exit 1
     fi
@@ -150,6 +152,6 @@ PY
   echo "PASS: dedicated server reached Done and shut down cleanly (modded=${SMOKE_WITH_MODS:-0}; exit=$STATUS)"
   exit 0
 fi
-tail -100 server.log
+python3 "$ROOT/scripts/bounded_diagnostics.py" tail server.log
 echo "FAIL: loader did not report ready (exit=$STATUS)"
 exit 1
