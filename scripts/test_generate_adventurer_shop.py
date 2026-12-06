@@ -8,7 +8,9 @@ from emc_quote_units import runtime_currency_policy
 from price_adventurer_shop import quote as legacy_quote
 
 P = json.loads(POLICY.read_text())
-T = json.loads((ROOT / "config/qshop/shops/tmm.json").read_text())
+CATALOG = json.loads((ROOT / "manifest/quest_shop_catalog.json").read_text())
+RECEIPT = CATALOG.get("provisional_receipt")
+T = json.loads((ROOT / (RECEIPT["legacy_template"] if RECEIPT else "config/qshop/shops/tmm.json")).read_text())
 
 def row(*tags, stack=64, food=False, spawn=False, relic=False, block=None, extra=()):
     return {"tags": ["tmm:shop/" + t for t in tags] + list(extra),
@@ -240,6 +242,17 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(len([r for r in audit if r["status"] == "runtime_rotation_pending"]), 7)
 
 class ProvisionalShopTest(unittest.TestCase):
+    def test_active_provisional_receipt_and_fixed_tabs(self):
+        if not RECEIPT:
+            self.skipTest("No activated provisional receipt")
+        import hashlib
+        raw = (ROOT / "config/qshop/shops/tmm.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), RECEIPT["shop_sha256"])
+        current = json.loads(raw)
+        self.assertEqual(sum(len(t["entries"]) for t in current["tabs"]), RECEIPT["offer_count"])
+        for key in ("tmm-curious-scrolls","tmm-currency"):
+            self.assertEqual(next(t for t in current["tabs"] if t["uuid"] == key),
+                             next(t for t in T["tabs"] if t["uuid"] == key))
     def test_partial_rollout_preserves_fixed_stock_and_gates(self):
         from preview_historical_adventurer_shop import provisional_candidate
         facts = {

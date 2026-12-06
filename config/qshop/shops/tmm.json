@@ -6,10 +6,153 @@
   "icon": "minecraft:emerald",
   "tabs": [
     {
-      "uuid": "tmm-supplies",
-      "name": "Supplies & Building",
-      "icon": "minecraft:bricks",
+      "uuid": "tmm-generated-buy-ores",
+      "name": "Ores",
+      "icon": "minecraft:iron_ore",
       "entries": [
+        {
+          "uuid": "tmm-generated-18747aef-b9e9-576b-91ee-110de898ea49",
+          "type": "BUY",
+          "item": {
+            "item": "betterend:thallasium_ore",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 810,
+          "requiredStages": [
+            "tmm_shop_end"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the End"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-807919fb-c9e8-51e6-bb04-51de42db4926",
+          "type": "BUY",
+          "item": {
+            "item": "embers:deepslate_lead_ore",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-ores-minecraft-deepslate_copper_ore",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:deepslate_copper_ore",
+            "count": 8
+          },
+          "currency": "coins",
+          "price": 101
+        },
+        {
+          "uuid": "tmm-ores-minecraft-deepslate_gold_ore",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:deepslate_gold_ore",
+            "count": 4
+          },
+          "currency": "coins",
+          "price": 810
+        },
+        {
+          "uuid": "tmm-ores-minecraft-deepslate_iron_ore",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:deepslate_iron_ore",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 405
+        },
+        {
+          "uuid": "tmm-generated-83a2ab65-183e-5110-b2f4-4ee0f179a2b7",
+          "type": "BUY",
+          "item": {
+            "item": "occultism:silver_ore_deepslate",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 51
+        }
+      ]
+    },
+    {
+      "uuid": "tmm-generated-buy-raw_materials",
+      "name": "Raw Materials",
+      "icon": "minecraft:amethyst_shard",
+      "entries": [
+        {
+          "uuid": "tmm-generated-2e572d5c-4565-503f-b206-efa55fe6ff1a",
+          "type": "BUY",
+          "item": {
+            "item": "forbidden_arcanus:arcane_crystal",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 20
+        },
+        {
+          "uuid": "tmm-generated-b6abe02b-f7f4-5874-88e0-30ca4fd6299e",
+          "type": "BUY",
+          "item": {
+            "item": "forbidden_arcanus:rune",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 20
+        },
+        {
+          "uuid": "tmm-generated-1d27f6e1-56e1-5278-8d55-4119d6257f88",
+          "type": "BUY",
+          "item": {
+            "item": "forbidden_arcanus:stellarite_piece",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 81920
+        },
+        {
+          "uuid": "tmm-reagents-minecraft-amethyst_shard",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-b78770e0-081d-55e5-982e-24ddc42c21b7",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:calcite",
+            "count": 2
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-ee408098-d7ff-5a2d-9c85-157f2845a316",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:charcoal",
+            "count": 8
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-supplies-minecraft-coal",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:coal",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 10
+        },
         {
           "uuid": "tmm-supplies-minecraft-cobblestone",
           "type": "BUY",
@@ -18,8 +161,1726 @@
             "count": 64
           },
           "currency": "coins",
-          "price": 4
+          "price": 5
         },
+        {
+          "uuid": "tmm-generated-7b8a8a87-4d47-53cb-ba6f-080b9f870c16",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:dirt",
+            "count": 64
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-a2a7740b-7e65-5920-a654-a36fb68501ea",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:flint",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-reagents-minecraft-glowstone_dust",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:glowstone_dust",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 30,
+          "requiredStages": [
+            "tmm_shop_nether"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the Nether"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-e96458a9-86a1-51ca-b4e0-cac8410ab49f",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:gravel",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-reagents-minecraft-lapis_lazuli",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          "currency": "coins",
+          "price": 270
+        },
+        {
+          "uuid": "tmm-supplies-minecraft-leather",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:leather",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 45
+        },
+        {
+          "uuid": "tmm-exploration-minecraft-prismarine_crystals",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:prismarine_crystals",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 40
+        },
+        {
+          "uuid": "tmm-reagents-minecraft-prismarine_shard",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:prismarine_shard",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 20
+        },
+        {
+          "uuid": "tmm-reagents-minecraft-quartz",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:quartz",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 20
+        },
+        {
+          "uuid": "tmm-generated-01d2de21-0cfa-58e0-9eac-22990d78fe6f",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:redstone",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-4b39405a-7fb9-5bb4-bcd8-2534cc580aa8",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:sand",
+            "count": 64
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-reagents-minecraft-slime_ball",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:slime_ball",
+            "count": 2
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-a3c989fb-2aea-58aa-99b0-b377ce4ce443",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:stone",
+            "count": 64
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-supplies-minecraft-string",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:string",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 15
+        }
+      ]
+    },
+    {
+      "uuid": "tmm-generated-buy-food",
+      "name": "Food & Drink",
+      "icon": "minecraft:bread",
+      "entries": [
+        {
+          "uuid": "tmm-generated-c18523ac-92d8-51e3-97cf-88effd780851",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:apple",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 10
+        },
+        {
+          "uuid": "tmm-generated-1504d4d1-b5a4-5b8a-84a8-ce1564ca3e78",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:baked_potato",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-70b174f9-1b70-5bcd-bd75-68f1bbd2d66e",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:beef",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-1130df6c-a97a-5275-a6fe-e392bdc60c64",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:beetroot",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-0d70c3df-f292-545d-98a0-aca47b052c39",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:beetroot_soup",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 30
+        },
+        {
+          "uuid": "tmm-food-minecraft-bread",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:bread",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 15
+        },
+        {
+          "uuid": "tmm-generated-3d4fb4a7-fe69-5df9-b36e-f2697ac9fc87",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:carrot",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-09901268-5566-54e9-97fd-899f525b125b",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:chicken",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-86812ce0-4450-58f2-be8a-7af08cd8408d",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:cod",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-food-minecraft-cooked_beef",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:cooked_beef",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-e59c9291-27b0-5b36-b84c-573f004df486",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:cooked_chicken",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-b4072eae-0b59-51d3-8af9-84f7988030c3",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:cooked_cod",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-93c9decb-4191-5988-9873-20c03eeff514",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:cooked_mutton",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-2bd92cfb-4298-5653-ae4e-58e6ea22dd4d",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:cooked_porkchop",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-f5db3a4a-3752-5ec5-a75c-3f455ed1d2a6",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:cooked_rabbit",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-ac4e4c33-87aa-57d3-b9bd-e5fd8f2cb95f",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:cooked_salmon",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-1200aa60-a25a-515f-a7f2-d5a1066cd4dd",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:cookie",
+            "count": 32
+          },
+          "currency": "coins",
+          "price": 85
+        },
+        {
+          "uuid": "tmm-generated-4fcb93eb-4f51-588d-80a7-07496e0b2f17",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:dried_kelp",
+            "count": 64
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-7ef30bdf-3fb2-576e-89ac-e4c6dc38c69a",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:glow_berries",
+            "count": 4
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-72639d34-d07b-517c-9d5c-7bb4f36aa81f",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:golden_carrot",
+            "count": 2
+          },
+          "currency": "coins",
+          "price": 30
+        },
+        {
+          "uuid": "tmm-food-minecraft-honey_bottle",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:honey_bottle",
+            "count": 4
+          },
+          "currency": "coins",
+          "price": 15
+        },
+        {
+          "uuid": "tmm-generated-7039c5fc-b921-5487-b3cb-6818204d7075",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:melon_slice",
+            "count": 4
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-64cde612-f5cd-5875-86d3-1c661a128fdf",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:mutton",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-d4d1c63b-5ca1-5a58-a62a-f494a8171fe5",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:porkchop",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-d76cae4a-af01-509d-8721-5c6a55d293a2",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:potato",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-ad59d60e-2e40-51fd-a318-2e15a319e97d",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:pufferfish",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-908aabcc-655d-5fcd-ac24-d5d1ca2b79f2",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:pumpkin_pie",
+            "count": 8
+          },
+          "currency": "coins",
+          "price": 63
+        },
+        {
+          "uuid": "tmm-generated-96333116-6a5c-549d-87dc-966630701048",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:rabbit",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-66983323-4f03-5ffa-a078-665c08a62995",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:rabbit_stew",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 18
+        },
+        {
+          "uuid": "tmm-generated-4362114f-f05c-5a3b-958b-692878e7481a",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:salmon",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-d283d910-2aaa-54c5-89bc-bbe5d2ae2a59",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:sweet_berries",
+            "count": 4
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-c0f29749-2073-557f-96b0-2b9a404170a5",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:tropical_fish",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        }
+      ]
+    },
+    {
+      "uuid": "tmm-generated-buy-artifacts",
+      "name": "Artifacts",
+      "icon": "minecraft:emerald",
+      "entries": [
+        {
+          "uuid": "tmm-generated-37dbe63a-acb4-510b-9992-f0efe2aa2781",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:anglers_hat",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-695b41c2-c740-5f15-ae88-5aa144476b23",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:antidote_vessel",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-ec385b8c-cc4b-52cd-baf0-dc96bd79ed94",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:aqua_dashers",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-284044ee-03b0-511d-b974-cbb7efaf6a28",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:bunny_hoppers",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-a7825156-f458-5936-9a9f-d3b591c1ea67",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:charm_of_shrinking",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_end"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the End"
+          ]
+        },
+        {
+          "uuid": "tmm-artifacts-artifacts-charm_of_sinking",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:charm_of_sinking",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-4eda9209-abfe-5748-9009-649dcb8fd23c",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:chorus_totem",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_end"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the End"
+          ]
+        },
+        {
+          "uuid": "tmm-artifacts-artifacts-cloud_in_a_bottle",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:cloud_in_a_bottle",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-1e9b798d-322c-5553-8d88-53945174864f",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:cowboy_hat",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-fd4e0df6-275e-539b-9361-6e15864583e2",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:cross_necklace",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-artifacts-artifacts-crystal_heart",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:crystal_heart",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-artifacts-artifacts-digging_claws",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:digging_claws",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-93879aaa-ac68-5706-8312-c5a93d905378",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:eternal_steak",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-artifacts-artifacts-everlasting_beef",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:everlasting_beef",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-ae2fc685-da7d-58b2-b75d-3d195860986d",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:feral_claws",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_nether"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the Nether"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-f529822d-242c-5b4e-ac64-c2c2df7674c6",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:fire_gauntlet",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_nether"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the Nether"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-8d068c44-07f5-5894-a6c0-d1c146e2fd98",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:flame_pendant",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_nether"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the Nether"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-e7474a3f-fced-5db2-9e39-8b0fe615a0ba",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:flippers",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-6cdd7a5d-a3a6-55c9-922a-b082662e50f9",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:golden_hook",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-d1149eb0-a567-508a-be17-de130b37a8db",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:helium_flamingo",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-ecbde256-dd15-56fa-b8ce-4391a9da2b81",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:kitty_slippers",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-06eeeac3-b78b-5928-ad7f-0767c31da654",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:lucky_scarf",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-artifacts-artifacts-night_vision_goggles",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:night_vision_goggles",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-41d03c75-01b3-5034-886a-5d58ce20d1a1",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:novelty_drinking_hat",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-6234df83-5d39-550d-a962-32e89c93a85f",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:obsidian_skull",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_nether"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the Nether"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-2a3a1ded-5ee2-517e-8a55-91de4a9fdad1",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:onion_ring",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-c46e7b6c-5821-5f63-aba3-b9aaeda3dde6",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:panic_necklace",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-e7d536e7-94bb-5d31-995e-37463509c0d7",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:pickaxe_heater",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-5f894fec-7b2b-5534-b6a2-ca185b37d8e8",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:plastic_drinking_hat",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-0a4ee2fc-2f03-5b2d-841d-2d40c77ea5d8",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:pocket_piston",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-3a0ef6b7-347a-5567-9b57-46fbbfd9f56d",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:power_glove",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-5276e95f-63b8-511e-a4cc-a51760dc98ed",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:rooted_boots",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-cdec07ae-350c-5ae9-8fff-6c3546777799",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:running_shoes",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-0055bd23-7f6e-53b8-baa7-8272348e39fa",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:scarf_of_invisibility",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-9b73929a-86cf-52e3-a434-9555b153dce8",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:shock_pendant",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-7e98687e-0e45-5c05-9464-9ed0864a7b28",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:snorkel",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-9af13e3d-868e-5053-88fd-a4a7a121c3da",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:snowshoes",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-f5c692da-a81d-5d76-b790-533f2c7a41bd",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:steadfast_spikes",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-96b60b68-e976-5a6d-bce4-b8ae27a88316",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:strider_shoes",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_nether"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the Nether"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-789eaa50-ae35-54db-9964-7c0b59702126",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:superstitious_hat",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-0589c0dc-0684-5a42-8fe8-7a2857555f77",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:thorn_pendant",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-180789b0-4212-55c7-8ba4-233c2a0595eb",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:umbrella",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-d755121b-1627-56ba-af8f-ed0a952c8b24",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:universal_attractor",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-1eb6bf8a-3efc-578b-b231-b4013ea94279",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:vampiric_glove",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-ae63f7d3-7c9e-53ce-b12f-2b7a972eb525",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:villager_hat",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-6deefcce-c0eb-5fa5-9c37-c4040fc8ca80",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:warp_drive",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_end"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the End"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-8fd17472-0eea-5523-9c83-3c9261f8a6d9",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:whoopee_cushion",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-f36af8fb-4e7e-5436-9fbb-90bdfd860506",
+          "type": "BUY",
+          "item": {
+            "item": "artifacts:withered_bracelet",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_nether"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the Nether"
+          ]
+        }
+      ]
+    },
+    {
+      "uuid": "tmm-generated-buy-relics",
+      "name": "Relics",
+      "icon": "minecraft:ender_pearl",
+      "entries": [
+        {
+          "uuid": "tmm-generated-3bb08326-ddcf-5e25-b000-e7b076ce0d5a",
+          "type": "BUY",
+          "item": {
+            "item": "relics:chef_hat",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-498c78b8-b6bf-5b68-8cbb-25a004f3c70d",
+          "type": "BUY",
+          "item": {
+            "item": "relics:chorus_staff",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_end"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the End"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-c9ba4b26-c54a-5ab4-9a89-2173a9f2e322",
+          "type": "BUY",
+          "item": {
+            "item": "relics:clot_of_time",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_end"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the End"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-977b1193-d761-576d-b03f-6bba24cf94cb",
+          "type": "BUY",
+          "item": {
+            "item": "relics:cut_glass_boot",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-d3465934-afb1-5fc6-97b5-bfbc685a51d2",
+          "type": "BUY",
+          "item": {
+            "item": "relics:experience_disperser",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-b80e3a59-c86f-50f8-999b-d98351818cc2",
+          "type": "BUY",
+          "item": {
+            "item": "relics:glitchy_mantle",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_end"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the End"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-566fe2e5-6993-5dee-a5c4-e10eabaa012e",
+          "type": "BUY",
+          "item": {
+            "item": "relics:hunting_belt",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-78a10ca8-66b4-5003-9c84-15ec2cf9c3c2",
+          "type": "BUY",
+          "item": {
+            "item": "relics:jellyfish_necklace",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-631de705-0f27-5ad3-aa83-b0eef7a60354",
+          "type": "BUY",
+          "item": {
+            "item": "relics:kinetic_belt",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_end"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the End"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-f7f74123-577f-5f8d-a030-697d10006ea1",
+          "type": "BUY",
+          "item": {
+            "item": "relics:leafy_mantle",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-e295b9d3-ed12-5ca9-8daa-7bd92a907711",
+          "type": "BUY",
+          "item": {
+            "item": "relics:midnight_mantle",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_end"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the End"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-0b7cc8a7-24d4-54ec-8e95-8355fd62951f",
+          "type": "BUY",
+          "item": {
+            "item": "relics:piglin_mask",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_nether"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the Nether"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-24a7c4eb-666d-545c-b207-e494f0d9db65",
+          "type": "BUY",
+          "item": {
+            "item": "relics:reflective_necklace",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_nether"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the Nether"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-5d11f7e9-878c-5c4a-a843-be1d03d6311b",
+          "type": "BUY",
+          "item": {
+            "item": "relics:rider_flute",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-6355a6f4-db66-593f-abfe-7f811dbd0008",
+          "type": "BUY",
+          "item": {
+            "item": "relics:roller_skate",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        },
+        {
+          "uuid": "tmm-generated-c6ddf64c-44b7-5729-afed-59f27448bf23",
+          "type": "BUY",
+          "item": {
+            "item": "relics:sphere_of_self_sacrifice",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80,
+          "requiredStages": [
+            "tmm_shop_nether"
+          ],
+          "requiredStageDescriptions": [
+            "Visit the Nether"
+          ]
+        },
+        {
+          "uuid": "tmm-generated-616beeb2-326f-5a6e-8e33-dc47b136c4a2",
+          "type": "BUY",
+          "item": {
+            "item": "relics:springy_boot",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 80
+        }
+      ]
+    },
+    {
+      "uuid": "tmm-generated-buy-iron_gear",
+      "name": "Iron Gear",
+      "icon": "minecraft:iron_sword",
+      "entries": [
+        {
+          "uuid": "tmm-generated-4e3a607b-c0af-57d3-ac3f-05934d5aebac",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:iron_axe",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-25a1b838-c8ec-5d38-8dff-5bf0a10b56dc",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:iron_boots",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 6
+        },
+        {
+          "uuid": "tmm-generated-60069f77-9420-5c1b-9883-a5d3c001d74a",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:iron_chestplate",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 11
+        },
+        {
+          "uuid": "tmm-generated-bf853a51-836c-550a-8bf8-7ab064d544b0",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:iron_helmet",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 7
+        },
+        {
+          "uuid": "tmm-generated-d9d0b978-40ee-5d93-a870-29160ef5d247",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:iron_leggings",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 10
+        },
+        {
+          "uuid": "tmm-generated-6c42e45c-4771-52e9-a16c-2bfcd1e6d9f3",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 5
+        },
+        {
+          "uuid": "tmm-generated-7a3cb9a0-b37f-5faa-90ad-e4ba198a504c",
+          "type": "BUY",
+          "item": {
+            "item": "minecraft:iron_sword",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 3
+        }
+      ]
+    },
+    {
+      "uuid": "tmm-generated-sell-ingots",
+      "name": "Sell Ingots",
+      "icon": "minecraft:iron_ingot",
+      "entries": [
+        {
+          "uuid": "tmm-generated-68281905-80b4-55cf-99e8-040bcd21ede8",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:copper_ingot",
+            "count": 64
+          },
+          "currency": "coins",
+          "price": 29
+        },
+        {
+          "uuid": "tmm-generated-7310160e-1359-5595-8af5-56202633aad4",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:gold_ingot",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 115
+        },
+        {
+          "uuid": "tmm-generated-704979a2-1cd9-5efb-8ecb-686c51d16f8a",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:iron_ingot",
+            "count": 32
+          },
+          "currency": "coins",
+          "price": 29
+        }
+      ]
+    },
+    {
+      "uuid": "tmm-generated-sell-gems",
+      "name": "Sell Gems",
+      "icon": "minecraft:diamond",
+      "entries": [
+        {
+          "uuid": "tmm-generated-30d40a54-6a25-5f2a-8ca9-17a1f96d69b3",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:amethyst_shard",
+            "count": 32
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-77475a48-bef5-5fa6-a64b-bb92b0ad7116",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:diamond",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 410
+        },
+        {
+          "uuid": "tmm-generated-b32349c8-40b6-5338-aa93-8feb905a6603",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:emerald",
+            "count": 1
+          },
+          "currency": "coins",
+          "price": 820
+        },
+        {
+          "uuid": "tmm-generated-8c424eb7-355a-5675-af68-249f3e6a5c9d",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          "currency": "coins",
+          "price": 173
+        },
+        {
+          "uuid": "tmm-generated-0a8ddced-cf7b-59fd-a617-a3c990583373",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:quartz",
+            "count": 4
+          },
+          "currency": "coins",
+          "price": 51
+        }
+      ]
+    },
+    {
+      "uuid": "tmm-generated-sell-animal_products",
+      "name": "Sell Animal Products",
+      "icon": "minecraft:cooked_beef",
+      "entries": [
+        {
+          "uuid": "tmm-generated-f59f2030-80db-5c99-9ed9-37499362b4d8",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:beef",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-8f8d3be6-4507-55be-af64-4df4baedbae9",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:chicken",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-0c14d871-940c-51a9-b835-784e789b2706",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:cod",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-3cbdd224-bf17-5412-b91d-c4e84dba1993",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:cooked_beef",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-a3bd0969-e603-52a0-9d0d-60e3f69c7c93",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:cooked_chicken",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-0c9ab372-258a-51b4-ba59-985cebe6b406",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:cooked_cod",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-f45bf34e-36ec-51a8-a00c-d562f5b07dac",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:cooked_mutton",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-10ba121d-747c-5ac4-a7d4-27759fba2313",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:cooked_porkchop",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-267d4124-9825-546f-948a-3fd123707de5",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:cooked_rabbit",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-13f73a41-e2d7-5ca5-8d1a-2fdda9b16d37",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:cooked_salmon",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-36bf59fc-e505-5e39-b4c2-83b46a4631c2",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:egg",
+            "count": 8
+          },
+          "currency": "coins",
+          "price": 13
+        },
+        {
+          "uuid": "tmm-generated-7b55a432-30b7-5da4-8a23-ebba7d7dc01f",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:feather",
+            "count": 32
+          },
+          "currency": "coins",
+          "price": 77
+        },
+        {
+          "uuid": "tmm-generated-15e96878-5519-59ab-b5a1-bd68bdd36dbd",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:honey_bottle",
+            "count": 8
+          },
+          "currency": "coins",
+          "price": 19
+        },
+        {
+          "uuid": "tmm-generated-09fd9aed-c70b-5ac8-8ad5-8124b4935937",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:leather",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 29
+        },
+        {
+          "uuid": "tmm-generated-cb63b56b-2204-5e56-a3b3-42dd93ef168f",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:mutton",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-b93ec597-0635-5e24-a667-a988ea4ebbe7",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:porkchop",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-64610282-6d62-5333-9b8f-2530874a100b",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:pufferfish",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-d8d13206-89e4-5f8d-942e-1b2b94dec15b",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:rabbit",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-7a4935b4-c45e-5ad4-b276-52a17c3b78fd",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:salmon",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-f56ecd48-1ab9-5b3a-9a38-8f94302ca0e9",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:tropical_fish",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        }
+      ]
+    },
+    {
+      "uuid": "tmm-generated-sell-plant_products",
+      "name": "Sell Plant Products",
+      "icon": "minecraft:wheat",
+      "entries": [
+        {
+          "uuid": "tmm-generated-b8ae6528-21fd-5298-abe4-5cd588da96d6",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:apple",
+            "count": 8
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-7d9d4a8c-9d91-5cf4-a73d-ed6830cadbbe",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:beetroot",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-b0f49d05-b0d2-50d8-a4c4-54a2562128b6",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:cactus",
+            "count": 32
+          },
+          "currency": "coins",
+          "price": 13
+        },
+        {
+          "uuid": "tmm-generated-04e10eef-d0a0-5829-bc5e-85fb0a5006bf",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:carrot",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-0592aa9d-3d0b-589c-ae65-ccbddb350fb2",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:kelp",
+            "count": 64
+          },
+          "currency": "coins",
+          "price": 3
+        },
+        {
+          "uuid": "tmm-generated-a1aa41f3-a9f8-573a-aeb7-964893c98b51",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:potato",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-4ec9fc52-9c0c-5cc8-a5e9-923b61f3a199",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:sugar_cane",
+            "count": 32
+          },
+          "currency": "coins",
+          "price": 51
+        },
+        {
+          "uuid": "tmm-generated-e0a44063-c736-51c7-b68d-674ccc3c46e9",
+          "type": "SELL",
+          "item": {
+            "item": "minecraft:wheat",
+            "count": 16
+          },
+          "currency": "coins",
+          "price": 19
+        }
+      ]
+    },
+    {
+      "uuid": "tmm-generated-buy-enchanted_diamond",
+      "name": "Enchanted Diamond",
+      "icon": "minecraft:diamond_sword",
+      "entries": [],
+      "hideWhenEmpty": true
+    },
+    {
+      "uuid": "tmm-supplies",
+      "name": "Supplies & Building",
+      "icon": "minecraft:bricks",
+      "entries": [
         {
           "uuid": "tmm-supplies-minecraft-oak_planks",
           "type": "BUY",
@@ -51,36 +1912,6 @@
           "price": 4
         },
         {
-          "uuid": "tmm-supplies-minecraft-leather",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:leather",
-            "count": 8
-          },
-          "currency": "coins",
-          "price": 28
-        },
-        {
-          "uuid": "tmm-supplies-minecraft-string",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:string",
-            "count": 16
-          },
-          "currency": "coins",
-          "price": 12
-        },
-        {
-          "uuid": "tmm-supplies-minecraft-coal",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:coal",
-            "count": 32
-          },
-          "currency": "coins",
-          "price": 240
-        },
-        {
           "uuid": "tmm-supplies-minecraft-arrow",
           "type": "BUY",
           "item": {
@@ -103,87 +1934,10 @@
       ]
     },
     {
-      "uuid": "tmm-reagents",
-      "name": "Common Magical Materials",
-      "icon": "minecraft:amethyst_shard",
-      "entries": [
-        {
-          "uuid": "tmm-reagents-minecraft-amethyst_shard",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:amethyst_shard",
-            "count": 16
-          },
-          "currency": "coins",
-          "price": 28
-        },
-        {
-          "uuid": "tmm-reagents-minecraft-lapis_lazuli",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:lapis_lazuli",
-            "count": 16
-          },
-          "currency": "coins",
-          "price": 800
-        },
-        {
-          "uuid": "tmm-reagents-minecraft-quartz",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:quartz",
-            "count": 16
-          },
-          "currency": "coins",
-          "price": 240
-        },
-        {
-          "uuid": "tmm-reagents-minecraft-glowstone_dust",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:glowstone_dust",
-            "count": 16
-          },
-          "currency": "coins",
-          "price": 360
-        },
-        {
-          "uuid": "tmm-reagents-minecraft-slime_ball",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:slime_ball",
-            "count": 4
-          },
-          "currency": "coins",
-          "price": 8
-        },
-        {
-          "uuid": "tmm-reagents-minecraft-prismarine_shard",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:prismarine_shard",
-            "count": 16
-          },
-          "currency": "coins",
-          "price": 240
-        }
-      ]
-    },
-    {
       "uuid": "tmm-ores",
       "name": "Ore Blocks & Mining",
       "icon": "minecraft:iron_ore",
       "entries": [
-        {
-          "uuid": "tmm-ores-minecraft-coal_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:coal_ore",
-            "count": 4
-          },
-          "currency": "coins",
-          "price": 4
-        },
         {
           "uuid": "tmm-ores-minecraft-deepslate_coal_ore",
           "type": "BUY",
@@ -195,90 +1949,10 @@
           "price": 4
         },
         {
-          "uuid": "tmm-ores-minecraft-copper_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:copper_ore",
-            "count": 2
-          },
-          "currency": "coins",
-          "price": 4
-        },
-        {
-          "uuid": "tmm-ores-minecraft-deepslate_copper_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:deepslate_copper_ore",
-            "count": 2
-          },
-          "currency": "coins",
-          "price": 4
-        },
-        {
-          "uuid": "tmm-ores-minecraft-iron_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:iron_ore",
-            "count": 4
-          },
-          "currency": "coins",
-          "price": 12
-        },
-        {
-          "uuid": "tmm-ores-minecraft-deepslate_iron_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:deepslate_iron_ore",
-            "count": 4
-          },
-          "currency": "coins",
-          "price": 12
-        },
-        {
-          "uuid": "tmm-ores-minecraft-gold_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:gold_ore",
-            "count": 4
-          },
-          "currency": "coins",
-          "price": 16
-        },
-        {
-          "uuid": "tmm-ores-minecraft-deepslate_gold_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:deepslate_gold_ore",
-            "count": 4
-          },
-          "currency": "coins",
-          "price": 16
-        },
-        {
-          "uuid": "tmm-ores-minecraft-redstone_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:redstone_ore",
-            "count": 4
-          },
-          "currency": "coins",
-          "price": 12
-        },
-        {
           "uuid": "tmm-ores-minecraft-deepslate_redstone_ore",
           "type": "BUY",
           "item": {
             "item": "minecraft:deepslate_redstone_ore",
-            "count": 4
-          },
-          "currency": "coins",
-          "price": 12
-        },
-        {
-          "uuid": "tmm-ores-minecraft-lapis_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:lapis_ore",
             "count": 4
           },
           "currency": "coins",
@@ -295,30 +1969,10 @@
           "price": 12
         },
         {
-          "uuid": "tmm-ores-minecraft-diamond_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:diamond_ore",
-            "count": 1
-          },
-          "currency": "coins",
-          "price": 40
-        },
-        {
           "uuid": "tmm-ores-minecraft-deepslate_diamond_ore",
           "type": "BUY",
           "item": {
             "item": "minecraft:deepslate_diamond_ore",
-            "count": 1
-          },
-          "currency": "coins",
-          "price": 40
-        },
-        {
-          "uuid": "tmm-ores-minecraft-emerald_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:emerald_ore",
             "count": 1
           },
           "currency": "coins",
@@ -333,26 +1987,6 @@
           },
           "currency": "coins",
           "price": 40
-        },
-        {
-          "uuid": "tmm-ores-minecraft-nether_quartz_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:nether_quartz_ore",
-            "count": 4
-          },
-          "currency": "coins",
-          "price": 12
-        },
-        {
-          "uuid": "tmm-ores-minecraft-nether_gold_ore",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:nether_gold_ore",
-            "count": 4
-          },
-          "currency": "coins",
-          "price": 12
         }
       ]
     },
@@ -400,83 +2034,6 @@
           },
           "currency": "coins",
           "price": 12
-        },
-        {
-          "uuid": "tmm-exploration-minecraft-prismarine_crystals",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:prismarine_crystals",
-            "count": 16
-          },
-          "currency": "coins",
-          "price": 480
-        }
-      ]
-    },
-    {
-      "uuid": "tmm-artifacts",
-      "name": "Artifacts",
-      "icon": "artifacts:cloud_in_a_bottle",
-      "entries": [
-        {
-          "uuid": "tmm-artifacts-artifacts-cloud_in_a_bottle",
-          "type": "BUY",
-          "item": {
-            "item": "artifacts:cloud_in_a_bottle",
-            "count": 1
-          },
-          "currency": "coins",
-          "price": 360
-        },
-        {
-          "uuid": "tmm-artifacts-artifacts-charm_of_sinking",
-          "type": "BUY",
-          "item": {
-            "item": "artifacts:charm_of_sinking",
-            "count": 1
-          },
-          "currency": "coins",
-          "price": 320
-        },
-        {
-          "uuid": "tmm-artifacts-artifacts-digging_claws",
-          "type": "BUY",
-          "item": {
-            "item": "artifacts:digging_claws",
-            "count": 1
-          },
-          "currency": "coins",
-          "price": 360
-        },
-        {
-          "uuid": "tmm-artifacts-artifacts-night_vision_goggles",
-          "type": "BUY",
-          "item": {
-            "item": "artifacts:night_vision_goggles",
-            "count": 1
-          },
-          "currency": "coins",
-          "price": 360
-        },
-        {
-          "uuid": "tmm-artifacts-artifacts-everlasting_beef",
-          "type": "BUY",
-          "item": {
-            "item": "artifacts:everlasting_beef",
-            "count": 1
-          },
-          "currency": "coins",
-          "price": 480
-        },
-        {
-          "uuid": "tmm-artifacts-artifacts-crystal_heart",
-          "type": "BUY",
-          "item": {
-            "item": "artifacts:crystal_heart",
-            "count": 1
-          },
-          "currency": "coins",
-          "price": 480
         }
       ]
     },
@@ -486,26 +2043,6 @@
       "icon": "minecraft:bread",
       "entries": [
         {
-          "uuid": "tmm-food-minecraft-bread",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:bread",
-            "count": 6
-          },
-          "currency": "coins",
-          "price": 4
-        },
-        {
-          "uuid": "tmm-food-minecraft-cooked_beef",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:cooked_beef",
-            "count": 8
-          },
-          "currency": "coins",
-          "price": 28
-        },
-        {
           "uuid": "tmm-food-minecraft-bone_meal",
           "type": "BUY",
           "item": {
@@ -514,16 +2051,6 @@
           },
           "currency": "coins",
           "price": 88
-        },
-        {
-          "uuid": "tmm-food-minecraft-honey_bottle",
-          "type": "BUY",
-          "item": {
-            "item": "minecraft:honey_bottle",
-            "count": 4
-          },
-          "currency": "coins",
-          "price": 12
         }
       ]
     },

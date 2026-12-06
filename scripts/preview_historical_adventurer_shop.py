@@ -170,11 +170,22 @@ def preview(archive, out):
         registry = items(snapshot/"items.json")
         values = emc_values(snapshot/"emc.json")
     policy = json.loads(POLICY.read_text())
-    template = json.loads((ROOT/"config/qshop/shops/tmm.json").read_text())
+    catalog = json.loads((ROOT/"manifest/quest_shop_catalog.json").read_text())
+    receipt = catalog.get("provisional_receipt")
+    template_path = ROOT / (receipt["legacy_template"] if receipt else "config/qshop/shops/tmm.json")
+    template = json.loads(template_path.read_text())
     facts, unresolved, absent = explicit_policy_facts(registry)
     candidate, audit = generate(facts, values, policy, template)
     # Historical review remains distinct from the provisional stock proposal.
     provisional, rollout = provisional_candidate(facts, values, policy, template)
+    if receipt:
+        import hashlib
+        expected = (json.dumps(provisional, indent=2) + "\n").encode()
+        installed = (ROOT/"config/qshop/shops/tmm.json").read_bytes()
+        if expected != installed or hashlib.sha256(expected).hexdigest() != receipt["shop_sha256"]:
+            raise ValueError("Active provisional shop is not the reviewed deterministic historical candidate")
+        if rollout["offer_count"] != receipt["offer_count"]:
+            raise ValueError("Provisional offer count mismatch")
     by_category = collections.Counter()
     status = collections.Counter()
     for row in audit:
