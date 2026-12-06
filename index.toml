@@ -473,6 +473,22 @@ file = "kubejs/assets/tmm/textures/questpics/friendship_is_magic/background.png"
 hash = "307e155f17280405ae9ccbdf694a0cab8b919b7fb72d379fc1184cb50af2c819"
 
 [[files]]
+file = "kubejs/data/apotheosis/advancement/progression/ascent.json"
+hash = "ea6d1e302bfb3cb01bf9f2ccb0b5f094ae79b2b3722d91bc3b6f263988c7d37f"
+
+[[files]]
+file = "kubejs/data/apotheosis/advancement/progression/frontier.json"
+hash = "a1146e1ae5b77a8087b623da107d9ff4c518eba67c2058d8d0a6212739aaf933"
+
+[[files]]
+file = "kubejs/data/apotheosis/advancement/progression/pinnacle.json"
+hash = "61c9a6956f4ab97abcf19742f0a04b43b13a016e2a9d638b0b64bf5c239ecb7a"
+
+[[files]]
+file = "kubejs/data/apotheosis/advancement/progression/summit.json"
+hash = "c99faf53ee8acdbb68b1cf8fa70e635f5b921bef07c07a6a32f06e90e58b75f3"
+
+[[files]]
 file = "kubejs/data/apotheosis/worldgen/structure_set/towers.json"
 hash = "8fe98766b62785cbe217864fe235745ecaae5791249b61af4d624c218e54e7a3"
 
