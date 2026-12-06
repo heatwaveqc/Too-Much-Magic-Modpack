@@ -16,5 +16,46 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Run canonical policy fixtures
-        run: python3 -B -m unittest discover -s tests -p test_agent_policy.py -v
+      - name: Checkout pinned Standards tooling
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: heatwaveqc/Tyr-Development-Standards
+          ref: a00a43feebb70cbabb9a544fbe4663f147b72efe
+          path: .tyr-standards
+          persist-credentials: false
+      - name: Validate integration configuration
+        run: |
+          python3 -B - <<'PY'
+          import json, pathlib, subprocess, sys
+          root = pathlib.Path.cwd()
+          tooling = root / ".tyr-standards"
+          pin = subprocess.check_output(["git", "-C", str(tooling), "rev-parse", "HEAD"], text=True).strip()
+          sys.path.insert(0, str(tooling / "scripts"))
+          from provision_native_integration import render
+          settings = (root / "docs/repository-settings.md").read_text()
+          names = {
+              "integration-policy-quick.yml": "TMM policy quick checks",
+              "verify.yml": "Verify bootstrap",
+              "progression-core.yml": "Standalone progression core",
+              "art-checks.yml": "Art structural checks",
+          }
+          for key in ("main", "integration", "progression", "art"):
+              config = json.loads((root / f".github/native-clean-{key}.json").read_text())
+              policy = json.loads((root / f".github/integration-policy-{key}.json").read_text())
+              gates = config["native_profile"]["gates"]
+              bundle = render(config, policy, {}, settings,
+                              {g["workflow"]: names[g["workflow"]] for g in gates}, pin)
+              for path, expected in bundle.items():
+                  actual = (root / path).read_text()
+                  if path.endswith(".json"):
+                      assert json.loads(actual) == json.loads(expected), path
+                  else:
+                      assert actual == expected, path
+              if key == "main":
+                  for gate in gates:
+                      blob = subprocess.check_output(
+                          ["git", "rev-parse", "HEAD:.github/workflows/" + gate["workflow"]],
+                          text=True).strip()
+                      assert blob == gate["workflow_blob"], gate["workflow"]
+              print(f"PASS: {key} generator, caller and policy projection")
+          PY

@@ -12,7 +12,7 @@
       "workflows": {
         "integration-policy-quick.yml": {
           "allowed_skipped": [],
-          "blob": "0e3ad80f22a7f66c04f2f2a015e8175081a9b1bc",
+          "blob": "cddfb913b851f96f6a0df85e04fe4b97e7b43690",
           "jobs": [
             "integration-policy"
           ]
@@ -34,7 +34,8 @@
       "job": "integration-policy",
       "steps": [
         "Checkout exact candidate",
-        "Run canonical policy fixtures"
+        "Checkout pinned Standards tooling",
+        "Validate integration configuration"
       ]
     }
   },
