@@ -1571,6 +1571,29 @@
       "mode": "RAVEN_ONLY",
       "filename": "tyr_progression-portable-enchanting-server.toml",
       "status": "held until EnchantingModule wired in released host; no active config yet"
+    },
+    "lich_override": {
+      "path": "kubejs/data/tyr_progression/tyr_progression/paths/lich.json",
+      "product_source": "ab3236c7418f064bdd70696cf5ff625bbb420d70",
+      "upstream_blob": "e360592e422619d0845e11135b89844dec6042d1",
+      "skill": "tyr_progression:lich/arcane_reconstruction",
+      "change": {
+        "target_from": "irons_spellbooks:mana",
+        "target_to": "mahoutsukai:personal_mana"
+      },
+      "status": "owner-approved pack override; exact lock and gameplay QA pending"
+    },
+    "monk_apotheosis_overlay": {
+      "source_pr": 1045,
+      "donor_head": "27de2ecee160dfa85498cf4a2eacd7bd01d51d59",
+      "provider": "Apotheosis 8.9.0 exact current pin equals reviewed donor",
+      "ranks": [
+        125,
+        300,
+        550,
+        800
+      ],
+      "status": "four source overlays copied; all matching criterion grants present in released Path; exact lock and runtime QA pending"
     }
   },
   "economy_pack_configuration": {

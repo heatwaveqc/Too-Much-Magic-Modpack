@@ -4030,3 +4030,23 @@ file = "mods/yungs-extras.pw.toml"
 hash = "96968019a1f0613cf803481ec97cbe457e6a02e95eea10aff5fb4332deb9fb5d"
 metafile = true
 
+[[files]]
+file = "kubejs/data/tyr_progression/tyr_progression/paths/lich.json"
+hash = "0000000000000000000000000000000000000000000000000000000000000000"
+
+[[files]]
+file = "kubejs/data/apotheosis/advancement/progression/frontier.json"
+hash = "0000000000000000000000000000000000000000000000000000000000000000"
+
+[[files]]
+file = "kubejs/data/apotheosis/advancement/progression/ascent.json"
+hash = "0000000000000000000000000000000000000000000000000000000000000000"
+
+[[files]]
+file = "kubejs/data/apotheosis/advancement/progression/summit.json"
+hash = "0000000000000000000000000000000000000000000000000000000000000000"
+
+[[files]]
+file = "kubejs/data/apotheosis/advancement/progression/pinnacle.json"
+hash = "0000000000000000000000000000000000000000000000000000000000000000"
+
