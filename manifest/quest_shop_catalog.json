@@ -12,47 +12,47 @@
         [
           "minecraft:cobblestone",
           64,
-          1
+          4
         ],
         [
           "minecraft:oak_planks",
           64,
-          7
+          28
         ],
         [
           "minecraft:torch",
           24,
-          1
+          4
         ],
         [
           "minecraft:glass",
           64,
-          1
+          4
         ],
         [
           "minecraft:leather",
           8,
-          7
+          28
         ],
         [
           "minecraft:string",
           16,
-          3
+          12
         ],
         [
           "minecraft:coal",
           32,
-          60
+          240
         ],
         [
           "minecraft:arrow",
           64,
-          12
+          48
         ],
         [
           "bountiful:bountyboard",
           1,
-          5
+          20
         ]
       ]
     },
@@ -64,32 +64,32 @@
         [
           "minecraft:amethyst_shard",
           16,
-          7
+          28
         ],
         [
           "minecraft:lapis_lazuli",
           16,
-          200
+          800
         ],
         [
           "minecraft:quartz",
           16,
-          60
+          240
         ],
         [
           "minecraft:glowstone_dust",
           16,
-          90
+          360
         ],
         [
           "minecraft:slime_ball",
           4,
-          2
+          8
         ],
         [
           "minecraft:prismarine_shard",
           16,
-          60
+          240
         ]
       ]
     },
@@ -101,92 +101,92 @@
         [
           "minecraft:coal_ore",
           4,
-          1
+          4
         ],
         [
           "minecraft:deepslate_coal_ore",
           4,
-          1
+          4
         ],
         [
           "minecraft:copper_ore",
           2,
-          1
+          4
         ],
         [
           "minecraft:deepslate_copper_ore",
           2,
-          1
+          4
         ],
         [
           "minecraft:iron_ore",
           4,
-          3
+          12
         ],
         [
           "minecraft:deepslate_iron_ore",
           4,
-          3
+          12
         ],
         [
           "minecraft:gold_ore",
           4,
-          4
+          16
         ],
         [
           "minecraft:deepslate_gold_ore",
           4,
-          4
+          16
         ],
         [
           "minecraft:redstone_ore",
           4,
-          3
+          12
         ],
         [
           "minecraft:deepslate_redstone_ore",
           4,
-          3
+          12
         ],
         [
           "minecraft:lapis_ore",
           4,
-          3
+          12
         ],
         [
           "minecraft:deepslate_lapis_ore",
           4,
-          3
+          12
         ],
         [
           "minecraft:diamond_ore",
           1,
-          10
+          40
         ],
         [
           "minecraft:deepslate_diamond_ore",
           1,
-          10
+          40
         ],
         [
           "minecraft:emerald_ore",
           1,
-          10
+          40
         ],
         [
           "minecraft:deepslate_emerald_ore",
           1,
-          10
+          40
         ],
         [
           "minecraft:nether_quartz_ore",
           4,
-          3
+          12
         ],
         [
           "minecraft:nether_gold_ore",
           4,
-          3
+          12
         ]
       ]
     },
@@ -198,27 +198,27 @@
         [
           "minecraft:heart_of_the_sea",
           1,
-          450
+          1800
         ],
         [
           "minecraft:nautilus_shell",
           4,
-          60
+          240
         ],
         [
           "minecraft:name_tag",
           1,
-          3
+          12
         ],
         [
           "minecraft:saddle",
           1,
-          3
+          12
         ],
         [
           "minecraft:prismarine_crystals",
           16,
-          120
+          480
         ]
       ]
     },
@@ -230,32 +230,32 @@
         [
           "artifacts:cloud_in_a_bottle",
           1,
-          90
+          360
         ],
         [
           "artifacts:charm_of_sinking",
           1,
-          80
+          320
         ],
         [
           "artifacts:digging_claws",
           1,
-          90
+          360
         ],
         [
           "artifacts:night_vision_goggles",
           1,
-          90
+          360
         ],
         [
           "artifacts:everlasting_beef",
           1,
-          120
+          480
         ],
         [
           "artifacts:crystal_heart",
           1,
-          120
+          480
         ]
       ]
     },
@@ -267,29 +267,29 @@
         [
           "minecraft:bread",
           6,
-          1
+          4
         ],
         [
           "minecraft:cooked_beef",
           8,
-          7
+          28
         ],
         [
           "minecraft:bone_meal",
           32,
-          22
+          88
         ],
         [
           "minecraft:honey_bottle",
           4,
-          3
+          12
         ]
       ]
     }
   ],
   "coin_exchange": {
     "item": "tmm:coin",
-    "emc": 64,
+    "emc": 16,
     "price": 1,
     "tab": "currency"
   }
