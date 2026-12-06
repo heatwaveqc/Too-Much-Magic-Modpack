@@ -116,9 +116,9 @@ semantic review still apply; this runner is supplementary, not an assertion
 that every provider-specific workflow passed. Report failures to the feature
 writer or baseline maintainer; do not repeatedly retry stale or failed pairs.
 
-A merge still requires the designated writer, exact current target/head,
+A merge still requires locally delegated authority, exact current target/head,
 scope approval, semantic review, dependencies/provenance and required
-checks. Only that writer may merge through normal PR operations. Owner Standards #103 authorizes the reviewed native executor on the four permanent targets, using target-specific ledgers, strict native protection and exact candidate receipts. No GitHub merge queue is claimed. No assembly, game boot, launcher
+checks. For ordinary eligible owner-approved own-scope work, the accountable coding agent is the delegated integration writer (owner #103, 2026-12-05): document critical review, obtain current exact candidate binding, issue the bounded authenticated grant, execute the protected controller and verify readback. No separate routine sign-off. Coordinate one active target transaction; sensitive changes and cross-feature exceptions remain with the designated integrator. Owner Standards #103 authorizes the reviewed native executor on the four permanent targets, using target-specific ledgers, strict native protection and exact candidate receipts. No GitHub merge queue is claimed. No assembly, game boot, launcher
 package or publication is performed by these workflows.
 
 ## Connector-readable status bridge
@@ -314,7 +314,7 @@ When independent read-only API checks fail with HTTP 403, hold affected merges; 
 
 ## Integration source lifecycle and required quick merge checks (2026-11-16)
 
-- **One integration writer:** feature agents work on PR branches and hand off exact source paths, dependencies, and acceptance tests. Shared `test/full-integration` manifests, quest/config ownership and packwiz hashes must be reconciled by the integration writer against the latest HEAD; never blindly replay older directories.
+- **One active target transaction:** feature agents work on PR branches and record exact source paths, dependencies, and acceptance tests; ordinary eligible own-scope work proceeds through the locally delegated coding agent's protected controller integration. Shared `test/full-integration` manifests, quest/config ownership and packwiz hashes must be reconciled by the integration writer against the latest HEAD; never blindly replay older directories.
 - **Freeze all external donors to full immutable commit SHAs.** When source is merged into integration, convert its stream to baseline-owned and record original branch, PR and merge commit *before* GitHub auto-deletes the temporary feature branch. Merged does not mean a moving feature branch remains a valid dependency.
 - **Never use `[skip ci]` on integration-impacting work.** Repository CI, Module CI, and Integration Preflight are always allowed and should be required at merge; they must remain separate from full NeoForge boot or Prism package generation. Resolve checkout dirtiness, line endings, stale source references and path collisions before merging.
 - **No automatic source assembly either.** On push/PR run read-only source preflight and scoped compilation/unit tests. Run `Integration Assembly` only with explicit owner authorization (`assemble_only=true` or `full_smoke=true`). A new draft feature branch is only an advisory in routine preflight; every feature reported ready for live testing still requires an inclusion attempt in the next comprehensive QA.
