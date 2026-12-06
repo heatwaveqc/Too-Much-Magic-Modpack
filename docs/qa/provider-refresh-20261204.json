@@ -559,7 +559,7 @@
     },
     {
       "slug": "jawr-forbidden-magic",
-      "status": "candidate_metadata_only",
+      "status": "candidate_dependency_hold",
       "from": "witchery_forbidden_magic-0.5.37+mc1.21.1.jar",
       "to": "witchery_forbidden_magic-0.5.42+mc1.21.1.jar",
       "provider": "modrinth",
@@ -570,16 +570,18 @@
         "sha512": "0009999e2ff26a3fe30f76786b40b67b439dd33d5c7465e283d28f0bcf31dd55b6a6f8fabd5264d92f0fb86c2b0677a325379a34d997de1a94fe8b2abb770dc7"
       },
       "url": "https://cdn.modrinth.com/data/pitZv4pV/versions/CE3XBUXp/witchery_forbidden_magic-0.5.42%2Bmc1.21.1.jar",
-      "verification": "verified",
+      "verification": "verified_but_held",
       "verified_hashes": {
         "sha1": "ac42366a3ebb9b29e333844c778a02e4615c0a58",
         "sha256": "171d79df08abd6fd71d14ffd1dc24f851a070492506b2d15825da5297cfbe411",
         "sha512": "0009999e2ff26a3fe30f76786b40b67b439dd33d5c7465e283d28f0bcf31dd55b6a6f8fabd5264d92f0fb86c2b0677a325379a34d997de1a94fe8b2abb770dc7"
-      }
+      },
+      "decision": "Owner decision 2026-12-06: retain validated baseline pair for published Tyr-Progression v0.1.0-dev; upgrade deferred under Tyr-Progression #61. Candidate bytes remain verified, not selected for installation.",
+      "baseline_pin_source": "d5cdbd22e5ea6f0ca3c25ac080c78ca84cb2bbe7"
     },
     {
       "slug": "just-another-witchery-remake",
-      "status": "candidate_metadata_only",
+      "status": "candidate_dependency_hold",
       "from": "witchery-0.5.39+mc1.21.1.jar",
       "to": "witchery-0.5.42+mc1.21.1.jar",
       "provider": "modrinth",
@@ -590,12 +592,14 @@
         "sha512": "ee9a6ef92a6e14a9a1d34ea99630502ccb08012af48b8207a1ba39fa2398dfc9872b4ffd51d96a3d20692b7d98d1562c2e8d4162be0b7f9adcb1215da6d978ea"
       },
       "url": "https://cdn.modrinth.com/data/LCO8KZvC/versions/CiFDLZF3/witchery-0.5.42%2Bmc1.21.1.jar",
-      "verification": "verified",
+      "verification": "verified_but_held",
       "verified_hashes": {
         "sha1": "bf83c2dc02b0f8e3ff404e36a8a84a45fb247e32",
         "sha256": "9846513b24196a811e8230226fbbe54e922c480f101e557bee4a66d2f74415db",
         "sha512": "ee9a6ef92a6e14a9a1d34ea99630502ccb08012af48b8207a1ba39fa2398dfc9872b4ffd51d96a3d20692b7d98d1562c2e8d4162be0b7f9adcb1215da6d978ea"
-      }
+      },
+      "decision": "Owner decision 2026-12-06: retain validated baseline pair for published Tyr-Progression v0.1.0-dev; upgrade deferred under Tyr-Progression #61. Candidate bytes remain verified, not selected for installation.",
+      "baseline_pin_source": "d5cdbd22e5ea6f0ca3c25ac080c78ca84cb2bbe7"
     },
     {
       "slug": "kotlin-for-forge",
@@ -1069,12 +1073,13 @@
     ]
   },
   "counts": {
-    "staged": 44,
+    "staged": 42,
     "byte_verified": 45,
     "pending": 0,
     "dependency_holds": 9,
     "binary_layout_hold": 1,
-    "reverse_dependency_holds": 1
+    "reverse_dependency_holds": 1,
+    "progression_provider_pair_holds": 2
   },
   "target_binary_audit": {
     "run": 47471300989,
