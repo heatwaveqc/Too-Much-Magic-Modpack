@@ -24,6 +24,22 @@ def jar_bytes(mid=None, nested=False):
 
 
 class InventoryTest(unittest.TestCase):
+    def test_reviewed_assembly_pins_match_current_pack_without_downloads(self):
+        from pin_next_test_mods import DRAGON_FILE_ID, verify_existing_pins
+        root = Path(__file__).resolve().parents[1]
+        verify_existing_pins(root)
+        with tempfile.TemporaryDirectory() as directory:
+            fixture = Path(directory)
+            (fixture / "mods").mkdir()
+            for mod_id in ("dragon-survival", "comforts", "colorful-hearts"):
+                name = f"mods/{mod_id}.pw.toml"
+                (fixture / name).write_bytes((root / name).read_bytes())
+            dragon = fixture / "mods/dragon-survival.pw.toml"
+            dragon.write_text(dragon.read_text().replace(
+                f"file-id = {DRAGON_FILE_ID}", f"file-id = {DRAGON_FILE_ID + 1}"))
+            with self.assertRaisesRegex(ValueError, "Dragon Survival assembly pin differs"):
+                verify_existing_pins(fixture)
+
     def test_native_duplicate_even_with_different_filenames(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
