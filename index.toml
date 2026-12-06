@@ -318,7 +318,7 @@ hash = "7fc38f1cf0430f89b8a8b4f1c753f0ebcad25c10a77feddfe5839dbbfeaab63b"
 
 [[files]]
 file = "config/qshop/shops/tmm.json"
-hash = "d696c05a834c88c0834c34a81e27ffd6cda86ce0cb7d9d57fe023c92546dcb68"
+hash = "6ce866be83daca9ed69c8d29190fb2f4ae47f3b87f802989304b02a0e020df55"
 
 [[files]]
 file = "config/relics.yaml"
