@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Populate a REVIEW-ONLY offer list from the real archived Thanksgiving EMC census.
 
-Never fabricate a schema-2 shop snapshot, resolve unobserved runtime tags,
-or install a shop. Explicit source IDs only; stack assumptions are labeled.
-The live generator still requires a fresh same-invocation schema-2 export.
+Never fabricate a schema-2 shop snapshot or resolve unobserved runtime tags.
+The review artifact now includes an owner-approved provisional stock proposal;
+explicit source IDs only, historical assumptions labeled, no live config write.
 """
 from __future__ import annotations
 import argparse
@@ -50,6 +50,97 @@ def explicit_policy_facts(registry):
                        "spawn_egg":False,"block_item":ore,"relic_template":relic}
     return facts, unresolved, absent
 
+def provisional_candidate(facts, values, policy, template):
+    """Owner-approved partial stock; never write to the live config.
+
+    The Thanksgiving archive predates the 100x runtime denomination. Require
+    its 64-EMC coin as unit evidence before using historical mapped values.
+    Fixed relic valuation and pre-approved existing stock are independent.
+    No fabricated schema-2 facts, nested tag expansion or component variants.
+    """
+    if policy["coin_emc"] != 16 or policy["penny_emc"] != 1:
+        raise ValueError("Provisional rollout requires the approved 16/1 base policy")
+    historical_units_verified = values.get("tmm:coin") == 64
+    provisional_values = dict(values) if historical_units_verified else {}
+    for item, row in facts.items():
+        if row.get("relic_template"):
+            provisional_values[item] = 1024  # approved fresh template base EMC
+    generated, audit = generate(facts, provisional_values, policy, template)
+    # Do not infer scroll registry or EMC evidence from an archive that
+    # predates scrolls. Carry forward the already-approved fixed tab exactly;
+    # current registry/EMC/Replication acceptance remains independently required.
+    legacy = {t["uuid"]: t for t in template["tabs"]}
+    new_tabs = []
+    generated_keys = set()
+    old_entries = {(e["type"], e["item"]["item"]): e
+                   for t in template["tabs"] for e in t["entries"]}
+    for tab in generated["tabs"]:
+        if tab["uuid"] in ("tmm-curious-scrolls", "tmm-currency"):
+            continue
+        entries = []
+        for entry in tab["entries"]:
+            key = (entry["type"], entry["item"]["item"])
+            if key in generated_keys:
+                raise ValueError("Duplicate provisional offer: " + str(key))
+            generated_keys.add(key)
+            # Keep established offer identity when replacing an old quote.
+            entries.append({**entry, "uuid": old_entries.get(key, entry)["uuid"]})
+        new_tabs.append({**tab, "entries": entries})
+    held = []
+    preserved = []
+    decisions = {(r["direction"], r["item"]): r["status"] for r in audit}
+    forbidden = {"excluded", "market_only", "progression_excluded",
+                 "raw_metal_excluded", "not_ore_block", "component_review",
+                 "acquisition_review", "ambiguous_dimension",
+                 "duplicate_ore_variant"}
+    for tab in template["tabs"]:
+        if tab["uuid"] in ("tmm-curious-scrolls", "tmm-currency"):
+            continue
+        keep = []
+        for entry in tab["entries"]:
+            key = (entry["type"], entry["item"]["item"])
+            if key in generated_keys:
+                continue
+            # Legacy ores/artifacts must satisfy the now-approved deduplication
+            # and thematic gates; don't reintroduce them as fallback stock.
+            reason = decisions.get(key)
+            if tab["uuid"] in ("tmm-ores", "tmm-artifacts") or reason in forbidden:
+                held.append({"item": key[1], "direction": key[0],
+                             "reason": reason or "legacy_ore_or_template_review"})
+                continue
+            keep.append(entry)
+            generated_keys.add(key)
+            preserved.append({"item": key[1], "direction": key[0],
+                              "price": entry["price"], "count": entry["item"]["count"]})
+        if keep:
+            new_tabs.append({**tab, "entries": keep})
+    for key in ("tmm-curious-scrolls", "tmm-currency"):
+        if key not in legacy:
+            raise ValueError("Missing approved fixed tab: " + key)
+        new_tabs.append(legacy[key])
+    candidate = {**template, "tabs": new_tabs}
+    ids = [e["uuid"] for t in new_tabs for e in t["entries"]]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate provisional offer UUID")
+    return candidate, {
+        "historical_unit_anchor_verified": historical_units_verified,
+        "historical_coin_emc": values.get("tmm:coin"),
+        "fixed_relic_template_emc": 1024,
+        "legacy_preserved": preserved,
+        "legacy_held": held,
+        "generated_quote_count": sum(r["status"] in ("quoted", "gated_quote") for r in audit),
+        "offer_count": len(ids),
+        "tabs": {t["name"]: len(t["entries"]) for t in new_tabs},
+        "offers": audit,
+        "remaining_gates": ["Verify current provider/registry and Packwiz lock parity",
+            "Verify scroll ownership and non-transmutability in the new product pair",
+            "Recalibrate historical prices after the next authorized census",
+            "Native gem variants remain held until exact component codec evidence",
+            "Diamond rotation is opt-in and requires native runtime valuation",
+            "Review active catalogue/quest parity before installing"]
+    }
+
+
 def preview(archive, out):
     with tempfile.TemporaryDirectory() as d:
         snapshot = Path(d)
@@ -62,7 +153,8 @@ def preview(archive, out):
     template = json.loads((ROOT/"config/qshop/shops/tmm.json").read_text())
     facts, unresolved, absent = explicit_policy_facts(registry)
     candidate, audit = generate(facts, values, policy, template)
-    # No shop JSON output: only review rows, explicitly historical.
+    # Historical review remains distinct from the provisional stock proposal.
+    provisional, rollout = provisional_candidate(facts, values, policy, template)
     by_category = collections.Counter()
     status = collections.Counter()
     for row in audit:
@@ -89,12 +181,14 @@ def preview(archive, out):
             "status_counts":dict(sorted(status.items())),
             "quoted_by_category":dict(sorted(by_category.items())),
             "quoted_total":sum(by_category.values()),"unresolved_tag_refs":unresolved,
-            "absent_policy_ids":absent,"diamond_price_preview":diamond,"offers":audit}
+            "absent_policy_ids":absent,"diamond_price_preview":diamond,"offers":audit,
+            "provisional_rollout":rollout,"provisional_shop_candidate":provisional}
     out.mkdir(parents=True,exist_ok=False)
     (out/"historical-shop-review.json").write_text(json.dumps(data,indent=2)+"\n")
     print(json.dumps({k:data[k] for k in ("source_sha_label","captured_utc","registry_items",
         "positive_items","quoted_total","quoted_by_category","status_counts","diamond_price_preview")},indent=2))
     print("Absent explicit IDs:",len(absent),"Unresolved tag references:",len(unresolved))
+    print("PROVISIONAL_ROLLOUT",json.dumps({k:v for k,v in rollout.items() if k not in ("offers","legacy_preserved","legacy_held")},sort_keys=True))
     for row in audit:
         if row["status"] in ("quoted","gated_quote") and row["item"] in {
             "minecraft:deepslate_diamond_ore","minecraft:deepslate_iron_ore","minecraft:diamond",

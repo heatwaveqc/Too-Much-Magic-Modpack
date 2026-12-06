@@ -239,5 +239,47 @@ class ShopTest(unittest.TestCase):
         self.assertTrue(tab["hideWhenEmpty"])
         self.assertEqual(len([r for r in audit if r["status"] == "runtime_rotation_pending"]), 7)
 
+class ProvisionalShopTest(unittest.TestCase):
+    def test_partial_rollout_preserves_fixed_stock_and_gates(self):
+        from preview_historical_adventurer_shop import provisional_candidate
+        facts = {
+            "minecraft:deepslate_diamond_ore": row("buy/ores", "eligible/overworld"),
+            "minecraft:diamond_ore": row("buy/ores", "eligible/overworld"),
+            "minecraft:iron_ingot": row("sell/ingots"),
+            "relics:chorus_staff": row("buy/relics", "eligible/end", stack=1, relic=True),
+            "minecraft:diamond": row("sell/gems"),
+            "occultism:iesnium_ore": row("buy/ores", "eligible/overworld"),
+        }
+        values = {"tmm:coin": 64, "minecraft:diamond_ore": 512,
+                  "minecraft:deepslate_diamond_ore": 512,
+                  "minecraft:iron_ingot": 256, "occultism:iesnium_ore": 256}
+        shop, report = provisional_candidate(facts, values, P, T)
+        offers = {(e["type"],e["item"]["item"]):e for t in shop["tabs"] for e in t["entries"]}
+        self.assertTrue(report["historical_unit_anchor_verified"])
+        self.assertIn(("BUY","minecraft:deepslate_diamond_ore"),offers)
+        self.assertNotIn(("BUY","minecraft:diamond_ore"),offers)
+        self.assertNotIn(("BUY","occultism:iesnium_ore"),offers)
+        self.assertNotIn(("SELL","minecraft:diamond"),offers)
+        self.assertIn(("SELL","minecraft:iron_ingot"),offers)
+        self.assertEqual(offers[("BUY","relics:chorus_staff")]["price"],80)
+        self.assertEqual(offers[("BUY","relics:chorus_staff")]["requiredStages"],["tmm_shop_end"])
+        self.assertIn(("BUY","bountiful:bountyboard"),offers)
+        for key in ("tmm-curious-scrolls","tmm-currency"):
+            self.assertEqual(next(t for t in shop["tabs"] if t["uuid"]==key),
+                             next(t for t in T["tabs"] if t["uuid"]==key))
+        self.assertEqual(len(offers),report["offer_count"])
+        self.assertEqual(next(t for t in shop["tabs"] if t["uuid"]==P["diamond_stock"]["tab_uuid"])["entries"],[])
+
+    def test_unverified_historical_units_hold_commodity_but_not_fixed(self):
+        from preview_historical_adventurer_shop import provisional_candidate
+        facts = {"minecraft:iron_ingot": row("sell/ingots"),
+                 "relics:chorus_staff": row("buy/relics","eligible/end",stack=1,relic=True)}
+        shop, report = provisional_candidate(facts, {"tmm:coin":6400,"minecraft:iron_ingot":25600}, P, T)
+        self.assertFalse(report["historical_unit_anchor_verified"])
+        offers = {(e["type"],e["item"]["item"]) for t in shop["tabs"] for e in t["entries"]}
+        self.assertNotIn(("SELL","minecraft:iron_ingot"),offers)
+        self.assertIn(("BUY","relics:chorus_staff"),offers)
+        self.assertIn(("BUY","tyr_progression:curious_scroll_bundle"),offers)
+
 if __name__ == "__main__":
     unittest.main()
