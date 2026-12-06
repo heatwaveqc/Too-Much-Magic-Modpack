@@ -49,6 +49,66 @@ class InventoryTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Duplicate native mod provider same"):
                 verify_unique_native_ids([a, b])
 
+    def test_dual_metadata_prefers_neoforge_like_actual_aquaculture_delight(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "aquaculturedelight-1.2.0-neoforge-1.21.1.jar"
+            with zipfile.ZipFile(path, "w") as jar:
+                jar.writestr("META-INF/neoforge.mods.toml",
+                             '[[mods]]\nmodId="aquaculturedelight"\nversion="1.2.0"\n')
+                jar.writestr("META-INF/mods.toml",
+                             '[[mods]]\nmodId="aquaculturedelight"\nversion="1.1.0"\n')
+            result = verify_unique_native_ids([path])
+            self.assertEqual(result["native_ids"], {"aquaculturedelight": path.name})
+            self.assertEqual(result["dual_metadata_neoforge_selected"], [path.name])
+            other = Path(directory) / "different-name.jar"
+            other.write_bytes(jar_bytes("aquaculturedelight"))
+            with self.assertRaisesRegex(ValueError, "Duplicate native mod provider aquaculturedelight"):
+                verify_unique_native_ids([path, other])
+
+    def test_inactive_legacy_ids_do_not_create_phantom_neoforge_collisions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            a, b = Path(directory) / "dual.jar", Path(directory) / "other.jar"
+            with zipfile.ZipFile(a, "w") as jar:
+                jar.writestr("META-INF/neoforge.mods.toml", '[[mods]]\nmodId="active"\n')
+                jar.writestr("META-INF/mods.toml", '[[mods]]\nmodId="other"\n')
+            b.write_bytes(jar_bytes("other"))
+            self.assertEqual(verify_unique_native_ids([a, b])["native_ids"],
+                             {"active": a.name, "other": b.name})
+
+    def test_invalid_active_descriptor_never_falls_back_to_legacy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "broken.jar"
+            with zipfile.ZipFile(path, "w") as jar:
+                jar.writestr("META-INF/neoforge.mods.toml", 'not valid toml')
+                jar.writestr("META-INF/mods.toml", '[[mods]]\nmodId="valid"\n')
+            with self.assertRaises(ValueError):
+                verify_unique_native_ids([path])
+
+    def test_duplicate_descriptor_member_still_rejected(self):
+        import warnings
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "ambiguous.jar"
+            for location in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml"):
+                with zipfile.ZipFile(path, "w") as jar:
+                    for name in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml"):
+                        jar.writestr(name, '[[mods]]\nmodId="valid"\n')
+                    with warnings.catch_warnings():
+                        warnings.simplefilter("ignore", UserWarning)
+                        jar.writestr(location, '[[mods]]\nmodId="other"\n')
+                with self.assertRaisesRegex(ValueError, "Ambiguous native metadata"):
+                    verify_unique_native_ids([path])
+
+    def test_legacy_only_preserves_conservative_duplicate_audit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            a, b = Path(directory) / "legacy.jar", Path(directory) / "native.jar"
+            with zipfile.ZipFile(a, "w") as jar:
+                jar.writestr("META-INF/mods.toml", '[[mods]]\nmodId="legacy"\n')
+            result = verify_unique_native_ids([a])
+            self.assertEqual(result["legacy_only_metadata_audit"], [a.name])
+            b.write_bytes(jar_bytes("legacy"))
+            with self.assertRaisesRegex(ValueError, "Duplicate native mod provider legacy"):
+                verify_unique_native_ids([a, b])
+
     def test_library_containers_are_reported_without_false_top_level_duplicate(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
