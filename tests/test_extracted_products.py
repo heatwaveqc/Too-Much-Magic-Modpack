@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from verify_extracted_products import mode, verify_product_jar, verify_receipts, CORE, NEWBIE, FORMS, ENCHANTING
+from verify_extracted_products import mode, verify_product_jar, verify_receipts, CORE, NEWBIE, FORMS, ENCHANTING, SCROLL_SLOTS
 from verify_progression_contracts import MONK_RESOURCE, BLOOD, BLOOD_POLICY, BLOOD_PROBE, TRANSFORM, TRANSFORMATION_CLASSES
 
 class ExtractedProductsTest(unittest.TestCase):
@@ -31,7 +31,18 @@ class ExtractedProductsTest(unittest.TestCase):
             for case in ("valid","wrong_library","duplicate_recipe","transferred_mixin","bundled_library"):
                 with zipfile.ZipFile(jar,"w") as z:
                     version="0.1.0" if case=="wrong_library" else "0.2.0"
-                    z.writestr("META-INF/neoforge.mods.toml",'[[mods]]\nmodId="tmm_economy"\n[[dependencies.tmm_economy]]\nmodId="tyr_library"\ntype="required"\nside="BOTH"\nversionRange="['+version+']"\n[[mixins]]\nconfig="tmm_economy.mixins.json"\n')
+                    z.writestr("META-INF/neoforge.mods.toml",'[[mods]]\nmodId="tmm_economy"\n[[dependencies.tmm_economy]]\nmodId="tyr_library"\ntype="required"\nside="BOTH"\nversionRange="['+version+']"\n[[mixins]]\nconfig="tmm_economy.mixins.json"\n[[mixins]]\nconfig="tmm_economy_curious_layout.mixins.json"\n')
+                    z.writestr("tyr_progression/curious_scroll_catalogue.json",json.dumps({"schema":1,"coin_emc":16,"entries":[{"slot":slot} for slot in sorted(SCROLL_SLOTS)]}))
+                    for slot in SCROLL_SLOTS:
+                        z.writestr("assets/tyr_progression/models/item/curious_scroll_"+slot+".json","{}")
+                    runtime="io/github/heatwaveqc/tmm/economy/runtime/curios/"
+                    for cls in ("CuriousScrollRegistration","CuriousPlayerLayout","CuriousScrollItem"):
+                        z.writestr(runtime+cls+".class",b"fixture")
+                    layout_mixins=["CuriosPlayerDefinitionsMixin","CataclysmCuriousAliasMixin","CuriosLegacyInventoryMixin"]
+                    pkg="io.github.heatwaveqc.tmm.economy.runtime.curios.mixin"
+                    z.writestr("tmm_economy_curious_layout.mixins.json",json.dumps({"package":pkg,"plugin":pkg+".CuriousLayoutMixinPlugin","mixins":layout_mixins}))
+                    for name in layout_mixins:
+                        z.writestr(runtime+"mixin/"+name+".class",b"fixture")
                     names=["StoredResourceGuardMixin"]
                     if case=="transferred_mixin": names.append("PortableAnvilOpenMixin")
                     z.writestr("tmm_economy.mixins.json",json.dumps({"package":"test.mixin","mixins":names,"plugin":"io.github.heatwaveqc.tmm.economy.mixin.EconomyEnchantingMixinPlugin"}))
