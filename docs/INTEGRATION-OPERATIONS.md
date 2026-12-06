@@ -1,6 +1,6 @@
 # TMM integration manager — operating instructions
 
-Mandatory for the designated live integration writer, replacement chats, and Nightly Integration within its existing maintenance/recovery scope. Follow main AGENTS.md, its current Tyr routes at the resolved shared main SHA, the active branch contract and [TMM CI implementation](CONTINUOUS-INTEGRATION.md). One shared-branch writer; do not claim a feature writer's work or compete with the nightly owner. No additional merge, build, publication or ref-retirement authority.
+Mandatory for the designated live integration writer, replacement chats, and Nightly Integration within its existing maintenance/recovery scope. Follow main AGENTS.md, its current Tyr routes at the resolved shared main SHA, the active branch contract and [TMM CI implementation](CONTINUOUS-INTEGRATION.md). One active serialized target transaction; ordinary owner-approved eligible feature writers are delegated their own protected integration under #103 (2026-12-05). Coordinate reservations; do not claim a feature writer's work or compete with the nightly owner. No additional merge, build, publication or ref-retirement authority.
 
 ## Startup (before queue inspection)
 
@@ -34,7 +34,7 @@ Evaluate on subsequent actual sessions: fresh ready candidate -> guarded merge a
 
 ## Deployed native target routes
 
-Shared production runtime pin `a3d02b950e4a28458d606fdf96c8640b732ff215`. Default-branch caller operations are observe, execute and revoke; on-demand observe is read-only, while execution requires an exact bounded authenticated grant from the delegated integrator. Use the current shared installation command contract; no owner relay of routine engineering CI.
+Shared production runtime pin `a3d02b950e4a28458d606fdf96c8640b732ff215`. Default-branch caller operations are observe, execute and revoke; on-demand observe is read-only, while execution requires an exact bounded authenticated grant from the locally delegated integration writer, including the accountable coding agent for its own ordinary approved scope. The coding agent performs a documented critical second pass, current exact CI and ready handoff, checks the target reservation, obtains the trusted controller binding, issues its own expiring grant, invokes protected execution and verifies actual PR disposition, tree, ordered ancestry and required follow-up CI. Record receipts and QA; stop only at a concrete blocker. The pack integrator coordinates shared targets, dependencies, cross-feature conflicts, sensitive control and ambiguous results, not routine sign-off. Use the current shared installation command contract; no owner relay of routine engineering CI.
 
 - `main`: `native-clean-main.yml`, control/execution issue #1040, target group `tyr-native-integration-main`.
 - `test/full-integration`: `native-clean-integration.yml`, control/execution issue #1041, target group `tyr-native-integration-integration`.
