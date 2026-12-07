@@ -11,6 +11,8 @@ on:
       - 'index.toml'
       - 'pack.toml'
       - 'scripts/verify_client_download_links.py'
+      - 'scripts/verify_packwiz_client_install.py'
+      - 'tests/test_packwiz_client_install.py'
       - 'AGENTS.md'
       - '.gitattributes'
       - 'scripts/pin_next_test_mods.py'
@@ -171,6 +173,7 @@ jobs:
           python3 -m unittest discover -s tests -p test_qa_inventory.py
           python3 scripts/verify_qa_inventory.py
           python3 scripts/verify_client_download_links.py
+          python3 -m unittest discover -s tests -p test_packwiz_client_install.py
           python3 -m unittest discover -s tests -p test_download_mods.py
           python3 -m unittest discover -s tests -p test_jawr_food_audit.py
           python3 scripts/download_mods.py --check-origins
@@ -185,6 +188,17 @@ jobs:
           python3 scripts/verify_unified_progression.py
           python3 scripts/verify_next_test_roster.py
           python3 scripts/validate_quests.py
+      - name: Obtain official packwiz bootstrap
+        if: ${{ inputs.full_smoke == true && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') }}
+        run: |
+          curl -fL --retry 3 --retry-delay 2 \
+            -o "${{ runner.temp }}/packwiz-installer-bootstrap.jar" \
+            "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar"
+          test "$(stat -c %s "${{ runner.temp }}/packwiz-installer-bootstrap.jar")" -eq 98989
+      - name: Verify unattended complete client download selection before server smoke
+        if: ${{ inputs.full_smoke == true && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') }}
+        run: |
+          python3 scripts/verify_packwiz_client_install.py --bootstrap "$RUNNER_TEMP/packwiz-installer-bootstrap.jar" --receipt "$RUNNER_TEMP/tmm-pack-diagnostics/client-install.json" --timeout 900
       - name: Baseline silver and Seasoned Fish source checks (quick)
         run: |
           python3 scripts/verify_silver_equipment.py
@@ -260,13 +274,6 @@ jobs:
       - name: Report smoke-only success without Prism publication
         if: ${{ inputs.full_smoke == true && inputs.package_prism == false && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') }}
         run: echo '## Server Boot Smoke passed; Prism QA Package explicitly omitted' >> "$GITHUB_STEP_SUMMARY"
-      - name: Obtain official packwiz bootstrap
-        if: ${{ inputs.full_smoke == true && inputs.package_prism == true && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') }}
-        run: |
-          curl -fL --retry 3 --retry-delay 2 \
-            -o "${{ runner.temp }}/packwiz-installer-bootstrap.jar" \
-            "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar"
-          test "$(stat -c %s "${{ runner.temp }}/packwiz-installer-bootstrap.jar")" -eq 98989
       - name: Produce commit-locked all-workstreams Prism client ZIP
         if: ${{ inputs.full_smoke == true && inputs.package_prism == true && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') }}
         run: |
