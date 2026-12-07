@@ -7,6 +7,7 @@ extend the smoke deadline, or infer runtime acceptance from diagnostics.
 from datetime import datetime, timezone
 import json
 import os
+import re
 from pathlib import Path
 import signal
 import subprocess
@@ -51,12 +52,13 @@ def server_excerpt(path):
     """Small navigational summary; the complete dump remains in the artifact."""
     if not path.exists():
         return [], False
-    raw = path.read_bytes()[:MAX_DUMP_BYTES]
-    lines = raw.decode("utf-8", errors="replace").splitlines()
+    with path.open("rb") as stream:
+        lines = stream.read(MAX_DUMP_BYTES).decode("utf-8", errors="replace").splitlines()
+    deadlock = any(re.match(r"^Found (?:one|[1-9][0-9]*) Java-level deadlocks?:", line) for line in lines)
     for i, line in enumerate(lines):
         if line.startswith('"Server thread"'):
-            return [s[:500] for s in lines[i:i+24]], "Java-level deadlock" in raw.decode("utf-8", errors="replace")
-    return [], "Java-level deadlock" in raw.decode("utf-8", errors="replace")
+            return [s[:500] for s in lines[i:i+24]], deadlock
+    return [], deadlock
 
 
 class StartupDiagnostics:
@@ -91,8 +93,12 @@ class StartupDiagnostics:
             status = None
             outcome = "diagnostic_process_did_not_exit"
         self.active = None
-        record.update(outcome=outcome or ("captured" if status == 0 else "attach_failed"),
-                      exit=status, dump_bytes=path.stat().st_size)
+        with path.open("rb") as stream:
+            header = stream.read(8192)
+        verified = b"Full thread dump" in header
+        record.update(outcome=outcome or ("captured" if status == 0 and verified else
+                                          "attach_unverified" if status == 0 else "attach_failed"),
+                      exit=status, dump_bytes=path.stat().st_size, native_dump_header=verified)
         record["server_thread"], record["java_deadlock_reported"] = server_excerpt(path)
         self._write_record(record_path, record)
         print(f"Startup diagnostic {record['sample']}: {record['outcome']}; "

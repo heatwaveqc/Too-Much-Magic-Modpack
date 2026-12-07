@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from smoke_hang_diagnostics import StartupDiagnostics, java_processes, server_excerpt
+from smoke_hang_diagnostics import StartupDiagnostics, java_processes, server_excerpt, LIMITED_EXEC
 
 
 class StartupDiagnosticsTest(unittest.TestCase):
@@ -78,6 +78,24 @@ class StartupDiagnosticsTest(unittest.TestCase):
             self.assertIn("partial diagnostic", (root/"sample-01.txt").read_text())
             self.assertLess(time.monotonic()-start, 5)
 
+    def test_diagnostic_output_is_hard_capped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'capped.txt'
+            with path.open('wb') as stream:
+                result = subprocess.run([sys.executable, '-c', LIMITED_EXEC, '1024', sys.executable,
+                                         '-c', 'import os; os.write(1,b"x"*65536); os.write(1,b"x"*65536)'],
+                                        stdout=stream, stderr=subprocess.STDOUT, timeout=5)
+            self.assertLessEqual(path.stat().st_size, 1024)
+            self.assertNotEqual(result.returncode, 0)
+
+    def test_deadlock_summary_is_explicit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / 'dump.txt'
+            p.write_text('No Java-level deadlock detected\n"Server thread"\n    at example()\n')
+            self.assertFalse(server_excerpt(p)[1])
+            p.write_text('Found one Java-level deadlock:\n')
+            self.assertTrue(server_excerpt(p)[1])
+
     def test_real_jdk_thread_print(self):
         # Hosted Ubuntu runner has a JDK. No game or dependencies: a disposable
         # Java source-file fixture with a named thread proves actual attach.
@@ -109,6 +127,18 @@ class StartupDiagnosticsTest(unittest.TestCase):
                 self.assertEqual(record["java"]["pid"],proc.pid)
                 self.assertTrue(any("Hang.main" in line for line in record["server_thread"]))
                 self.assertIn('"Server thread"',(root/"sample-01.txt").read_text())
+                # Reattach to the same live JVM and prove two comparable samples.
+                d.next_sample = time.monotonic()
+                d.tick(time.monotonic(), 'second observation')
+                end = time.monotonic() + 10
+                while d.active is not None and time.monotonic() < end:
+                    d.next_sample = end + 100
+                    d.tick(time.monotonic(), 'second observation')
+                    time.sleep(.05)
+                second = json.loads((root/'sample-02.json').read_text())
+                self.assertEqual(second['outcome'], 'captured')
+                self.assertEqual(second['java']['start_ticks'], record['java']['start_ticks'])
+                self.assertGreaterEqual(second['java']['cpu_ticks'], record['java']['cpu_ticks'])
             finally:
                 if d is not None:
                     d.close()
