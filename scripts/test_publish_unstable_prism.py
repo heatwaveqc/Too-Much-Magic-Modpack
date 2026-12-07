@@ -5,6 +5,8 @@ import hashlib
 import io
 import json
 import zipfile
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 import publish_unstable_prism as pub
 
@@ -114,6 +116,72 @@ class FrozenRuntimeTest(unittest.TestCase):
             files["compat/tyr-library/gradle.properties"] = "mod_id=other\nmod_version=0.2.0\n"
             with self.assertRaisesRegex(RuntimeError, "metadata mismatch"):
                 pub.validate_runtime(meta, archive, self.snap)
+
+class FixedDeliveryTest(unittest.TestCase):
+    snap = "a"*40
+
+    def artifact(self, data, name=None):
+        return dict(id=1, name=name or pub.FIXED, state="uploaded",
+                    label="QA run 123 attempt 1 snapshot "+self.snap,
+                    digest="sha256:"+hashlib.sha256(data).hexdigest(), size=len(data))
+
+    def zip_bytes(self):
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr("BUILD-MANIFEST.json", json.dumps({"integration_commit": self.snap}))
+        return buffer.getvalue()
+
+    def test_fixed_url_checks_actual_bytes_and_snapshot(self):
+        data = self.zip_bytes()
+        asset = self.artifact(data)
+        with patch.object(pub, "release_or_none", return_value={"assets": [asset]}), \
+             patch.object(pub.subprocess, "run") as curl:
+            curl.side_effect = lambda args, **kw: Path(args[args.index("--output")+1]).write_bytes(data)
+            pub.verify_fixed("123", 1, self.snap, asset["digest"][7:], len(data))
+            self.assertEqual(curl.call_args.args[0][-1],
+                             "https://github.com/"+pub.REPO+"/releases/download/unstable/"+pub.FIXED)
+            curl.side_effect = lambda args, **kw: Path(args[args.index("--output")+1]).write_bytes(b"stale")
+            with self.assertRaisesRegex(RuntimeError, "Public fixed URL bytes differ"):
+                pub.verify_fixed("123", 1, self.snap, asset["digest"][7:], len(data))
+
+    def test_exact_existing_asset_is_reverified(self):
+        data = self.zip_bytes()
+        asset = self.artifact(data)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/pub.FIXED
+            path.write_bytes(data)
+            with patch.object(pub, "release_or_none", return_value={"assets": [asset]}), \
+                 patch.object(pub, "verify_fixed") as verify, patch.object(pub, "gh") as gh:
+                pub.publish("123", 1, self.snap, {}, path, asset["digest"][7:], {})
+                verify.assert_called_once_with("123", 1, self.snap, asset["digest"][7:], len(data))
+                gh.assert_not_called()
+
+    def test_verified_interrupted_stage_reused(self):
+        data = self.zip_bytes()
+        stage = self.artifact(data, "Too-Much-Magic-Unstable-123-1.zip")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/pub.FIXED
+            path.write_bytes(data)
+            with patch.object(pub, "release_or_none", return_value={"assets": [stage]}), \
+                 patch.object(pub, "verify_fixed") as verify, patch.object(pub, "gh") as gh, \
+                 patch.object(pub, "patch_asset", return_value=stage) as rename:
+                pub.publish("123", 1, self.snap, {}, path, stage["digest"][7:], {})
+                rename.assert_called_once_with(stage, pub.FIXED, stage["label"])
+                verify.assert_called_once()
+                self.assertFalse(any(call.args[:2] == ("release", "upload") for call in gh.call_args_list))
+
+    def test_mismatched_interrupted_stage_refused_without_write(self):
+        data = self.zip_bytes()
+        stage = self.artifact(b"other", "Too-Much-Magic-Unstable-123-1.zip")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/pub.FIXED
+            path.write_bytes(data)
+            with patch.object(pub, "release_or_none", return_value={"assets": [stage]}), \
+                 patch.object(pub, "gh") as gh, patch.object(pub, "patch_asset") as rename:
+                with self.assertRaisesRegex(RuntimeError, "Staged asset failed integrity"):
+                    pub.publish("123", 1, self.snap, {}, path, hashlib.sha256(data).hexdigest(), {})
+                rename.assert_not_called()
+                gh.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()
