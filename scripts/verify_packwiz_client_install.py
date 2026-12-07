@@ -18,6 +18,7 @@ ALGORITHMS = {"sha1": 40, "sha256": 64, "sha512": 128}
 BOOTSTRAP_SIZE = 98989
 BOOTSTRAP_SHA256 = 'a8fbb24dc604278e97f4688e82d3d91a318b98efc08d5dbfcbcbcab6443d116c'
 INSTALLER_SIZE = 4378828
+INSTALLER_SHA256 = 'c9f646908d340d84773948a9a7d98bc1dae250d35e1016dc6e2b8459760b5598'
 INSTALLER_VERSION = 'v0.5.14'
 
 
@@ -105,7 +106,7 @@ def run_probe(root, bootstrap, installer, receipt, only=None, timeout=660):
     rows = selection(root, only)
     if bootstrap.stat().st_size != BOOTSTRAP_SIZE or digest(bootstrap) != BOOTSTRAP_SHA256:
         raise ValueError("Unexpected official Packwiz bootstrap size")
-    if installer.stat().st_size != INSTALLER_SIZE:
+    if installer.stat().st_size != INSTALLER_SIZE or digest(installer) != INSTALLER_SHA256:
         raise ValueError("Unexpected official Packwiz installer size")
     receipt.parent.mkdir(parents=True, exist_ok=True)
     result = dict(schema=1, side="client", scope="full" if only is None else "isolated",
