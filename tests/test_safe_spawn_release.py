@@ -59,7 +59,7 @@ class SafeSpawnReleaseTest(unittest.TestCase):
 
     def test_active_local_generation_and_drift(self):
         pin = release_pins().get("tmm_safe_spawn")
-        if not pin or pin["tag"] != "v0.1.2-dev":
+        if not pin or pin["tag"] not in {"v0.1.2-dev", "v0.1.3-dev"}:
             self.skipTest("No local generation release")
         contract = json.loads((ROOT / "manifest/infinity-compat.json").read_text())
         if not contract["enabled"]:

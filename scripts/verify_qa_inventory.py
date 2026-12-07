@@ -93,6 +93,10 @@ def verify_utilities_defaults(root, modules):
         "maxNoiseSamples": 60000000, "maxCachedColumns": 700000, "maxTerrainCandidates": 32,
         "optimizedFrozenOceans": True, "strict": False,
     }
+    # The new released Safe Spawn contract adds explicit bounded surface search.
+    # Preserve the historical pre-deadline config for old release fixtures only.
+    if util["release"]["tag"] not in {"v0.1.1-dev", "v0.1.2-dev"}:
+        expected_spawn.update(maxSearchMillis=60000, searchUnderground=False)
     common = "config/tyr-utilities-compatibility.toml"
     server = "defaultconfigs/tmm-safe-spawn-server.toml"
     tags = ["kubejs/data/apothic_spawners/tags/entity_type/blacklisted_from_spawners.json","kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json","kubejs/data/tmm/tags/entity_type/capture_blacklist.json","kubejs/data/tmm/tags/entity_type/replication_blacklist.json","kubejs/data/tmm/tags/item/non_nestable_embedded_containers.json","kubejs/data/tmm/tags/item/reference_backed_storage.json"]

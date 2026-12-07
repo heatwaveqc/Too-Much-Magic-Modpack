@@ -338,7 +338,7 @@ hash = "be6af8994eddc144ddde302f07dc31346b6e82a9a2ece39ebeee39e2cbc4162a"
 
 [[files]]
 file = "config/tmm-safe-spawn-server.toml"
-hash = "9d9e0ce92498ff0a307de6c602ed9e06ce140e9a2105d04262c6ed35587e6664"
+hash = "e87cc9c734312884518e18e53fce0f5f1a085903742d9d0333994eb5131d4917"
 
 [[files]]
 file = "config/twilightforest-common.toml"
@@ -478,7 +478,7 @@ hash = "e0d929ffd97c4f896a06de76ac1f2e891d8b111f761565c0192f947d7fb7cbd8"
 
 [[files]]
 file = "defaultconfigs/tmm-safe-spawn-server.toml"
-hash = "9d9e0ce92498ff0a307de6c602ed9e06ce140e9a2105d04262c6ed35587e6664"
+hash = "e87cc9c734312884518e18e53fce0f5f1a085903742d9d0333994eb5131d4917"
 
 [[files]]
 file = "defaultconfigs/tyr_progression-archlich-server.toml"

@@ -1241,25 +1241,25 @@
     },
     "tmm_safe_spawn": {
       "repository": "heatwaveqc/Tyr-Utilities",
-      "tag": "v0.1.2-dev",
-      "source_commit": "4da3141f18d430486af2938ab2a3bded660eee91",
-      "filename": "tmm_safe_spawn-0.1.2-dev.jar",
-      "sha256": "573266333d9d4cba3d1a193e9af10946116a7062983c10d78c56100cba5a4b65",
-      "size": 113126,
-      "release_id": 470681207,
-      "asset_id": 838368715,
+      "tag": "v0.1.3-dev",
+      "source_commit": "efda2ed9b492c1434be417ecdc958a926c753dae",
+      "filename": "tmm_safe_spawn-0.1.3-dev.jar",
+      "sha256": "f9a7db595cc86cdfa35b8bd293115ab7633840ca4a0be8f12b0527711d8a7f65",
+      "size": 123596,
+      "release_id": 472732751,
+      "asset_id": 846871079,
       "immutable": true,
-      "main_ci": 47570994911,
-      "staging_run": 47572786340,
-      "staging_artifact": 15954818039,
-      "staging_archive_sha256": "f126cad6b640d5d1906cb1bc4357cc034868ad02d753e2cfc1bffdf4347a7537",
+      "main_ci": 47884352714,
+      "staging_run": 47891018123,
+      "staging_artifact": 16091567007,
+      "staging_archive_sha256": "ad87c5abb56e1e589c2eebfa987dd0c6b3204b45f4ac02df13533adc11cfe7cc",
       "native_minecraft": "[1.21.1]",
       "native_neoforge": "[21.1.265,21.1.266)",
       "tests": 29,
       "provider_locks_matched": 16,
       "worldgen_registry_audit": {
-        "source_commit": "4da3141f18d430486af2938ab2a3bded660eee91",
-        "run": 47570994911,
+        "source_commit": "efda2ed9b492c1434be417ecdc958a926c753dae",
+        "run": 47884352714,
         "job": "tectonic-registry-check",
         "conclusion": "success",
         "providers": {
@@ -1278,14 +1278,40 @@
           "filename": "infinity_cave-0.7-NeoForge-1.21.1.jar",
           "sha512": "e96cb77cf8fb3ff1fa6af7bd08a57e5cad017be3917b91b3ecec781d5886f7c137d84a3e4f3bb90d2d7500e9ff2d678663dea3060fa803e024a439a26a4125a3"
         },
-        "job_id": 145833531490,
+        "job_id": 146857278155,
         "local_generation": {
           "source_contract": "e0aba75bee627622614feadfc6fa62dd2c5dd573",
           "semantic_sha256": "4cce18979a8ffc44339a748e35b6e2079499ec93d2491db89b8aa356d457f878",
           "native_registry": "success",
           "scope": "five exact test-only provider archives; no server boot",
-          "runtime_activation": "selected original five pins and indexed both-side config; full-roster acceptance pending"
-        }
+          "runtime_activation": "selected original five pins and indexed both-side config; full-roster acceptance pending",
+          "safe_spawn_native": {
+            "budget_ms": 60000,
+            "mode": "surface default; legacy optimized frozen-ocean water sampling preserved",
+            "seeds": [
+              {
+                "seed": 42,
+                "status": "FOUND",
+                "elapsed_ms": 21923
+              },
+              {
+                "seed": 424242,
+                "status": "FOUND",
+                "elapsed_ms": 23173
+              },
+              {
+                "seed": 8675309,
+                "status": "FOUND",
+                "elapsed_ms": 24896
+              }
+            ],
+            "full_height_control": "TIME_BUDGET_EXHAUSTED 60000ms",
+            "native_terrain_precheck_only": true,
+            "final_chunk_validation": "pending full pack smoke"
+          }
+        },
+        "diagnostic_artifact": 16088462697,
+        "diagnostic_archive_sha256": "10e5499bb574510560874c793aa241a16f755f92744e621cd80caeab1532794b"
       },
       "transferred_mixins": [
         "ApotheosisPotionCharmEligibilityMixin",
@@ -1310,53 +1336,53 @@
       ],
       "goety_capability": true,
       "runtime_acceptance": false,
-      "cutover_hold": "Do not merge or assemble with legacy embedded Economy activation. Utilities compatibility switches default false. Reconcile consumer tags/resources and activate approved pack-owned config only after old donors are retired.",
+      "cutover_hold": "Prior duplicate Economy activation hold satisfied by selected released pair; retain all compatibility switches and exact native provider checks. Fresh-world Safe Spawn runtime acceptance pending.",
       "previous": {
         "repository": "heatwaveqc/Tyr-Utilities",
-        "tag": "v0.1.1-dev",
-        "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",
-        "filename": "tmm_safe_spawn-0.1.1-dev.jar",
-        "sha256": "17917331a98dc7af078615974b185a2fa95ffd408fdebde917c6889e5a2cd860",
-        "size": 97676
+        "tag": "v0.1.2-dev",
+        "source_commit": "4da3141f18d430486af2938ab2a3bded660eee91",
+        "filename": "tmm_safe_spawn-0.1.2-dev.jar",
+        "sha256": "573266333d9d4cba3d1a193e9af10946116a7062983c10d78c56100cba5a4b65",
+        "size": 113126
       },
-      "public_verification_run": 47573605186,
-      "public_verification_job": 145841799930,
+      "public_verification_run": 47891617980,
       "prior_worldgen_source_review": {
         "source_commit": "bd3f3a1fd8d754687d95d75264b70de9f8ada8d1",
         "identical": 18,
         "reviewed": 20
-      }
+      },
+      "cutover_status": "Exact immutable published release; downloaded staging ZIP digest and inner JAR SHA256/size verified against public release asset metadata; upstream exact-source CI, staging and public verification successful. Consumer exact CI and fresh-world acceptance pending."
     },
     "tyr_progression": {
       "repository": "heatwaveqc/Tyr-Progression",
-      "tag": "v0.1.2-dev",
-      "source_commit": "55d0eeac2fda1e22b08986eaa474b5bf4a3cf619",
-      "filename": "tyr_progression-0.1.2-dev.jar",
-      "sha256": "9b2d598484344f199a6d4e9ce04eab9170d89924b09deaa4f25c25797a8385f6",
-      "size": 4433937,
-      "release_id": 471777388,
-      "asset_id": 843706189,
+      "tag": "v0.1.3-dev",
+      "source_commit": "c0b5954900928a94734fe7c4030900b6ece67d27",
+      "filename": "tyr_progression-0.1.3-dev.jar",
+      "sha256": "8e4f315c60e0debd3bbe411b5e3d96aab0eaf3a62b917bc8cec4995cd25bc30b",
+      "size": 4437692,
+      "release_id": 472656827,
+      "asset_id": 846634560,
       "immutable": true,
-      "main_ci": 47740084333,
-      "staging_run": 47742084964,
-      "staging_artifact": 16026588424,
-      "staging_archive_sha256": "7bf5b6a640163aaf3e31dda077e7dd54beb11d5df3a791258d8c11d3ad43bbfe",
-      "public_verification_run": 47743195290,
+      "main_ci": 47871228887,
+      "staging_run": 47875927187,
+      "staging_artifact": 16085729495,
+      "staging_archive_sha256": "373eaf043c2ccbec0e4de644c8d4e37d693b4b8715d4cea22a1d2d28b203e3d8",
+      "public_verification_run": 47879150144,
       "library_sha256": "f2f7d8d5a9d7a6a175090c70e74826ceec0f55e9197a5ee0178aecac5eed03b1",
       "pack_cutover_review": {
-        "upstream_checks": "https://github.com/heatwaveqc/Tyr-Progression/actions/runs/47740084333",
+        "upstream_checks": "https://github.com/heatwaveqc/Tyr-Progression/actions/runs/47871228887",
         "provider_lock_parity": "https://github.com/heatwaveqc/Tyr-Progression/pull/66",
-        "ownership_review": "https://github.com/heatwaveqc/Tyr-Progression/pull/66",
+        "ownership_review": "https://github.com/heatwaveqc/Tyr-Progression/pull/68",
         "rights_review": "https://github.com/heatwaveqc/Tyr-Progression/issues/10"
       },
       "runtime_acceptance": false,
-      "cutover_status": "Published immutable 0.1.2-dev, exact main diagnostics and staging payload independently verified; compiled native callback coverage 706/706, 797 evaluations, zero unresolved/holds/unverified; 12 runtime semantics review rows remain. Exact pack smoke pending.",
+      "cutover_status": "Exact immutable published release; downloaded staging ZIP digest and inner JAR SHA256/size verified against public release asset metadata; upstream exact-source CI, staging and public verification successful. Consumer exact CI and fresh-world acceptance pending.",
       "retired_source_checkpoint": "4f4321d8e2df915034935118d7f63e88edc93d06",
       "path_git_blob_sha1": {
         "core.json": "0023f71c76eb3467659637474d4cff751331f20c",
         "dragon.json": "94ed7c10da645df6f30942146c1e891e131c556d",
         "gilded.json": "fb47884f338e5429267055749a644e3616ef9268",
-        "hunter.json": "b503012b25609037a7511d228d8b918ab218f350",
+        "hunter.json": "0ff13d35a3caa119854a5553b141e05c46e62632",
         "lich.json": "e360592e422619d0845e11135b89844dec6042d1",
         "monk.json": "d8c9ecff24bd34cd092012945d123869bfa1d201",
         "newbie.json": "ff0789b6046e04860fdb5272c2837b134f45155a",
@@ -1404,7 +1430,7 @@
         }
       },
       "specialized_abi_replay": {
-        "source_commit": "55d0eeac2fda1e22b08986eaa474b5bf4a3cf619",
+        "source_commit": "c0b5954900928a94734fe7c4030900b6ece67d27",
         "source_blobs": {
           "tools/e4_payment_abi_ci.py": "493abaf895c6bc5950cb8d8cb0b0dc129c90eef9",
           "tools/e5b_lich_abi.py": "cd9c7c3f908b02ec4dd2073b9a23af413d4959f8",
@@ -1421,11 +1447,11 @@
           "src/main/java/io/github/heatwaveqc/tyr/progression/mxp/core/PrimalRitualCatalog.java": "9884f66dfbebc3d0ea515643a9af6c15ea64bd68",
           "src/main/java/io/github/heatwaveqc/tyr/progression/mxp/core/MalumRitualCatalog.java": "571ad4973425f98976d53d876977a1e267ec646b"
         },
-        "upstream_run": 47740084333,
-        "upstream_job": 146369047186,
+        "upstream_run": 47871228887,
+        "upstream_job": 146810951043,
         "upstream_step": "Compile, run module checks, build local JAR",
-        "diagnostic_artifact": 16026610347,
-        "diagnostic_archive_sha256": "7f46fcf3b47d322a9b01ca75b1d137d7a59c151279367c8b6e75e3a08c8e77b8",
+        "diagnostic_artifact": 16084691792,
+        "diagnostic_archive_sha256": "a2065534f808a082241e26b6d18ff4c1a3cd3b23cd9ba5f175fea910f937049e",
         "upgrades": {
           "goety": {
             "filename": "goety-3.2.3.jar",
@@ -1478,40 +1504,59 @@
             "review": "Exact released-source main CI 47726543281 audited current pair: 56 Witchery + 23 Forbidden Magic literal anchors, zero holds, exact Curios 9.6.1 handleDrops argument check. Native semantic review in design/DEPLOYMENT-RECOVERY-JAWR-2026-12-06.md; historical scope replay retains original inputs; runtime weaving not proven."
           }
         },
-        "note": "Reviewed actual diagnostic ZIP; each named report exit=0 in static/summary.json. Existing per-scope static scripts are run without modifying source, against verified current Packwiz bytes except explicitly reviewed old-reference replay plus independently verified current upgrade report. No generic CI substitution, no native execution, no full roster assembly, no runtime acceptance. For 0.1.2-dev, all replay source Git blobs and historical/additional/JAWR report SHA256 values independently confirmed identical; new exact-main diagnostic identity verified. Path blobs unchanged."
-      }
+        "note": "Exact 0.1.3-dev diagnostic ZIP downloaded and digest verified. All 15 static summary rows exit 0; historical/additional/JAWR report SHA256 values and 15 replay-source Git blobs unchanged. Source comparison against 0.1.2-dev shows Hunter Path and version only in runtime resources/source. Prior reviewed provider semantics retained; native runtime pending."
+      },
+      "previous": {
+        "repository": "heatwaveqc/Tyr-Progression",
+        "tag": "v0.1.2-dev",
+        "source_commit": "55d0eeac2fda1e22b08986eaa474b5bf4a3cf619",
+        "filename": "tyr_progression-0.1.2-dev.jar",
+        "sha256": "9b2d598484344f199a6d4e9ce04eab9170d89924b09deaa4f25c25797a8385f6",
+        "size": 4433937
+      },
+      "tests": 922
     },
     "tmm_economy": {
       "repository": "heatwaveqc/Tyr-Economy",
-      "tag": "v0.1.0-dev",
-      "source_commit": "30f2601b832d8c9fb715c3423854d86943109404",
-      "filename": "tmm_economy-0.1.0-dev.jar",
-      "sha256": "360d942fa78361572e9d511427ee3e506061292b445d9c4017726960beedfaa1",
-      "size": 651518,
-      "release_id": 470570304,
-      "asset_id": 837802805,
+      "tag": "v0.1.1-dev",
+      "source_commit": "2d9dc979d5017625cdab95d5370397e2f17a2281",
+      "filename": "tmm_economy-0.1.1-dev.jar",
+      "sha256": "6db248d99ba4081621c9e164b3a781478eac943bdca18051466054089950bc2d",
+      "size": 651522,
+      "release_id": 472661058,
+      "asset_id": 846648409,
       "immutable": true,
-      "main_ci": 47554378050,
-      "staging_run": 47554949876,
-      "staging_artifact": 15946514751,
-      "staging_archive_sha256": "9a1a4358a0f4b2884544a8f2fb6501ef13bffdfe0f436616a0ade2b57fbfdcb4",
-      "public_verification_run": 47567939132,
+      "main_ci": 47876001265,
+      "staging_run": 47878727287,
+      "staging_artifact": 16084714455,
+      "staging_archive_sha256": "e3e9c09825ea6e1a18b8860fed6022ab782c927af2094bc8a52ff4ca9ba99962",
+      "public_verification_run": 47879680188,
       "library_sha256": "f2f7d8d5a9d7a6a175090c70e74826ceec0f55e9197a5ee0178aecac5eed03b1",
       "pack_cutover_review": {
-        "upstream_checks": "https://github.com/heatwaveqc/Tyr-Economy/actions/runs/47554378050",
+        "upstream_checks": "https://github.com/heatwaveqc/Tyr-Economy/actions/runs/47876001265",
         "provider_lock_parity": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/1036#issuecomment-7466050808",
-        "ownership_review": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/1036#issuecomment-7466050808",
+        "ownership_review": "https://github.com/heatwaveqc/Tyr-Economy/pull/27",
         "rights_review": "https://github.com/heatwaveqc/Tyr-Economy/issues/6#issuecomment-7443304710"
       },
       "runtime_acceptance": false,
-      "cutover_status": "Draft candidate; exact pack quick CI, provider closure, residual pack configuration and runtime QA pending.",
-      "retired_source_checkpoint": "4f4321d8e2df915034935118d7f63e88edc93d06"
+      "cutover_status": "Exact immutable published release; downloaded staging ZIP digest and inner JAR SHA256/size verified against public release asset metadata; upstream exact-source CI, staging and public verification successful. Consumer exact CI and fresh-world acceptance pending.",
+      "retired_source_checkpoint": "4f4321d8e2df915034935118d7f63e88edc93d06",
+      "previous": {
+        "repository": "heatwaveqc/Tyr-Economy",
+        "tag": "v0.1.0-dev",
+        "source_commit": "30f2601b832d8c9fb715c3423854d86943109404",
+        "filename": "tmm_economy-0.1.0-dev.jar",
+        "sha256": "360d942fa78361572e9d511427ee3e506061292b445d9c4017726960beedfaa1",
+        "size": 651518
+      },
+      "tests": 149,
+      "emc_crash_repair": "Exact lambda$shouldPlayerFly$0(Player, ItemStack)Z selector replaces wildcard in DenominationInternalAbilitiesMixin, retaining require/expect/allow=1. No other production source or dependency pin delta. Client tick-zero regression pending."
     }
   },
   "library_consumer_hold": "Both current candidate locks match selected v0.2.0 exact digest: Economy #8 7a773ea96bcc8aea60d2ce52f6b71fbd7d0e205c and Progression #13 c209cb359e5937a7947db253b0591e1f09bb07ef. Revalidate actual released JAR native exact dependency, source lock and digest; no duplicate Library or range weakening.",
   "utilities_pack_configuration": {
-    "source_release": "v0.1.2-dev",
-    "source_commit": "4da3141f18d430486af2938ab2a3bded660eee91",
+    "source_release": "v0.1.3-dev",
+    "source_commit": "efda2ed9b492c1434be417ecdc958a926c753dae",
     "common": {
       "path": "config/tyr-utilities-compatibility.toml",
       "values": {
@@ -1540,7 +1585,9 @@
         "maxCachedColumns": 700000,
         "maxTerrainCandidates": 32,
         "optimizedFrozenOceans": true,
-        "strict": false
+        "strict": false,
+        "maxSearchMillis": 60000,
+        "searchUnderground": false
       },
       "global_path": "config/tmm-safe-spawn-server.toml"
     },
@@ -1592,7 +1639,7 @@
     "infinity_cave": {
       "config": "config/tyr-infinity-compat.json",
       "semantic_sha256": "4cce18979a8ffc44339a748e35b6e2079499ec93d2491db89b8aa356d457f878",
-      "upstream_native_run": 47570994911,
+      "upstream_native_run": 47884352714,
       "original_loader_run": 46107620393
     }
   },
@@ -1683,7 +1730,7 @@
         "sha256": "382542f1c845b71f8bb82d5313dc137bcc689c4c8c5ac20977a45f85346e4d10"
       }
     ],
-    "path_defaults": "Retain upstream standard paths; no duplicate pack definitions. Existing exact economy.json matches upstream; authoritative MXP policy remains data-driven.",
+    "path_defaults": "Upstream exact nine native Path definitions, including modern Hunter (100-point legal combinations plus free challenges); retain approved pack Lich override only. No Hunter pack override; exact archive contract checked. Runtime pending.",
     "portable_enchanting": {
       "mode": "RAVEN_ONLY",
       "filename": "tyr_progression-portable-enchanting-server.toml",
