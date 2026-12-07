@@ -973,12 +973,13 @@
       "name": "JAWR: Forbidden Magic",
       "category": "dependency",
       "desired": true,
-      "version": "witchery_forbidden_magic-0.5.37+mc1.21.1",
+      "version": "witchery_forbidden_magic-0.5.42+mc1.21.1",
       "release_status": "verified_release",
       "source": "https://modrinth.com/mod/pitZv4pV",
       "enabled_in_pack": true,
-      "dependencies_verified": false,
-      "packwiz_slug": "jawr-forbidden-magic"
+      "dependencies_verified": true,
+      "packwiz_slug": "jawr-forbidden-magic",
+      "note": "Exact 0.5.42 pair audited in Tyr-Progression #64 and main CI 47726543281; Curios 9.6.1 handleDrops argument check PASS; runtime QA pending (TMM #1061)."
     },
     {
       "id": "formation-wand",
@@ -2315,12 +2316,13 @@
       "name": "Just Another Witchery Remake",
       "category": "magic",
       "desired": true,
-      "version": "witchery-0.5.39+mc1.21.1",
+      "version": "witchery-0.5.42+mc1.21.1",
       "release_status": "verified_release",
       "source": "https://modrinth.com/mod/LCO8KZvC",
       "enabled_in_pack": true,
-      "dependencies_verified": false,
-      "packwiz_slug": "just-another-witchery-remake"
+      "dependencies_verified": true,
+      "packwiz_slug": "just-another-witchery-remake",
+      "note": "Exact 0.5.42 pair audited in Tyr-Progression #64 and main CI 47726543281; Curios 9.6.1 handleDrops argument check PASS; runtime QA pending (TMM #1061)."
     },
     {
       "id": "betterend-new-dawn",
