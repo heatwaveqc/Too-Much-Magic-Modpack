@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Offline publication trigger tests; no GitHub writes or Minecraft."""
 import unittest
+import hashlib
+import io
+import json
+import zipfile
 from unittest.mock import patch
 import publish_unstable_prism as pub
 
@@ -45,6 +49,71 @@ class WaitForSourceTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Invalid source"):
             pub.wait_for_source("123;bad")
         api.assert_not_called()
+
+class FrozenRuntimeTest(unittest.TestCase):
+    snap = "a" * 40
+
+    def fixture(self, modules):
+        files = {}
+        rows = []
+        hashes = {}
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            for mod, version, external in modules:
+                directory = "compat/" + mod.replace("_", "-")
+                name = mod + "-" + version + ".jar"
+                data = name.encode()
+                digest = hashlib.sha256(data).hexdigest()
+                row = {"mod_id": mod, "directory": directory}
+                if external:
+                    row["release"] = dict(repository="heatwaveqc/Example", tag="v"+version,
+                                          source_commit="b"*40, filename=name, sha256=digest, size=len(data))
+                rows.append(row)
+                files[directory + "/gradle.properties"] = f"mod_id={mod}\nmod_version={version}\n"
+                hashes[name] = digest
+                archive.writestr("minecraft/mods/"+name, data)
+        files["manifest/first-party-runtime.json"] = json.dumps({"schema": 1, "modules": rows})
+        meta = {"custom_jar_sha256": hashes, "first_party_releases": {
+            row["mod_id"]: row["release"] for row in rows if "release" in row}}
+        return files, meta, zipfile.ZipFile(buffer)
+
+    def test_selected_modules_not_name_allowlist(self):
+        files, meta, archive = self.fixture([
+            ("tyr_library", "0.2.0", True), ("tyr_prefab", "0.1.0-dev", True),
+            ("tmm_economy", "0.1.0-dev", False), ("future_module", "1.0", True)])
+        with archive, patch.object(pub, "frozen_text", side_effect=lambda snap, path: files[path]):
+            self.assertEqual(pub.validate_runtime(meta, archive, self.snap), meta["custom_jar_sha256"])
+            for bad in ("tyr_extra-1.0.jar", "tmm_fake-1.0.jar", "../bad.jar"):
+                meta["custom_jar_sha256"][bad] = "a"*64
+                with self.assertRaisesRegex(RuntimeError, "selection differs"):
+                    pub.validate_runtime(meta, archive, self.snap)
+                del meta["custom_jar_sha256"][bad]
+            del meta["custom_jar_sha256"]["tyr_library-0.2.0.jar"]
+            with self.assertRaisesRegex(RuntimeError, "selection differs"):
+                pub.validate_runtime(meta, archive, self.snap)
+
+    def test_pinned_release_hash_and_metadata(self):
+        files, meta, archive = self.fixture([("tyr_library", "0.2.0", True)])
+        with archive, patch.object(pub, "frozen_text", side_effect=lambda snap, path: files[path]):
+            meta["custom_jar_sha256"]["tyr_library-0.2.0.jar"] = "c"*64
+            with self.assertRaisesRegex(RuntimeError, "upstream release identity"):
+                pub.validate_runtime(meta, archive, self.snap)
+            meta["first_party_releases"] = {}
+            with self.assertRaisesRegex(RuntimeError, "release pins differ"):
+                pub.validate_runtime(meta, archive, self.snap)
+
+    def test_legacy_local_manifest(self):
+        files, meta, archive = self.fixture([("tyr_progression", "0.1.0", False)])
+        del meta["first_party_releases"]
+        with archive, patch.object(pub, "frozen_text", side_effect=lambda snap, path: files[path]):
+            self.assertEqual(pub.validate_runtime(meta, archive, self.snap), meta["custom_jar_sha256"])
+
+    def test_bad_frozen_metadata(self):
+        files, meta, archive = self.fixture([("tyr_library", "0.2.0", True)])
+        with archive, patch.object(pub, "frozen_text", side_effect=lambda snap, path: files[path]):
+            files["compat/tyr-library/gradle.properties"] = "mod_id=other\nmod_version=0.2.0\n"
+            with self.assertRaisesRegex(RuntimeError, "metadata mismatch"):
+                pub.validate_runtime(meta, archive, self.snap)
 
 if __name__ == "__main__":
     unittest.main()
