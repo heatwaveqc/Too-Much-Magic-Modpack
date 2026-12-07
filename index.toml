@@ -3127,7 +3127,7 @@ metafile = true
 
 [[files]]
 file = "mods/einsargen.pw.toml"
-hash = "e17d16cbd58472bc08b0f1864439b603e4f8e37cd936432016f2be66204b8c00"
+hash = "14ebbc7f2b4b9bd0892385108f7dd150d681281e3e3f5d40591592ee90654a88"
 metafile = true
 
 [[files]]
@@ -3372,7 +3372,7 @@ metafile = true
 
 [[files]]
 file = "mods/inkbound.pw.toml"
-hash = "f3d7e9e565263756197202fb6e828da17ae6b63418104ad5eff91d1d119d1922"
+hash = "5570eb6edcc40cd7c522cabce56cd72603731adf9cb0ac91ed6064f8527492de"
 metafile = true
 
 [[files]]
