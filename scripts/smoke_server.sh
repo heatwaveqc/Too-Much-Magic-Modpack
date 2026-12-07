@@ -75,33 +75,16 @@ if [[ "${SMOKE_WITH_MODS:-0}" == "1" ]]; then
     exit 5
   }
 fi
-mkfifo cmd.fifo
-# Stop as soon as the server becomes ready, instead of needlessly idling for minutes.
-# A time limit remains to avoid indefinite hangs on a broken startup.
-(
-  for ((elapsed=0; elapsed<SMOKE_TIMEOUT_SECONDS; elapsed++)); do
-    if grep -Eq 'Done \(' server.log 2>/dev/null; then
-      # A loader reaching "Done" does NOT execute KubeJS EntityTickEvent.Pre.
-      # The reported first-world crash happened on the first dropped item.
-      # Enable this only for the comprehensive modded integration QA job.
-      if [[ "${SMOKE_ITEM_TICK_TEST:-0}" == "1" ]]; then
-        printf 'forceload add 0 0\n'
-        printf 'summon minecraft:item 0 128 0 {Item:{id:"minecraft:stone",count:1}}\n'
-        sleep 5  # Let the real NeoForge server tick the item several times.
-      fi
-      printf 'stop\n'
-      exit 0
-    fi
-    sleep 1
-  done
-  printf 'stop\n'
-) > cmd.fifo &
-STOPPER=$!
+# Supervise the launcher and JVM together, fail on proven fatal log records,
+# and preserve the full log for diagnostics. Keep item-tick QA and hard deadlines.
+smoke_args=()
+if [[ "${SMOKE_ITEM_TICK_TEST:-0}" == "1" ]]; then
+  smoke_args+=(--item-tick)
+fi
 set +e
-timeout "$((SMOKE_TIMEOUT_SECONDS + 60))" bash ./run.sh nogui < cmd.fifo > server.log 2>&1
+python3 "$ROOT/scripts/supervise_smoke.py" --log server.log --startup-timeout "$SMOKE_TIMEOUT_SECONDS" "${smoke_args[@]}" -- bash ./run.sh nogui
 STATUS=$?
 set -e
-kill "$STOPPER" 2>/dev/null || true
 if [[ "$STATUS" -eq 0 ]] && grep -Eq 'Done \([0-9.,]+s\)!|Done \(' server.log; then
   if [[ "${SMOKE_ITEM_TICK_TEST:-0}" == "1" ]]; then
     # If the summoned item failed to spawn, the regression wasn't exercised.
@@ -153,5 +136,5 @@ PY
   exit 0
 fi
 python3 "$ROOT/scripts/bounded_diagnostics.py" tail server.log
-echo "FAIL: loader did not report ready (exit=$STATUS)"
+echo "FAIL: dedicated server smoke failed (exit=$STATUS)"
 exit 1
