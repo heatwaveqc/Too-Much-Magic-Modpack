@@ -1,6 +1,7 @@
 # Fresh normal Overworld only; retain reviewed #850/#851 policy.
 # A non-strict fallback is NOT a certified safe spawn.
-enabled = true
+# Temporarily disabled for QA recovery (#1067; Tyr-Utilities #32).
+enabled = false
 exclusions = ["minecraft:frozen_ocean=1500","minecraft:deep_frozen_ocean=1500"]
 searchRadius = 10000
 candidateStep = 256

@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from verify_qa_inventory import inventory, target_report, for_side, verify_directory, verify_unique_native_ids
+from verify_qa_inventory import inventory, target_report, for_side, verify_directory, verify_unique_native_ids, verify_utilities_defaults
 
 
 def jar_bytes(mid=None, nested=False):
@@ -39,6 +39,57 @@ class InventoryTest(unittest.TestCase):
                 f"file-id = {DRAGON_FILE_ID}", f"file-id = {DRAGON_FILE_ID + 1}"))
             with self.assertRaisesRegex(ValueError, "Dragon Survival assembly pin differs"):
                 verify_existing_pins(fixture)
+
+    def test_safe_spawn_toggle_matches_independent_target(self):
+        import shutil
+        import tomllib
+        source = Path(__file__).resolve().parents[1]
+        modules = json.loads((source / "manifest/first-party-runtime.json").read_text())["modules"]
+        index = tomllib.loads((source / "index.toml").read_text())
+        names = ["config/tyr-utilities-compatibility.toml",
+                 "defaultconfigs/tmm-safe-spawn-server.toml",
+                 "config/tmm-safe-spawn-server.toml",
+                 "kubejs/data/apothic_spawners/tags/entity_type/blacklisted_from_spawners.json",
+                 "kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json",
+                 "kubejs/data/tmm/tags/entity_type/capture_blacklist.json",
+                 "kubejs/data/tmm/tags/entity_type/replication_blacklist.json",
+                 "kubejs/data/tmm/tags/item/non_nestable_embedded_containers.json",
+                 "kubejs/data/tmm/tags/item/reference_backed_storage.json"]
+        if not any(m.get("mod_id") == "tmm_safe_spawn" and m.get("release", {}).get("repository") == "heatwaveqc/Tyr-Utilities" for m in modules):
+            self.skipTest("No selected Utilities release")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "manifest").mkdir()
+            for name in names:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source / name, path)
+            def set_case(expected, server, global_server, extra_change=False):
+                for name, value in zip(names[1:3], (server, global_server)):
+                    path = root / name
+                    content = (source / name).read_text()
+                    import re
+                    content = re.sub(r"(?m)^enabled = (true|false)$", "enabled = " + str(value).lower(), content)
+                    if extra_change and name == names[1]:
+                        content = content.replace("searchRadius = 10000", "searchRadius = 9999")
+                    path.write_text(content)
+                (root / "manifest/next-qa-target.json").write_text(json.dumps(expected))
+                (root / "index.toml").write_text('hash-format = "sha256"\n' + "\n".join(
+                    f'[[files]]\nfile = "{name}"\nhash = "{hashlib.sha256((root/name).read_bytes()).hexdigest()}"\n'
+                    for name in names))
+            for target, enabled in (({}, True), ({"safe_spawn_enabled": True}, True), ({"safe_spawn_enabled": False}, False)):
+                set_case(target, enabled, enabled)
+                self.assertEqual(verify_utilities_defaults(root, modules), [])
+            for target, server, global_server, drift in (
+                ({}, False, False, False),
+                ({"safe_spawn_enabled": False}, True, False, False),
+                ({"safe_spawn_enabled": False}, False, True, False),
+                ({"safe_spawn_enabled": False}, False, False, True),
+                ({"safe_spawn_enabled": "false"}, False, False, False),
+            ):
+                set_case(target, server, global_server, drift)
+                with self.assertRaises(ValueError):
+                    verify_utilities_defaults(root, modules)
 
     def test_native_duplicate_even_with_different_filenames(self):
         with tempfile.TemporaryDirectory() as directory:

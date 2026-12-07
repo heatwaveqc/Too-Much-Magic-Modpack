@@ -423,6 +423,8 @@
     "#804/#852: required Tyr Prefab native provider and exact 18-house catalog on client/server. Preserve native Prefab 1.0.9 pin, Custom Addon and LDLib2; #867 reward integration follows provider. B/C not run.",
     "2026-11-27 #748/#812/#830 supersedes previous personal spawner and Summoning Rituals selections: remove both, preserve native Occultism Perpetual Life, Apothic Spawners, and all Lootr parity. Add verified Stronger Mobs Below 1.0.0, Enemy Echelons API 1.0.0 and GottschCore 2.5.0. Infinity Cave blocked by both exact published JAR native Minecraft ranges; T&T/D&T conditional review only. No build authorization.",
     "2026-12-05 #905/#898: owner-approved Inkbound 1.0.2 and Einsargen publisher 1.1.9 (native 1.1.8), exact publisher artifact audit run 47547832579. Both-side native declared dependency ranges satisfied; no JAR redistribution. Next authorized fresh-world QA required.",
-    "2026-12-05 #830: exact original Infinity Cave 0.7, native C3 generation via Utilities 0.1.2-dev; loader-range anomaly superseded by actual unmodified C0/C3 runtime evidence #833. Fresh-world QA pending."
-  ]
+    "2026-12-05 #830: exact original Infinity Cave 0.7, native C3 generation via Utilities 0.1.2-dev; loader-range anomaly superseded by actual unmodified C0/C3 runtime evidence #833. Fresh-world QA pending.",
+    "2026-12-07 #1067 owner-approved temporary Safe Spawn disabled for QA recovery; Utilities #32 owns permanent repair. No frozen-ocean spawn certification; all other Utilities features and Infinity compatibility remain enabled. Restore explicit true with reviewed re-enable after correction."
+  ],
+  "safe_spawn_enabled": false
 }

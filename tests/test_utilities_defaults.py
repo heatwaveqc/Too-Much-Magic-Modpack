@@ -24,6 +24,8 @@ class UtilitiesDefaultsTest(unittest.TestCase):
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, path)
+        (self.root / 'manifest').mkdir()
+        shutil.copyfile(ROOT / 'manifest/next-qa-target.json', self.root / 'manifest/next-qa-target.json')
         self.index()
     def index(self):
         (self.root / "index.toml").write_text("hash-format = \"sha256\"\n" + "".join(
@@ -52,7 +54,9 @@ class UtilitiesDefaultsTest(unittest.TestCase):
             verify_utilities_defaults(self.root, [MOD])
     def test_global_server_config_must_match_template(self):
         p = self.root / DATA["safe_spawn"]["global_path"]
-        p.write_text(p.read_text().replace("enabled = true", "enabled = false"))
+        old = tomllib.loads(p.read_text())["enabled"]
+        p.write_text(p.read_text().replace("enabled = " + str(old).lower(),
+                                          "enabled = " + str(not old).lower()))
         self.index()
         with self.assertRaisesRegex(ValueError, "Safe Spawn defaults"):
             verify_utilities_defaults(self.root, [MOD])
