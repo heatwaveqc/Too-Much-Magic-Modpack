@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Offline publication trigger tests; no GitHub writes or Minecraft."""
 import unittest
+import hashlib
+import io
+import json
+import zipfile
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 import publish_unstable_prism as pub
 
@@ -45,6 +51,137 @@ class WaitForSourceTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Invalid source"):
             pub.wait_for_source("123;bad")
         api.assert_not_called()
+
+class FrozenRuntimeTest(unittest.TestCase):
+    snap = "a" * 40
+
+    def fixture(self, modules):
+        files = {}
+        rows = []
+        hashes = {}
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            for mod, version, external in modules:
+                directory = "compat/" + mod.replace("_", "-")
+                name = mod + "-" + version + ".jar"
+                data = name.encode()
+                digest = hashlib.sha256(data).hexdigest()
+                row = {"mod_id": mod, "directory": directory}
+                if external:
+                    row["release"] = dict(repository="heatwaveqc/Example", tag="v"+version,
+                                          source_commit="b"*40, filename=name, sha256=digest, size=len(data))
+                rows.append(row)
+                files[directory + "/gradle.properties"] = f"mod_id={mod}\nmod_version={version}\n"
+                hashes[name] = digest
+                archive.writestr("minecraft/mods/"+name, data)
+        files["manifest/first-party-runtime.json"] = json.dumps({"schema": 1, "modules": rows})
+        meta = {"custom_jar_sha256": hashes, "first_party_releases": {
+            row["mod_id"]: row["release"] for row in rows if "release" in row}}
+        return files, meta, zipfile.ZipFile(buffer)
+
+    def test_selected_modules_not_name_allowlist(self):
+        files, meta, archive = self.fixture([
+            ("tyr_library", "0.2.0", True), ("tyr_prefab", "0.1.0-dev", True),
+            ("tmm_economy", "0.1.0-dev", False), ("future_module", "1.0", True)])
+        with archive, patch.object(pub, "frozen_text", side_effect=lambda snap, path: files[path]):
+            self.assertEqual(pub.validate_runtime(meta, archive, self.snap), meta["custom_jar_sha256"])
+            for bad in ("tyr_extra-1.0.jar", "tmm_fake-1.0.jar", "../bad.jar"):
+                meta["custom_jar_sha256"][bad] = "a"*64
+                with self.assertRaisesRegex(RuntimeError, "selection differs"):
+                    pub.validate_runtime(meta, archive, self.snap)
+                del meta["custom_jar_sha256"][bad]
+            del meta["custom_jar_sha256"]["tyr_library-0.2.0.jar"]
+            with self.assertRaisesRegex(RuntimeError, "selection differs"):
+                pub.validate_runtime(meta, archive, self.snap)
+
+    def test_pinned_release_hash_and_metadata(self):
+        files, meta, archive = self.fixture([("tyr_library", "0.2.0", True)])
+        with archive, patch.object(pub, "frozen_text", side_effect=lambda snap, path: files[path]):
+            meta["custom_jar_sha256"]["tyr_library-0.2.0.jar"] = "c"*64
+            with self.assertRaisesRegex(RuntimeError, "upstream release identity"):
+                pub.validate_runtime(meta, archive, self.snap)
+            meta["first_party_releases"] = {}
+            with self.assertRaisesRegex(RuntimeError, "release pins differ"):
+                pub.validate_runtime(meta, archive, self.snap)
+
+    def test_legacy_local_manifest(self):
+        files, meta, archive = self.fixture([("tyr_progression", "0.1.0", False)])
+        del meta["first_party_releases"]
+        with archive, patch.object(pub, "frozen_text", side_effect=lambda snap, path: files[path]):
+            self.assertEqual(pub.validate_runtime(meta, archive, self.snap), meta["custom_jar_sha256"])
+
+    def test_bad_frozen_metadata(self):
+        files, meta, archive = self.fixture([("tyr_library", "0.2.0", True)])
+        with archive, patch.object(pub, "frozen_text", side_effect=lambda snap, path: files[path]):
+            files["compat/tyr-library/gradle.properties"] = "mod_id=other\nmod_version=0.2.0\n"
+            with self.assertRaisesRegex(RuntimeError, "metadata mismatch"):
+                pub.validate_runtime(meta, archive, self.snap)
+
+class FixedDeliveryTest(unittest.TestCase):
+    snap = "a"*40
+
+    def artifact(self, data, name=None):
+        return dict(id=1, name=name or pub.FIXED, state="uploaded",
+                    label="QA run 123 attempt 1 snapshot "+self.snap,
+                    digest="sha256:"+hashlib.sha256(data).hexdigest(), size=len(data))
+
+    def zip_bytes(self):
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr("BUILD-MANIFEST.json", json.dumps({"integration_commit": self.snap}))
+        return buffer.getvalue()
+
+    def test_fixed_url_checks_actual_bytes_and_snapshot(self):
+        data = self.zip_bytes()
+        asset = self.artifact(data)
+        with patch.object(pub, "release_or_none", return_value={"assets": [asset]}), \
+             patch.object(pub.subprocess, "run") as curl:
+            curl.side_effect = lambda args, **kw: Path(args[args.index("--output")+1]).write_bytes(data)
+            pub.verify_fixed("123", 1, self.snap, asset["digest"][7:], len(data))
+            self.assertEqual(curl.call_args.args[0][-1],
+                             "https://github.com/"+pub.REPO+"/releases/download/unstable/"+pub.FIXED)
+            curl.side_effect = lambda args, **kw: Path(args[args.index("--output")+1]).write_bytes(b"stale")
+            with self.assertRaisesRegex(RuntimeError, "Public fixed URL bytes differ"):
+                pub.verify_fixed("123", 1, self.snap, asset["digest"][7:], len(data))
+
+    def test_exact_existing_asset_is_reverified(self):
+        data = self.zip_bytes()
+        asset = self.artifact(data)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/pub.FIXED
+            path.write_bytes(data)
+            with patch.object(pub, "release_or_none", return_value={"assets": [asset]}), \
+                 patch.object(pub, "verify_fixed") as verify, patch.object(pub, "gh") as gh:
+                pub.publish("123", 1, self.snap, {}, path, asset["digest"][7:], {})
+                verify.assert_called_once_with("123", 1, self.snap, asset["digest"][7:], len(data))
+                gh.assert_not_called()
+
+    def test_verified_interrupted_stage_reused(self):
+        data = self.zip_bytes()
+        stage = self.artifact(data, "Too-Much-Magic-Unstable-123-1.zip")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/pub.FIXED
+            path.write_bytes(data)
+            with patch.object(pub, "release_or_none", return_value={"assets": [stage]}), \
+                 patch.object(pub, "verify_fixed") as verify, patch.object(pub, "gh") as gh, \
+                 patch.object(pub, "patch_asset", return_value=stage) as rename:
+                pub.publish("123", 1, self.snap, {}, path, stage["digest"][7:], {})
+                rename.assert_called_once_with(stage, pub.FIXED, stage["label"])
+                verify.assert_called_once()
+                self.assertFalse(any(call.args[:2] == ("release", "upload") for call in gh.call_args_list))
+
+    def test_mismatched_interrupted_stage_refused_without_write(self):
+        data = self.zip_bytes()
+        stage = self.artifact(b"other", "Too-Much-Magic-Unstable-123-1.zip")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/pub.FIXED
+            path.write_bytes(data)
+            with patch.object(pub, "release_or_none", return_value={"assets": [stage]}), \
+                 patch.object(pub, "gh") as gh, patch.object(pub, "patch_asset") as rename:
+                with self.assertRaisesRegex(RuntimeError, "Staged asset failed integrity"):
+                    pub.publish("123", 1, self.snap, {}, path, hashlib.sha256(data).hexdigest(), {})
+                rename.assert_not_called()
+                gh.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()

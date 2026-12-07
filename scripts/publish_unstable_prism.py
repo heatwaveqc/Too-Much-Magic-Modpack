@@ -98,6 +98,65 @@ def download(artifact, destination):
     require("sha256:"+digest == artifact["digest"], "Artifact digest does not match GitHub")
     return digest
 
+def frozen_text(snap, path):
+    # Read data only at the verified immutable QA tag, never execute donor code.
+    require(re.fullmatch(SHA, snap), "Invalid frozen source")
+    payload = api("contents/" + path + "?ref=" + snap)
+    require(payload.get("encoding") == "base64", "Unexpected frozen file encoding")
+    return base64.b64decode(payload["content"]).decode("utf-8")
+
+def expected_runtime(snap):
+    selection = json.loads(frozen_text(snap, "manifest/first-party-runtime.json"))
+    require(selection.get("schema") == 1 and isinstance(selection.get("modules"), list)
+            and bool(selection["modules"]), "Missing frozen runtime selection")
+    expected, pins, ids, dirs = {}, {}, set(), set()
+    for row in selection["modules"]:
+        mod, directory = row["mod_id"], row["directory"]
+        require(re.fullmatch(r"[a-z][a-z0-9_]+", mod)
+                and re.fullmatch(r"compat/[a-z0-9-]+", directory)
+                and mod not in ids and directory not in dirs,
+                "Unsafe or duplicate frozen runtime module")
+        ids.add(mod)
+        dirs.add(directory)
+        props = dict(line.split("=", 1) for line in
+                     frozen_text(snap, directory + "/gradle.properties").splitlines()
+                     if "=" in line and not line.startswith("#"))
+        version = props.get("mod_version", "")
+        require(props.get("mod_id") == mod and re.fullmatch(r"[a-zA-Z0-9._-]+", version),
+                "Frozen runtime metadata mismatch: " + mod)
+        name = mod + "-" + version + ".jar"
+        require(name.casefold() not in {n.casefold() for n in expected},
+                "Duplicate frozen JAR name")
+        pin = row.get("release")
+        if pin is not None:
+            require(isinstance(pin, dict)
+                    and set(pin) == {"repository", "tag", "source_commit", "filename", "sha256", "size"}
+                    and re.fullmatch(r"heatwaveqc/[A-Za-z0-9][A-Za-z0-9._-]*", pin["repository"])
+                    and pin["tag"] == "v" + version and pin["filename"] == name
+                    and re.fullmatch(SHA, pin["source_commit"])
+                    and re.fullmatch(r"[0-9a-f]{64}", pin["sha256"])
+                    and type(pin["size"]) is int and 0 < pin["size"] <= 128 * 1024 * 1024,
+                    "Invalid frozen release pin: " + mod)
+            pins[mod] = pin
+        expected[name] = pin
+    return expected, pins
+
+def validate_runtime(meta, archive, snap):
+    expected, pins = expected_runtime(snap)
+    jars = meta["custom_jar_sha256"]
+    require(isinstance(jars, dict) and set(jars) == set(expected),
+            "First-party JAR selection differs from frozen runtime manifest")
+    require(meta.get("first_party_releases", {}) == pins,
+            "Packaged release pins differ from frozen runtime manifest")
+    for name, digest in jars.items():
+        require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest),
+                "Invalid first-party JAR digest: " + name)
+        pin = expected[name]
+        if pin is not None:
+            require(digest == pin["sha256"] and archive.getinfo("minecraft/mods/" + name).file_size == pin["size"],
+                    "Packaged upstream release identity differs from frozen pin: " + name)
+    return jars
+
 def validate_zip(path, snap, run_id, attempt):
     with zipfile.ZipFile(path) as z:
         names = z.namelist()
@@ -115,8 +174,7 @@ def validate_zip(path, snap, run_id, attempt):
         require(re.fullmatch(SHA, meta["baseline_sha"]), "Missing approved baseline")
         require(f"https://raw.githubusercontent.com/{REPO}/{snap}/pack.toml".encode() in z.read("instance.cfg"), "Installer floats or uses wrong snapshot")
         require(not any(line.startswith("key_") for line in z.read("minecraft/options.txt").decode().splitlines()), "Personal keybinds in QA seed")
-        jars = meta["custom_jar_sha256"]
-        require(bool(jars) and all(re.fullmatch(r"(tmm_[a-z0-9_]+|tyr_progression|traders_vengeance|traders_vengence)-[a-zA-Z0-9._-]+\.jar", n) for n in jars), "Unexpected non-first-party JAR")
+        jars = validate_runtime(meta, z, snap)
         allowed = required | {"minecraft/mods/"+n for n in jars}
         # Newer canonical QA packages also contain a read-only client inventory
         # and approved, paired Prefab previews. Validate them without allowing
@@ -188,6 +246,25 @@ def patch_asset(asset, name, label):
     require(result["name"] == name and result["label"] == label,"Asset rename not confirmed")
     return result
 
+def verify_fixed(run_id, attempt, snap, digest, size):
+    """Verify actual public bytes, not just the result of the rename API."""
+    fixed = current_asset(release_or_none())
+    require(fixed is not None and fixed["name"] == FIXED
+            and label_identity(fixed) == (int(run_id), int(attempt), snap)
+            and fixed["state"] == "uploaded" and fixed["digest"] == "sha256:" + digest
+            and fixed["size"] == size, "Fixed asset metadata mismatch")
+    url = "https://github.com/" + REPO + "/releases/download/unstable/" + FIXED
+    with tempfile.TemporaryDirectory(prefix="tmm-fixed-verify-") as tmp:
+        path = Path(tmp) / FIXED
+        subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
+                        "--retry", "2", "--max-time", "120", "--output", str(path), url], check=True)
+        require(path.stat().st_size == size and hashlib.sha256(path.read_bytes()).hexdigest() == digest,
+                "Public fixed URL bytes differ from verified artifact")
+        with zipfile.ZipFile(path) as z:
+            meta = json.loads(z.read("BUILD-MANIFEST.json"))
+            require(meta["integration_commit"] == snap, "Public fixed URL snapshot mismatch")
+    print("VERIFIED FIXED URL " + url + " sha256 " + digest)
+
 def publish(run_id, attempt, snap, artifact, path, digest, meta):
     label = f"QA run {run_id} attempt {attempt} snapshot {snap}"
     identity = (int(run_id), int(attempt))
@@ -195,8 +272,11 @@ def publish(run_id, attempt, snap, artifact, path, digest, meta):
     existing = current_asset(rel)
     if existing:
         old_identity = label_identity(existing)
-        if old_identity[:2] >= identity:
-            print("Fixed URL already points to this or a newer verified run; no publication.")
+        if old_identity[:2] > identity:
+            print("Fixed URL points to a newer run; refusing downgrade.")
+            return
+        if old_identity[:2] == identity:
+            verify_fixed(run_id, attempt, snap, digest, path.stat().st_size)
             return
     notes = (f"**TEST WORLDS ONLY — UNSTABLE, NOT STABLE OR CLIENT-ACCEPTED.**\n\n"
              f"Personal Windows QA preference hooks are intentionally included, but no actual saved settings or worlds.\n\n"
@@ -211,13 +291,19 @@ def publish(run_id, attempt, snap, artifact, path, digest, meta):
            "--title",TITLE,"--notes",notes)
         rel = release_or_none()
     staged_name = f"Too-Much-Magic-Unstable-{run_id}-{attempt}.zip"
-    require(not any(a["name"] == staged_name for a in rel["assets"]), "Stage already exists; inspect publication before retry")
     staged_file = path.with_name(staged_name)
     path.rename(staged_file)
-    gh("release","upload",RELEASE,str(staged_file)+"#"+label,"--repo",REPO)
-    rel = release_or_none()
-    staged = next(a for a in rel["assets"] if a["name"] == staged_name)
-    require(staged["state"] == "uploaded" and staged["digest"] == "sha256:"+digest and staged["size"] == staged_file.stat().st_size, "Uploaded staged asset failed integrity check")
+    matches = [a for a in rel["assets"] if a["name"] == staged_name]
+    require(len(matches) <= 1, "Ambiguous staged asset")
+    if not matches:
+        gh("release","upload",RELEASE,str(staged_file)+"#"+label,"--repo",REPO)
+        rel = release_or_none()
+        matches = [a for a in rel["assets"] if a["name"] == staged_name]
+    require(len(matches) == 1, "No unique staged asset")
+    staged = matches[0]
+    require(staged["state"] == "uploaded" and staged["label"] == label
+            and staged["digest"] == "sha256:"+digest and staged["size"] == staged_file.stat().st_size,
+            "Staged asset failed integrity check; retain for review")
     existing = current_asset(rel)
     archived = None
     if existing:
@@ -237,6 +323,7 @@ def publish(run_id, attempt, snap, artifact, path, digest, meta):
             patch_asset(archived,existing["name"],archived["label"])
         raise
     gh("release","edit",RELEASE,"--repo",REPO,"--prerelease","--latest=false","--title",TITLE,"--notes",notes)
+    verify_fixed(run_id, attempt, snap, digest, staged_file.stat().st_size)
     print("PUBLISHED https://github.com/"+REPO+"/releases/download/unstable/"+FIXED)
     print("SHA-256 "+digest)
 
@@ -268,13 +355,15 @@ def main():
                 (seed["attempt"],seed["snapshot"],seed["artifact_id"],seed["digest"]), "Seed identity changed")
     if not args.check:
         existing = current_asset(release_or_none())
-        if existing and label_identity(existing)[:2] >= (int(run_id),attempt):
-            print("Publication already current/newer; no changes")
+        if existing and label_identity(existing)[:2] > (int(run_id),attempt):
+            print("Publication already newer; refusing downgrade")
             return
     with tempfile.TemporaryDirectory(prefix="tmm-unstable-") as tmp:
         path = Path(tmp)/FIXED
         digest = download(artifact,path)
         meta = validate_zip(path,snap,run_id,attempt)
+        title = run["display_title"].split()
+        require(len(title) >= 3 and title[2] == meta["baseline_sha"], "Artifact baseline differs from authorized launcher")
         print(f"VERIFIED run {run_id}, snapshot {snap}, artifact {artifact['id']}, {meta['pinned_mod_count']} pins, {len(meta['custom_jar_sha256'])} first-party JARs, sha256 {digest}")
         if not args.check:
             publish(run_id,attempt,snap,artifact,path,digest,meta)
