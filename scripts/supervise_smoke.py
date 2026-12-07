@@ -7,6 +7,7 @@ import re
 import signal
 import subprocess
 import time
+from smoke_hang_diagnostics import StartupDiagnostics
 
 # Only explicit terminal messages from the native loggers, not generic ERROR,
 # optional mixin warnings, or exception names in a recoverable stack trace.
@@ -29,8 +30,11 @@ class LogScan:
         self.ready = False
         self.stopping = False
         self.fatal = None
+        self.last_server_thread = ""
 
     def line(self, line):
+        if re.match(PREFIX + rb"\[Server thread/", line):
+            self.last_server_thread = line[:500].decode("utf-8", errors="replace")
         if self.fatal is None and any(p.search(line) for p in FATAL):
             self.fatal = line[:500].decode("utf-8", errors="replace")
         self.ready |= bool(READY.search(line))
@@ -92,7 +96,10 @@ def supervise(command, log, startup_timeout, item_tick=False, *, tick_seconds=5,
     with log.open("wb") as writer, log.open("rb") as reader:
         proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=writer,
                                 stderr=subprocess.STDOUT, start_new_session=True, bufsize=0)
-        startup_deadline = time.monotonic() + startup_timeout
+        startup_start = time.monotonic()
+        startup_deadline = startup_start + startup_timeout
+        diagnostics = StartupDiagnostics(log.parent / "diagnostics" / "startup-hang", proc.pid,
+                                         startup_start, startup_deadline)
         stop_at = None
         shutdown_deadline = None
         stop_sent = False
@@ -133,11 +140,14 @@ def supervise(command, log, startup_timeout, item_tick=False, *, tick_seconds=5,
                         print("FAIL: server startup deadline expired", flush=True)
                         return 124
                     if scan.ready:
+                        diagnostics.close()
                         if item_tick and not send(b'forceload add 0 0\nsummon minecraft:item 0 128 0 {Item:{id:"minecraft:stone",count:1}}\n'):
                             return 1
                         stop_at = now + (tick_seconds if item_tick else 0)
                         shutdown_deadline = min(startup_deadline + shutdown_timeout,
                                                 stop_at + shutdown_timeout)
+                    else:
+                        diagnostics.tick(now, scan.last_server_thread)
                 if stop_at is not None and now >= stop_at and not stop_sent:
                     if not send(b"stop\n"):
                         return 1
@@ -149,12 +159,15 @@ def supervise(command, log, startup_timeout, item_tick=False, *, tick_seconds=5,
         finally:
             # Also covers interruption and exceptions; no FIFO or background watcher.
             try:
-                if group_exists(proc.pid):
-                    terminate_group(proc, kill_grace)
-                else:
-                    proc.wait(timeout=kill_grace)
+                diagnostics.close()
             finally:
-                proc.stdin.close()
+                try:
+                    if group_exists(proc.pid):
+                        terminate_group(proc, kill_grace)
+                    else:
+                        proc.wait(timeout=kill_grace)
+                finally:
+                    proc.stdin.close()
 
 
 def main():
