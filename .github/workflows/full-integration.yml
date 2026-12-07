@@ -172,6 +172,7 @@ jobs:
           python3 scripts/verify_qa_inventory.py
           python3 scripts/verify_client_download_links.py
           python3 -m unittest discover -s tests -p test_download_mods.py
+          python3 -m unittest discover -s tests -p test_jawr_food_audit.py
           python3 scripts/download_mods.py --check-origins
           python3 -m py_compile scripts/validate_integration_sources.py scripts/assemble_integration.py scripts/activate_tyzs.py scripts/stage_monk_tyz.py scripts/pin_next_test_mods.py scripts/verify_next_test_roster.py scripts/verify_tyz_migration.py scripts/retire_teamlapen.py scripts/verify_retirement.py scripts/build_full_integration_prism.py
       - name: Integration Assembly — explicitly authorized, never on automatic push
@@ -232,13 +233,6 @@ jobs:
       - name: Validate retired runtime mods, recipes and tag absence
         if: ${{ inputs.full_smoke == true && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') }}
         run: python3 scripts/verify_retirement.py
-      - name: Collect read-only JAWR and Forbidden Magic bytecode food inventory
-        if: ${{ inputs.full_smoke == true && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') }}
-        run: |
-          python3 scripts/audit_jawr_food_jar.py \
-            "${{ runner.temp }}/tmm-full-integration-smoke/mods/witchery-0.5.39+mc1.21.1.jar" \
-            "${{ runner.temp }}/tmm-full-integration-smoke/mods/witchery_forbidden_magic-0.5.37+mc1.21.1.jar" \
-            --limit 48 --output "${{ runner.temp }}/tmm-jawr-food-audit"
       - name: Fail if standalone module is absent or retired modules leak
         if: ${{ inputs.full_smoke == true && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') }}
         run: |
@@ -288,6 +282,21 @@ jobs:
           path: ${{ runner.temp }}/Too-Much-Magic-Full-Integration-Prism.zip
           if-no-files-found: error
           retention-days: 30
+      # Research is not an acceptance gate. Run only after mandatory runtime
+      # checks and any authorized snapshot/package upload have completed.
+      - name: Collect read-only JAWR and Forbidden Magic bytecode food inventory
+        id: jawr_food_research
+        if: ${{ inputs.full_smoke == true && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') }}
+        continue-on-error: true
+        run: |
+          timeout --kill-after=10s 180s python3 scripts/audit_jawr_food_jar.py \
+            --mods-dir "${{ runner.temp }}/tmm-full-integration-smoke/mods" \
+            --limit 48 --output "${{ runner.temp }}/tmm-jawr-food-audit"
+      - name: Report incomplete optional JAWR research
+        if: ${{ always() && steps.jawr_food_research.outcome == 'failure' }}
+        run: |
+          echo "::warning::Optional JAWR food research failed or timed out; no research acceptance claimed."
+          echo '## Optional JAWR food research incomplete (not a runtime or packaging gate)' >> "$GITHUB_STEP_SUMMARY"
       - name: Always retain diagnostics and exact source provenance
         if: ${{ always() && inputs.full_smoke == true && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') }}
         uses: actions/upload-artifact@v4
