@@ -40,14 +40,16 @@ jobs:
         run: |
           curl -fL --retry 3 -o "$RUNNER_TEMP/packwiz-installer-bootstrap.jar" "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar"
           test "$(stat -c %s "$RUNNER_TEMP/packwiz-installer-bootstrap.jar")" -eq 98989
+          curl -fL --retry 3 --retry-delay 2 -o "$RUNNER_TEMP/packwiz-installer.jar" "https://github.com/packwiz/packwiz-installer/releases/download/v0.5.14/packwiz-installer.jar"
+          test "$(stat -c %s "$RUNNER_TEMP/packwiz-installer.jar")" -eq 4378828
       - name: Original attempt-ten negative control
         id: negative
         run: |
-          python3 scripts/verify_packwiz_client_install.py --root original-attempt-ten --bootstrap "$RUNNER_TEMP/packwiz-installer-bootstrap.jar" --only "mods/${{ matrix.pin }}.pw.toml" --expect-manual-failure --receipt "$RUNNER_TEMP/client-receipts/original.json"
+          python3 scripts/verify_packwiz_client_install.py --root original-attempt-ten --bootstrap "$RUNNER_TEMP/packwiz-installer-bootstrap.jar" --installer "$RUNNER_TEMP/packwiz-installer.jar" --only "mods/${{ matrix.pin }}.pw.toml" --expect-manual-failure --receipt "$RUNNER_TEMP/client-receipts/original.json"
       - name: Repaired positive control
         if: ${{ always() && !cancelled() }}
         run: |
-          python3 scripts/verify_packwiz_client_install.py --bootstrap "$RUNNER_TEMP/packwiz-installer-bootstrap.jar" --only "mods/${{ matrix.pin }}.pw.toml" --receipt "$RUNNER_TEMP/client-receipts/repaired.json"
+          python3 scripts/verify_packwiz_client_install.py --bootstrap "$RUNNER_TEMP/packwiz-installer-bootstrap.jar" --installer "$RUNNER_TEMP/packwiz-installer.jar" --only "mods/${{ matrix.pin }}.pw.toml" --receipt "$RUNNER_TEMP/client-receipts/repaired.json"
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:

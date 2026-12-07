@@ -5,10 +5,14 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from verify_packwiz_client_install import selection, verify_installed
+from verify_packwiz_client_install import selection, verify_installed, manual_download
 
 
 class ClientGateTest(unittest.TestCase):
+    def test_manual_classifier(self):
+        self.assertTrue(manual_download('This mod is excluded from the CurseForge API and must be downloaded manually.'))
+        self.assertFalse(manual_download('HTTP response code: 403 for URL: https://api.github.com/repos/comp500/packwiz-installer/releases/latest'))
+
     def test_live_selection(self):
         root = Path(__file__).resolve().parents[1]
         rows = selection(root)

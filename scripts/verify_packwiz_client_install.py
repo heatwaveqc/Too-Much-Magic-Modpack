@@ -16,6 +16,13 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 ALGORITHMS = {"sha1": 40, "sha256": 64, "sha512": 128}
 BOOTSTRAP_SIZE = 98989
+BOOTSTRAP_SHA256 = 'a8fbb24dc604278e97f4688e82d3d91a318b98efc08d5dbfcbcbcab6443d116c'
+INSTALLER_SIZE = 4378828
+INSTALLER_VERSION = 'v0.5.14'
+
+
+def manual_download(log):
+    return bool(re.search(r'excluded from the CurseForge API|must be downloaded manually|manual(?:ly)? (?:download|install)|(?:download|install) (?:it |them )?manually', log, re.I))
 
 
 def digest(path, algorithm="sha256"):
@@ -94,13 +101,16 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def run_probe(root, bootstrap, receipt, only=None, timeout=660):
+def run_probe(root, bootstrap, installer, receipt, only=None, timeout=660):
     rows = selection(root, only)
-    if bootstrap.stat().st_size != BOOTSTRAP_SIZE:
+    if bootstrap.stat().st_size != BOOTSTRAP_SIZE or digest(bootstrap) != BOOTSTRAP_SHA256:
         raise ValueError("Unexpected official Packwiz bootstrap size")
+    if installer.stat().st_size != INSTALLER_SIZE:
+        raise ValueError("Unexpected official Packwiz installer size")
     receipt.parent.mkdir(parents=True, exist_ok=True)
     result = dict(schema=1, side="client", scope="full" if only is None else "isolated",
                   pack_index_sha256=digest(root / "index.toml"), bootstrap_sha256=digest(bootstrap),
+                  installer_version=INSTALLER_VERSION, installer_sha256=digest(installer),
                   selection=rows, status="FAIL")
     with tempfile.TemporaryDirectory(prefix="tmm-client-download-") as temp:
         work = Path(temp)
@@ -130,7 +140,8 @@ def run_probe(root, bootstrap, receipt, only=None, timeout=660):
             # Same bootstrap and client side as Prism; -g disables the GUI.
             with (work / "installer.log").open("wb") as log:
                 try:
-                    p = subprocess.run(["java", "-jar", str(bootstrap.resolve()), "-g", "-s", "client", url],
+                    p = subprocess.run(["java", "-jar", str(bootstrap.resolve()), "--bootstrap-main-jar", str(installer.resolve()),
+                                        "--bootstrap-no-update", "-g", "-s", "client", url],
                                        cwd=home, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
                                        timeout=timeout)
                     result["exit_code"] = p.returncode
@@ -138,8 +149,7 @@ def run_probe(root, bootstrap, receipt, only=None, timeout=660):
                     result["exit_code"] = None
                     result["timeout"] = True
             log = (work / "installer.log").read_text(errors="replace")
-            result["manual_download"] = bool(re.search(
-                r"manual(?:ly)? (?:download|install)|(?:download|install) (?:it |them )?manually|manual download", log, re.I))
+            result["manual_download"] = manual_download(log)
             result["diagnostic_tail"] = log[-12000:]
             result["failures"] = verify_installed(home, rows)
             if result["exit_code"] == 0 and not result["failures"] and not result["manual_download"]:
@@ -150,6 +160,8 @@ def run_probe(root, bootstrap, receipt, only=None, timeout=660):
             thread.join(timeout=4)
     receipt.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k not in {"selection", "diagnostic_tail"}}))
+    if result["status"] != "PASS":
+        print(result["diagnostic_tail"][-2500:])
     return result
 
 
@@ -157,6 +169,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=ROOT)
     p.add_argument("--bootstrap", required=True, type=Path)
+    p.add_argument("--installer", required=True, type=Path)
     p.add_argument("--receipt", required=True, type=Path)
     p.add_argument("--only", action="append")
     p.add_argument("--expect-manual-failure", action="store_true")
@@ -164,7 +177,7 @@ def main():
     args = p.parse_args()
     if args.expect_manual_failure and (not args.only or len(args.only) != 1):
         p.error("Negative control must select exactly one original pin")
-    result = run_probe(args.root, args.bootstrap, args.receipt, args.only, args.timeout)
+    result = run_probe(args.root, args.bootstrap, args.installer, args.receipt, args.only, args.timeout)
     if args.expect_manual_failure:
         # A network timeout, bad bootstrap, or unrelated missing file is not
         # evidence that a manual-download restriction was reproduced.
