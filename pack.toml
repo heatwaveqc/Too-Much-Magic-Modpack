@@ -1,12 +1,12 @@
 name = "Too Much Magic"
 author = "heatwaveqc"
-version = "0.9.0-dev-teamlapen-retirement"
+version = "0.9.0-dev-integration"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "b5d0fbfc71dd8f457dc1cfda931a244786f59342080583aced735e10185cca7e"
+hash = "b87b4f2310513dce55ef601993ef31316def88e98ec31d9caadf148aeab91071"
 
 [versions]
 minecraft = "1.21.1"
