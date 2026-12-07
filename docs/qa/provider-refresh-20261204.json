@@ -1329,28 +1329,28 @@
     },
     "tyr_progression": {
       "repository": "heatwaveqc/Tyr-Progression",
-      "tag": "v0.1.1-dev",
-      "source_commit": "2a1241596928179aab6945c1e9e3338c14f843fd",
-      "filename": "tyr_progression-0.1.1-dev.jar",
-      "sha256": "69423b2eb88fd939b480f03281e80d2072d0888ac4ad55ebb248f553a6aac144",
-      "size": 4433849,
-      "release_id": 471697756,
-      "asset_id": 843352841,
+      "tag": "v0.1.2-dev",
+      "source_commit": "55d0eeac2fda1e22b08986eaa474b5bf4a3cf619",
+      "filename": "tyr_progression-0.1.2-dev.jar",
+      "sha256": "9b2d598484344f199a6d4e9ce04eab9170d89924b09deaa4f25c25797a8385f6",
+      "size": 4433937,
+      "release_id": 471777388,
+      "asset_id": 843706189,
       "immutable": true,
-      "main_ci": 47726543281,
-      "staging_run": 47728188675,
-      "staging_artifact": 16021570045,
-      "staging_archive_sha256": "ca6b8aad9085fd94af98667e1d3b90432deec2e5aa29151ca1fa8083f9ec8063",
-      "public_verification_run": 47729952747,
+      "main_ci": 47740084333,
+      "staging_run": 47742084964,
+      "staging_artifact": 16026588424,
+      "staging_archive_sha256": "7bf5b6a640163aaf3e31dda077e7dd54beb11d5df3a791258d8c11d3ad43bbfe",
+      "public_verification_run": 47743195290,
       "library_sha256": "f2f7d8d5a9d7a6a175090c70e74826ceec0f55e9197a5ee0178aecac5eed03b1",
       "pack_cutover_review": {
-        "upstream_checks": "https://github.com/heatwaveqc/Tyr-Progression/actions/runs/47726543281",
-        "provider_lock_parity": "https://github.com/heatwaveqc/Tyr-Progression/pull/64",
-        "ownership_review": "https://github.com/heatwaveqc/Tyr-Progression/pull/64",
+        "upstream_checks": "https://github.com/heatwaveqc/Tyr-Progression/actions/runs/47740084333",
+        "provider_lock_parity": "https://github.com/heatwaveqc/Tyr-Progression/pull/66",
+        "ownership_review": "https://github.com/heatwaveqc/Tyr-Progression/pull/66",
         "rights_review": "https://github.com/heatwaveqc/Tyr-Progression/issues/10"
       },
       "runtime_acceptance": false,
-      "cutover_status": "Published immutable corrected release, source/release/ABI review verified; exact pack CI and authorized runtime QA pending.",
+      "cutover_status": "Published immutable 0.1.2-dev, exact main diagnostics and staging payload independently verified; compiled native callback coverage 706/706, 797 evaluations, zero unresolved/holds/unverified; 12 runtime semantics review rows remain. Exact pack smoke pending.",
       "retired_source_checkpoint": "4f4321d8e2df915034935118d7f63e88edc93d06",
       "path_git_blob_sha1": {
         "core.json": "0023f71c76eb3467659637474d4cff751331f20c",
@@ -1404,7 +1404,7 @@
         }
       },
       "specialized_abi_replay": {
-        "source_commit": "2a1241596928179aab6945c1e9e3338c14f843fd",
+        "source_commit": "55d0eeac2fda1e22b08986eaa474b5bf4a3cf619",
         "source_blobs": {
           "tools/e4_payment_abi_ci.py": "493abaf895c6bc5950cb8d8cb0b0dc129c90eef9",
           "tools/e5b_lich_abi.py": "cd9c7c3f908b02ec4dd2073b9a23af413d4959f8",
@@ -1421,11 +1421,11 @@
           "src/main/java/io/github/heatwaveqc/tyr/progression/mxp/core/PrimalRitualCatalog.java": "9884f66dfbebc3d0ea515643a9af6c15ea64bd68",
           "src/main/java/io/github/heatwaveqc/tyr/progression/mxp/core/MalumRitualCatalog.java": "571ad4973425f98976d53d876977a1e267ec646b"
         },
-        "upstream_run": 47726543281,
-        "upstream_job": 146326028449,
+        "upstream_run": 47740084333,
+        "upstream_job": 146369047186,
         "upstream_step": "Compile, run module checks, build local JAR",
-        "diagnostic_artifact": 16020970090,
-        "diagnostic_archive_sha256": "1bdc6bb1ae7c5e53485039493357533a45e99feab9a5753eed2a936eece53259",
+        "diagnostic_artifact": 16026610347,
+        "diagnostic_archive_sha256": "7f46fcf3b47d322a9b01ca75b1d137d7a59c151279367c8b6e75e3a08c8e77b8",
         "upgrades": {
           "goety": {
             "filename": "goety-3.2.3.jar",
@@ -1478,7 +1478,7 @@
             "review": "Exact released-source main CI 47726543281 audited current pair: 56 Witchery + 23 Forbidden Magic literal anchors, zero holds, exact Curios 9.6.1 handleDrops argument check. Native semantic review in design/DEPLOYMENT-RECOVERY-JAWR-2026-12-06.md; historical scope replay retains original inputs; runtime weaving not proven."
           }
         },
-        "note": "Reviewed actual diagnostic ZIP; each named report exit=0 in static/summary.json. Existing per-scope static scripts are run without modifying source, against verified current Packwiz bytes except explicitly reviewed old-reference replay plus independently verified current upgrade report. No generic CI substitution, no native execution, no full roster assembly, no runtime acceptance."
+        "note": "Reviewed actual diagnostic ZIP; each named report exit=0 in static/summary.json. Existing per-scope static scripts are run without modifying source, against verified current Packwiz bytes except explicitly reviewed old-reference replay plus independently verified current upgrade report. No generic CI substitution, no native execution, no full roster assembly, no runtime acceptance. For 0.1.2-dev, all replay source Git blobs and historical/additional/JAWR report SHA256 values independently confirmed identical; new exact-main diagnostic identity verified. Path blobs unchanged."
       }
     },
     "tmm_economy": {
