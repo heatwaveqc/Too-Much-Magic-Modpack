@@ -241,7 +241,7 @@ def replay_provider_bytes(selected, slugs, record, source, api=read_api):
         if slug in changed:
             review = record["upgrades"][slug]
             if (name != review["filename"] or hashlib.sha256(current).hexdigest() != review["sha256"]
-                    or review["report"] not in {"historical-abi", "additional-abi"}
+                    or review["report"] not in {"historical-abi", "additional-abi", "jawr-abi"}
                     or not re.fullmatch(r"[0-9a-f]{64}", review["log_sha256"]) or not review["review"]):
                 raise ValueError("Selected upgrade differs from reviewed report: " + slug)
             print("CURRENT UPGRADE VERIFIED", slug, name, review["sha256"], review["report"], flush=True)

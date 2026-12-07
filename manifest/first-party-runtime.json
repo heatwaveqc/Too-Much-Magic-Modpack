@@ -18,11 +18,11 @@
       "mod_id": "tyr_progression",
       "release": {
         "repository": "heatwaveqc/Tyr-Progression",
-        "tag": "v0.1.0-dev",
-        "source_commit": "ab3236c7418f064bdd70696cf5ff625bbb420d70",
-        "filename": "tyr_progression-0.1.0-dev.jar",
-        "sha256": "f3390a73e6f9bb6b316b93aeab7463cc67fd849a3c46ebb6e620c34f41998175",
-        "size": 4434135
+        "tag": "v0.1.1-dev",
+        "source_commit": "2a1241596928179aab6945c1e9e3338c14f843fd",
+        "filename": "tyr_progression-0.1.1-dev.jar",
+        "sha256": "69423b2eb88fd939b480f03281e80d2072d0888ac4ad55ebb248f553a6aac144",
+        "size": 4433849
       }
     },
     {

@@ -3397,12 +3397,12 @@ metafile = true
 
 [[files]]
 file = "mods/jawr-forbidden-magic.pw.toml"
-hash = "2b3863afe380785b94944c1793be81a17a4dc977212e2bd99c96368120bd0fc7"
+hash = "00cae9218db1299403d29e424217994bf861d4a54494337114caef350ee6acfd"
 metafile = true
 
 [[files]]
 file = "mods/just-another-witchery-remake.pw.toml"
-hash = "82157c87a4a1fd2bc2a42e9af88bea21673bfb15f25d4e8b253ef6eb835ce566"
+hash = "1a9374650dfe102a69be8716c885b5da2a255e818bfeb2deb63a5b536bd72361"
 metafile = true
 
 [[files]]

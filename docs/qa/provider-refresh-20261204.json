@@ -559,7 +559,7 @@
     },
     {
       "slug": "jawr-forbidden-magic",
-      "status": "candidate_dependency_hold",
+      "status": "owner_directed_verified_candidate",
       "from": "witchery_forbidden_magic-0.5.37+mc1.21.1.jar",
       "to": "witchery_forbidden_magic-0.5.42+mc1.21.1.jar",
       "provider": "modrinth",
@@ -570,18 +570,18 @@
         "sha512": "0009999e2ff26a3fe30f76786b40b67b439dd33d5c7465e283d28f0bcf31dd55b6a6f8fabd5264d92f0fb86c2b0677a325379a34d997de1a94fe8b2abb770dc7"
       },
       "url": "https://cdn.modrinth.com/data/pitZv4pV/versions/CE3XBUXp/witchery_forbidden_magic-0.5.42%2Bmc1.21.1.jar",
-      "verification": "verified_but_held",
+      "verification": "verified",
       "verified_hashes": {
         "sha1": "ac42366a3ebb9b29e333844c778a02e4615c0a58",
         "sha256": "171d79df08abd6fd71d14ffd1dc24f851a070492506b2d15825da5297cfbe411",
         "sha512": "0009999e2ff26a3fe30f76786b40b67b439dd33d5c7465e283d28f0bcf31dd55b6a6f8fabd5264d92f0fb86c2b0677a325379a34d997de1a94fe8b2abb770dc7"
       },
-      "decision": "Owner decision 2026-12-06: retain validated baseline pair for published Tyr-Progression v0.1.0-dev; upgrade deferred under Tyr-Progression #61. Candidate bytes remain verified, not selected for installation.",
+      "decision": "Superseding owner recovery #1061 / Progression #64: select exact .42/.42 together with immutable Progression v0.1.1-dev; retain Curios 9.6.1 and Economy. Runtime acceptance pending.",
       "baseline_pin_source": "d5cdbd22e5ea6f0ca3c25ac080c78ca84cb2bbe7"
     },
     {
       "slug": "just-another-witchery-remake",
-      "status": "candidate_dependency_hold",
+      "status": "owner_directed_verified_candidate",
       "from": "witchery-0.5.39+mc1.21.1.jar",
       "to": "witchery-0.5.42+mc1.21.1.jar",
       "provider": "modrinth",
@@ -592,13 +592,13 @@
         "sha512": "ee9a6ef92a6e14a9a1d34ea99630502ccb08012af48b8207a1ba39fa2398dfc9872b4ffd51d96a3d20692b7d98d1562c2e8d4162be0b7f9adcb1215da6d978ea"
       },
       "url": "https://cdn.modrinth.com/data/LCO8KZvC/versions/CiFDLZF3/witchery-0.5.42%2Bmc1.21.1.jar",
-      "verification": "verified_but_held",
+      "verification": "verified",
       "verified_hashes": {
         "sha1": "bf83c2dc02b0f8e3ff404e36a8a84a45fb247e32",
         "sha256": "9846513b24196a811e8230226fbbe54e922c480f101e557bee4a66d2f74415db",
         "sha512": "ee9a6ef92a6e14a9a1d34ea99630502ccb08012af48b8207a1ba39fa2398dfc9872b4ffd51d96a3d20692b7d98d1562c2e8d4162be0b7f9adcb1215da6d978ea"
       },
-      "decision": "Owner decision 2026-12-06: retain validated baseline pair for published Tyr-Progression v0.1.0-dev; upgrade deferred under Tyr-Progression #61. Candidate bytes remain verified, not selected for installation.",
+      "decision": "Superseding owner recovery #1061 / Progression #64: select exact .42/.42 together with immutable Progression v0.1.1-dev; retain Curios 9.6.1 and Economy. Runtime acceptance pending.",
       "baseline_pin_source": "d5cdbd22e5ea6f0ca3c25ac080c78ca84cb2bbe7"
     },
     {
@@ -1079,7 +1079,7 @@
     "dependency_holds": 9,
     "binary_layout_hold": 1,
     "reverse_dependency_holds": 1,
-    "progression_provider_pair_holds": 2
+    "progression_provider_pair_holds": 0
   },
   "target_binary_audit": {
     "run": 47471300989,
@@ -1329,28 +1329,28 @@
     },
     "tyr_progression": {
       "repository": "heatwaveqc/Tyr-Progression",
-      "tag": "v0.1.0-dev",
-      "source_commit": "ab3236c7418f064bdd70696cf5ff625bbb420d70",
-      "filename": "tyr_progression-0.1.0-dev.jar",
-      "sha256": "f3390a73e6f9bb6b316b93aeab7463cc67fd849a3c46ebb6e620c34f41998175",
-      "size": 4434135,
-      "release_id": 471569104,
-      "asset_id": 842708708,
+      "tag": "v0.1.1-dev",
+      "source_commit": "2a1241596928179aab6945c1e9e3338c14f843fd",
+      "filename": "tyr_progression-0.1.1-dev.jar",
+      "sha256": "69423b2eb88fd939b480f03281e80d2072d0888ac4ad55ebb248f553a6aac144",
+      "size": 4433849,
+      "release_id": 471697756,
+      "asset_id": 843352841,
       "immutable": true,
-      "main_ci": 47704683108,
-      "staging_run": 47705737773,
-      "staging_artifact": 16010743707,
-      "staging_archive_sha256": "98cf0f151dc38536cf23e28bcd6bcc3d6b89e9fe68b438120c37c82622a3b4a6",
-      "public_verification_run": 47706783467,
+      "main_ci": 47726543281,
+      "staging_run": 47728188675,
+      "staging_artifact": 16021570045,
+      "staging_archive_sha256": "ca6b8aad9085fd94af98667e1d3b90432deec2e5aa29151ca1fa8083f9ec8063",
+      "public_verification_run": 47729952747,
       "library_sha256": "f2f7d8d5a9d7a6a175090c70e74826ceec0f55e9197a5ee0178aecac5eed03b1",
       "pack_cutover_review": {
-        "upstream_checks": "https://github.com/heatwaveqc/Tyr-Progression/actions/runs/47704683108",
-        "provider_lock_parity": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/1036#issuecomment-7466050808",
-        "ownership_review": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/1036#issuecomment-7466050808",
+        "upstream_checks": "https://github.com/heatwaveqc/Tyr-Progression/actions/runs/47726543281",
+        "provider_lock_parity": "https://github.com/heatwaveqc/Tyr-Progression/pull/64",
+        "ownership_review": "https://github.com/heatwaveqc/Tyr-Progression/pull/64",
         "rights_review": "https://github.com/heatwaveqc/Tyr-Progression/issues/10"
       },
       "runtime_acceptance": false,
-      "cutover_status": "Draft candidate; exact pack quick CI, provider closure, residual pack configuration and runtime QA pending.",
+      "cutover_status": "Published immutable corrected release, source/release/ABI review verified; exact pack CI and authorized runtime QA pending.",
       "retired_source_checkpoint": "4f4321d8e2df915034935118d7f63e88edc93d06",
       "path_git_blob_sha1": {
         "core.json": "0023f71c76eb3467659637474d4cff751331f20c",
@@ -1404,7 +1404,7 @@
         }
       },
       "specialized_abi_replay": {
-        "source_commit": "ab3236c7418f064bdd70696cf5ff625bbb420d70",
+        "source_commit": "2a1241596928179aab6945c1e9e3338c14f843fd",
         "source_blobs": {
           "tools/e4_payment_abi_ci.py": "493abaf895c6bc5950cb8d8cb0b0dc129c90eef9",
           "tools/e5b_lich_abi.py": "cd9c7c3f908b02ec4dd2073b9a23af413d4959f8",
@@ -1421,11 +1421,11 @@
           "src/main/java/io/github/heatwaveqc/tyr/progression/mxp/core/PrimalRitualCatalog.java": "9884f66dfbebc3d0ea515643a9af6c15ea64bd68",
           "src/main/java/io/github/heatwaveqc/tyr/progression/mxp/core/MalumRitualCatalog.java": "571ad4973425f98976d53d876977a1e267ec646b"
         },
-        "upstream_run": 47704683108,
-        "upstream_job": 146256400106,
+        "upstream_run": 47726543281,
+        "upstream_job": 146326028449,
         "upstream_step": "Compile, run module checks, build local JAR",
-        "diagnostic_artifact": 16010673450,
-        "diagnostic_archive_sha256": "ac86c20cb4807d284cf03489c94e8fe7315f678e90dd1c1d17f7d03b1a9cabc5",
+        "diagnostic_artifact": 16020970090,
+        "diagnostic_archive_sha256": "1bdc6bb1ae7c5e53485039493357533a45e99feab9a5753eed2a936eece53259",
         "upgrades": {
           "goety": {
             "filename": "goety-3.2.3.jar",
@@ -1456,6 +1456,26 @@
             "report": "historical-abi",
             "log_sha256": "b002a1c0d10a15abb3cd69859df8752041b928c9a10a2d62ec4575b602753d68",
             "review": "Exact released source CI historical report: two registered cosmic crystal/white essence anchors verified, zero holds, referenced event class and configuration methods inspected. Old special boss audit is rerun against exact historical Bumblezone plus current other boss providers."
+          },
+          "just-another-witchery-remake": {
+            "filename": "witchery-0.5.42+mc1.21.1.jar",
+            "sha256": "9846513b24196a811e8230226fbbe54e922c480f101e557bee4a66d2f74415db",
+            "legacy_filename": "witchery-0.5.39+mc1.21.1.jar",
+            "legacy_sha256": "81557ceb1b878d2aa8df5fcbcc468b82479d1e38d38097873a6ffb225324e256",
+            "legacy_url": "https://cdn.modrinth.com/data/LCO8KZvC/versions/TWcJbsjg/witchery-0.5.39%2Bmc1.21.1.jar",
+            "report": "jawr-abi",
+            "log_sha256": "0025737262ba0982b1dbeb8e48ff3cfef50a358f52d7544b5d408619e845a8e9",
+            "review": "Exact released-source main CI 47726543281 audited current pair: 56 Witchery + 23 Forbidden Magic literal anchors, zero holds, exact Curios 9.6.1 handleDrops argument check. Native semantic review in design/DEPLOYMENT-RECOVERY-JAWR-2026-12-06.md; historical scope replay retains original inputs; runtime weaving not proven."
+          },
+          "jawr-forbidden-magic": {
+            "filename": "witchery_forbidden_magic-0.5.42+mc1.21.1.jar",
+            "sha256": "171d79df08abd6fd71d14ffd1dc24f851a070492506b2d15825da5297cfbe411",
+            "legacy_filename": "witchery_forbidden_magic-0.5.37+mc1.21.1.jar",
+            "legacy_sha256": "e1f8a919946bc7997106fce1163dcfb5e436ae0f4482bbe7f4b0a81d35028fc0",
+            "legacy_url": "https://cdn.modrinth.com/data/pitZv4pV/versions/YgPMe2M7/witchery_forbidden_magic-0.5.37%2Bmc1.21.1.jar",
+            "report": "jawr-abi",
+            "log_sha256": "0025737262ba0982b1dbeb8e48ff3cfef50a358f52d7544b5d408619e845a8e9",
+            "review": "Exact released-source main CI 47726543281 audited current pair: 56 Witchery + 23 Forbidden Magic literal anchors, zero holds, exact Curios 9.6.1 handleDrops argument check. Native semantic review in design/DEPLOYMENT-RECOVERY-JAWR-2026-12-06.md; historical scope replay retains original inputs; runtime weaving not proven."
           }
         },
         "note": "Reviewed actual diagnostic ZIP; each named report exit=0 in static/summary.json. Existing per-scope static scripts are run without modifying source, against verified current Packwiz bytes except explicitly reviewed old-reference replay plus independently verified current upgrade report. No generic CI substitution, no native execution, no full roster assembly, no runtime acceptance."
