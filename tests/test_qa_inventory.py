@@ -90,6 +90,21 @@ class InventoryTest(unittest.TestCase):
                 set_case(target, server, global_server, drift)
                 with self.assertRaises(ValueError):
                     verify_utilities_defaults(root, modules)
+            # Re-hash a tampered config to prove the policy check is independent
+            # of the Packwiz digest chain.
+            for field, replacement in (("maxSearchMillis = 60000", "maxSearchMillis = 120000"),
+                                       ("searchUnderground = false", "searchUnderground = true")):
+                set_case({"safe_spawn_enabled": True}, True, True)
+                config = root / names[1]
+                text = config.read_text()
+                if field not in text:
+                    continue  # Historical pre-deadline release fixture.
+                old_hash = hashlib.sha256(config.read_bytes()).hexdigest()
+                config.write_text(text.replace(field, replacement))
+                lock = root / "index.toml"
+                lock.write_text(lock.read_text().replace(old_hash, hashlib.sha256(config.read_bytes()).hexdigest(), 1))
+                with self.assertRaisesRegex(ValueError, "Safe Spawn defaults differ"):
+                    verify_utilities_defaults(root, modules)
 
     def test_native_duplicate_even_with_different_filenames(self):
         with tempfile.TemporaryDirectory() as directory:

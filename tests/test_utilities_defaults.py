@@ -12,7 +12,7 @@ from scripts.verify_qa_inventory import verify_utilities_defaults
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "docs/qa/provider-refresh-20261204.json").read_text())["utilities_pack_configuration"]
 FILES = [DATA["common"]["path"], DATA["safe_spawn"]["path"], DATA["safe_spawn"]["global_path"], *[r["path"] for r in DATA["data_tags"]]]
-MOD = {"mod_id": "tmm_safe_spawn", "release": {"repository": "heatwaveqc/Tyr-Utilities"}}
+MOD = {"mod_id": "tmm_safe_spawn", "release": {"repository": "heatwaveqc/Tyr-Utilities", "tag": DATA["source_release"]}}
 LEGACY = {"mod_id": "tmm_economy"}
 
 class UtilitiesDefaultsTest(unittest.TestCase):
