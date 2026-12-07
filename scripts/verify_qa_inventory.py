@@ -82,8 +82,13 @@ def verify_utilities_defaults(root, modules):
     if not util:
         return []
     expected_flags = ["charmRecipe","charmRepair","evilcraftCapture","reliquaryCapture","goetySoulAbsorber","storageSafety","flaskProtection","qshopRegistryCodec"]
+    # The independently approved QA target owns the temporary feature toggle.
+    # Absent override retains the normal enabled policy; reject invalid values.
+    spawn_enabled = read_json(root / "manifest/next-qa-target.json").get("safe_spawn_enabled", True)
+    if type(spawn_enabled) is not bool:
+        raise ValueError("Invalid approved Safe Spawn toggle")
     expected_spawn = {
-        "enabled": True, "exclusions": ["minecraft:frozen_ocean=1500", "minecraft:deep_frozen_ocean=1500"],
+        "enabled": spawn_enabled, "exclusions": ["minecraft:frozen_ocean=1500", "minecraft:deep_frozen_ocean=1500"],
         "searchRadius": 10000, "candidateStep": 256, "maxTileProbes": 8000000,
         "maxNoiseSamples": 60000000, "maxCachedColumns": 700000, "maxTerrainCandidates": 32,
         "optimizedFrozenOceans": True, "strict": False,
