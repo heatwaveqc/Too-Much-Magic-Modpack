@@ -11,10 +11,14 @@ sufficient. Never compile or restore a retired donor.
 """
 import argparse
 import json
+import math
+import os
+import time
 import re
 import subprocess
 import sys
 import tomllib
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from first_party_runtime import ROOT
 from verify_extracted_products import mode, verify_receipts
@@ -139,11 +143,73 @@ AUDITS = {
     ]
 }
 
+# Use only the existing ephemeral job credential; do not inherit it in
+# replayed audit subprocesses. Public reads remain supported.
+_API_TOKEN = os.environ.pop("TMM_ABI_API_TOKEN", "")
+_API_ATTEMPTS = 3
+_API_WAIT_BUDGET = 20
+
+
 def read_api(path):
-    req = Request("https://api.github.com/repos/"+REPO+"/"+path,
-                  headers={"Accept":"application/vnd.github+json","User-Agent":"TMM-specialized-abi"})
-    with urlopen(req,timeout=30) as response:
-        return json.load(response)
+    """Read exact public upstream metadata; never accept missing evidence."""
+    if not re.fullmatch(r"actions/(?:runs|jobs|artifacts)/[1-9][0-9]*", path):
+        raise ValueError("Unexpected upstream ABI metadata route")
+    url = "https://api.github.com/repos/" + REPO + "/" + path
+    authenticated = bool(_API_TOKEN)
+    remaining_wait = _API_WAIT_BUDGET
+    for attempt in range(_API_ATTEMPTS):
+        req = Request(url, headers={"Accept": "application/vnd.github+json",
+                                    "User-Agent": "TMM-specialized-abi"})
+        if authenticated:
+            # urllib does not forward unredirected headers on redirects.
+            req.add_unredirected_header("Authorization", "Bearer " + _API_TOKEN)
+        try:
+            with urlopen(req, timeout=15) as response:
+                if response.geturl() != url:
+                    raise ValueError("Unexpected upstream ABI metadata redirect")
+                data = json.load(response)
+                if not isinstance(data, dict):
+                    raise ValueError("Unexpected upstream ABI metadata response")
+                print("Upstream ABI metadata:", path,
+                      "authenticated" if authenticated else "public", flush=True)
+                return data
+        except HTTPError as error:
+            headers = error.headers or {}
+            limited = (error.code == 429 or (error.code == 403 and
+                       (headers.get("X-RateLimit-Remaining") == "0"
+                        or headers.get("Retry-After") is not None
+                        or "rate limit" in str(error.reason).lower())))
+            error.close()
+            if attempt == _API_ATTEMPTS - 1:
+                raise
+            # A repository-scoped token may lack cross-repository visibility.
+            # Anonymous fallback still has to satisfy the same evidence checks.
+            if authenticated and error.code in (401, 403, 404) and not limited:
+                authenticated = False
+                print("Upstream ABI metadata: token access denied; trying public read", flush=True)
+                continue
+            if not limited and error.code not in (502, 503, 504):
+                raise
+            delay = 2 ** (attempt + 1)
+            if limited:
+                try:
+                    retry = headers.get("Retry-After")
+                    if retry is not None:
+                        delay = max(delay, int(retry))
+                    if headers.get("X-RateLimit-Remaining") == "0":
+                        reset = headers.get("X-RateLimit-Reset")
+                        if reset is not None:
+                            delay = max(delay, math.ceil(int(reset) - time.time()))
+                except (TypeError, ValueError, OverflowError):
+                    raise ValueError("Invalid upstream ABI rate-limit metadata") from None
+            if delay > remaining_wait:
+                raise ValueError("Upstream ABI metadata rate limit exceeds bounded wait; no evidence accepted") from None
+            print("Upstream ABI metadata transient HTTP", error.code,
+                  "retry in", delay, "seconds", flush=True)
+            remaining_wait -= delay
+            time.sleep(delay)
+    raise RuntimeError("Upstream ABI metadata retries exhausted")
+
 
 def scope(audit, provider):
     script, groups = AUDITS[audit]

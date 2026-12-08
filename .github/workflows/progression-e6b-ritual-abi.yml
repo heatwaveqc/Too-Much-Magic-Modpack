@@ -27,4 +27,6 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Verify artifact and inspect native ritual paths
+        env:
+          TMM_ABI_API_TOKEN: ${{ github.token }}
         run: python3 scripts/verify_specialized_abi.py progression-e6b-ritual-abi ${{ matrix.provider }}
