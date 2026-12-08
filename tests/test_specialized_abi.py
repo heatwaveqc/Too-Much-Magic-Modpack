@@ -1,5 +1,7 @@
 """Synthetic audit evidence checks, never certify an actual product release."""
+import io
 import json
+from urllib.error import HTTPError
 import sys
 import tempfile
 import unittest
@@ -61,4 +63,62 @@ class SpecializedAuditTest(unittest.TestCase):
             with patch.object(v,"verify_upgrade_evidence"), patch("download_mods.fetch_verified",return_value=b"wrong"):
                 with self.assertRaisesRegex(ValueError,"Selected upgrade differs"):
                     v.replay_provider_bytes({"goety":pin},["goety"],record,"c"*40)
+class ApiTransportTest(unittest.TestCase):
+    ROUTE = "actions/runs/123"
+    URL = "https://api.github.com/repos/heatwaveqc/Tyr-Progression/" + ROUTE
+
+    def response(self, url=None):
+        response = io.BytesIO(b'{"id":123}')
+        response.geturl = lambda: url or self.URL
+        return response
+
+    def error(self, status, reason, headers=None):
+        return HTTPError(self.URL, status, reason, headers or {}, io.BytesIO(b""))
+
+    def test_token_and_fixed_route(self):
+        with patch.object(v, "_API_TOKEN", "test-token"), patch.object(v, "urlopen", return_value=self.response()) as fetch:
+            self.assertEqual(v.read_api(self.ROUTE), {"id":123})
+            req = fetch.call_args.args[0]
+            self.assertEqual(req.full_url, self.URL)
+            self.assertEqual(req.get_method(), "GET")
+            self.assertEqual(req.unredirected_hdrs["Authorization"], "Bearer test-token")
+            self.assertNotIn("Authorization", req.headers)
+            with self.assertRaisesRegex(ValueError, "route"):
+                v.read_api("../other")
+            self.assertEqual(fetch.call_count, 1)
+
+    def test_token_denial_falls_back_to_public_metadata(self):
+        with patch.object(v, "_API_TOKEN", "test-token"), patch.object(v, "urlopen", side_effect=[self.error(403, "Resource not accessible by integration"), self.response()]) as fetch:
+            self.assertEqual(v.read_api(self.ROUTE), {"id":123})
+            self.assertIsNone(fetch.call_args.args[0].get_header("Authorization"))
+            self.assertEqual(fetch.call_count, 2)
+
+    def test_bounded_retry_then_success(self):
+        with patch.object(v, "_API_TOKEN", ""), patch.object(v, "urlopen", side_effect=[self.error(429, "Too Many Requests", {"Retry-After":"3"}), self.error(503, "Unavailable"), self.response()]) as fetch, patch.object(v.time, "sleep") as sleep:
+            self.assertEqual(v.read_api(self.ROUTE), {"id":123})
+            self.assertEqual(fetch.call_count, 3)
+            self.assertEqual([c.args[0] for c in sleep.call_args_list], [3,4])
+
+    def test_long_rate_limit_fails_closed_without_sleep(self):
+        with patch.object(v, "_API_TOKEN", ""), patch.object(v, "urlopen", side_effect=self.error(403, "rate limit exceeded", {"X-RateLimit-Remaining":"0", "X-RateLimit-Reset":"1000"})) as fetch, patch.object(v.time, "time", return_value=100), patch.object(v.time, "sleep") as sleep:
+            with self.assertRaisesRegex(ValueError, "bounded wait"):
+                v.read_api(self.ROUTE)
+            self.assertEqual(fetch.call_count, 1)
+            sleep.assert_not_called()
+
+    def test_no_retry_for_public_permission_error_or_redirect(self):
+        with patch.object(v, "_API_TOKEN", ""), patch.object(v, "urlopen", side_effect=self.error(403, "Forbidden")) as fetch:
+            with self.assertRaises(HTTPError):
+                v.read_api(self.ROUTE)
+            self.assertEqual(fetch.call_count, 1)
+        with patch.object(v, "_API_TOKEN", ""), patch.object(v, "urlopen", return_value=self.response("https://example.invalid/")):
+            with self.assertRaisesRegex(ValueError, "redirect"):
+                v.read_api(self.ROUTE)
+
+    def test_exhausted_transient_retries_fail_closed(self):
+        with patch.object(v, "_API_TOKEN", ""), patch.object(v, "urlopen", side_effect=[self.error(503, "Unavailable") for _ in range(3)]) as fetch, patch.object(v.time, "sleep"):
+            with self.assertRaises(HTTPError):
+                v.read_api(self.ROUTE)
+            self.assertEqual(fetch.call_count, 3)
+
 if __name__=="__main__": unittest.main()
