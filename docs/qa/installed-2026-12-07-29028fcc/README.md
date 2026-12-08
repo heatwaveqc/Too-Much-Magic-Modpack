@@ -35,3 +35,9 @@ Additional passing source checks cover Packwiz/hash chain, quests, retirement, u
 Current food/EMC/recipe/creature exports, Hunter/Monk commands/effects, starter claims/Tome, GUI, rendering, actual crafting and gameplay remain pending their existing B/C criteria. No need to repeat unchanged earlier accepted mechanics merely because this is a new build. Current log evidence proves a world login and resource activity, not manual acceptance of these mechanics.
 
 Raw client logs, saves, player names/UUIDs/coordinates, downloaded JARs and upstream assets are excluded. Compact machine evidence and exact file hashes are included. Full local diagnostics remain outside the repository.
+
+## A05.Healing — owner-reported missing natural healing
+
+Owner live command confirms foodSaturationLevel 9.536743E-7f; saved snapshot independently matches, food=20, naturalRegeneration=true, no active effects, ordinary human paths only, and no saved healing modifiers. Saved health changed only from 0.4762981 to 0.4763534 during investigation. Installed Minecraft 1.21.1 FoodData.tick selects saturation>0/full-food fast branch and heals min(saturation,6)/6 every ten ticks, excluding normal 1HP/80-tick fallback. At this epsilon the float simulation yields only 0.00001788 HP/minute. Installed Puffish modifier hooks were checked: zero base healing/regeneration bonus is not a zero multiplier.
+
+Finding: confirmed tiny positive saturation state, consistent with observed effectively stalled natural healing; origin of the residual is unknown. Suggested one-time diagnostic workaround: /effect give @s minecraft:saturation 1 0 true, then observe ordinary healing. This replenishes food/saturation rather than directly setting health. No command was executed by this agent; successful recovery and permanent repair remain pending. Do not disable regeneration or alter player attributes as an ad-hoc fix. No raw save/player identity is published.
