@@ -23,4 +23,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: python3 scripts/verify_specialized_abi.py progression-e6c-primal-ritual-abi
+      - name: Inspect exact pinned provider ABI
+        env:
+          TMM_ABI_API_TOKEN: ${{ github.token }}
+        run: python3 scripts/verify_specialized_abi.py progression-e6c-primal-ritual-abi

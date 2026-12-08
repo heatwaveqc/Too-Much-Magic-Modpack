@@ -23,4 +23,6 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Verify pinned release and inspect native form attack and mining seams
+        env:
+          TMM_ABI_API_TOKEN: ${{ github.token }}
         run: python3 scripts/verify_specialized_abi.py progression-e5c-form-abi

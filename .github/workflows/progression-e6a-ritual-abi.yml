@@ -23,4 +23,6 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Verify exact JARs and inspect recipe and ritual completion paths
+        env:
+          TMM_ABI_API_TOKEN: ${{ github.token }}
         run: python3 scripts/verify_specialized_abi.py progression-e6a-ritual-abi
