@@ -5,12 +5,12 @@ on:
     types: [created]
 permissions:
   contents: read
-concurrency:
-  group: owner-qa-command-bridge
-  cancel-in-progress: false
 jobs:
   authorize-and-dispatch:
     if: ${{ github.repository == 'heatwaveqc/Too-Much-Magic-Modpack' && github.event.issue.number == 291 && !github.event.issue.pull_request && github.event.comment.author_association == 'OWNER' && github.event.comment.user.id == 22598785 && github.event.sender.id == 22598785 && startsWith(github.event.comment.body, '/tmm ') && github.run_attempt == 1 }}
+    concurrency:
+      group: owner-qa-command-bridge
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
