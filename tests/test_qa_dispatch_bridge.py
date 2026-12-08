@@ -75,4 +75,14 @@ class Tests(unittest.TestCase):
         e=event();api=Fake(e);b.execute(api,e,NOW)
         with self.assertRaises(b.Refused):b.execute(api,e,NOW)
         self.assertEqual(len([x for x in api.writes if x[0].endswith("/dispatches")]),1)
+    def test_only_eligible_job_enters_serial_group(self):
+        # Workflow-level concurrency admits unrelated comment events before
+        # the job's if condition. Keep the lock on the sole guarded job.
+        workflow=(Path(__file__).resolve().parents[1]/".github/workflows/qa-dispatch-bridge.yml").read_text()
+        self.assertNotRegex(workflow, r"(?m)^concurrency\s*:")
+        self.assertRegex(workflow, r"(?m)^  authorize-and-dispatch:\s*\n    if: .*github\.event\.issue\.number == 291.*startsWith\(github\.event\.comment\.body, '/tmm '\).*github\.run_attempt == 1")
+        self.assertIn("    concurrency:\n      group: owner-qa-command-bridge\n      cancel-in-progress: false\n",workflow)
+        self.assertIn("github.event.comment.user.id == 22598785",workflow)
+        self.assertIn("github.event.sender.id == 22598785",workflow)
+        self.assertIn("!github.event.issue.pull_request",workflow)
 if __name__=="__main__":unittest.main()
