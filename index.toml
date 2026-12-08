@@ -354,51 +354,51 @@ hash = "19bde1d16e83bccccf8adc0a8d2c58ce60ff4489c9cb17c08602bc1922cd40d5"
 
 [[files]]
 file = "config/tyr_prefab/adventurers_inn.gz"
-hash = "858964a6535ce3b35b9a88e8225599adc065b8e85a65cd216a3defa5ddbbd592"
+hash = "5f7950bb79fe0dc673deb494c8f2e827297de1b161f1d29861aa24e65e72a760"
 
 [[files]]
 file = "config/tyr_prefab/arcane_forge.gz"
-hash = "fb8661953812e509605e72dd3e9b2317db302e3d1342b2f086baf0eb6012df90"
+hash = "3956149e7d4a18ff53c7d61fb692536fe8eaa9218c423fd5499586638c6c1580"
 
 [[files]]
 file = "config/tyr_prefab/arcane_sanctum.gz"
-hash = "02dd5bfd0c0551a8873be63f5f96c00c56d98d2c945af10cbd90d0a615a72cff"
+hash = "0204060239831bee7c0f39d5108a92464e3ec0289593858a07c64fd518379e04"
 
 [[files]]
 file = "config/tyr_prefab/castaways_retreat.gz"
-hash = "8c7033bb1ec79758afd115aa39e047fc16239eff080136da03fdd29d7b3ac8b0"
+hash = "065d54722634bcde4330d075fdb61d5232b3d43a98595208d22361d32f22cc0f"
 
 [[files]]
 file = "config/tyr_prefab/celestial_observatory.gz"
-hash = "e9ddfd66c7e38dc5eb3c53cbad80a4177826bef4b68459c57a88f78d8b71a407"
+hash = "d44cf79b79df0d1b9704891c65fbe234f2419a99876aa7d49c31e2a4ac0ef360"
 
 [[files]]
 file = "config/tyr_prefab/chromatic_manor.gz"
-hash = "ec8e467c409db8120ce49a1281666156579505565049a6aa0a17375b47087361"
+hash = "bcf6e57752281cc5f2ea6f03ac3416fd17512f0b987904db2f9172f783547cad"
 
 [[files]]
 file = "config/tyr_prefab/dark_citadel.gz"
-hash = "fdc16f0fcb8d7c6f43b96c6dbdc02ce2334c24f89bd67aad49cd8e369a636cda"
+hash = "480c45572269d71e4569df27d363814ebeb30cf0ee348d0c9f5b1126a8f58283"
 
 [[files]]
 file = "config/tyr_prefab/dwarven_foundry.gz"
-hash = "6ae9d2ddadd45e0b95e87a45cad55e413aab2a488a911057d0cae4d83c08e6cb"
+hash = "cb15054e9bcd147448bbd487201647a480b7ae978dd098bf8ac42c083519235d"
 
 [[files]]
 file = "config/tyr_prefab/elven_garden.gz"
-hash = "2ae2bd5fe7565791f15fbea53a565528af03ef2cb008199f51ce6fdd68609eb6"
+hash = "de274169ae7bbfd7a03b310ddf6b578f59c57b96cd81603d96e45d55c9ddaafb"
 
 [[files]]
 file = "config/tyr_prefab/farmers_homestead.gz"
-hash = "5e17d1a870c59aefa0999ee75a890ff477123cef9f725fb014b6aefa0c4df0c5"
+hash = "5c09627571a43e61af67b18ef8317e3a1e412e75b8962be122a0511cbac6eb1f"
 
 [[files]]
 file = "config/tyr_prefab/hearthkeeper.gz"
-hash = "fe5aa472c344fb3d40209434957330cddebe7af16fc23d51f063d1a6cb451944"
+hash = "cc719206074b693cf0148dad3c70df758fad6440c7f3d0d3705a3dd480f479bc"
 
 [[files]]
 file = "config/tyr_prefab/houses.json"
-hash = "e345386791d4b375b14b9d28d9774f36f6e4fea26df0a04fed58f1ad9f254a6e"
+hash = "ad8e9b8a3a150757edf626e342f14f05f32ed3c1e4e0ae97bd8c834b6b987202"
 
 [[files]]
 file = "config/tyr_prefab/licenses/arcane-forge-MIT.txt"
@@ -410,31 +410,31 @@ hash = "f7ab41de5cf77e69f784b50ab3625ff2d6fdee43b77fc9568e74c23ff899c0dd"
 
 [[files]]
 file = "config/tyr_prefab/mages_academy.gz"
-hash = "338ab661933de0c1a210986dcb2256f7533c4dc613bc8fb3afa6900c530210bd"
+hash = "cf2fde1dc89bc88592f591f973e05667a77d06b1cf39d9ab5655ad6abf170f55"
 
 [[files]]
 file = "config/tyr_prefab/sanguine_temple.gz"
-hash = "0348ab5e1df6c07e82d56ac3e64097d39d0ef195caaa9714c0d76d2da5e06dfa"
+hash = "08a27169a92070ae95cfa23e9213e87faad34e610b31b3da7dc1989bb1557b98"
 
 [[files]]
 file = "config/tyr_prefab/spirit_shrine.gz"
-hash = "e35ac9d10bb4365026313042a0ca978c3d4332f798ece868e14023bb7e5618cd"
+hash = "307c0a46b4117b2c05c984f906bf3bc361c074b9124ebb1108105c05a09ce6ea"
 
 [[files]]
 file = "config/tyr_prefab/summoners_lodge.gz"
-hash = "56ef5b5162b0be580490a24b58a1a118bdbe6f98638f461cef50927a773be730"
+hash = "4a7a0e5c7fcc3a308512aa006272a894e2b79cf83e5bbee8d7ac45d3a8a3a448"
 
 [[files]]
 file = "config/tyr_prefab/witch_cottage.gz"
-hash = "70a4c0cab5976c3b9fb30e6610d91df6eb8ff21cb7a1361c56505ecd805d1ef8"
+hash = "68f0fa459d9025ca8f05fa5f9835ebe45eb2f91eba5b0f6faef6095a14aba486"
 
 [[files]]
 file = "config/tyr_prefab/witchs_manor.gz"
-hash = "4162f4c1952bf5c47c9c65c210423fbbd8034bd2be18cf32206f0bd1b2515d2a"
+hash = "03e9e67380094344a3277ad20180f4d5a0cd638c5be34162a2c64234ac33bbf9"
 
 [[files]]
 file = "config/tyr_prefab/wizards_tower.gz"
-hash = "b09464f4fb6de5d64c0998184e4540d7e79f565e9755e4239ae80aa158222838"
+hash = "d53f8510af76086db12cfda4f61529f751ba1d4203c9f4133beb9dd04ca3841a"
 
 [[files]]
 file = "config/tyr_progression-archlich-server.toml"
