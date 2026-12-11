@@ -12,11 +12,22 @@ neoForge {
 }
 repositories { mavenCentral() }
 def auditDir = providers.gradleProperty('auditDir')
+def terrainProvider = providers.gradleProperty('terrainProvider').orNull
+if (terrainProvider != null) {
+    if (!(terrainProvider in ['tectonic', 'lithosphere'])) throw new GradleException('Unknown terrain provider: ' + terrainProvider)
+    // Separate native test invocation/classpath. Do not activate the original
+    // compatibility fixture's dependency declarations or repair mixins.
+    sourceSets.main.resources.setSrcDirs(['src/terrainProfile/resources'])
+}
 dependencies {
     if (auditDir.isPresent()) {
-        testRuntimeOnly files("${auditDir.get()}/tectonic-3.0.28-neoforge-21.1.jar",
-            "${auditDir.get()}/lithostitched-1.8.1-neoforge-21.1.jar",
-            "${auditDir.get()}/infinity_cave-0.7-NeoForge-1.21.1.jar")
+        testRuntimeOnly files("${auditDir.get()}/lithostitched-1.8.1-neoforge-21.1.jar")
+        if (terrainProvider == null || terrainProvider == 'tectonic')
+            testRuntimeOnly files("${auditDir.get()}/tectonic-3.0.28-neoforge-21.1.jar")
+        if (terrainProvider == null)
+            testRuntimeOnly files("${auditDir.get()}/infinity_cave-0.7-NeoForge-1.21.1.jar")
+        if (terrainProvider == 'lithosphere')
+            testRuntimeOnly files(providers.gradleProperty('lithosphereJar').get())
     }
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -24,9 +35,12 @@ dependencies {
 tasks.named('test', Test) {
     useJUnitPlatform()
     if (providers.gradleProperty('routerPack').isPresent()) systemProperty 'tmm.routerPack', providers.gradleProperty('routerPack').get()
-    if (providers.gradleProperty('lithosphereJar').isPresent()) {
-        systemProperty 'tmm.lithosphereJar', providers.gradleProperty('lithosphereJar').get()
+    if (terrainProvider != null) {
+        systemProperty 'tmm.terrainProvider', terrainProvider
         systemProperty 'tmm.terrainProfileDir', providers.gradleProperty('terrainProfileDir').get()
+        filter { includeTestsMatching '*NativeTerrainProfileControl'; failOnNoMatchingTests = true }
+    } else {
+        exclude '**/NativeTerrainProfileControl.class'
     }
     doFirst { if (!auditDir.isPresent()) throw new GradleException('Exact pinned auditDir required for native test') }
     maxHeapSize = '2g'
