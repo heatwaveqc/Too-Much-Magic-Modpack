@@ -60,6 +60,25 @@ public final class NativeCaveCompositionControl {
         var config = new WorldDataConfiguration(new DataPackConfig(enabled,List.of()),WorldDataConfiguration.DEFAULT.enabledFeatures());
         var loaded = new WorldLoader.PackConfig(repo,config,false,true).createResourceManager();
         try (var resources = loaded.getSecond()) {
+            if (!combined) {
+                // Export only to the private runner workspace, never the report
+                // artifact. These are the effective native 1.21.1 baseline resources.
+                Path originals = Path.of(System.getProperty("tmm.deepResourceDir"));
+                var entries = new TreeMap<ResourceLocation,net.minecraft.server.packs.resources.Resource>(
+                    Comparator.comparing(ResourceLocation::toString));
+                entries.putAll(resources.listResources("worldgen/density_function", id -> id.getNamespace().equals("minecraft") && id.getPath().endsWith(".json")));
+                var temp = ResourceLocation.parse("minecraft:worldgen/noise/temperature.json");
+                entries.put(temp, resources.getResource(temp).orElseThrow());
+                for (var entry : entries.entrySet()) {
+                    var target = originals.resolve("data").resolve(entry.getKey().getNamespace()).resolve(entry.getKey().getPath());
+                    Files.createDirectories(target.getParent());
+                    try (var input = entry.getValue().open()) {
+                        Files.copy(input, target, StandardCopyOption.REPLACE_EXISTING);
+                    }
+                }
+                assertTrue(Files.isRegularFile(originals.resolve("data/minecraft/worldgen/density_function/overworld/depth.json")), "missing original vanilla depth");
+                System.out.println("DEEP_BASELINE_RESOURCE_EXPORT entries=" + entries.size());
+            }
             if (combined) {
                 for (var key : List.of("infinity_cave:worldgen/noise_settings/overworld.json","minecraft:dimension_type/overworld.json")) {
                     assertEquals("file/"+PACK, resources.getResource(ResourceLocation.parse(key)).orElseThrow().sourcePackId(),key);
