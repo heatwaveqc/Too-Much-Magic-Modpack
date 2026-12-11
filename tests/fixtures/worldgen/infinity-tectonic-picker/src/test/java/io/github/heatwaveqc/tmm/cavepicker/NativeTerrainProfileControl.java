@@ -8,7 +8,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.RegistryLayer;
 import net.minecraft.server.WorldLoader;
 import net.minecraft.server.packs.repository.ServerPacksSource;
-import net.minecraft.world.level.DataPackConfig;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
@@ -16,22 +15,20 @@ import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.validation.DirectoryValidator;
 import net.neoforged.neoforge.registries.DataPackRegistriesHooks;
+import net.neoforged.fml.ModList;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.*;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Matched density profiles, not generated heightmaps. Uses the existing exact-pin
- * native fixture; provider data packs are selected separately, but the fixture's
- * Tectonic/Infinity mixin classes are still present. No server or chunk creation.
+ * Matched density profiles, not generated heightmaps. Each invocation loads a
+ * single exact provider in a fresh native test JVM with no audit repair mixins.
+ * No server or chunk creation.
  */
-@EnabledIfSystemProperty(named="tmm.lithosphereJar", matches=".+")
 public final class NativeTerrainProfileControl {
     @TempDir Path packs;
-    private static final String LITHO = "file/lithosphere.zip";
     private static final long[] SEEDS = {424242L, 42L};
     private static final int EXTENT = 4096, STRIDE = 512, VERTICAL_STEP = 8;
     private static final ResourceLocation NOISE = ResourceLocation.fromNamespaceAndPath(
@@ -41,20 +38,26 @@ public final class NativeTerrainProfileControl {
 
     private record Profile(String name, String pack, int minY, int height, RegistryAccess registries) {}
 
-    private Profile load(String name, String pack, List<String> disabled, int minY, int height) throws Exception {
+    private Profile load(String provider) throws Exception {
+        boolean tectonic = provider.equals("tectonic");
+        assertTrue(tectonic || provider.equals("lithosphere"), "unknown provider");
+        var mods = ModList.get();
+        assertEquals(tectonic, mods.isLoaded("tectonic"), "Tectonic classpath isolation");
+        assertEquals(!tectonic, mods.isLoaded("mr_lithosphere"), "Lithosphere classpath isolation");
+        assertFalse(mods.isLoaded("infinity_cave"), "Infinity Cave must not be loaded");
+        assertTrue(mods.isLoaded("lithostitched"), "native dependency required");
+
+        String name = provider + "-default";
+        int minY = -64, height = tectonic ? 384 : 576;
         var repo = ServerPacksSource.createPackRepository(packs, new DirectoryValidator(p -> false));
-        var config = new WorldDataConfiguration(
-            new DataPackConfig(List.of("vanilla", "mod_data", pack), disabled),
-            WorldDataConfiguration.DEFAULT.enabledFeatures());
-        var loaded = new WorldLoader.PackConfig(repo, config, false, true).createResourceManager();
+        var loaded = new WorldLoader.PackConfig(repo, WorldDataConfiguration.DEFAULT, false, true).createResourceManager();
         try (var resources = loaded.getSecond()) {
             var enabled = loaded.getFirst().dataPacks().getEnabled();
-            assertTrue(enabled.contains(pack), name + " provider not enabled: " + enabled);
-            for (String excluded : disabled) {
-                assertFalse(enabled.contains(excluded), name + " unexpected pack: " + excluded);
-            }
-            assertEquals(pack, resources.getResource(NOISE).orElseThrow().sourcePackId(),
-                name + " effective noise settings must come from the selected provider");
+            assertFalse(enabled.contains("infinity_cave"), "unexpected Infinity Cave data");
+            assertEquals(tectonic, enabled.contains("tectonic"), "Tectonic resource pack isolation");
+            String source = resources.getResource(NOISE).orElseThrow().sourcePackId();
+            if (tectonic) assertEquals("tectonic", source);
+            else assertNotEquals("vanilla", source, "Lithosphere noise settings must not fall back to vanilla");
             var layers = RegistryLayer.createRegistryAccess();
             var worldgen = RegistryDataLoader.load(resources,
                 layers.getAccessForLoading(RegistryLayer.WORLDGEN),
@@ -67,7 +70,8 @@ public final class NativeTerrainProfileControl {
             var dimension = access.lookupOrThrow(Registries.DIMENSION_TYPE).getOrThrow(DIMENSION).value();
             assertEquals(minY, dimension.minY(), name + " dimension minY");
             assertEquals(height, dimension.height(), name + " dimension height");
-            return new Profile(name, pack, minY, height, access);
+            System.out.println("TERRAIN_PROVIDER " + provider + " noise_pack=" + source + " enabled=" + enabled);
+            return new Profile(name, source, minY, height, access);
         }
     }
 
@@ -136,17 +140,12 @@ public final class NativeTerrainProfileControl {
 
     @Test
     public void matchedProviderProfiles() throws Exception {
-        // The exact publisher archive is a datapack in a mod wrapper. Use an
-        // ephemeral file pack to isolate data selection without altering the
-        // fixture's required mod dependencies or shipping the archive.
-        Files.copy(Path.of(System.getProperty("tmm.lithosphereJar")), packs.resolve("lithosphere.zip"));
-        var tectonic = load("tectonic-default", "tectonic", List.of("infinity_cave", LITHO), -64, 384);
-        var lithosphere = load("lithosphere-default", LITHO, List.of("infinity_cave", "tectonic"), -64, 576);
+        String provider = System.getProperty("tmm.terrainProvider");
+        var profile = load(provider);
         var csv = new StringBuilder("provider,seed,x,z,solid_top_proxy,nonpositive_density_samples,depth_samples,continents,erosion,depth,ridges,temperature,vegetation\n");
-        append(tectonic, csv);
-        append(lithosphere, csv);
+        append(profile, csv);
         Path output = Path.of(System.getProperty("tmm.terrainProfileDir"));
         Files.createDirectories(output);
-        Files.writeString(output.resolve("terrain-profiles.csv"), csv);
+        Files.writeString(output.resolve("terrain-profile-" + provider + ".csv"), csv);
     }
 }
