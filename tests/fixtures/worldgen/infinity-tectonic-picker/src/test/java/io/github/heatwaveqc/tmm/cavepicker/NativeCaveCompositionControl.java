@@ -33,6 +33,8 @@ public final class NativeCaveCompositionControl {
     @Test
     public void nativeCaveComposition() throws Exception {
         String mode = System.getProperty("tmm.terrainProvider");
+        boolean alex = Boolean.getBoolean("tmm.withAlex"), streams = Boolean.getBoolean("tmm.withStreams");
+        String label = mode + (alex ? "-alex" : "") + (streams ? "-streams" : "");
         boolean tectonic = mode.equals("tectonic-caves"), lithosphere = mode.equals("lithosphere-caves");
         boolean combined = tectonic || lithosphere;
         assertTrue(combined || mode.equals("infinity"), "unknown cave control");
@@ -40,7 +42,9 @@ public final class NativeCaveCompositionControl {
         assertTrue(mods.isLoaded("infinity_cave"));
         assertEquals(tectonic,mods.isLoaded("tectonic"));
         assertEquals(lithosphere,mods.isLoaded("mr_lithosphere"));
-        assertFalse(mods.isLoaded("alexscaves"), "first cave composition excludes Alex");
+        assertEquals(alex,mods.isLoaded("alexscaves"),"Alex isolation");
+        assertEquals(alex,mods.isLoaded("codxlib"),"Alex dependency isolation");
+        assertEquals(streams,mods.isLoaded("streamsreflowing"),"Streams isolation");
         if (tectonic) NativeTerrainProfileControl.configureTectonic("tectonic-amplified", -128);
 
         List<String> enabled = new ArrayList<>(List.of("vanilla","mod_data","infinity_cave"));
@@ -113,12 +117,14 @@ public final class NativeCaveCompositionControl {
             }
             assertTrue(actualBiomes.containsAll(INFINITY_BIOMES), "missing Infinity biome candidates: "+actualBiomes);
 
+            var alexAudit = alex ? new NativeAlexBiomeAudit(access,generator.getBiomeSource()) : null;
             var csv = new StringBuilder("seed,x,y,z,field,value\n");
             var biomes = new StringBuilder("seed,x,y,z,biome\n");
             var noise = access.lookupOrThrow(Registries.NOISE);
             int deepCount = 0, upperCount = 0;
             for (long seed : new long[]{424242,42}) {
                 var state = RandomState.create(settings,noise,seed);
+                if (alexAudit != null) alexAudit.sample(seed,state);
                 var router = state.router();
                 var upper = combined ? RandomState.create(access.lookupOrThrow(Registries.NOISE_SETTINGS)
                     .getOrThrow(NoiseGeneratorSettings.OVERWORLD).value(),noise,seed).router() : null;
@@ -150,9 +156,10 @@ public final class NativeCaveCompositionControl {
             }
             Path output=Path.of(System.getProperty("tmm.terrainProfileDir"));
             Files.createDirectories(output);
-            Files.writeString(output.resolve("cave-density-"+mode+".csv"),csv);
-            Files.writeString(output.resolve("cave-biomes-"+mode+".csv"),biomes);
-            System.out.println("NATIVE_CAVE_COMPOSITION "+mode+" deep_samples="+deepCount+" upper_parity_samples="+upperCount+" biomes="+actualBiomes+" picker=PASS");
+            Files.writeString(output.resolve("cave-density-"+label+".csv"),csv);
+            Files.writeString(output.resolve("cave-biomes-"+label+".csv"),biomes);
+            if (alexAudit != null) alexAudit.finish(output,label);
+            System.out.println("NATIVE_CAVE_COMPOSITION "+label+" deep_samples="+deepCount+" upper_parity_samples="+upperCount+" biomes="+actualBiomes+" picker=PASS");
         }
     }
 }
