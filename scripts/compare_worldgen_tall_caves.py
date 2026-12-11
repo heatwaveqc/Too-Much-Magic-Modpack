@@ -62,7 +62,39 @@ def compare(root):
     # full bounded report as the diagnostic artifact even on failure.
     return 0 if all(r["deep_density_parity"] and not r["biome_sample_changes"] for r in report.values()) else 1
 
+def compare_addons(root):
+    report = {}
+    for mode in ("tectonic-caves", "lithosphere-caves"):
+        for suffix, previous in (("-alex", ""), ("-alex-streams", "-alex")):
+            label = mode + suffix
+            a = read(root / f"cave-density-{mode+previous}.csv", KEY, "value")
+            b = read(root / f"cave-density-{label}.csv", KEY, "value")
+            ba = read(root / f"cave-biomes-{mode+previous}.csv", KEY[:-1], "biome")
+            bb = read(root / f"cave-biomes-{label}.csv", KEY[:-1], "biome")
+            if a.keys()!=b.keys() or ba.keys()!=bb.keys():
+                raise ValueError(f"unmatched samples: {label}")
+            density_changes = sum(not math.isfinite(float(b[k])) or not math.isfinite(float(v))
+                                  or abs(float(b[k])-float(v))>1e-8 for k,v in a.items())
+            biome_changes = sum(bb[k]!=v for k,v in ba.items())
+            unexpected_biomes = sum(bb[k]!=v and (suffix.endswith("streams") or not bb[k].startswith("alexscaves:"))
+                                    for k,v in ba.items())
+            alex = read(root / f"alex-biomes-{label}.csv", KEY[:-1], "biome")
+            alex_changes = None
+            if previous:
+                baseline_alex = read(root / f"alex-biomes-{mode+previous}.csv", KEY[:-1], "biome")
+                alex_changes = sum(baseline_alex.get(k)!=alex.get(k) for k in baseline_alex.keys()|alex.keys())
+            report[label] = {"density_changes":density_changes,"density_samples":len(a),
+                             "biome_changes":biome_changes,"unexpected_biome_changes":unexpected_biomes,
+                             "alex_biome_counts":dict(Counter(alex.values())), "streams_alex_sample_changes":alex_changes}
+            print(f"ADDON_NATIVE_COMPARE {label}: density_changes={density_changes}, "
+                  f"unexpected_biome_changes={unexpected_biomes}, alex_selection_changes={alex_changes}")
+    (root / "tall-cave-addon-comparison.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
+    return 0 if all(not (r["density_changes"] or r["unexpected_biome_changes"] or r["streams_alex_sample_changes"])
+                    for r in report.values()) else 1
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report",type=Path)
-    raise SystemExit(compare(parser.parse_args().report))
+    parser.add_argument("--addons",action="store_true")
+    args=parser.parse_args()
+    raise SystemExit(compare_addons(args.report) if args.addons else compare(args.report))
