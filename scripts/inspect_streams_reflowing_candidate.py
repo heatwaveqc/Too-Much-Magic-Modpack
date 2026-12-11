@@ -10,6 +10,7 @@ import zipfile
 from pathlib import Path
 
 VERSION = "7KEOHG7c"
+SHA512 = "51c87a6011ee8fae6c29c695a5c11bdd6f160e820b2a1029a8fde242763368b2d2a505177fb4dba8f75293bce136bad9a93652c6861be09d0e3cfcc5cae17521"
 FILENAME = "StreamsReflowing-1.21.1-neoforge-2.17.4.jar"
 URL = "https://cdn.modrinth.com/data/oLS8HdJ1/versions/" + VERSION + "/" + FILENAME
 
@@ -28,7 +29,7 @@ def inspect(work, report):
     expected = files[0]["hashes"]["sha512"]
     data = download(URL)
     actual = hashlib.sha512(data).hexdigest()
-    if expected != actual:
+    if expected != SHA512 or actual != SHA512:
         raise ValueError("Streams archive does not match publisher digest")
     work.mkdir(parents=True,exist_ok=True)
     report.mkdir(parents=True,exist_ok=True)
