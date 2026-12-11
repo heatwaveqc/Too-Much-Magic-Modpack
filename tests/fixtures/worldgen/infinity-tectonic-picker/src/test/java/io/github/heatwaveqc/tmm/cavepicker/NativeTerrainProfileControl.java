@@ -38,8 +38,53 @@ public final class NativeTerrainProfileControl {
 
     private record Profile(String name, String pack, int minY, int height, RegistryAccess registries) {}
 
+    // The exact Tectonic 3.0.28 config holder resolves constants when the
+    // density JSON is decoded. Configure it before loading the registries.
+    // Reflection keeps Tectonic off the Lithosphere-only compile/runtime API.
+    private static void configureTectonic(String provider) throws Exception {
+        var holder = Class.forName("dev.worldgen.tectonic.Tectonic").getField("CONFIG").get(null);
+        var state = holder.getClass().getMethod("getState").invoke(holder);
+        var terrain = state.getClass().getField("globalTerrain").get(state);
+        var type = terrain.getClass();
+        int max = provider.equals("tectonic") ? 320 : 512;
+        double scale = provider.equals("tectonic-amplified") ? 2.0 : 1.125;
+        double boost = provider.equals("tectonic-amplified") ? 0.25 : 0.0;
+        var height = Class.forName("dev.worldgen.tectonic.config.object.HeightLimits")
+            .getConstructor(int.class, int.class).newInstance(-64, max);
+        type.getField("heightLimits").set(terrain, height);
+        type.getField("verticalScale").setDouble(terrain, scale);
+        type.getField("elevationBoost").setDouble(terrain, boost);
+        assertEquals(scale, type.getField("verticalScale").getDouble(terrain));
+        assertEquals(boost, type.getField("elevationBoost").getDouble(terrain));
+        System.out.printf(Locale.ROOT, "TECTONIC_PROFILE_CONFIG provider=%s min=-64 max=%d scale=%.3f boost=%.3f%n",
+            provider, max, scale, boost);
+    }
+
+    // The native modifier is normally applied later in the server lifecycle.
+    // Execute only that exact registered modifier here, not a fabricated
+    // dimension override and not unrelated post-noise worldgen modifiers.
+    private static void applyTectonicHeight(RegistryAccess access) throws Exception {
+        var manager = Class.forName("dev.worldgen.lithostitched.impl.worldgen.modifier.ModifierManager");
+        var modifiers = (Map<?, ?>) manager.getMethod("getAllModifiers", RegistryAccess.class).invoke(null, access);
+        var modifier = modifiers.get(ResourceLocation.fromNamespaceAndPath("tectonic", "set_height_limits"));
+        assertNotNull(modifier, "exact native Tectonic height modifier absent");
+        assertEquals("dev.worldgen.tectonic.lithostitched.SetHeightLimitsModifier", modifier.getClass().getName());
+        modifier.getClass().getMethod("apply", RegistryAccess.class).invoke(modifier, access);
+    }
+
+    private record Point(int x, int z) {}
+    private static Set<Point> coordinates() {
+        Set<Point> result = new LinkedHashSet<>();
+        // Preserve the A1 dense grid, add a coarse 65,536-block-wide grid.
+        for (int x = -EXTENT; x <= EXTENT; x += STRIDE)
+            for (int z = -EXTENT; z <= EXTENT; z += STRIDE) result.add(new Point(x,z));
+        for (int x = -32768; x <= 32768; x += 4096)
+            for (int z = -32768; z <= 32768; z += 4096) result.add(new Point(x,z));
+        return result;
+    }
+
     private Profile load(String provider) throws Exception {
-        boolean tectonic = provider.equals("tectonic");
+        boolean tectonic = Set.of("tectonic", "tectonic-raised", "tectonic-amplified").contains(provider);
         assertTrue(tectonic || provider.equals("lithosphere"), "unknown provider");
         var mods = ModList.get();
         assertEquals(tectonic, mods.isLoaded("tectonic"), "Tectonic classpath isolation");
@@ -47,8 +92,9 @@ public final class NativeTerrainProfileControl {
         assertFalse(mods.isLoaded("infinity_cave"), "Infinity Cave must not be loaded");
         assertTrue(mods.isLoaded("lithostitched"), "native dependency required");
 
-        String name = provider + "-default";
-        int minY = -64, height = tectonic ? 384 : 576;
+        String name = provider.equals("tectonic") || provider.equals("lithosphere") ? provider + "-default" : provider;
+        int minY = -64, height = provider.equals("tectonic") ? 384 : 576;
+        if (tectonic) configureTectonic(provider);
         var repo = ServerPacksSource.createPackRepository(packs, new DirectoryValidator(p -> false));
         var loaded = new WorldLoader.PackConfig(repo, WorldDataConfiguration.DEFAULT, false, true).createResourceManager();
         try (var resources = loaded.getSecond()) {
@@ -63,6 +109,7 @@ public final class NativeTerrainProfileControl {
                 layers.getAccessForLoading(RegistryLayer.WORLDGEN),
                 DataPackRegistriesHooks.getDataPackRegistries());
             var access = layers.replaceFrom(RegistryLayer.WORLDGEN, worldgen).compositeAccess();
+            if (tectonic && !provider.equals("tectonic")) applyTectonicHeight(access);
             var settings = access.lookupOrThrow(Registries.NOISE_SETTINGS)
                 .getOrThrow(NoiseGeneratorSettings.OVERWORLD).value();
             assertEquals(minY, settings.noiseSettings().minY(), name);
@@ -106,8 +153,8 @@ public final class NativeTerrainProfileControl {
             var router = RandomState.create(settings, access.lookupOrThrow(Registries.NOISE), seed).router();
             int columns = 0, found = 0, min = maxY, max = profile.minY() - 1;
             long sum = 0;
-            for (int x = -EXTENT; x <= EXTENT; x += STRIDE) {
-                for (int z = -EXTENT; z <= EXTENT; z += STRIDE) {
+            for (Point point : coordinates()) {
+                    int x = point.x(), z = point.z();
                     int top = solidTop(router, x, z, profile.minY(), maxY);
                     if (top >= profile.minY()) {
                         found++; min = Math.min(min, top); max = Math.max(max, top); sum += top;
@@ -128,9 +175,8 @@ public final class NativeTerrainProfileControl {
                         .append(sample(router.temperature(), x, 63, z)).append(',')
                         .append(sample(router.vegetation(), x, 63, z)).append('\n');
                     columns++;
-                }
             }
-            assertEquals(((2 * EXTENT / STRIDE) + 1) * ((2 * EXTENT / STRIDE) + 1), columns);
+            assertEquals(coordinates().size(), columns);
             assertTrue(found > 0, profile.name() + " no sampled solid columns");
             System.out.printf(Locale.ROOT,
                 "TERRAIN_PROFILE provider=%s seed=%d columns=%d solid=%d min=%d max=%d mean=%.2f noise_y=%d..%d%n",
