@@ -41,7 +41,11 @@ public final class NativeTerrainProfileControl {
     // The exact Tectonic 3.0.28 config holder resolves constants when the
     // density JSON is decoded. Configure it before loading the registries.
     // Reflection keeps Tectonic off the Lithosphere-only compile/runtime API.
-    private static void configureTectonic(String provider) throws Exception {
+    static void configureTectonic(String provider) throws Exception {
+        configureTectonic(provider, -64);
+    }
+
+    static void configureTectonic(String provider, int minY) throws Exception {
         var holder = Class.forName("dev.worldgen.tectonic.Tectonic").getField("CONFIG").get(null);
         var state = holder.getClass().getMethod("getState").invoke(holder);
         var terrain = state.getClass().getField("globalTerrain").get(state);
@@ -50,20 +54,20 @@ public final class NativeTerrainProfileControl {
         double scale = provider.equals("tectonic-amplified") ? 2.0 : 1.125;
         double boost = provider.equals("tectonic-amplified") ? 0.25 : 0.0;
         var height = Class.forName("dev.worldgen.tectonic.config.object.HeightLimits")
-            .getConstructor(int.class, int.class).newInstance(-64, max);
+            .getConstructor(int.class, int.class).newInstance(minY, max);
         type.getField("heightLimits").set(terrain, height);
         type.getField("verticalScale").setDouble(terrain, scale);
         type.getField("elevationBoost").setDouble(terrain, boost);
         assertEquals(scale, type.getField("verticalScale").getDouble(terrain));
         assertEquals(boost, type.getField("elevationBoost").getDouble(terrain));
-        System.out.printf(Locale.ROOT, "TECTONIC_PROFILE_CONFIG provider=%s min=-64 max=%d scale=%.3f boost=%.3f%n",
-            provider, max, scale, boost);
+        System.out.printf(Locale.ROOT, "TECTONIC_PROFILE_CONFIG provider=%s min=%d max=%d scale=%.3f boost=%.3f%n",
+            provider, minY, max, scale, boost);
     }
 
     // The native modifier is normally applied later in the server lifecycle.
     // Execute only that exact registered modifier here, not a fabricated
     // dimension override and not unrelated post-noise worldgen modifiers.
-    private static void applyTectonicHeight(RegistryAccess access) throws Exception {
+    static void applyTectonicHeight(RegistryAccess access) throws Exception {
         var manager = Class.forName("dev.worldgen.lithostitched.impl.worldgen.modifier.ModifierManager");
         var modifiers = (Map<?, ?>) manager.getMethod("getAllModifiers", RegistryAccess.class).invoke(null, access);
         var modifier = modifiers.get(ResourceLocation.fromNamespaceAndPath("tectonic", "set_height_limits"));
