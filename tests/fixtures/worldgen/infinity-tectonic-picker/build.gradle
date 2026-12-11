@@ -20,7 +20,8 @@ if (terrainProvider != null) {
     // compatibility fixture's dependency declarations or repair mixins.
     // Tectonic + Infinity uses the already verified picker repair; the other
     // combinations must not require Tectonic or apply that repair.
-    if (terrainProvider != 'tectonic-caves') sourceSets.main.resources.setSrcDirs(['src/terrainProfile/resources'])
+    if (terrainProvider == 'lithosphere-caves') sourceSets.main.resources.setSrcDirs(['src/lithosphereCaveProfile/resources'])
+    else if (terrainProvider != 'tectonic-caves') sourceSets.main.resources.setSrcDirs(['src/terrainProfile/resources'])
 }
 dependencies {
     if (auditDir.isPresent()) {
@@ -41,6 +42,7 @@ tasks.named('test', Test) {
     if (terrainProvider != null) {
         systemProperty 'tmm.terrainProvider', terrainProvider
         systemProperty 'tmm.terrainProfileDir', providers.gradleProperty('terrainProfileDir').get()
+        if (terrainProvider == 'infinity') systemProperty 'tmm.deepResourceDir', providers.gradleProperty('deepResourceDir').get()
         if (caveProfile && terrainProvider != 'infinity') systemProperty 'tmm.tallCavePack', providers.gradleProperty('tallCavePack').get()
         filter { includeTestsMatching (caveProfile ? '*NativeCaveCompositionControl' : '*NativeTerrainProfileControl'); failOnNoMatchingTests = true }
     } else {
