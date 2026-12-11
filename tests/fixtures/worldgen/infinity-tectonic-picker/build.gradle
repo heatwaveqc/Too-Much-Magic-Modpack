@@ -24,6 +24,10 @@ dependencies {
 tasks.named('test', Test) {
     useJUnitPlatform()
     if (providers.gradleProperty('routerPack').isPresent()) systemProperty 'tmm.routerPack', providers.gradleProperty('routerPack').get()
+    if (providers.gradleProperty('lithosphereJar').isPresent()) {
+        systemProperty 'tmm.lithosphereJar', providers.gradleProperty('lithosphereJar').get()
+        systemProperty 'tmm.terrainProfileDir', providers.gradleProperty('terrainProfileDir').get()
+    }
     doFirst { if (!auditDir.isPresent()) throw new GradleException('Exact pinned auditDir required for native test') }
     maxHeapSize = '2g'
     testLogging { events 'passed','failed','skipped'; showStandardStreams = true; exceptionFormat = 'full' }
